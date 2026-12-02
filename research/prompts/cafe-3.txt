@@ -1,0 +1,6 @@
+Decompose this image into 3 layers with the following specifications:
+
+Number of layers: 3
+Layer 1: Front Hair. The chestnut brown bangs and all hair strands overlapping the forehead, cheeks, neck and front of the shoulders. Preserve individual fine wisps and the original warm highlights. Transparent everywhere else.
+Layer 2: Character Base. The complete seated woman including face, both eyes, eyebrows, mouth, ears, neck, clothing, arms, hands and hair behind the face, excluding the front hair. Reconstruct the hidden forehead and facial skin under the bangs naturally and keep the original drawing style. Transparent outside the character.
+Layer 3: Background. The complete rainy cafe interior including the window, wooden furniture, table, porcelain coffee cup and lights. Reconstruct the area occluded by the woman. No character.

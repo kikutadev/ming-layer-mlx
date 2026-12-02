@@ -320,6 +320,7 @@ class DiT(nn.Module):
         mx_, mc, mu = lay.get("mask_x"), lay.get("mask_cap"), lay.get("mask_uni")
         for layer in self.noise_refiner:
             x = layer(x, mx_, *lay["x"], adaln)
+            mx.eval(x)
 
         # caption = [cap_embedder(cap_feats), cap_feats_2] + alignment pad.
         # Pad rows are overwritten after embedding (zero or learned token), so
@@ -335,10 +336,12 @@ class DiT(nn.Module):
             c = mx.concatenate([c, mx.broadcast_to(pad_val[None], (B, lay["cap_pad"], c.shape[-1])).astype(c.dtype)], 1)
         for layer in self.context_refiner:
             c = layer(c, mc, *lay["cap"])
+            mx.eval(c)
 
         u = mx.concatenate([x, c], axis=1)
         for layer in self.layers:
             u = layer(u, mu, *lay["uni"], adaln)
+            mx.eval(u)
         u = self.all_final_layer[key](u, adaln)
 
         u = u[:, : lay["n_img"]].astype(mx.float32)

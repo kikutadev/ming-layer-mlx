@@ -23,3 +23,11 @@
 ## 成果物の受入条件（2026-12-03）
 Ming-Image-0.2-Design-Layerの実推論を主役にする。既存 living-illustration のego原画を入力に、生成されたRGBAレイヤーの遮蔽順・隠れ領域・合成・可動範囲を確認し、価値のあるパーツ編集またはリアルタイムアニメーションを公開プレビューに統合する。SAM3/LaMaのみの作品を完成と数えない。
 通常DesignとLayerの公式MLLMの7シャードのSHA-256が一致。既存の通常Design MLXのQ8 MLLMを再利用可能（Layer固有のtokenizer、connector、MLP、DiTを別途使用）。Visionは公式重みから取得しネイティブ移植する。変換時は必要なバイト範囲のみ取得・分割処理し、メモリを段階解放。Q8の品質は別途比較が必要。
+
+## 実重みの統合（2026-12-03）
+- 公式LayerのVision（projector込み394テンソル）を必要範囲だけ取得・再梱包。公式PyTorchの前処理と完全一致、FP32実重みの小グリッド比較 MAE 8.24e-8、平均cosine 1.0。原画551画像トークンをBF16で処理。
+- 通常Designと同一のMLLMをQ8、Layer専用connector/MLPをBF16、Layer専用DiTをBF16で使用。DiTの変換キー521件を公式indexと厳密一致、実重み16テンソルを公式から範囲取得してBF16完全一致確認（全テンソルの数値照合ではない）。
+- 画像前処理、位置ID、Vision、MLLM、connector、参照画像VAE、DiT、RGBA復号を段階実行。Vision 1.02秒 / 1.55 GiB、MLLM 8.40秒 / 16.39 GiB、connector 0.86秒 / 5.73 GiB（ロード込み、MLXの各段階ピーク）。Q8 MLLMの全体出力パリティは未検証。
+- 依存: mlx, numpy, Pillow, tokenizers。実行時にtorchは不要。pytest 6件成功。
+- 重み取得: `python -m ming_layer.download_weights`（manifest内の全ファイルをSHA-256検証）、`python -m ming_layer.fetch_subset mllm weights/vision.safetensors vision. linear_proj.`（公式のindexに従って範囲取得）。VAEは公式Layerの `vae/diffusion_pytorch_model.safetensors` を `weights/vae.safetensors` として保存。
+- 実行: `python -m ming_layer.pipeline --image ../living-illustration/assets/original.png --prompt-file research/prompts/cafe-3.txt --layers 3 --resolution 512 --steps 12 --cfg 2 --seed 42 --out outputs/cafe-3-reproduction`。出力先は新規ディレクトリに限定。conditionsの再利用は入力とプロンプトの一致を検証する。
