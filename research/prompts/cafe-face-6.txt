@@ -1,0 +1,9 @@
+Decompose this image into 6 layers with the following specifications:
+
+Number of layers: 6
+Layer 1: Hair. All brown hair including front bangs, side locks, back hair and fine loose strands, with the original highlights, transparent elsewhere.
+Layer 2: Eyebrows. Both individual brown eyebrows, including the hidden portion beneath the bangs, transparent elsewhere.
+Layer 3: Eyes. Both complete teal blue eyes, including irises, pupils, highlights, sclera, upper and lower eyelids and lashes. No surrounding facial skin. Transparent elsewhere.
+Layer 4: Mouth. The small smiling lips and mouth line only, transparent elsewhere.
+Layer 5: Head (Source Base). Complete skin base of the face, ears and neck, with nose and original warm lighting, without hair, eyebrows, eyes or mouth. Reconstruct the smooth skin underneath the hair and facial features. Transparent outside the head and neck.
+Layer 6: Background. All remaining cafe interior and clothing, with the area behind the head and hair reconstructed naturally. No head, facial features, or hair.
