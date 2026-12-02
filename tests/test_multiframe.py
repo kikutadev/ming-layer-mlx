@@ -43,3 +43,13 @@ def test_sampler():
     result=sample(d,sc,ref,cap,None,num_layers=2,steps=2)
     assert result.shape==(1,4,2,4,6)
     assert bool(mx.all(mx.isfinite(result)).item())
+
+def test_cached_context_exact():
+    d=tiny()
+    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8))
+    direct=mx.random.normal((1,3,32))
+    a=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_context=False)
+    b=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_context=True)
+    assert bool(mx.array_equal(a,b).item())

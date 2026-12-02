@@ -282,8 +282,28 @@ class DiT(nn.Module):
         self._rope_cache[key] = out
         return out
 
+    def prepare_context(self, cap_feats, cap_feats_2, H, W, total, batch=1):
+        """Refined caption is independent of latents and timestep; reuse for a sampling run."""
+        key = f"{self.patch}-{self.fpatch}"
+        dtype = self.all_x_embedder[key].weight.dtype
+        cap_len = (0 if cap_feats is None else cap_feats.shape[1]) + (0 if cap_feats_2 is None else cap_feats_2.shape[1])
+        lay = self._layout(H, W, cap_len, total)
+        parts = []
+        if cap_feats is not None:
+            parts.append(self.cap_embedder[1](self.cap_embedder[0](cap_feats.astype(dtype))))
+        if cap_feats_2 is not None:
+            parts.append(cap_feats_2.astype(dtype))
+        c = mx.concatenate(parts, axis=1) if len(parts) > 1 else parts[0]
+        if lay["cap_pad"]:
+            pad_val = self.cap_pad_token if self.padding_mode == "learned" else mx.zeros((1, c.shape[-1]), c.dtype)
+            c = mx.concatenate([c, mx.broadcast_to(pad_val[None], (batch, lay["cap_pad"], c.shape[-1])).astype(c.dtype)], 1)
+        for layer in self.context_refiner:
+            c = layer(c, lay.get("mask_cap"), *lay["cap"])
+            mx.eval(c)
+        return c
+
     # ---------------------------------------------------------------- forward
-    def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None):
+    def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None, *, prepared_context=None):
         """Noisy latents [B,C,F,H,W]; reference [B,C,R,H,W], appended after output frames.
         Legacy single-frame 4D tensors are accepted. Only generated frames are returned.
         """
@@ -322,21 +342,9 @@ class DiT(nn.Module):
             x = layer(x, mx_, *lay["x"], adaln)
             mx.eval(x)
 
-        # caption = [cap_embedder(cap_feats), cap_feats_2] + alignment pad.
-        # Pad rows are overwritten after embedding (zero or learned token), so
-        # their pre-embedding values never matter.
-        parts = []
-        if cap_feats is not None:
-            parts.append(self.cap_embedder[1](self.cap_embedder[0](cap_feats.astype(dtype))))
-        if cap_feats_2 is not None:
-            parts.append(cap_feats_2.astype(dtype))
-        c = mx.concatenate(parts, axis=1) if len(parts) > 1 else parts[0]
-        if lay["cap_pad"]:
-            pad_val = self.cap_pad_token if self.padding_mode == "learned" else mx.zeros((1, c.shape[-1]), c.dtype)
-            c = mx.concatenate([c, mx.broadcast_to(pad_val[None], (B, lay["cap_pad"], c.shape[-1])).astype(c.dtype)], 1)
-        for layer in self.context_refiner:
-            c = layer(c, mc, *lay["cap"])
-            mx.eval(c)
+        c = self.prepare_context(cap_feats, cap_feats_2, H, W, total, B) if prepared_context is None else prepared_context
+        if c.shape != (B, cap_len + lay["cap_pad"], x.shape[-1]) or c.dtype != x.dtype:
+            raise ValueError("prepared context shape/dtype mismatch")
 
         u = mx.concatenate([x, c], axis=1)
         for layer in self.layers:

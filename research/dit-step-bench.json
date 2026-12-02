@@ -1,0 +1,25 @@
+{
+  "scope": "one denoising step, real 608x416 3-layer cafe, 12-step schedule, BF16 DiT, CFG2, seed42, same inputs; not end-to-end",
+  "warmup": {
+    "seconds": 40.180743834003806,
+    "peak_gib": 12.227806709706783
+  },
+  "baseline": {
+    "seconds": 39.154145582579076,
+    "peak_gib": 12.227806709706783
+  },
+  "cached": {
+    "seconds": 30.23818016704172,
+    "peak_gib": 12.236076973378658,
+    "context_prepare_s": 0.33760800026357174,
+    "exact": true
+  },
+  "batched": {
+    "seconds": 26.335873999632895,
+    "peak_gib": 12.90029159002006,
+    "mae": 0.023295190185308456,
+    "max_abs": 0.54296875,
+    "rmse": 0.03236941248178482,
+    "exact": false
+  }
+}
