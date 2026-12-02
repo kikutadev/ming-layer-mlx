@@ -31,3 +31,7 @@ Ming-Image-0.2-Design-Layerの実推論を主役にする。既存 living-illust
 - 依存: mlx, numpy, Pillow, tokenizers。実行時にtorchは不要。pytest 6件成功。
 - 重み取得: `python -m ming_layer.download_weights`（manifest内の全ファイルをSHA-256検証）、`python -m ming_layer.fetch_subset mllm weights/vision.safetensors vision. linear_proj.`（公式のindexに従って範囲取得）。VAEは公式Layerの `vae/diffusion_pytorch_model.safetensors` を `weights/vae.safetensors` として保存。
 - 実行: `python -m ming_layer.pipeline --image ../living-illustration/assets/original.png --prompt-file research/prompts/cafe-3.txt --layers 3 --resolution 512 --steps 12 --cfg 2 --seed 42 --out outputs/cafe-3-reproduction`。出力先は新規ディレクトリに限定。conditionsの再利用は入力とプロンプトの一致を検証する。
+
+### 3層の実生成結果
+512 bucket（608×416）、12 steps、CFG 2.0、seed 42でego原画の前髪・人物・背景の3層RGBA生成に成功。DiTロード1.81秒、デノイズ約302.8秒、復号0.98秒、conditionsから306.22秒。DiTピーク12.23 GiB、復号2.06 GiB。入力原画のリサイズとの合成RGB MAE 7.07/255。前髪の裏の額・眉、人物背後の背景を実生成。背景の細部はぼけ・再生成差が残る。公開プレビュー https://living-illustration.pages.dev/ming/ に実出力だけで動作・独立編集・PNG出力を統合。詳細は research/cafe-3-result.json。
+現時点で実生成済みはカフェ1作例。1024、11層、bbox、複数シーン、量子化比較は未完了。
