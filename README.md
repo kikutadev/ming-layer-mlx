@@ -19,3 +19,7 @@
 4. オクルージョン順のRGBA合成とパーツ単独の見た目・隠れ領域・アルファ境界を確認。速度、ピークメモリ、元画像の再構成と個別パーツの品質を記録。
 
 検証コマンド: 既存MLX Python環境から `python -m pytest -q tests`。必要パッケージは mlx, numpy, pillow, pytest。
+
+## 成果物の受入条件（2026-12-03）
+Ming-Image-0.2-Design-Layerの実推論を主役にする。既存 living-illustration のego原画を入力に、生成されたRGBAレイヤーの遮蔽順・隠れ領域・合成・可動範囲を確認し、価値のあるパーツ編集またはリアルタイムアニメーションを公開プレビューに統合する。SAM3/LaMaのみの作品を完成と数えない。
+通常DesignとLayerの公式MLLMの7シャードのSHA-256が一致。既存の通常Design MLXのQ8 MLLMを再利用可能（Layer固有のtokenizer、connector、MLP、DiTを別途使用）。Visionは公式重みから取得しネイティブ移植する。変換時は必要なバイト範囲のみ取得・分割処理し、メモリを段階解放。Q8の品質は別途比較が必要。
