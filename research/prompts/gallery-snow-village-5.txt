@@ -1,0 +1,7 @@
+Decompose this exact panoramic fantasy snow village painting into 5 aligned RGBA layers. Preserve composition, proportions, original brushwork, and atmospheric perspective. Reconstruct occluded areas in their correct locations.
+Number of layers: 5
+Layer 1: All close foreground snow-covered pine branches and trunks on both sides, foreground rocks, snow-covered grasses and small shrubs along the bottom edge. Preserve delicate individual needles and branches. No village buildings, bridge, street, or distant trees.
+Layer 2: The complete village at middle distance: houses, stone street, bridge, stream, walls, lanterns and chimney smoke. Reconstruct the hidden sides of houses and the street behind close trees and rocks. No close foreground trees or distant forest.
+Layer 3: The blue-green snowy forest and wooded hills behind the village, including reconstructed trees hidden by rooftops and the bridge. No foreground elements, buildings, high mountains or sky.
+Layer 4: The distant pale snow-covered mountain range and its hidden lower slopes. No trees, village or sky.
+Layer 5: The dawn sky, pink clouds and atmospheric background, including sky hidden by all other objects. Remove foreground, mountains, buildings and trees.
