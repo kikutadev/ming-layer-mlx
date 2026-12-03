@@ -1,0 +1,22 @@
+{
+  "greenhouse": {
+    "source_hash_verified": true,
+    "raw_rgba_hash_verified": true,
+    "zip_content_verified": true,
+    "rgb_mae": 9.601787567138672,
+    "background_visible_mae": 10.601222038269043,
+    "background_visible_fraction": 0.5898753795546559,
+    "note": "visible background comparison only; hidden completion has no ground truth"
+  },
+  "cafe-hair": {
+    "source_hash_verified": true,
+    "raw_rgba_hash_verified": true,
+    "zip_content_verified": true,
+    "rgb_mae": 12.63133430480957,
+    "background_visible_mae": 13.992405891418457,
+    "background_visible_fraction": 0.6745581391765286,
+    "note": "visible background comparison only; hidden completion has no ground truth; hue rendered by browser, small rounding differences with Python composite possible",
+    "hue_mean_change_inside_hair": 20.87798309326172,
+    "hue_mean_change_outside_hair": 0.21682454645633698
+  }
+}

@@ -1,0 +1,42 @@
+"""Package verified native inference, never silently enhance raw layer pixels."""
+import argparse, hashlib, json, shutil, zipfile
+from pathlib import Path
+import numpy as np
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[2]
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def main():
+ p=argparse.ArgumentParser()
+ p.add_argument('id');p.add_argument('source',type=Path);p.add_argument('run',type=Path);p.add_argument('review',type=Path)
+ a=p.parse_args()
+ r=json.loads((a.run/'result.json').read_text());review=json.loads(a.review.read_text())
+ assert r['stage']=='generated_pending_visual_qa'
+ assert sha(a.source)==r['input_sha256']
+ assert review['status']=='reviewed' and len(review['layers'])==r['num_layers']
+ files=sorted(a.run.glob('layer-*.png'));assert len(files)==r['num_layers']
+ im=[Image.open(f).convert('RGBA') for f in files]
+ assert all(i.size==im[0].size for i in im)
+ w,h=im[0].size
+ d=ROOT/'gallery/cases'/a.id;d.mkdir(parents=True,exist_ok=True)
+ # Keep actual native layers byte-for-byte; original PNG retained.
+ shutil.copy2(a.source,d/'original.png')
+ for f in files:shutil.copy2(f,d/f.name)
+ for f in files:assert sha(f)==sha(d/f.name)
+ shutil.copy2(a.run/'composite.png',d/'composite.png')
+ shutil.copy2(a.run/'result.json',d/'result.json')
+ comp=Image.new('RGBA',(w,h))
+ for i in reversed(im):comp.alpha_composite(i)
+ orig=Image.open(a.source).convert('RGB').resize((w,h),Image.Resampling.LANCZOS)
+ compwhite=Image.new('RGBA',(w,h),'white');compwhite.alpha_composite(comp)
+ mae=float(np.abs(np.array(orig,dtype=np.float32)-np.array(compwhite.convert('RGB'),dtype=np.float32)).mean())
+ review.update(id=a.id,width=w,height=h,mae=mae,source_sha256=r['input_sha256'],seconds=r['total_s'],peak=r['dit_peak_gib'],num_layers=r['num_layers'],seed=r['seed'],steps=r['steps'],files=[f.name for f in files],alpha=[dict(nonzero=float((np.asarray(i)[...,3]>0).mean()),opaque=float((np.asarray(i)[...,3]>=254).mean())) for i in im])
+ (d/'case.json').write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n')
+ with zipfile.ZipFile(d/'layers.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+  for f in files:z.write(d/f.name,f.name)
+  z.write(d/'result.json','result.json')
+  z.write(d/'case.json','case.json')
+ with zipfile.ZipFile(d/'layers.zip') as z:assert z.testzip() is None
+ # Original gallery cards use a lightweight thumbnail, not a substitute for full original.
+ thumb=Image.open(a.source).convert('RGB');thumb.thumbnail((800,800),Image.Resampling.LANCZOS);thumb.save(d/'cover.webp',quality=90)
+ print(a.id,mae,w,h,'bytes',sum(f.stat().st_size for f in d.iterdir()))
+if __name__=='__main__':main()
