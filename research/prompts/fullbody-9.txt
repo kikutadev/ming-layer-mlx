@@ -1,0 +1,12 @@
+Decompose this image into 9 layers with the following specifications:
+
+Number of layers: 9
+Layer 1: Front hair. Purple bangs and front side locks, including fine wisps hanging over the face, neck and hoodie. Preserve original strand geometry and highlights. Transparent elsewhere.
+Layer 2: Screen-left arm. Complete screen-left lavender sleeve from shoulder seam to cuff and attached bare hand, including hidden shoulder seam overlap. No torso, no head, no other arm. Transparent elsewhere.
+Layer 3: Screen-right arm. Complete screen-right lavender sleeve from shoulder seam to cuff and attached bare hand, including hidden shoulder seam overlap. No torso, no head, no other arm. Transparent elsewhere.
+Layer 4: Head and neck. Complete face, ears, eyes, eyebrows, mouth and neck skin without hair. Reconstruct skin beneath the front hair. Preserve facial expression and original proportions. Transparent elsewhere.
+Layer 5: Torso. Lavender oversized hoodie body, hood, front pocket and ribbed hem without sleeves, hands, neck, head or hair. Reconstruct fabric underneath the front locks and extend shoulder fabric naturally under the sleeve attachment. Transparent elsewhere.
+Layer 6: Screen-left leg. Complete screen-left purple stocking leg from upper thigh beneath the hoodie hem through knee, ankle and its pink cat-ear slipper. Transparent elsewhere.
+Layer 7: Screen-right leg. Complete screen-right purple stocking leg from upper thigh beneath the hoodie hem through knee, ankle and its pink cat-ear slipper. Transparent elsewhere.
+Layer 8: Back hair. Complete purple ponytail and back hair, including the hidden parts behind the head, torso and screen-right sleeve. Preserve fine strands and natural continuous silhouette. No face or clothing. Transparent elsewhere.
+Layer 9: Background. Plain uniform white background only. No character, hair, body, clothing, shadows or silhouette.

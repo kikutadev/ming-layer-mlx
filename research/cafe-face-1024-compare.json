@@ -1,0 +1,121 @@
+{
+  "scope": "native 1024 from noise versus upscaled coarse RGBA; source composite is not individual layer ground truth",
+  "coarse_size": [
+    512,
+    512
+  ],
+  "refined_size": [
+    1024,
+    1024
+  ],
+  "refinement": null,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "refinement_seconds": 3681.744835333433,
+  "combined_seconds": 3681.744835333433,
+  "peak_gib": 2.6333948504179716,
+  "layers": [
+    {
+      "layer": 1,
+      "alpha_iou": 0.7612466326333179,
+      "soft_alpha_iou": 0.758415162563324,
+      "alpha_mae": 19.966196060180664,
+      "edge_alpha_mae": 24.302536010742188,
+      "premult_rgb_mae": 13.048495292663574
+    },
+    {
+      "layer": 2,
+      "alpha_iou": 0.7484957882069796,
+      "soft_alpha_iou": 0.7683377861976624,
+      "alpha_mae": 0.37906932830810547,
+      "edge_alpha_mae": 0.3853050470352173,
+      "premult_rgb_mae": 0.30121368169784546
+    },
+    {
+      "layer": 3,
+      "alpha_iou": 0.8319616494145596,
+      "soft_alpha_iou": 0.8233025074005127,
+      "alpha_mae": 1.180708885192871,
+      "edge_alpha_mae": 1.1912355422973633,
+      "premult_rgb_mae": 1.3705583810806274
+    },
+    {
+      "layer": 4,
+      "alpha_iou": 0.7673992673992674,
+      "soft_alpha_iou": 0.7737992405891418,
+      "alpha_mae": 0.38524723052978516,
+      "edge_alpha_mae": 0.3915215730667114,
+      "premult_rgb_mae": 0.3741782605648041
+    },
+    {
+      "layer": 5,
+      "alpha_iou": 0.8282496724055166,
+      "soft_alpha_iou": 0.8281108736991882,
+      "alpha_mae": 12.999978065490723,
+      "edge_alpha_mae": 14.547637939453125,
+      "premult_rgb_mae": 13.647133827209473
+    },
+    {
+      "layer": 6,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9991552829742432,
+      "alpha_mae": 0.21535587310791016,
+      "edge_alpha_mae": 0.7409909963607788,
+      "premult_rgb_mae": 29.862335205078125
+    }
+  ],
+  "face_box": [
+    0,
+    0,
+    1024,
+    1024
+  ],
+  "coarse_to_source_mae": 11.522429466247559,
+  "refined_to_source_mae": 25.67362403869629,
+  "coarse_face_mae": 11.522429466247559,
+  "refined_face_mae": 25.67362403869629
+}

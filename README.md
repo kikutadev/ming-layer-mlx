@@ -119,3 +119,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 - 512/3層/seed42/CFG2の12対20step比較完了。原画RGB MAE7.584→7.582、顔crop8.598→8.791、306.22→539.21秒（別時点）。個別RGBA目視で明確な品質向上なし。単一caseなのでステップ数一般の結論ではないが、30/50を優先しない。次は以前の6層顔crop(320,0,930,630)の同一SHA256入力・prompt・seedを用いた1024実生成。画質候補は現行公開版と分ける。
 - 原画とのcommon optical-flow alignment（順逆整合性・局所誤差改善・変形Jacobianを制約、全RGBAをpremultipliedで同じ変形）を実native1024に検証。原画保護のみの顔MAE9.576→位置合わせ併用9.525、目視で明確な改善なし。隠れ部分とαも変形するため不採用。research/register_layers.py、research/cafe-registration-compare.json。再生成可能な候補画像は削除。
 - 6層顔局所分解の旧512基準を目視再確認。髪/眉/眼/口/顔baseは生成できるが、背景に大きな頭部/髪の重複残像がある。目/口には周囲皮膚も含まれる。1024でこれらが解決するかを評価し、単なる解像感や合成MAEだけで採用しない。元画像のcrop(320,0,930,630)を再生成し旧runのSHA256一致確認済み。新run outputs/cafe-face-6-native1024-s42、同一prompt/seed/CFG/12step、全BF16・全block streaming・FFN2048分割・head chunk10・VAE eval分割、各step checkpoint。head chunkは単体bit一致検証済みだが全実生成一致は未証明。近似cacheなし。1024完走後は compare_refinement.py --face-box 0 0 1 1 で全6層の比較。30/50step、2048外挿、公式PyTorch全生成比較は未実施。
+
+### 全身リグ用の実分解
+living-illustration/assets/fullbody/neutral.png はユーザー参照からegoで制作したAポーズ・ポニーテールの実画像。9層の髪/左右腕/顔首/胴/左右脚/後ろ髪/白背景を分解する。初回512、12step、CFG2、seed42、全BF16・全block逐次・FFN2048分割・checkpoint。個々の関節で隠れた部分を見てから1024局所/全身を選ぶ。前回カフェの1024顔6層は完走したが原画MAEが11.52→25.67に悪化、解像度だけで品質を判断しない。
