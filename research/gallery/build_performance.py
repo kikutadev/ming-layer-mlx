@@ -25,6 +25,7 @@ specs=[
  ('greenhouse-cache','温室・3層','逐次＋キャッシュ','greenhouse-stream-guarded-compare','greenhouse-3-stream-all-512-s42','greenhouse-3-stream-guarded-512-s42','候補','花の縁・衣装・背景色に小さな差。'),
  ('cafe-cache','カフェ・3層','常駐＋キャッシュ','dit-residual512-compare','cafe-3-bf16-512-s42','cafe-3-bf16-residualcache-512-s42','候補','毛束と色に小さな差。'),
  ('cafe-steps','カフェ・3層','20 → 12ステップ','cafe-euler20-vs12-compare','cafe-3-bf16-512-20step-s42','cafe-3-bf16-512-s42','候補','毛束・顔の見た目は概ね同等。背景補完のぼけは残る。常駐／逐次の違いがあるため速度比は参考値。'),
+ ('greenhouse-ab2','温室・3層','12 Euler → 8 AB2','speed-greenhouse-ab2-8-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-ab2-8-s42','候補','人物・花の分離は概ね維持。隠れた植物に差。8ステップEulerとの比較は未実施。GPU競合あり。'),
  ('snow-cache','雪国・5層','常駐＋連続キャッシュ','speed-snow-village-guarded2-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-bf16-guarded-s42','不採用','空の色が大幅に変化。山の輪郭・森林の分離も劣化。')]
 full=[]
 for id,title,method,report,base,cand,status,note in specs:
