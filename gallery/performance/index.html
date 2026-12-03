@@ -6,7 +6,7 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
-<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#target-section">固定構図編集</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
+<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#target-section">固定構図編集</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
 <section id="stage-section"><h2>掲載事例の工程別実測</h2><p class="note">実生成の計測区間を条件生成、拡散処理、VAE復号、その他に分ける。条件生成済みの測定は別記。GPU競合や設定は各事例の計測条件を参照。拡散処理の比率は計測区間内の値。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>層 / 解像度</th><th>条件生成</th><th>拡散処理</th><th>VAE復号</th><th>重み読込・その他</th><th>合計</th><th>拡散処理比率</th></tr></thead><tbody id="stage-rows"></tbody></table></div>
 <p class="note">条件生成は記録されたvision・LLM・connectorの合計。拡散時間はstep時間の合計（逐次重み読込やcheckpoint等を含む）。残差時間は参照latent生成・初期化・出力等を含む。各工程のピークメモリは加算できない。</p></section>
@@ -38,6 +38,8 @@
 <section id="vae-section"><h2>VAE復号：数値を変えない省メモリ化</h2><p class="note">実latentの1回復号。ResNet単位で評価・解放し、演算結果とRGBAの一致を検証。全工程の速度ではない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>通常 → 分割評価時間</th><th>MLXピーク 通常 → 分割評価</th><th>RGBA</th></tr></thead><tbody id="vae-rows"></tbody></table></div></section>
 <section id="dit-section"><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>
 <div class="scroll"><table><thead><tr><th>入力</th><th>解像度設定 / 層</th><th>トークン</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>latent</th></tr></thead><tbody id="dit"></tbody></table></div></section>
+<section id="chunk-section"><h2>DiT内部の演算分割：出力一致の省メモリ化</h2><p class="note">既存実測。FFNは1024相当の実activation、Attentionは実checkpoint重みと実測長の合成activation。常駐分を除く追加MLXピーク、単一演算の中央値。全生成やDiT全体のピークではない。</p>
+<div class="scroll"><table><thead><tr><th>演算 / トークン</th><th>分割</th><th>時間</th><th>追加ピーク</th><th>無分割との出力</th></tr></thead><tbody id="chunk-rows"></tbody></table></div></section>
 <section id="encoder-section"><h2>条件生成：7入力 × 2方式 × 2回</h2><p class="note">各方式2回の中央値。メモリはmacOSのプロセス生存期間ピークphysical footprint。DiTのMLXピークと直接比較しない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>条件テンソル</th></tr></thead><tbody id="encoder"></tbody></table></div></section>
 <section id="quant-section"><h2>量子化：実重み1ブロック</h2><p class="note">5984トークン、ウォームアップ後4回の中央値。BF16比。全生成ではない。</p><div class="scroll"><table><thead><tr><th>方式</th><th>時間</th><th>BF16に対する速度</th><th>相対RMSE</th></tr></thead><tbody id="quant"></tbody></table></div></section>
 <section id="comic-control-section"><h2>通常画像処理の対照：矩形コマ分離</h2><p class="note">公式4コマ漫画の手指定矩形4枚と残りの枠・余白を分離し再合成。Mingの推論ではなく、既知の矩形に対するCPU処理。読込・座標指定・保存を除く7回の中央値。自動コマ検出やコマ内の意味的分離は含まない。</p>

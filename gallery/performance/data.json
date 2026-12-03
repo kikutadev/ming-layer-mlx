@@ -128,6 +128,99 @@
       "vae_peak": 1.0821118373423815
     }
   ],
+  "chunks": {
+    "ffn": [
+      {
+        "chunk": 0,
+        "seconds": 0.7059292499907315,
+        "peak": 1.371917724609375,
+        "exact": true
+      },
+      {
+        "chunk": 2048,
+        "seconds": 0.6948477081023157,
+        "peak": 0.30487060546875,
+        "exact": true
+      },
+      {
+        "chunk": 4096,
+        "seconds": 0.6960889589972794,
+        "peak": 0.380859375,
+        "exact": true
+      },
+      {
+        "chunk": 8192,
+        "seconds": 0.7038570828735828,
+        "peak": 0.5859375,
+        "exact": true
+      }
+    ],
+    "ffn_shape": [
+      1,
+      21312,
+      3840
+    ],
+    "attention": [
+      {
+        "tokens": 13376,
+        "modes": [
+          {
+            "chunk": 0,
+            "seconds": 0.7584897710476071,
+            "peak": 0.6697082594037056,
+            "exact": true
+          },
+          {
+            "chunk": 15,
+            "seconds": 0.7615152918733656,
+            "peak": 0.3826904334127903,
+            "exact": true
+          },
+          {
+            "chunk": 10,
+            "seconds": 0.7702477290295064,
+            "peak": 0.3507995642721653,
+            "exact": true
+          },
+          {
+            "chunk": 5,
+            "seconds": 0.772636832902208,
+            "peak": 0.32688141241669655,
+            "exact": true
+          }
+        ]
+      },
+      {
+        "tokens": 21312,
+        "modes": [
+          {
+            "chunk": 0,
+            "seconds": 1.6884794789366424,
+            "peak": 1.0670471265912056,
+            "exact": true
+          },
+          {
+            "chunk": 15,
+            "seconds": 1.7324877711944282,
+            "peak": 0.6859588623046875,
+            "exact": true
+          },
+          {
+            "chunk": 10,
+            "seconds": 1.694374333601445,
+            "peak": 0.5081176795065403,
+            "exact": true
+          },
+          {
+            "chunk": 5,
+            "seconds": 1.7584351452533156,
+            "peak": 0.49541473388671875,
+            "exact": true
+          }
+        ]
+      }
+    ]
+  },
   "comic_control": {
     "scope": "Manual fixed rectangular interiors; not automatic panel detection. Timing excludes load, rectangle annotation, disk output, model inference.",
     "input_sha256": "17b665ef9a657cfa1c364db58507e834a40f9d1f10db90af5925d2e7b76b0972",

@@ -74,6 +74,8 @@ try{
  }
  if(resOptions.length){$('resolution-choice').onchange=resSelect;$('resolution-layer').onchange=resShow;$('resolution-bg').onchange=resShow;resSelect();}
  for(const x of d.vae||[])row('vae-rows',[x.name+' / '+x.size.join('×'),pair(x.baseline.seconds,x.candidate.seconds,time),pair(x.baseline.peak_gib,x.candidate.peak_gib,mem),x.candidate.rgba_exact?'完全一致':'差あり']);
+ for(const x of d.chunks?.ffn||[])row('chunk-rows',['FFN / '+d.chunks.ffn_shape[1].toLocaleString(),x.chunk?x.chunk+' tokens':'無分割',time(x.seconds),mem(x.peak),x.exact?'完全一致':'差あり']);
+ for(const g of d.chunks?.attention||[])for(const x of g.modes)row('chunk-rows',['Attention / '+g.tokens.toLocaleString(),x.chunk?x.chunk+' heads':'無分割',time(x.seconds),mem(x.peak),x.exact?'完全一致':'差あり']);
  for(const x of d.dit)row('dit',[x.name,x.resolution+' / '+x.layers+'層',x.tokens.toLocaleString(),pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
  for(const x of d.encoder)row('encoder',[x.name,pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
  const base=d.quant.find(x=>x.mode==='bf16').seconds;
