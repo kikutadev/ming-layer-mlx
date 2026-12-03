@@ -28,5 +28,16 @@
   },
   "edit_mae": 0.16410125248015872,
   "input_sha256": "4d650f0def3d0979e78b0038432c4c57f622f6a071956e51f133c8f21afd63d6",
-  "visual_review": "Fixed-position source edit candidate; not a complete layer replacement. The visible forest is retained and the generated hidden RGB is not used."
+  "visual_review": "Fixed-position source edit candidate; not a complete layer replacement. The visible forest is retained and the generated hidden RGB is not used.",
+  "native_edit": {
+    "size": [
+      1672,
+      941
+    ],
+    "mask_interpolation": "bilinear; output alpha mask quantized to uint8 before resize",
+    "edit_mae": 0.16252836830749465,
+    "unchanged_pixel_fraction": 0.8522358633033167,
+    "zero_mask_fraction": 0.6408998113581703,
+    "zero_mask_pixels_exact": true
+  }
 }

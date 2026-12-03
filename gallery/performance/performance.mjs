@@ -31,6 +31,8 @@ try{
    const o=options.find(x=>x.id===$('target-mode').value),t=o.data,dir=o.dir;
    $('target-result').textContent=o.review;$('target-result').className='review'+(o.bad?' bad':'');
    $('target-metrics').textContent='基準可視マスクとのソフトα IoU '+(t.masks.soft_iou*100).toFixed(2)+'% / 基準に対する過剰α量 '+(t.masks.excess_fraction*100).toFixed(2)+'% / 未抽出α量 '+(t.masks.missed_fraction*100).toFixed(2)+'% / 編集後RGB差 '+t.edit_mae.toFixed(2)+' / 255';
+   $('target-native').hidden=!t.native_edit;
+   if(t.native_edit){$('target-native-link').href=dir+'/native-candidate-edit.png';$('target-native-metrics').textContent=t.native_edit.size.join('×')+'・基準編集との差 '+t.native_edit.edit_mae.toFixed(3)+' / 255。マスク0の原画画素は完全一致。';}
    const mode=$('target-view').value;const [ref,cand,left,right]=mode==='raw'?['source.png','candidate-rgba.png','原画（出力解像度）','生RGBA']:mode==='mask'?['reference-mask.png','candidate-mask.png','5層から算出した森林可視α','候補の可視α']:['reference-edit.png','candidate-edit.png','5層の基準マスクで編集','候補の可視マスクで編集'];
    $('target-ref').src=dir+'/'+ref;$('target-cand').src=dir+'/'+cand;$('target-ref-label').textContent=left;$('target-cand-label').textContent=right;
   }
