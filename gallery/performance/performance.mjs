@@ -14,14 +14,24 @@ try{
  if(d.solvers?.length){$('solver-section').hidden=false;for(const x of d.solvers)row('solver',[x.label,x.updates,dur(x.seconds),x.source_mae.toFixed(2)+' / 255',x.reference_mae.toFixed(2)+' / 255',(100*x.min_foreground_soft_iou).toFixed(2)+'%',x.background_mae.toFixed(2)+' / 255']);}
  const target=d.visible_target;
  if(target){
-  const second=d.visible_target_2;
-  for(const [name,x] of [['全5層',target.baseline],['可視森林1層',target.candidate],...(second?[['森林＋背景2層',second.candidate]]:[])])row('target-times',[name,x.layers+'層 / '+x.steps,x.tokens.toLocaleString(),dur(x.seconds),mem(x.peak_gib)]);
+  const options=[
+   {id:'mask6',label:'全5層・6 step / shift3（可視αのみ）',data:d.visible_target_mask5?.[0],dir:'visible-snow-mask5-6',review:'候補：原画RGBを維持した固定構図の色編集。隠れたRGBは使わず、森林の可視領域を概ね保持。',bad:false},
+   {id:'mask8',label:'全5層・8 step（可視αのみ）',data:d.visible_target_mask5?.[1],dir:'visible-snow-mask5-8',review:'候補：6 stepより可視マスクの基準一致度が改善。移動・除去用の完全分離ではない。',bad:false},
+   {id:'1',label:'森林1層・6 step',data:target,dir:'visible-snow-forest',review:'不採用：森林の抽出指示に反して原画全体を不透明な1層で生成。',bad:true},
+   {id:'2',label:'森林＋背景2層・6 step',data:d.visible_target_2,dir:'visible-snow-forest-2',review:'不採用：遠景の森林ではなく左右の前景樹木を抽出。',bad:true}
+  ].filter(x=>x.data);
+  function timingRow(name,x,iou,included){
+   const total=document.createElement('div');total.textContent=dur(x.seconds);
+   const scope=document.createElement('small');scope.textContent=included?'条件生成込み':'条件生成済みから';total.append(scope);
+   row('target-times',[name,x.layers+'層 / '+x.steps,x.tokens.toLocaleString(),dur(x.denoise_s),total,mem(x.peak_gib),iou==null?'基準':(iou*100).toFixed(2)+'%']);
+  }
+  timingRow('全5層・12 step',target.baseline,null,true);
+  for(const o of options){$('target-mode').add(new Option(o.label,o.id));timingRow(o.label,o.data.candidate,o.data.masks.soft_iou,o.data.candidate.condition_included??true);}
   function targetView(){
-   const two=$('target-mode').value==='2'&&second;
-   const t=two?second:target,dir=two?'visible-snow-forest-2':'visible-snow-forest';
-   $('target-result').textContent=two?'不採用：透過レイヤーは生成されたが、遠景の森林ではなく左右の前景樹木を抽出。':'不採用：森林の抽出指示に反して原画全体を不透明な1層で生成。編集するとほぼ全体が無彩色になる。';
-   $('target-metrics').textContent='基準可視マスクとのソフトα IoU '+(t.masks.soft_iou*100).toFixed(2)+'% / 基準に対する過剰α量 '+(t.masks.excess_fraction*100).toFixed(2)+'% / 編集後RGB差 '+t.edit_mae.toFixed(2)+' / 255';
-   const mode=$('target-view').value;const [ref,cand,left,right]=mode==='raw'?['source.png','candidate-rgba.png','原画（出力解像度）','生RGBA']:mode==='mask'?['reference-mask.png','candidate-mask.png','5層から算出した森林可視α','生成α']:['reference-edit.png','candidate-edit.png','5層の基準マスクで編集','候補の生成マスクで編集'];
+   const o=options.find(x=>x.id===$('target-mode').value),t=o.data,dir=o.dir;
+   $('target-result').textContent=o.review;$('target-result').className='review'+(o.bad?' bad':'');
+   $('target-metrics').textContent='基準可視マスクとのソフトα IoU '+(t.masks.soft_iou*100).toFixed(2)+'% / 基準に対する過剰α量 '+(t.masks.excess_fraction*100).toFixed(2)+'% / 未抽出α量 '+(t.masks.missed_fraction*100).toFixed(2)+'% / 編集後RGB差 '+t.edit_mae.toFixed(2)+' / 255';
+   const mode=$('target-view').value;const [ref,cand,left,right]=mode==='raw'?['source.png','candidate-rgba.png','原画（出力解像度）','生RGBA']:mode==='mask'?['reference-mask.png','candidate-mask.png','5層から算出した森林可視α','候補の可視α']:['reference-edit.png','candidate-edit.png','5層の基準マスクで編集','候補の可視マスクで編集'];
    $('target-ref').src=dir+'/'+ref;$('target-cand').src=dir+'/'+cand;$('target-ref-label').textContent=left;$('target-cand-label').textContent=right;
   }
   $('target-mode').onchange=targetView;$('target-view').onchange=targetView;targetView();

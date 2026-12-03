@@ -79,6 +79,6 @@ for label,run,comparison in [
   min_foreground_soft_iou=min(x['soft_alpha_iou'] for x in r['layers'][:2]) if comparison else 1.,
   background_mae=r['layers'][-1]['premult_rgb_mae'] if comparison else 0.))
 quant=read('dit-dequant-bench')
-out={'host':'Apple M1 Max / 32GB / 32 GPU cores','visible_target':read('visible-snow-forest-1-euler6-compare'),'visible_target_2':read('visible-snow-forest-2-euler6-compare'),'visible_budget':read('visible-token-budget'),'encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
+out={'host':'Apple M1 Max / 32GB / 32 GPU cores','visible_target':read('visible-snow-forest-1-euler6-compare'),'visible_target_2':read('visible-snow-forest-2-euler6-compare'),'visible_target_mask5':[read('visible-snow-mask5-6-compare'),read('visible-snow-mask5-8-compare')],'visible_budget':read('visible-token-budget'),'encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
 (D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print('published data:',len(enc),'encoder cases,',len(dit),'DiT cases,',len(full),'full comparisons,',len(out['quant']),'block modes')

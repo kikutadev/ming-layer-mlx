@@ -1,0 +1,32 @@
+{
+  "scope": "Source RGB desaturated using visible alpha; not generated RGB. Reference mask derived from five-layer result, not ground truth. Prompt, layer count, steps or schedule may differ; timing is from separate runs.",
+  "baseline": {
+    "seconds": 657.0738233332522,
+    "denoise_s": 647.4185689156875,
+    "peak_gib": 1.1591588538140059,
+    "layers": 5,
+    "steps": 12,
+    "tokens": 7056,
+    "condition_included": true,
+    "shift": 6
+  },
+  "candidate": {
+    "seconds": 178.99716358305886,
+    "denoise_s": 176.8599795009941,
+    "peak_gib": 1.1591516956686974,
+    "layers": 5,
+    "steps": 6,
+    "tokens": 7056,
+    "condition_included": false,
+    "shift": 3.0
+  },
+  "masks": {
+    "soft_iou": 0.9422096922260281,
+    "excess_fraction": 0.03863047351944209,
+    "missed_fraction": 0.020713972097524326,
+    "outside_reference_alpha_5pct": 0.017769412709902576
+  },
+  "edit_mae": 0.16410125248015872,
+  "input_sha256": "4d650f0def3d0979e78b0038432c4c57f622f6a071956e51f133c8f21afd63d6",
+  "visual_review": "Fixed-position source edit candidate; not a complete layer replacement. The visible forest is retained and the generated hidden RGB is not used."
+}
