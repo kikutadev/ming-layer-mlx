@@ -3,7 +3,7 @@ import argparse,json
 from pathlib import Path
 import numpy as np
 from PIL import Image
-p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('candidate',type=Path);p.add_argument('--source',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--board',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('candidate',type=Path);p.add_argument('--source',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--board',type=Path);p.add_argument('--compare-steps',action='store_true',help='Allow only the step count to differ in quality sweeps');a=p.parse_args()
 def load(d):
     report=json.loads((d/'result.json').read_text())
     assert report['stage']=='generated_pending_visual_qa'
@@ -12,6 +12,7 @@ def load(d):
     return report,layers,Image.open(d/'composite.png').convert('RGBA')
 b,x,c0=load(a.baseline);c,y,c1=load(a.candidate)
 for key in ('model','source_revision','input_sha256','prompt','num_layers','steps','cfg','seed','resolution','bucket'):
+    if key=='steps' and a.compare_steps:continue
     assert b[key]==c[key],key
 assert all(i.size==j.size for i,j in zip(x,y))
 src=Image.open(a.source).convert('RGBA').convert('RGBa').resize(c0.size,Image.Resampling.LANCZOS).convert('RGBA')
@@ -65,6 +66,12 @@ report['source_mode']=Image.open(a.source).mode
 if report['source_mode']=='RGBA':
     # Raw hidden RGB is arbitrary for a transparent source.
     del report['baseline_to_source_mae'],report['candidate_to_source_mae']
+if a.compare_steps:
+    report['scope']='matched input, prompt, seed, CFG and resolution; different Euler schedules; not a speed benchmark'
+    report['step_counts']=[b['steps'],c['steps']]
+    w,h=c0.size
+    box=tuple(round(v*s) for v,s in zip((320/1536,0,930/1536,630/1024),(w,h,w,h)))
+    report['face_crop']=dict(box=box,baseline_mae=mae(np.asarray(c0.convert('RGB').crop(box)),np.asarray(src.convert('RGB').crop(box))),candidate_mae=mae(np.asarray(c1.convert('RGB').crop(box)),np.asarray(src.convert('RGB').crop(box))))
 report['quality_scope']='Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.'
 a.report.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');print(json.dumps(report,indent=2))
 if a.board:
