@@ -123,3 +123,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 ### 全身リグ用の実分解
 living-illustration/assets/fullbody/neutral.png はユーザー参照からegoで制作したAポーズ・ポニーテールの実画像。9層の髪/左右腕/顔首/胴/左右脚/後ろ髪/白背景を分解する。初回512、12step、CFG2、seed42、全BF16・全block逐次・FFN2048分割・checkpoint。個々の関節で隠れた部分を見てから1024局所/全身を選ぶ。前回カフェの1024顔6層は完走したが原画MAEが11.52→25.67に悪化、解像度だけで品質を判断しない。
 - 全身9層実生成完走。416×640、807.54秒（条件生成含む）、DiT peak1.592GiB、復号1.144GiB、近似キャッシュなし。実9層を全身WebGL2リグへ使用、元RGBAはoutputs内。research/fullbody-9-result.json。全身リグの制作・実動作評価はliving-illustrationのREADME/rig-validation.json。高解像度全身、自然な目/口、極端な関節ポーズの品質は未達。
+
+## 外部実装の参考資料
+[Studio Yebisu Layer分解の調査と援用方針](research/yebisu-layer-findings.md) — 階層分解、感度別量子化、PSD出力の検証候補。参照原本のrevisionとSHA256を固定。

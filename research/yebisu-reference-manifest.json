@@ -1,0 +1,86 @@
+{
+  "repo": "StudioYebisu-ship-it/Ming-Image-0.2-Design-Layer-FineQuant-ComfyUI",
+  "revision": "9004a6786ea01f407331dbaff90f3d71dd0fd93e",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "sha256": "b772c54f1f150a680e7c083a92431c518cf62821a407f6cccdf53f6a07bcf702"
+    },
+    {
+      "path": "README.md",
+      "bytes": 12758,
+      "sha256": "36ce2aa63ea01f1b76eda1aa235aaabc10ce60f7e303b714a9c4d5c57eb85b85"
+    },
+    {
+      "path": "scripts/layers_to_psd.py",
+      "bytes": 23366,
+      "sha256": "7791872381630f9b8791031039cf47e53965d59f96a2ad5099ac7b8e5337cf0f"
+    },
+    {
+      "path": "showcase/decomposition_report.json",
+      "bytes": 7885,
+      "sha256": "a602ef59e2fbdf7ce3873ddf0634b0fce324d096535e49af430914c68c364851"
+    },
+    {
+      "path": "benchmarks/benchmark_report.json",
+      "bytes": 5640,
+      "sha256": "57ac7c5b7be0112b3276a89fcc184c5e986a9fffdb0a8e4e12ce0cb00051e8a3"
+    },
+    {
+      "path": "benchmarks/dit_build_stats.json",
+      "bytes": 11275,
+      "sha256": "8ef5a0e891c1425244c1fcde21795d1e81472f7aba64a1db48acec11f45ac67d"
+    },
+    {
+      "path": "benchmarks/dit_plans.json",
+      "bytes": 5140,
+      "sha256": "1994f0f0ee5795d234e2525f21ed52bdb42374b86b442460d0ba2b9353720b87"
+    },
+    {
+      "path": "benchmarks/dit_sensitivity.json",
+      "bytes": 36873,
+      "sha256": "fc6a6c75322b947a16b8918efc45293d61d115a616177b80369a31923492385f"
+    },
+    {
+      "path": "benchmarks/te_build_stats.json",
+      "bytes": 3550,
+      "sha256": "b8ca58effb202dd75e992ef7f964621bc3561b42ef728a1422b461da90ce05d8"
+    },
+    {
+      "path": "benchmarks/te_plans.json",
+      "bytes": 6725,
+      "sha256": "a06a9c56eb25fab9192b0f5a1356f69509786e1d23c97cce08986815773a1c0d"
+    },
+    {
+      "path": "benchmarks/te_sensitivity.json",
+      "bytes": 34152,
+      "sha256": "07089893c14ac6552588e00e0ccda100ff0c3ae2b80751f3c96d887278b7d4a2"
+    },
+    {
+      "path": "benchmarks/te_verify_report.json",
+      "bytes": 2012,
+      "sha256": "013084451ac32694f8f39e825b69cbdb083ad709faf0deed27ab3a8cd7774f2c"
+    },
+    {
+      "path": "workflows/ming_image_0.2_design_layer_bbox.json",
+      "bytes": 10494,
+      "sha256": "a1d08721544371a11583fa429ab7247c289151652a3b9b205600cd901fe01b0c"
+    },
+    {
+      "path": "workflows/ming_image_0.2_design_layer_general.json",
+      "bytes": 11234,
+      "sha256": "e106557675937aa6c05000f6e252a3dc2fb6600d2732285ef71dabeda2fa5d2d"
+    },
+    {
+      "path": "workflows/ming_image_0.2_design_layer_rigging.json",
+      "bytes": 10944,
+      "sha256": "a6005cd128e70822bb9dccb4da2ead7eeff2ed237e3dd062291695afb041ec68"
+    },
+    {
+      "path": "workflows/ming_image_0.2_design_layer_vtuber_rigging.json",
+      "bytes": 12098,
+      "sha256": "ea076f2e390e6857e039240bcc1464892aa0e232bf719960b3a893368870cd1c"
+    }
+  ]
+}
