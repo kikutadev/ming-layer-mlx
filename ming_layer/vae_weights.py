@@ -3,7 +3,7 @@ import re
 import mlx.core as mx
 from .vae import LayerVAE,Conv,UpBlock
 
-def load_vae(path,config,*,tile_rows=0):
+def load_vae(path,config,*,tile_rows=0,eval_resnets=False):
     if tile_rows<0:raise ValueError("tile_rows must be nonnegative")
     model=LayerVAE(config)
     weights={}
@@ -25,13 +25,13 @@ def load_vae(path,config,*,tile_rows=0):
         weights[k]=v.astype(mx.bfloat16)
     model.load_weights(list(weights.items()),strict=True)
     mx.eval(model.parameters())
-    if tile_rows:configure_vae_tiles(model,tile_rows)
+    if tile_rows or eval_resnets:configure_vae_tiles(model,tile_rows,eval_resnets=eval_resnets)
     return model
 
 
-def configure_vae_tiles(model,tile_rows):
+def configure_vae_tiles(model,tile_rows,*,eval_resnets=False):
     if tile_rows<0:raise ValueError("tile_rows must be nonnegative")
     for m in model.modules():
         if isinstance(m,Conv):m.tile_rows=tile_rows
-        elif isinstance(m,UpBlock):m.eval_resnets=bool(tile_rows)
+        elif isinstance(m,UpBlock):m.eval_resnets=bool(tile_rows or eval_resnets)
     return model

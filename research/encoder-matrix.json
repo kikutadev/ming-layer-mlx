@@ -1,6 +1,11 @@
 {
   "scope": "fresh sequential processes; same source and prompt; OS cache not flushed; no controlled cold disk comparison",
-  "host": "macOS-27.2-arm64-arm-64bit",
+  "host": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "chip": "Apple M1 Max",
+    "physical_ram_gib": 32,
+    "gpu_cores": 32
+  },
   "runs": [
     {
       "case": "cafe",

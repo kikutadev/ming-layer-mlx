@@ -1,0 +1,72 @@
+{
+  "scope": "real VAE reference image and actual latent; not an image quality comparison between denoisers",
+  "case": "cafe",
+  "latent_source": "native 1024 generated person layer",
+  "image_mode": "RGB",
+  "bucket": [
+    832,
+    1248
+  ],
+  "concurrent_gpu_work": false,
+  "process": {
+    "physical_footprint_gib": 0.3835918828845024,
+    "lifetime_peak_footprint_gib": 2.9326336085796356,
+    "maxrss_gib": 0.4453887939453125,
+    "disk_read_gib": 0.24484634399414062,
+    "pageins": 5
+  },
+  "modes": {
+    "0": {
+      "encode": {
+        "seconds": 0.8300550002604723,
+        "peak_gib": 2.6861615106463432,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        }
+      },
+      "decode": {
+        "seconds": 1.2505682078190148,
+        "peak_gib": 4.613499158993363,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        },
+        "rgba_exact": true,
+        "rgba_mae": 0.0
+      }
+    },
+    "eval_resnets": {
+      "encode": {
+        "seconds": 0.8847746253013611,
+        "peak_gib": 2.7872204706072807,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        }
+      },
+      "decode": {
+        "seconds": 1.36749487509951,
+        "peak_gib": 2.857487190514803,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        },
+        "rgba_exact": true,
+        "rgba_mae": 0.0
+      }
+    }
+  }
+}

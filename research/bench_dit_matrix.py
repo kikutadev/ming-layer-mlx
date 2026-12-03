@@ -4,7 +4,7 @@ The first step is part of the standard 12-step schedule, NOT a 1-step schedule.
 """
 import argparse, hashlib, json, os, platform, subprocess, sys, time
 from pathlib import Path
-from bench_encoder_matrix import case,process_memory
+from bench_encoder_matrix import case,process_memory,machine
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));os.chdir(ROOT)
 CASES={
@@ -78,7 +78,7 @@ def main():
     if a.worker:return worker(*a.worker)
     if a.encode:return encode(*a.encode)
     if a.report is None:raise ValueError('report required')
-    result=dict(scope='12-step standard schedule, first full CFG Euler step only; same conditions, weights, seed, FFN chunk 2048; fresh processes, no overlapping GPU benchmarks; no forced OS cache purge',host=platform.platform(),runs=[],failures=[])
+    result=dict(scope='12-step standard schedule, first full CFG Euler step only; same conditions, weights, seed, FFN chunk 2048; fresh processes, no overlapping GPU benchmarks; no forced OS cache purge',host=machine(),runs=[],failures=[])
     def record():
         t=a.report.with_suffix('.new.json');t.write_text(json.dumps(result,indent=2)+'\n');t.replace(a.report)
     # Reuse one condition file for both modes, remove the temporary cache only after all comparisons.

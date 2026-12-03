@@ -22,6 +22,11 @@ def case(name):
     p,t,n=CASES[name]
     return p,t.read_text().strip() if isinstance(t,Path) else t,n
 
+def machine():
+    return dict(platform=platform.platform(),
+        chip=subprocess.check_output(['sysctl','-n','machdep.cpu.brand_string'],text=True).strip(),
+        physical_ram_gib=int(subprocess.check_output(['sysctl','-n','hw.memsize'],text=True))/2**30)
+
 def process_memory():
     # sys/resource.h rusage_info_v4, UUID then 35 uint64_t fields.
     class RUsage(ctypes.Structure):
@@ -62,7 +67,7 @@ def main():
     a=p.parse_args()
     if a.worker:return worker(*a.worker)
     if a.report is None:raise ValueError('report required')
-    result=dict(scope='fresh sequential processes; same source and prompt; OS cache not flushed; no controlled cold disk comparison',host=platform.platform(),runs=[],failures=[])
+    result=dict(scope='fresh sequential processes; same source and prompt; OS cache not flushed; no controlled cold disk comparison',host=machine(),runs=[],failures=[])
     def record():
         t=a.report.with_suffix('.new.json');t.write_text(json.dumps(result,indent=2)+'\n');t.replace(a.report)
     for rep in range(a.repeats):

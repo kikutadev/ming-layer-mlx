@@ -7,7 +7,6 @@ import numpy as np
 from PIL import Image
 from ming_layer.pipeline import WEIGHTS,config,bucket
 from ming_layer.vae_weights import load_vae,configure_vae_tiles
-from ming_layer.vae import UpBlock
 from bench_encoder_matrix import case,process_memory
 
 p=argparse.ArgumentParser()
@@ -39,10 +38,7 @@ def error(a,b):
 def rgba(y):return np.rint(np.array(mx.clip(y.astype(mx.float32)*.5+.5,0,1))*255).astype(np.uint8)
 results={};base_e=base_d=None
 for rows in (0,'eval_resnets') if a.eval_only else (0,128,64):
-    configure_vae_tiles(vae,0 if rows=='eval_resnets' else rows)
-    if rows=='eval_resnets':
-        for m in vae.modules():
-            if isinstance(m,UpBlock):m.eval_resnets=True
+    configure_vae_tiles(vae,0 if rows=='eval_resnets' else rows,eval_resnets=rows=='eval_resnets')
     e,er=measure(lambda:vae.encode(x))
     d,dr=measure(lambda:vae.decode_latent(z))
     if rows==0:base_e=e;base_d=d
