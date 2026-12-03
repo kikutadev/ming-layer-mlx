@@ -1,0 +1,7 @@
+Separate the supplied perfume product photograph into 5 aligned RGBA layers. Preserve the exact original photograph and all positions, proportions, glass edges, typography and lighting. Use genuine soft transparency wherever appropriate.
+Number of layers: 5
+Layer 1: The opaque white paper label on the front of the bottle, with the exact original LUMEN and EAU DE PARFUM typography. No glass or cap. Transparent elsewhere.
+Layer 2: The black cylindrical metal cap including the metallic lower rim, no glass bottle or label. Transparent elsewhere.
+Layer 3: The complete transparent glass perfume bottle and amber liquid, including spray tube, specular highlights and the glass under the removed paper label. Preserve soft transparency in the clear glass and amber liquid rather than baking in opaque background stripes. No cap, label or floor reflection.
+Layer 4: The cast shadow and reflected image of the bottle on the glossy gray stone surface, including soft caustic highlights. Transparent outside the optical effects. No solid bottle or background surface.
+Layer 5: The clean blue and white striped wall and gray stone countertop, reconstruct the region behind the bottle, label, cap, floor shadow and reflection. No perfume bottle or lettering.

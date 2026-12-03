@@ -35,9 +35,9 @@ ui-button	Web/UI	ボタン	背景・ボタン形状・ラベルを独立、拡�
 ui-decoration	Web/UI	装飾	装飾だけを除去・再配置、他要素の形状を維持	ui-dashboard	準備済
 ui-hud	Web/UI	ゲームHUD	表示パネル・アイコン・数値を分離、重なりを検査	ui-dashboard	準備済
 product-background	商品写真	商品背景	商品と背景の独立、商品輪郭・落ち影の処理	phone-ad	準備済
-product-package	商品写真	包装	箱・ボトル・ラベルの独立、形状と文字を維持	ego新規	未着手
-product-label	商品写真	ラベル	印字を保ち、ラベル除去後の表面が自然	ego新規	未着手
-product-shadow	商品写真	影反射	影・反射を分離し別背景で自然か評価	ego新規	未着手
+product-package	商品写真	包装	箱・ボトル・ラベルの独立、形状と文字を維持	glass-perfume	準備済
+product-label	商品写真	ラベル	印字を保ち、ラベル除去後の表面が自然	glass-perfume	準備済
+product-shadow	商品写真	影反射	影・反射を分離し別背景で自然か評価	glass-perfume	準備済
 product-multiple	商品写真	複数商品	重なった商品を独立、隠れた輪郭を検収	ego新規	未着手
 photo-hair-face	実写人物	髪顔	実写の髪・顔、細い毛束と肌を保持	ego新規	未着手
 photo-clothes	実写人物	衣服	シャツ・上着などの境界と隠れ面、別色変更	ego新規	未着手
