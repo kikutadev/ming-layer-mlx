@@ -1,0 +1,120 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 193.64708445919678,
+    "denoise_s": 192.24153645941988,
+    "peak_gib": 1.5373021587729454,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.991947703363782,
+      "soft_alpha_iou": 0.98148113489151,
+      "alpha_mae": 0.44834104180336,
+      "fractional_edge_alpha_mae": 0.48412272334098816,
+      "premult_rgb_mae": 0.2644006907939911,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.19210605323314667,
+        "light": 0.3824513852596283
+      },
+      "alpha_coverage_delta": 7.90738866396773e-05,
+      "overlap_rgb_mae": 1.5758885145187378
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9976798725811103,
+      "soft_alpha_iou": 0.9959698915481567,
+      "alpha_mae": 0.3266028165817261,
+      "fractional_edge_alpha_mae": 0.44580382108688354,
+      "premult_rgb_mae": 0.44390103220939636,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.4022594094276428,
+        "light": 0.47854065895080566
+      },
+      "alpha_coverage_delta": -0.00016210146761136413,
+      "overlap_rgb_mae": 1.03806734085083
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.99973064661026,
+      "alpha_mae": 0.06861241161823273,
+      "fractional_edge_alpha_mae": 0.22175651788711548,
+      "premult_rgb_mae": 1.8787122964859009,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.8745031356811523,
+        "light": 1.8828744888305664
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 1.8741525411605835
+    }
+  ],
+  "composite_rgb_mae": 1.2395977973937988,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.580281257629395,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.0241135819517924,
+    "max_abs": 0.7551022917032242,
+    "relative_rmse": 0.056006234551097156
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998392462730408,
+    "alpha_mae": 0.041015625,
+    "fractional_edge_alpha_mae": 0.22078447043895721,
+    "premult_rgb_mae": 1.2425812482833862,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.2399588823318481,
+      "light": 1.2492554187774658
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993131756782532,
+    "alpha_mae": 0.17514075338840485,
+    "fractional_edge_alpha_mae": 1.0517094135284424,
+    "premult_rgb_mae": 9.573981285095215,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.579695701599121,
+      "light": 9.617232322692871
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_qa": "Compared composite and all independent RGBA layers: minor flower edge, shawl, and background color/texture variations; no obvious new gross semantic or face artifact. Baseline hidden background blur remains. Not bit identical."
+}

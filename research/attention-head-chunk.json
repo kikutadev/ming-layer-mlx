@@ -1,0 +1,176 @@
+{
+  "scope": "real checkpoint first joint Attention weights; synthetic activation at measured joint sequence lengths, not full block or full denoising; warmed alternating mode comparison",
+  "cases": {
+    "13376": {
+      "0": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          0.7546339579857886,
+          0.7623455841094255
+        ],
+        "extra_peak_gib": [
+          0.6697082594037056,
+          0.6697082594037056
+        ],
+        "median_s": 0.7584897710476071,
+        "median_extra_peak_gib": 0.6697082594037056
+      },
+      "15": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          0.7584227500483394,
+          0.7646078336983919
+        ],
+        "extra_peak_gib": [
+          0.4305267333984375,
+          0.3348541334271431
+        ],
+        "median_s": 0.7615152918733656,
+        "median_extra_peak_gib": 0.3826904334127903
+      },
+      "10": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          0.7713320832699537,
+          0.7691633747890592
+        ],
+        "extra_peak_gib": [
+          0.3826904296875,
+          0.3189086988568306
+        ],
+        "median_s": 0.7702477290295064,
+        "median_extra_peak_gib": 0.3507995642721653
+      },
+      "5": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          0.7694497909396887,
+          0.7758238748647273
+        ],
+        "extra_peak_gib": [
+          0.287017822265625,
+          0.3667450025677681
+        ],
+        "median_s": 0.772636832902208,
+        "median_extra_peak_gib": 0.32688141241669655
+      }
+    },
+    "21312": {
+      "0": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          1.6144133750349283,
+          1.7625455828383565
+        ],
+        "extra_peak_gib": [
+          1.0670471265912056,
+          1.0670471265912056
+        ],
+        "median_s": 1.6884794789366424,
+        "median_extra_peak_gib": 1.0670471265912056
+      },
+      "15": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          1.692215375136584,
+          1.7727601672522724
+        ],
+        "extra_peak_gib": [
+          0.6859588623046875,
+          0.6859588623046875
+        ],
+        "median_s": 1.7324877711944282,
+        "median_extra_peak_gib": 0.6859588623046875
+      },
+      "10": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          1.6553652500733733,
+          1.7333834171295166
+        ],
+        "extra_peak_gib": [
+          0.457305908203125,
+          0.5589294508099556
+        ],
+        "median_s": 1.694374333601445,
+        "median_extra_peak_gib": 0.5081176795065403
+      },
+      "5": {
+        "error": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "relative_rmse": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "exact": true,
+        "seconds": [
+          1.7580419997684658,
+          1.7588282907381654
+        ],
+        "extra_peak_gib": [
+          0.5335235595703125,
+          0.457305908203125
+        ],
+        "median_s": 1.7584351452533156,
+        "median_extra_peak_gib": 0.49541473388671875
+      }
+    }
+  },
+  "process": {
+    "physical_footprint_gib": 0.7722941413521767,
+    "lifetime_peak_footprint_gib": 2.525635816156864,
+    "maxrss_gib": 0.1671600341796875,
+    "disk_read_gib": 0.000644683837890625,
+    "pageins": 18
+  }
+}
