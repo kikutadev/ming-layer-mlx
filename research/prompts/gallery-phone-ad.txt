@@ -1,0 +1,9 @@
+Decompose this image into 6 layers with the following specifications:
+
+Number of layers: 6
+Layer 1: All white and blue advertising typography, price, small footnote, and call-to-action lettering. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 2: Cyan call-to-action button body, without text. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 3: The complete front-view blue smartphone, preserving its reflective glass and screen graphic. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 4: The complete rear-view smartphone and camera module, including area behind the front phone. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 5: Glowing circular graphics, stars and illuminated floor rings. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 6: Remaining deep-blue background. Preserve exact original coordinates and design. Transparent outside the layer except background.

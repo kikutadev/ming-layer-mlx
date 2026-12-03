@@ -1,0 +1,8 @@
+Decompose this image into 5 layers with the following specifications:
+
+Number of layers: 5
+Layer 1: Complete top-left comic panel, kitten watching green yarn. Preserve its full rectangular artwork. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 2: Complete top-right comic panel, kitten swatting green yarn, including the SWAT lettering. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 3: Complete bottom-left comic panel, kitten tangling in yarn, including sound effects. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 4: Complete bottom-right comic panel, kitten wrapped in yarn. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 5: White gutters and all panel borders, no panel artwork. Preserve exact original coordinates and design. Transparent outside the layer except background.

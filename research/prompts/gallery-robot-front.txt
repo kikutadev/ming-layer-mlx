@@ -1,0 +1,10 @@
+Decompose this image into 7 layers with the following specifications:
+
+Number of layers: 7
+Layer 1: Entire screen-left arm, from blue shoulder armor to black articulated fingers, including hidden shoulder connection. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 2: Entire screen-right arm, including shoulder, forearm armor and fingers. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 3: Head with blue casing, gold trim, black display, cyan eyes and antenna. Complete lower head surface at neck. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 4: Blue and gold torso armor including central glowing core and the dark pelvis, without arms or legs. Reconstruct covered joints. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 5: Screen-left articulated leg with thigh, knee, shin armor and foot. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 6: Screen-right articulated leg with thigh, knee, shin armor and foot. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 7: Plain background and floor shadow; remove robot and complete unobstructed floor. Preserve exact original coordinates and design. Transparent outside the layer except background.

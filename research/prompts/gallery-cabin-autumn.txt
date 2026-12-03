@@ -1,0 +1,7 @@
+Decompose this image into 4 layers with the following specifications:
+
+Number of layers: 4
+Layer 1: Foreground vegetation and ground cover including fallen leaves. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 2: The complete wooden cabin, including hidden sides behind vegetation. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 3: Midground deciduous trees and distant woodland. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 4: Remaining sky and landscape background. Preserve exact original coordinates and design. Transparent outside the layer except background.

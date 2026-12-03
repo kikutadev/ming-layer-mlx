@@ -1,0 +1,9 @@
+Decompose this image into 6 layers with the following specifications:
+
+Number of layers: 6
+Layer 1: Navigation sidebar with icons and labels. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 2: Main hero artwork and its title/play button. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 3: Game cards and card labels in the center. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 4: Right-hand friends/activity panel. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 5: Bottom navigation and status controls. Preserve exact original coordinates and design. Transparent outside the layer except background.
+Layer 6: Remaining dark interface background and neon frame. Preserve exact original coordinates and design. Transparent outside the layer except background.

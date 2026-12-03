@@ -1,0 +1,237 @@
+[
+  {
+    "id": "robot-front",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/11_robot_design_sheet.webp",
+    "source_sha256": "9752aadc0433354d8e6b99d78e9a37831a519431ed73af8e515e7c1b1ce4c09e",
+    "crop": [
+      64,
+      276,
+      682,
+      1072
+    ],
+    "input": "outputs/inputs/gallery/robot-front.png",
+    "input_sha256": "ef508e1fea5b205489a3322b8868cf2519ce0c2690e3020d74bfa1c327c04370",
+    "size": [
+      618,
+      796
+    ],
+    "prompt": "research/prompts/gallery-robot-front.txt",
+    "num_layers": 7,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Rigid part separation for a modular robot. Move both arms, check joint sockets and absence of duplicate limb silhouettes. Not a completed robot rig.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "comic-panels",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/12_kitten_yarn_comic.webp",
+    "source_sha256": "ceccc8036a1dd1ca1bf2eafe7b12bbef0a386fc157d586f606b3774f717ffd6a",
+    "crop": null,
+    "input": "outputs/inputs/gallery/comic-panels.png",
+    "input_sha256": "17b665ef9a657cfa1c364db58507e834a40f9d1f10db90af5925d2e7b76b0972",
+    "size": [
+      2048,
+      2048
+    ],
+    "prompt": "research/prompts/gallery-comic-panels.txt",
+    "num_layers": 5,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Four independent panels. Check text integrity, edge geometry, no cross-panel content.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "comic-effects",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/12_kitten_yarn_comic.webp",
+    "source_sha256": "ceccc8036a1dd1ca1bf2eafe7b12bbef0a386fc157d586f606b3774f717ffd6a",
+    "crop": [
+      1024,
+      0,
+      2048,
+      1024
+    ],
+    "input": "outputs/inputs/gallery/comic-effects.png",
+    "input_sha256": "6a45fc2cbb361dd5c95a96d965c59509d047c78ad0b29dc610594a9da88b3d77",
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "research/prompts/gallery-comic-effects.txt",
+    "num_layers": 4,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Independent comic effect and character, fur/yarn thin boundaries and clean removal.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "phone-ad",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/07_nova_x1_phone.webp",
+    "source_sha256": "d966e90073d1ca601d746d5f362c44a2a3e2c9de681c3aaae3436fd93205b11f",
+    "crop": null,
+    "input": "outputs/inputs/gallery/phone-ad.png",
+    "input_sha256": "fd87d44f848b4872d77ee5c35df4e7206a0713d4dceffc66bfe22cbdaf1e6ed3",
+    "size": [
+      2048,
+      2048
+    ],
+    "prompt": "research/prompts/gallery-phone-ad.txt",
+    "num_layers": 6,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Banner and product ad. Check lettering, glass reflection appearance, independently move phone. Not physically separated reflections.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "interior-bbox",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/layer_samples/bbox_input.png",
+    "source_sha256": "6f78950e8f09ca946f131d532110e845fcf1f6e7687496486a1665d057a16e81",
+    "crop": null,
+    "input": "outputs/inputs/gallery/interior-bbox.png",
+    "input_sha256": "e11ccaa32bb633a797db20bae8bcfd316ef6e8e9933829a268df0c8e67db4f75",
+    "size": [
+      1200,
+      896
+    ],
+    "prompt": "research/prompts/gallery-interior-bbox.txt",
+    "num_layers": 6,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Official bbox prompt. Verify five isolated shelf objects and reconstructed occluded wall/shelf.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "ui-store",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/04_verdant_store.webp",
+    "source_sha256": "4f8c93dfeee34c6751d659c5db0a9ae8dedfb24c8523e0845b73e5a85c70a4e0",
+    "crop": null,
+    "input": "outputs/inputs/gallery/ui-store.png",
+    "input_sha256": "337b41af1a98057f7912080973d3b8e5f2284d8f99f18a6b28871d69493e236e",
+    "size": [
+      2048,
+      2048
+    ],
+    "prompt": "research/prompts/gallery-ui-store.txt",
+    "num_layers": 6,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Web design editing. Check readable glyphs, geometry, and row alignment; not reconstructed HTML.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "ui-dashboard",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/09_nexus_vr_dashboard.webp",
+    "source_sha256": "45a6066f2d8d59b330c40266d041a7bb68c8cf81444aba90b28ac7941833595f",
+    "crop": null,
+    "input": "outputs/inputs/gallery/ui-dashboard.png",
+    "input_sha256": "8ffeea89fd2b6ae6aae97e90e1dd137aeb32cea0d06c2102fa12dee0c7b71343",
+    "size": [
+      2048,
+      2048
+    ],
+    "prompt": "research/prompts/gallery-ui-dashboard.txt",
+    "num_layers": 6,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Dense UI and game HUD components, text and geometry.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "portrait-steam",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/14_chai_vendor_portrait.webp",
+    "source_sha256": "4601a21e7c30eb3402b7f5f508d3173be953287b9cc1b78661e1d62e337b64b5",
+    "crop": null,
+    "input": "outputs/inputs/gallery/portrait-steam.png",
+    "input_sha256": "41b1a5ec387cb4df05b1c1df8e518caff056d9f127deaedb58fe648a2af3b118",
+    "size": [
+      2048,
+      2048
+    ],
+    "prompt": "research/prompts/gallery-portrait-steam.txt",
+    "num_layers": 4,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Photoreal portrait and soft alpha. Steam decomposition is a hypothesis; require visual proof on dark and light backgrounds.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "fashion-design",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/01_fashion_aurel.webp",
+    "source_sha256": "6971dbe6dc5a1b6f57d0b16bffccfc5ac40bf68e10196dd067bd8ebe0570208b",
+    "crop": null,
+    "input": "outputs/inputs/gallery/fashion-design.png",
+    "input_sha256": "3669ba6a25e2a56b8d7d7ae097808bc40e3b951a0e2074930921a3db9a7bd088",
+    "size": [
+      2048,
+      2048
+    ],
+    "prompt": "research/prompts/gallery-fashion-design.txt",
+    "num_layers": 5,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Magazine-like layout / editorial graphics. Typography and sharp layout accuracy.",
+    "status": "prepared_not_run"
+  },
+  {
+    "id": "cabin-autumn",
+    "source_kind": "official upstream example",
+    "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "source": "assets/t2i_samples/10_four_seasons_cabin.jpg",
+    "source_sha256": "2090317114f047d5d096bcde6277d60f7d6dfa2fb50b69c97b0640931dd30fe1",
+    "crop": [
+      1024,
+      0,
+      1536,
+      1450
+    ],
+    "input": "outputs/inputs/gallery/cabin-autumn.png",
+    "input_sha256": "f832f418b3d7906e6206f16ffc5015c9d7e7628cc0f53c998b35fa5cbee66d90",
+    "size": [
+      512,
+      1450
+    ],
+    "prompt": "research/prompts/gallery-cabin-autumn.txt",
+    "num_layers": 4,
+    "resolution": 512,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "acceptance": "Depth separation for a scene. Source is one autumn panel of an official reference; narrow crop is a deliberate aspect-ratio test. Caption and blurred footer excluded by crop; a landscape-format game background requires different artwork.",
+    "status": "prepared_not_run"
+  }
+]
