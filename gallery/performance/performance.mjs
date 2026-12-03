@@ -18,7 +18,8 @@ try{
    {id:'mask6',label:'全5層・6 step / shift3（可視αのみ）',data:d.visible_target_mask5?.[0],dir:'visible-snow-mask5-6',review:'候補：原画RGBを維持した固定構図の色編集。隠れたRGBは使わず、森林の可視領域を概ね保持。',bad:false},
    {id:'mask8',label:'全5層・8 step（可視αのみ）',data:d.visible_target_mask5?.[1],dir:'visible-snow-mask5-8',review:'候補：6 stepより可視マスクの基準一致度が改善。移動・除去用の完全分離ではない。',bad:false},
    {id:'1',label:'森林1層・6 step',data:target,dir:'visible-snow-forest',review:'不採用：森林の抽出指示に反して原画全体を不透明な1層で生成。',bad:true},
-   {id:'2',label:'森林＋背景2層・6 step',data:d.visible_target_2,dir:'visible-snow-forest-2',review:'不採用：遠景の森林ではなく左右の前景樹木を抽出。',bad:true}
+   {id:'2',label:'森林＋背景2層・6 step',data:d.visible_target_2,dir:'visible-snow-forest-2',review:'不採用：遠景の森林ではなく左右の前景樹木を抽出。',bad:true},
+   {id:'2-12',label:'森林＋背景2層・12 step',data:d.visible_target_2_12,dir:'visible-snow-forest-2-12',review:'不採用：条件テンソルを固定して12 stepに増やしても近景の樹木を抽出。少ステップ化だけが原因ではない。後半GPU競合あり。',bad:true}
   ].filter(x=>x.data);
   function timingRow(name,x,iou,included){
    const total=document.createElement('div');total.textContent=dur(x.seconds);

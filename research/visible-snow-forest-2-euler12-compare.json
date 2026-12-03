@@ -1,0 +1,36 @@
+{
+  "scope": "Source RGB desaturated using visible alpha; not generated RGB. Reference mask derived from five-layer result, not ground truth. Prompt, layer count, steps or schedule may differ; timing is from separate runs.",
+  "baseline": {
+    "seconds": 657.0738233332522,
+    "denoise_s": 647.4185689156875,
+    "peak_gib": 1.1591588538140059,
+    "layers": 5,
+    "steps": 12,
+    "tokens": 7056,
+    "condition_included": true,
+    "shift": 6
+  },
+  "candidate": {
+    "seconds": 275.6165130827576,
+    "denoise_s": 273.8108711694367,
+    "peak_gib": 0.8549524769186974,
+    "layers": 2,
+    "steps": 12,
+    "tokens": 4032,
+    "condition_included": false,
+    "shift": 6
+  },
+  "masks": {
+    "soft_iou": 0.015232675381823985,
+    "excess_fraction": 0.9747602732178282,
+    "missed_fraction": 0.9630017008013968,
+    "outside_reference_alpha_5pct": 0.9566247968707108
+  },
+  "edit_mae": 5.442130921378968,
+  "input_sha256": "4d650f0def3d0979e78b0038432c4c57f622f6a071956e51f133c8f21afd63d6",
+  "visual_review": "Rejected: same near-camera tree selection as six-step run. Matching conditions and official shift6; increased steps did not fix target selection. Other GPU work overlapped the later updates.",
+  "condition_tensors_exact_vs_6step": {
+    "cond": true,
+    "cond2": true
+  }
+}
