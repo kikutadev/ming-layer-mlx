@@ -97,11 +97,11 @@ def observed_gpu_jobs():
     # Best-effort detection of the known local generation tools, not an OS
     # GPU occupancy monitor. Record contention rather than claiming isolation.
     import re
-    rows=subprocess.check_output(['ps','-axo','pid=,comm=,args='],text=True).splitlines()
+    rows=subprocess.check_output(['ps','-ww','-axo','pid=,args='],text=True).splitlines()
     hits=[]
     for row in rows:
-        cols=row.strip().split(None,2)
-        if len(cols)==3 and 'python' in cols[1].lower() and re.search(r'ming_layer\.pipeline|p-image-oss/generate\.py|mlx.*generate|bench_dit_matrix\.py --worker',cols[2]):
+        cols=row.strip().split(None,1)
+        if len(cols)==2 and 'python' in cols[1].split(None,1)[0].lower() and re.search(r'ming_layer\.pipeline|p-image-oss/generate\.py|mlx.*generate|bench_dit_matrix\.py --worker',cols[1]):
             hits.append(int(cols[0]))
     return hits
 def main():
