@@ -18,5 +18,10 @@
     "id": "interior-bbox",
     "title": "棚の上の小物",
     "category": "室内 / 座標指定分離"
+  },
+  {
+    "id": "robot-front",
+    "title": "小型ロボット",
+    "category": "ゲーム素材 / 部位分離"
   }
 ]

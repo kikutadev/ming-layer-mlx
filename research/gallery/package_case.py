@@ -45,6 +45,13 @@ def main():
  if 'boxes' in review:
   assert len(review['boxes'])==r['num_layers']-1
   assert all(len(b)==4 and 0<=b[0]<b[2]<=1000 and 0<=b[1]<b[3]<=1000 for b in review['boxes'])
+ if 'pivots' in review:
+  assert len(review['pivots'])==r['num_layers']
+  assert all(v is None or (len(v)==2 and all(0<=x<=1 for x in v)) for v in review['pivots'])
+ for op in review['operations']:
+  assert all(0<=i<r['num_layers'] for i in op.get('hide',[]))
+  assert all(0<=i<r['num_layers'] and abs(angle)<=60 and review['pivots'][i] is not None for i,angle in op.get('rotate',[]))
+  assert 0<=op.get('margin',0)<=.5
  files=sorted(a.run.glob('layer-*.png'));assert len(files)==r['num_layers']
  im=[Image.open(f).convert('RGBA') for f in files]
  assert all(i.size==im[0].size for i in im)

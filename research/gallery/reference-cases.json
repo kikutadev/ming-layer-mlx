@@ -24,7 +24,8 @@
     "cfg": 2,
     "seed": 42,
     "acceptance": "Rigid part separation for a modular robot. Move both arms, check joint sockets and absence of duplicate limb silhouettes. Not a completed robot rig.",
-    "status": "prepared_not_run"
+    "status": "reviewed_published",
+    "result": "gallery/cases/robot-front/result.json"
   },
   {
     "id": "comic-panels",

@@ -1,11 +1,13 @@
 const $=id=>document.getElementById(id);
 const root='./cases/',canvas=$('canvas'),ctx=canvas.getContext('2d');
-let data,original,layers=[],selected=0,mode='composite',camera=0,drag=null,ready=false,token=0;
+let data,original,layers=[],selected=0,mode='composite',camera=0,margin=0,drag=null,ready=false,token=0;
 const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(src));img.src=src});
 function draw(){
  if(!ready)return;
- const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);
+ const w=data.width,h=data.height;
+ const pad=mode==='composite'?Math.round(w*margin):0;
+ if(canvas.width!==w+2*pad||canvas.height!==h+2*pad){canvas.width=w+2*pad;canvas.height=h+2*pad;canvas.style.setProperty('--aspect',canvas.width/canvas.height)}
+ ctx.clearRect(0,0,canvas.width,canvas.height);
  if(mode==='original'||mode==='bbox'){
   ctx.drawImage(original,0,0,w,h);
   if(mode==='bbox'&&data.boxes?.[selected]){
@@ -22,16 +24,23 @@ function draw(){
   ctx.globalAlpha=l.opacity;
   // Cache hue-edited textures; the original RGBA stays byte-identical.
   if(l.hue&&!l.filtered){const c=document.createElement('canvas');c.width=w;c.height=h;const cctx=c.getContext('2d');cctx.filter='hue-rotate('+l.hue+'deg)';cctx.drawImage(l.img,0,0);l.filtered=c;}
-  ctx.drawImage(l.hue?l.filtered:l.img,l.x+(1-z)*w/2+dx,l.y+(1-z)*h/2,w*z,h*z)
+  const ox=pad+l.x+(1-z)*w/2+dx,oy=pad+l.y+(1-z)*h/2;
+  ctx.save();
+  if(l.angle&&data.pivots?.[i]){
+   const [px,py]=data.pivots[i],x=ox+px*w*z,y=oy+py*h*z;
+   ctx.translate(x,y);ctx.rotate(l.angle*Math.PI/180);ctx.translate(-x,-y);
+  }
+  ctx.drawImage(l.hue?l.filtered:l.img,ox,oy,w*z,h*z);
+  ctx.restore();
  }
  ctx.globalAlpha=1;
 }
 function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));draw()}
 function update(){
  for(let i=0;i<layers.length;i++){const l=layers[i];l.select.setAttribute('aria-current',String(i===selected));l.eye.setAttribute('aria-pressed',String(l.visible));l.eye.textContent=l.visible?'●':'○'}
- $('opacity').value=Math.round(layers[selected].opacity*100);$('hue').value=layers[selected].hue;draw()
+ $('rotation-control').hidden=!data.pivots?.[selected];$('rotation').value=layers[selected].angle;$('rotation-value').value=layers[selected].angle+'°';$('opacity').value=Math.round(layers[selected].opacity*100);$('hue').value=layers[selected].hue;draw()
 }
-function reset(){layers.forEach(l=>Object.assign(l,{x:0,y:0,visible:true,opacity:1,hue:0,filtered:null}));camera=0;$('camera').value=0;selected=0;setMode('composite');update()}
+function reset(){layers.forEach(l=>Object.assign(l,{x:0,y:0,visible:true,opacity:1,hue:0,angle:0,filtered:null}));camera=0;margin=0;$('camera').value=0;selected=0;setMode('composite');update()}
 async function open(id){
  const t=++token;ready=false;drag=null;document.documentElement.dataset.ready='false';$('error').textContent='';
  const base=root+encodeURIComponent(id)+'/';
@@ -47,12 +56,13 @@ async function open(id){
  function pairs(el,items){el.replaceChildren(...items.flatMap(([k,v])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;return [a,b]}))}
  pairs($('metrics'),metrics);
  pairs($('conditions'),[['実行環境','Apple M1 Max / 32GB'],['モデル',r.model],['拡散モデル精度',r.optimization?.dit_bits?'Q'+r.optimization.dit_bits:'BF16'],['解像度設定',r.resolution],['ステップ数',d.steps],['CFG',r.cfg],['seed',d.seed],['重み読み込み',r.optimization?.stream_dit?'逐次':'常駐'],['近似キャッシュ',r.optimization?.block_cache_threshold>0?'あり':'なし']]);
- ims.forEach((img,i)=>{const row=document.createElement('div');row.className='layer';const b=document.createElement('button'),eye=document.createElement('button'),thumbnail=document.createElement('img'),n=document.createElement('span');thumbnail.src=img.src;thumbnail.alt='';n.textContent=d.layers[i];b.append(thumbnail,n);eye.className='eye';eye.setAttribute('aria-label',d.layers[i]+'の表示');row.append(b,eye);$('layers').append(row);const l={img,x:0,y:0,visible:true,opacity:1,hue:0,filtered:null,select:b,eye};layers.push(l);b.onclick=()=>{selected=i;update()};eye.onclick=()=>{l.visible=!l.visible;setMode('composite');update()}});
- for(const op of d.operations){const b=document.createElement('button');b.textContent=op.label;b.onclick=()=>{reset();for(const i of op.hide)layers[i].visible=false;if(op.hue){const [i,v]=op.hue;selected=i;layers[i].hue=v;layers[i].filtered=null;}if(op.solo!==undefined){selected=op.solo;setMode('solo');}update()};$('operations').append(b)}
+ ims.forEach((img,i)=>{const row=document.createElement('div');row.className='layer';const b=document.createElement('button'),eye=document.createElement('button'),thumbnail=document.createElement('img'),n=document.createElement('span');thumbnail.src=img.src;thumbnail.alt='';n.textContent=d.layers[i];b.append(thumbnail,n);eye.className='eye';eye.setAttribute('aria-label',d.layers[i]+'の表示');row.append(b,eye);$('layers').append(row);const l={img,x:0,y:0,visible:true,opacity:1,hue:0,angle:0,filtered:null,select:b,eye};layers.push(l);b.onclick=()=>{selected=i;update()};eye.onclick=()=>{l.visible=!l.visible;setMode('composite');update()}});
+ for(const op of d.operations){const b=document.createElement('button');b.textContent=op.label;b.onclick=()=>{reset();for(const i of op.hide||[])layers[i].visible=false;margin=op.margin||0;if(op.rotate){for(const [i,a] of op.rotate)layers[i].angle=a;selected=op.rotate[0][0];}if(op.move)for(const [i,x,y] of op.move){layers[i].x=x*d.width;layers[i].y=y*d.height;}if(op.hue){const [i,v]=op.hue;selected=i;layers[i].hue=v;layers[i].filtered=null;}if(op.solo!==undefined){selected=op.solo;setMode('solo');}update()};$('operations').append(b)}
  ready=true;$('case').hidden=false;reset();document.querySelectorAll('.case-card').forEach(a=>a.setAttribute('aria-current',String(a.dataset.id===id)));document.documentElement.dataset.ready='true';
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('reset').onclick=reset;
 $('camera').oninput=e=>{camera=+e.target.value/100;setMode('composite')};$('opacity').oninput=e=>{layers[selected].opacity=+e.target.value/100;draw()};
+$('rotation').oninput=e=>{layers[selected].angle=+e.target.value;margin=data.rotateMargin||0;$('rotation-value').value=e.target.value+'°';setMode('composite')};
 $('hue').oninput=e=>{const l=layers[selected];l.hue=+e.target.value;l.filtered=null;draw()};
 $('bg').onchange=e=>{const v=e.target.value;$('stage').style.backgroundImage=v==='checker'?'':'none';$('stage').style.backgroundColor=v==='checker'?'':v};
 function pt(e){const b=canvas.getBoundingClientRect();return [(e.clientX-b.x)*canvas.width/b.width,(e.clientY-b.y)*canvas.height/b.height]}
@@ -60,6 +70,6 @@ canvas.onpointerdown=e=>{if(!ready||mode==='original'||mode==='bbox')return;drag
 canvas.onpointermove=e=>{if(!drag||!ready)return;const p=pt(e),l=layers[drag.i];l.x=drag.x+p[0]-drag.p[0];l.y=drag.y+p[1]-drag.p[1];draw()};
 canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;canvas.style.cursor='grab'};
 $('export').onclick=()=>{if(!ready)return;canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=data.id+'-edit.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};
-window.galleryQA={state:()=>({ready,mode,camera,id:data?.id,layers:layers.map(({x,y,visible,opacity,hue})=>({x,y,visible,opacity,hue})),size:[canvas.width,canvas.height]}),pixels:()=>canvas.toDataURL()};
+window.galleryQA={state:()=>({ready,mode,camera,margin,id:data?.id,layers:layers.map(({x,y,visible,opacity,hue,angle})=>({x,y,visible,opacity,hue,angle})),size:[canvas.width,canvas.height]}),pixels:()=>canvas.toDataURL()};
 const fail=e=>{$('error').textContent=String(e)};
 fetch('./cases.json').then(r=>r.json()).then(async list=>{$('case-total').textContent=list.length+'事例';for(const d of list){const a=document.createElement('a');a.className='case-card';a.href='#'+d.id;a.dataset.id=d.id;const im=document.createElement('img');im.src=root+d.id+'/cover.webp';im.alt=d.title;const body=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');title.textContent=d.title;sub.textContent=d.category;body.append(title,sub);a.append(im,body);a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#'+d.id);open(d.id).catch(fail)};$('cards').append(a)}const id=list.some(d=>d.id===location.hash.slice(1))?location.hash.slice(1):list[0].id;await open(id)}).catch(fail);

@@ -61,5 +61,20 @@
     "dit_peak_gib": 1.2067204993218184,
     "location_metrics": "interior-bbox-location.json",
     "visual_review": "five objects separated, hidden parts of books/frame/lamp and cleared wall/shelf visually plausible. Fine detail blur and weak alpha dust. Glass optical fidelity not established."
+  },
+  "robot-front": {
+    "source_hash_verified": true,
+    "native_rgba_hash_verified": true,
+    "zip_content_verified": true,
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    },
+    "rgb_mae": 7.966920852661133,
+    "total_s": 886.3224773751572,
+    "dit_peak_gib": 1.3548833411186934,
+    "visual_review": "All seven native layers inspected. Browser output for both arms rotated 30 degrees, head 15 degrees (offline composite), exploded view inspected. No visible major duplicates; small shoulder contact gaps, weak alpha residual and fixed shadow; not an articulated rig. Other GPU work overlapped."
   }
 }
