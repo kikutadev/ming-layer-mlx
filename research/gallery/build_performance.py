@@ -5,6 +5,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'research'))
 from layer_occlusion import layer_occlusion
+from fixed_edit import fixed_edit_metrics
 R=ROOT/'research'; D=ROOT/'gallery/performance'; D.mkdir(exist_ok=True)
 def read(n):return json.loads((R/(n+'.json')).read_text())
 def pair(r,mode):return next(x for x in r if x['mode']==mode)
@@ -58,8 +59,10 @@ for id,title,method,report,base,cand,status,note in specs:
  if result[0]['steps']!=result[1]['steps']:assert r['step_counts']==[result[0]['steps'],result[1]['steps']],id
  layer_names=['手前の花','人物','温室・背景'] if id.startswith('greenhouse') else ['前髪・横髪','人物','背景'] if id.startswith('cafe') else ['手前の木・雪草・岩','村・橋・道','森林','遠くの雪山','空']
  assert len(layer_names)==result[0]['layers']
- occlusion=layer_occlusion(*[[Image.open(dest/(mode+f'-layer-{i:02d}.png')).convert('RGBA') for i in range(1,result[0]['layers']+1)] for mode in ('baseline','candidate')])
- full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,settings=settings,source_mae=[r.get('baseline_to_source_mae'),r.get('candidate_to_source_mae')],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae'),'edge_mae':x.get('fractional_edge_alpha_mae'),'background_mae':x.get('composite_over_background_rgb_mae'),'occlusion':occlusion[i]} for i,x in enumerate(r['layers'])]))
+ stacks=[[Image.open(dest/(mode+f'-layer-{i:02d}.png')).convert('RGBA') for i in range(1,result[0]['layers']+1)] for mode in ('baseline','candidate')]
+ occlusion=layer_occlusion(*stacks)
+ edits=fixed_edit_metrics(*stacks)
+ full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,settings=settings,source_mae=[r.get('baseline_to_source_mae'),r.get('candidate_to_source_mae')],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae'),'edge_mae':x.get('fractional_edge_alpha_mae'),'background_mae':x.get('composite_over_background_rgb_mae'),'occlusion':occlusion[i],'fixed_edit':edits[i]} for i,x in enumerate(r['layers'])]))
 solvers=[]
 for label,run,comparison in [
  ('12 Euler','greenhouse-3-stream-all-512-s42',None),
@@ -75,6 +78,6 @@ for label,run,comparison in [
   min_foreground_soft_iou=min(x['soft_alpha_iou'] for x in r['layers'][:2]) if comparison else 1.,
   background_mae=r['layers'][-1]['premult_rgb_mae'] if comparison else 0.))
 quant=read('dit-dequant-bench')
-out={'host':'Apple M1 Max / 32GB / 32 GPU cores','encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
+out={'host':'Apple M1 Max / 32GB / 32 GPU cores','visible_budget':read('visible-token-budget'),'encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
 (D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print('published data:',len(enc),'encoder cases,',len(dit),'DiT cases,',len(full),'full comparisons,',len(out['quant']),'block modes')

@@ -1,5 +1,149 @@
 {
   "host": "Apple M1 Max / 32GB / 32 GPU cores",
+  "visible_budget": {
+    "scope": "Oracle count from finished baseline RGBA. No sparse model execution, speed estimate, or VAE correctness guarantee. All image frames include exported layers, discarded frame0 and reference; text/padding excluded.",
+    "patch_pixels": 16,
+    "cases": [
+      {
+        "id": "greenhouse",
+        "name": "光の温室",
+        "layers": 3,
+        "size": [
+          608,
+          416
+        ],
+        "no_halo": {
+          "patches": 84,
+          "exported_tokens": 2964,
+          "image_tokens": 4940,
+          "exported_fraction": 0.02834008097165992,
+          "image_fraction": 0.01700404858299595
+        },
+        "halo16": {
+          "patches": 2,
+          "exported_tokens": 2964,
+          "image_tokens": 4940,
+          "exported_fraction": 0.0006747638326585695,
+          "image_fraction": 0.0004048582995951417
+        }
+      },
+      {
+        "id": "cafe-hair",
+        "name": "雨のカフェ",
+        "layers": 3,
+        "size": [
+          1248,
+          832
+        ],
+        "no_halo": {
+          "patches": 335,
+          "exported_tokens": 12168,
+          "image_tokens": 20280,
+          "exported_fraction": 0.027531229454306378,
+          "image_fraction": 0.016518737672583828
+        },
+        "halo16": {
+          "patches": 97,
+          "exported_tokens": 12168,
+          "image_tokens": 20280,
+          "exported_fraction": 0.00797172912557528,
+          "image_fraction": 0.004783037475345167
+        }
+      },
+      {
+        "id": "poster",
+        "name": "冬のグリーティング",
+        "layers": 6,
+        "size": [
+          448,
+          544
+        ],
+        "no_halo": {
+          "patches": 0,
+          "exported_tokens": 5712,
+          "image_tokens": 7616,
+          "exported_fraction": 0.0,
+          "image_fraction": 0.0
+        },
+        "halo16": {
+          "patches": 0,
+          "exported_tokens": 5712,
+          "image_tokens": 7616,
+          "exported_fraction": 0.0,
+          "image_fraction": 0.0
+        }
+      },
+      {
+        "id": "interior-bbox",
+        "name": "棚の上の小物",
+        "layers": 6,
+        "size": [
+          576,
+          416
+        ],
+        "no_halo": {
+          "patches": 249,
+          "exported_tokens": 5616,
+          "image_tokens": 7488,
+          "exported_fraction": 0.04433760683760684,
+          "image_fraction": 0.03325320512820513
+        },
+        "halo16": {
+          "patches": 92,
+          "exported_tokens": 5616,
+          "image_tokens": 7488,
+          "exported_fraction": 0.01638176638176638,
+          "image_fraction": 0.012286324786324786
+        }
+      },
+      {
+        "id": "robot-front",
+        "name": "小型ロボット",
+        "layers": 7,
+        "size": [
+          448,
+          576
+        ],
+        "no_halo": {
+          "patches": 42,
+          "exported_tokens": 7056,
+          "image_tokens": 9072,
+          "exported_fraction": 0.005952380952380952,
+          "image_fraction": 0.004629629629629629
+        },
+        "halo16": {
+          "patches": 0,
+          "exported_tokens": 7056,
+          "image_tokens": 9072,
+          "exported_fraction": 0.0,
+          "image_fraction": 0.0
+        }
+      },
+      {
+        "id": "snow-village",
+        "name": "雪国の村",
+        "layers": 5,
+        "size": [
+          672,
+          384
+        ],
+        "no_halo": {
+          "patches": 1136,
+          "exported_tokens": 5040,
+          "image_tokens": 7056,
+          "exported_fraction": 0.2253968253968254,
+          "image_fraction": 0.16099773242630386
+        },
+        "halo16": {
+          "patches": 458,
+          "exported_tokens": 5040,
+          "image_tokens": 7056,
+          "exported_fraction": 0.09087301587301587,
+          "image_fraction": 0.06490929705215419
+        }
+      }
+    ]
+  },
   "encoder": [
     {
       "name": "カフェ",
@@ -233,6 +377,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 0.0,
+            "edit_delta_mae": 0.0,
+            "edit_delta_visible_normalized": 0.0,
+            "visible_weight_fraction": 0.09397970188834644
           }
         },
         {
@@ -252,6 +402,12 @@
             "occluded_soft_alpha_iou": 1.0,
             "occluded_premult_rgb_error": 0.0,
             "reference_visible_alpha_fraction": 0.9588499301061825
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 0.0,
+            "edit_delta_mae": 0.0,
+            "edit_delta_visible_normalized": 0.0,
+            "visible_weight_fraction": 0.304154642936499
           }
         },
         {
@@ -271,6 +427,12 @@
             "occluded_soft_alpha_iou": 1.0,
             "occluded_premult_rgb_error": 0.0,
             "reference_visible_alpha_fraction": 0.6018612410336952
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 0.0,
+            "edit_delta_mae": 0.0,
+            "edit_delta_visible_normalized": 0.0,
+            "visible_weight_fraction": 0.6011817182909471
           }
         }
       ]
@@ -359,6 +521,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.2456789279674427,
+            "edit_delta_mae": 0.08381646627379871,
+            "edit_delta_visible_normalized": 0.8828269461421745,
+            "visible_weight_fraction": 0.0949409922749464
           }
         },
         {
@@ -378,6 +546,12 @@
             "occluded_soft_alpha_iou": 0.9915959622020332,
             "occluded_premult_rgb_error": 1.6786044350624185,
             "reference_visible_alpha_fraction": 0.9588499301061825
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.2461208660447873,
+            "edit_delta_mae": 0.1428918781792995,
+            "edit_delta_visible_normalized": 0.4687279608039538,
+            "visible_weight_fraction": 0.30485033991617205
           }
         },
         {
@@ -397,6 +571,12 @@
             "occluded_soft_alpha_iou": 0.9997219955667508,
             "occluded_premult_rgb_error": 2.9090348675512376,
             "reference_visible_alpha_fraction": 0.6018612410336952
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.2414306757525182,
+            "edit_delta_mae": 0.31885049214543787,
+            "edit_delta_visible_normalized": 0.5292831494740694,
+            "visible_weight_fraction": 0.6024195035535682
           }
         }
       ]
@@ -482,6 +662,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.0096251031107033,
+            "edit_delta_mae": 0.07003645251804334,
+            "edit_delta_visible_normalized": 0.8938028157595206,
+            "visible_weight_fraction": 0.07835783383444474
           }
         },
         {
@@ -498,6 +684,12 @@
             "occluded_soft_alpha_iou": 0.9899601346471048,
             "occluded_premult_rgb_error": 2.6136614211004754,
             "reference_visible_alpha_fraction": 0.9084719138253394
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.0084254554706304,
+            "edit_delta_mae": 0.11152507722446785,
+            "edit_delta_visible_normalized": 0.4639073507179352,
+            "visible_weight_fraction": 0.2404037725461205
           }
         },
         {
@@ -514,6 +706,12 @@
             "occluded_soft_alpha_iou": 0.9997008366821346,
             "occluded_premult_rgb_error": 2.456689025186756,
             "reference_visible_alpha_fraction": 0.6828530802407673
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 0.9874180807207529,
+            "edit_delta_mae": 0.31778881805839215,
+            "edit_delta_visible_normalized": 0.465353275754215,
+            "visible_weight_fraction": 0.682897993021195
           }
         }
       ]
@@ -602,6 +800,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.3354005761196142,
+            "edit_delta_mae": 0.09233144377133448,
+            "edit_delta_visible_normalized": 1.1805112773918118,
+            "visible_weight_fraction": 0.07821309761252679
           }
         },
         {
@@ -621,6 +825,12 @@
             "occluded_soft_alpha_iou": 0.9874424294228519,
             "occluded_premult_rgb_error": 3.298484890722367,
             "reference_visible_alpha_fraction": 0.9088383780805979
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.3378846250631231,
+            "edit_delta_mae": 0.1347727168223687,
+            "edit_delta_visible_normalized": 0.5602739645822751,
+            "visible_weight_fraction": 0.2405478843245046
           }
         },
         {
@@ -640,6 +850,12 @@
             "occluded_soft_alpha_iou": 0.9996437014234948,
             "occluded_premult_rgb_error": 3.3510426516210092,
             "reference_visible_alpha_fraction": 0.6830421151015454
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.3072689431502527,
+            "edit_delta_mae": 0.3862053488816796,
+            "edit_delta_visible_normalized": 0.565263379350182,
+            "visible_weight_fraction": 0.6832307964574944
           }
         }
       ]
@@ -728,6 +944,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7730014969805188,
+            "edit_delta_mae": 0.12632409124568356,
+            "edit_delta_visible_normalized": 1.3228744834363038,
+            "visible_weight_fraction": 0.0954921217601413
           }
         },
         {
@@ -747,6 +969,12 @@
             "occluded_soft_alpha_iou": 0.988227922317543,
             "occluded_premult_rgb_error": 2.5986631487595777,
             "reference_visible_alpha_fraction": 0.9588499301061825
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7759333595509121,
+            "edit_delta_mae": 0.18819941405875887,
+            "edit_delta_visible_normalized": 0.6163210261882178,
+            "visible_weight_fraction": 0.3053593923652457
           }
         },
         {
@@ -766,6 +994,12 @@
             "occluded_soft_alpha_iou": 0.9996666432654335,
             "occluded_premult_rgb_error": 3.8433928607063996,
             "reference_visible_alpha_fraction": 0.6018612410336952
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7736593183931453,
+            "edit_delta_mae": 0.4068637795433058,
+            "edit_delta_visible_normalized": 0.6750678385132544,
+            "visible_weight_fraction": 0.6027005825656992
           }
         }
       ]
@@ -854,6 +1088,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 2.182229872453931,
+            "edit_delta_mae": 0.14711456224903086,
+            "edit_delta_visible_normalized": 1.5471541912931088,
+            "visible_weight_fraction": 0.09508720144181154
           }
         },
         {
@@ -873,6 +1113,12 @@
             "occluded_soft_alpha_iou": 0.9835679320129664,
             "occluded_premult_rgb_error": 4.289861892999934,
             "reference_visible_alpha_fraction": 0.9588499301061825
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 2.1858779273742845,
+            "edit_delta_mae": 0.21447960217942455,
+            "edit_delta_visible_normalized": 0.7019827482119085,
+            "visible_weight_fraction": 0.30553400738942277
           }
         },
         {
@@ -892,6 +1138,12 @@
             "occluded_soft_alpha_iou": 0.9995927431278003,
             "occluded_premult_rgb_error": 5.199875120038645,
             "reference_visible_alpha_fraction": 0.6018612410336952
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 2.1782729102279608,
+            "edit_delta_mae": 0.4802455625434514,
+            "edit_delta_visible_normalized": 0.7963546822473442,
+            "visible_weight_fraction": 0.6030548614195117
           }
         }
       ]
@@ -980,6 +1232,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.584124452129319,
+            "edit_delta_mae": 0.1086710897870029,
+            "edit_delta_visible_normalized": 1.1441900158040093,
+            "visible_weight_fraction": 0.09497643598178138
           }
         },
         {
@@ -999,6 +1257,12 @@
             "occluded_soft_alpha_iou": 0.9871006465006321,
             "occluded_premult_rgb_error": 2.525895769546421,
             "reference_visible_alpha_fraction": 0.9588499301061825
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.5833685304257004,
+            "edit_delta_mae": 0.1704181237361395,
+            "edit_delta_visible_normalized": 0.5581918227377344,
+            "visible_weight_fraction": 0.3053038700930777
           }
         },
         {
@@ -1018,6 +1282,12 @@
             "occluded_soft_alpha_iou": 0.9995991268756714,
             "occluded_premult_rgb_error": 6.079734665464462,
             "reference_visible_alpha_fraction": 0.6018612410336952
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.58549421934621,
+            "edit_delta_mae": 0.3839217291832553,
+            "edit_delta_visible_normalized": 0.6369126603460924,
+            "visible_weight_fraction": 0.6027855200344672
           }
         }
       ]
@@ -1106,6 +1376,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 2.0160193299425844,
+            "edit_delta_mae": 0.14888196132387668,
+            "edit_delta_visible_normalized": 1.5663085706027353,
+            "visible_weight_fraction": 0.09505276553941414
           }
         },
         {
@@ -1125,6 +1401,12 @@
             "occluded_soft_alpha_iou": 0.9874286218314082,
             "occluded_premult_rgb_error": 3.0777137100286796,
             "reference_visible_alpha_fraction": 0.9590047513530464
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 2.0223479432453595,
+            "edit_delta_mae": 0.2106445280440533,
+            "edit_delta_visible_normalized": 0.6891579144225456,
+            "visible_weight_fraction": 0.30565495024540934
           }
         },
         {
@@ -1144,6 +1426,12 @@
             "occluded_soft_alpha_iou": 0.9995853250830943,
             "occluded_premult_rgb_error": 4.778922297057231,
             "reference_visible_alpha_fraction": 0.6018044158792515
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 2.004146865801782,
+            "edit_delta_mae": 0.4708485866681786,
+            "edit_delta_visible_normalized": 0.7807103374140807,
+            "visible_weight_fraction": 0.6031027951131707
           }
         }
       ]
@@ -1232,6 +1520,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7846887725320733,
+            "edit_delta_mae": 0.14158750679932064,
+            "edit_delta_visible_normalized": 1.4768437268890708,
+            "visible_weight_fraction": 0.0958716919206954
           }
         },
         {
@@ -1251,6 +1545,12 @@
             "occluded_soft_alpha_iou": 0.9868240558435587,
             "occluded_premult_rgb_error": 2.5696647425531722,
             "reference_visible_alpha_fraction": 0.9588499301061825
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7903234150761305,
+            "edit_delta_mae": 0.18689207903999955,
+            "edit_delta_visible_normalized": 0.612026721276241,
+            "visible_weight_fraction": 0.3053658811665593
           }
         },
         {
@@ -1270,6 +1570,12 @@
             "occluded_soft_alpha_iou": 0.9996577427505667,
             "occluded_premult_rgb_error": 4.300720970895313,
             "reference_visible_alpha_fraction": 0.6018612410336952
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7864990027729903,
+            "edit_delta_mae": 0.4090775983865004,
+            "edit_delta_visible_normalized": 0.6788220141096704,
+            "visible_weight_fraction": 0.6026286565308855
           }
         }
       ]
@@ -1358,6 +1664,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.407564878433421,
+            "edit_delta_mae": 0.10567975310341751,
+            "edit_delta_visible_normalized": 1.10378958510659,
+            "visible_weight_fraction": 0.09574266194331983
           }
         },
         {
@@ -1377,6 +1689,12 @@
             "occluded_soft_alpha_iou": 0.9859050492576995,
             "occluded_premult_rgb_error": 2.6423989391415357,
             "reference_visible_alpha_fraction": 0.9588809237331729
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.406283043881404,
+            "edit_delta_mae": 0.16360015614606005,
+            "edit_delta_visible_normalized": 0.535799023800835,
+            "visible_weight_fraction": 0.30533866035350005
           }
         },
         {
@@ -1396,6 +1714,12 @@
             "occluded_soft_alpha_iou": 0.999639886535697,
             "occluded_premult_rgb_error": 5.370811293944009,
             "reference_visible_alpha_fraction": 0.601196209163774
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.406306763987423,
+            "edit_delta_mae": 0.34834756206957246,
+            "edit_delta_visible_normalized": 0.5788040762311054,
+            "visible_weight_fraction": 0.6018402018483435
           }
         }
       ]
@@ -1486,6 +1810,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.035905753972578,
+            "edit_delta_mae": 0.35225662644513833,
+            "edit_delta_visible_normalized": 1.107424864985176,
+            "visible_weight_fraction": 0.31808625359866166
           }
         },
         {
@@ -1505,6 +1835,12 @@
             "occluded_soft_alpha_iou": 0.9811422135018558,
             "occluded_premult_rgb_error": 6.6732010031615925,
             "reference_visible_alpha_fraction": 0.6638313269293616
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.033720393597024,
+            "edit_delta_mae": 0.39666158127847767,
+            "edit_delta_visible_normalized": 1.064754071054277,
+            "visible_weight_fraction": 0.37253821521970715
           }
         },
         {
@@ -1524,6 +1860,12 @@
             "occluded_soft_alpha_iou": 0.8251230059699624,
             "occluded_premult_rgb_error": 32.888977939060645,
             "reference_visible_alpha_fraction": 0.2945586999502383
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.0495728562241937,
+            "edit_delta_mae": 0.2545981273346497,
+            "edit_delta_visible_normalized": 2.1281011125720712,
+            "visible_weight_fraction": 0.1196362925758432
           }
         },
         {
@@ -1543,6 +1885,12 @@
             "occluded_soft_alpha_iou": 0.7701851865908446,
             "occluded_premult_rgb_error": 46.113227221318915,
             "reference_visible_alpha_fraction": 0.7352296393672232
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.020895879235744,
+            "edit_delta_mae": 0.0815552011681045,
+            "edit_delta_visible_normalized": 1.4724825155422312,
+            "visible_weight_fraction": 0.05538619325342032
           }
         },
         {
@@ -1562,6 +1910,12 @@
             "occluded_soft_alpha_iou": 0.999999924125446,
             "occluded_premult_rgb_error": 1.6651974546689445,
             "reference_visible_alpha_fraction": 0.1446359132290252
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.014587217632038,
+            "edit_delta_mae": 0.1922830158251404,
+            "edit_delta_visible_normalized": 1.3175054330330092,
+            "visible_weight_fraction": 0.1459447612162696
           }
         }
       ]
@@ -1652,6 +2006,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.9594571039339943,
+            "edit_delta_mae": 0.4991115335962221,
+            "edit_delta_visible_normalized": 1.554914872005761,
+            "visible_weight_fraction": 0.3209896198062558
           }
         },
         {
@@ -1671,6 +2031,12 @@
             "occluded_soft_alpha_iou": 0.9806628367982136,
             "occluded_premult_rgb_error": 39.14634774132861,
             "reference_visible_alpha_fraction": 0.6638313269293616
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.9606413669278506,
+            "edit_delta_mae": 0.5283891369823803,
+            "edit_delta_visible_normalized": 1.418071550050808,
+            "visible_weight_fraction": 0.3726110554601061
           }
         },
         {
@@ -1690,6 +2056,12 @@
             "occluded_soft_alpha_iou": 0.4429065861802027,
             "occluded_premult_rgb_error": 113.46674025201844,
             "reference_visible_alpha_fraction": 0.2945586999502383
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.9249477473897585,
+            "edit_delta_mae": 0.4268008968168463,
+            "edit_delta_visible_normalized": 3.5290891831576454,
+            "visible_weight_fraction": 0.12093797426648398
           }
         },
         {
@@ -1709,6 +2081,12 @@
             "occluded_soft_alpha_iou": 0.5068361527472864,
             "occluded_premult_rgb_error": 99.67447573807328,
             "reference_visible_alpha_fraction": 0.7352296393672232
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.9469979441240914,
+            "edit_delta_mae": 0.10350802862467466,
+            "edit_delta_visible_normalized": 1.8604284504678839,
+            "visible_weight_fraction": 0.05563666186605734
           }
         },
         {
@@ -1728,6 +2106,12 @@
             "occluded_soft_alpha_iou": 0.999999936388,
             "occluded_premult_rgb_error": 3.662074137723639,
             "reference_visible_alpha_fraction": 0.1446359132290252
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 3.9592599155224497,
+            "edit_delta_mae": 0.20817383132684247,
+            "edit_delta_visible_normalized": 1.435368878940028,
+            "visible_weight_fraction": 0.14503159040244198
           }
         }
       ]
@@ -1818,6 +2202,12 @@
             "occluded_soft_alpha_iou": null,
             "occluded_premult_rgb_error": null,
             "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 13.507364631293198,
+            "edit_delta_mae": 0.3253059261579344,
+            "edit_delta_visible_normalized": 1.023286867621853,
+            "visible_weight_fraction": 0.3179029619660364
           }
         },
         {
@@ -1837,6 +2227,12 @@
             "occluded_soft_alpha_iou": 0.9793459119212709,
             "occluded_premult_rgb_error": 8.26643954886671,
             "reference_visible_alpha_fraction": 0.6638313269293616
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 13.51847149471682,
+            "edit_delta_mae": 0.3777393090806955,
+            "edit_delta_visible_normalized": 1.0152248732038047,
+            "visible_weight_fraction": 0.3720745216659649
           }
         },
         {
@@ -1856,6 +2252,12 @@
             "occluded_soft_alpha_iou": 0.9373251549185005,
             "occluded_premult_rgb_error": 17.52348072344438,
             "reference_visible_alpha_fraction": 0.2945586999502383
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 13.5489751930991,
+            "edit_delta_mae": 0.3988921193476064,
+            "edit_delta_visible_normalized": 3.390393364971837,
+            "visible_weight_fraction": 0.11765363968346482
           }
         },
         {
@@ -1875,6 +2277,12 @@
             "occluded_soft_alpha_iou": 0.6256229877746936,
             "occluded_premult_rgb_error": 74.86494972140767,
             "reference_visible_alpha_fraction": 0.7352296393672232
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 13.496823227054909,
+            "edit_delta_mae": 0.22785400965329278,
+            "edit_delta_visible_normalized": 3.90364799527353,
+            "visible_weight_fraction": 0.058369507171029386
           }
         },
         {
@@ -1894,6 +2302,12 @@
             "occluded_soft_alpha_iou": 0.9999993095747216,
             "occluded_premult_rgb_error": 16.94359918641894,
             "reference_visible_alpha_fraction": 0.1446359132290252
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 19.120722387159656,
+            "edit_delta_mae": 8.080632528435945,
+            "edit_delta_visible_normalized": 54.43252059083053,
+            "visible_weight_fraction": 0.14845229360547332
           }
         }
       ]
