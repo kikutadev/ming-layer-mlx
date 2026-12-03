@@ -5,16 +5,22 @@ let data,original,layers=[],selected=0,mode='composite',camera=0,margin=0,drag=n
 const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(src));img.src=src});
 function draw(){
  if(!ready)return;
- const sourceMode=mode==='original'||mode==='bbox'||mode==='visible';
+ const sourceMode=mode==='original'||mode==='bbox'||mode==='visible'||mode==='mask';
  const w=sourceMode?original.naturalWidth:data.width,h=sourceMode?original.naturalHeight:data.height;
  const pad=mode==='composite'?Math.round(w*margin):0;
  if(canvas.width!==w+2*pad||canvas.height!==h+2*pad){canvas.width=w+2*pad;canvas.height=h+2*pad;canvas.style.setProperty('--aspect',canvas.width/canvas.height)}
  ctx.clearRect(0,0,canvas.width,canvas.height);
  canvas.style.setProperty('--native-width',canvas.width+'px');$('view-size').textContent=canvas.width+' × '+canvas.height;
- if(mode==='visible'){
+ if(mode==='visible'||mode==='mask'){
   const l=layers[selected];
   if(!l.visibleMask)l.visibleMask=visibleMask(layers.map(x=>x.img),selected);
-  renderOriginalHue(ctx,original,l.visibleMask,l.sourceHue||0);return;
+  if(mode==='mask'){
+   // Display visible alpha as grayscale without depending on generated RGB.
+   ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+   const m=document.createElement('canvas');m.width=l.visibleMask.width;m.height=l.visibleMask.height;
+   const g=m.getContext('2d');g.drawImage(l.visibleMask,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,m.width,m.height);
+   ctx.drawImage(m,0,0,w,h);
+  }else renderOriginalHue(ctx,original,l.visibleMask,l.sourceHue||0);return;
  }
  if(mode==='original'||mode==='bbox'){
   ctx.drawImage(original,0,0,w,h);
@@ -44,11 +50,12 @@ function draw(){
  ctx.globalAlpha=1;
 }
 function modeControls(){
- const fixed=mode==='visible';
+ const fixed=mode==='visible'||mode==='mask';
  $('camera-control').hidden=fixed||!data.depth.some(v=>v!==0);
  $('rotation-control').hidden=fixed||!data.pivots?.[selected];
  $('opacity-control').hidden=fixed;
- $('hint').textContent=fixed?'選択レイヤーの可視αで原画を色相編集します。位置・α・他の層は固定。再生成RGBは使いません。':'レイヤーを選択してドラッグすると移動できます。';
+ $('hue').disabled=mode==='mask';
+ $('hint').textContent=mode==='mask'?'白は可視αが1、黒は0。前面レイヤーの遮蔽を差し引いた編集用マスクです。原画サイズに拡大表示。':fixed?'選択レイヤーの可視αで原画を色相編集します。位置・α・他の層は固定。再生成RGBは使いません。':'レイヤーを選択してドラッグすると移動できます。';
 }
 function setMode(m){if(!ready)return;mode=m;$('hue').value=m==='visible'?(layers[selected].sourceHue||0):layers[selected].hue;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));modeControls();draw()}
 function update(){
@@ -82,7 +89,7 @@ $('rotation').oninput=e=>{layers[selected].angle=+e.target.value;margin=data.rot
 $('hue').oninput=e=>{const l=layers[selected];if(mode==='visible')l.sourceHue=+e.target.value;else{l.hue=+e.target.value;l.filtered=null;}draw()};
 $('bg').onchange=e=>{const v=e.target.value;$('stage').style.backgroundImage=v==='checker'?'':'none';$('stage').style.backgroundColor=v==='checker'?'':v};
 function pt(e){const b=canvas.getBoundingClientRect();return [(e.clientX-b.x)*canvas.width/b.width,(e.clientY-b.y)*canvas.height/b.height]}
-canvas.onpointerdown=e=>{if(!ready||mode==='original'||mode==='bbox'||mode==='visible')return;drag={i:selected,p:pt(e),x:layers[selected].x,y:layers[selected].y};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'};
+canvas.onpointerdown=e=>{if(!ready||mode==='original'||mode==='bbox'||mode==='visible'||mode==='mask')return;drag={i:selected,p:pt(e),x:layers[selected].x,y:layers[selected].y};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'};
 canvas.onpointermove=e=>{if(!drag||!ready)return;const p=pt(e),l=layers[drag.i];l.x=drag.x+p[0]-drag.p[0];l.y=drag.y+p[1]-drag.p[1];draw()};
 canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;canvas.style.cursor='grab'};
 $('export').onclick=()=>{if(!ready)return;canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=data.id+'-edit.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};
