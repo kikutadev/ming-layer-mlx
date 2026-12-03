@@ -1,0 +1,193 @@
+{
+  "scope": "Same input, prompt, seed, CFG, conditions and BF16 streamed path. 12 versus 8 Euler, official shift6. Baseline includes encoding, separate measurement date.",
+  "baseline": {
+    "total_s": 657.0738233332522,
+    "denoise_s": 647.4185689156875,
+    "peak_gib": 1.1591588538140059
+  },
+  "candidate": {
+    "total_s": 259.19152537500486,
+    "denoise_s": 256.9899631254375,
+    "peak_gib": 1.1591516956686974,
+    "load_peak_gib": 0.02938569337129593,
+    "resident_gib": 0.02938569337129593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9804996207579947,
+      "soft_alpha_iou": 0.9784550070762634,
+      "alpha_mae": 1.7475546598434448,
+      "fractional_edge_alpha_mae": 2.227940559387207,
+      "premult_rgb_mae": 1.9306021928787231,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.8088430166244507,
+        "light": 1.4998152256011963
+      },
+      "alpha_coverage_delta": 0.0017051091269841279,
+      "overlap_rgb_mae": 3.468508243560791,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9784550395331509,
+        "visible_premult_rgb_error": 6.069430353028276,
+        "occluded_soft_alpha_iou": null,
+        "occluded_premult_rgb_error": null,
+        "reference_visible_alpha_fraction": 1.0
+      }
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9909887411292169,
+      "soft_alpha_iou": 0.990368127822876,
+      "alpha_mae": 1.3753913640975952,
+      "fractional_edge_alpha_mae": 2.9409244060516357,
+      "premult_rgb_mae": 2.532095193862915,
+      "composite_over_background_rgb_mae": {
+        "dark": 2.4374186992645264,
+        "light": 2.26743221282959
+      },
+      "alpha_coverage_delta": -0.000647166418650813,
+      "overlap_rgb_mae": 3.258788585662842,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9950624405328532,
+        "visible_premult_rgb_error": 3.4270690155982853,
+        "occluded_soft_alpha_iou": 0.9811422135018558,
+        "occluded_premult_rgb_error": 6.6732010031615925,
+        "reference_visible_alpha_fraction": 0.6638313269293616
+      }
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 0.8665301420709075,
+      "soft_alpha_iou": 0.8654631972312927,
+      "alpha_mae": 15.60055923461914,
+      "fractional_edge_alpha_mae": 22.635183334350586,
+      "premult_rgb_mae": 11.86718463897705,
+      "composite_over_background_rgb_mae": {
+        "dark": 10.891973495483398,
+        "light": 9.489953994750977
+      },
+      "alpha_coverage_delta": 0.058694506448412676,
+      "overlap_rgb_mae": 9.14782428741455,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9800522538610655,
+        "visible_premult_rgb_error": 6.803495759427024,
+        "occluded_soft_alpha_iou": 0.8251230059699624,
+        "occluded_premult_rgb_error": 32.888977939060645,
+        "reference_visible_alpha_fraction": 0.2945586999502383
+      }
+    },
+    {
+      "layer": 4,
+      "rgba_exact": false,
+      "alpha_iou": 0.9349457431301625,
+      "soft_alpha_iou": 0.9255503416061401,
+      "alpha_mae": 1.4348222017288208,
+      "fractional_edge_alpha_mae": 1.5120172500610352,
+      "premult_rgb_mae": 1.2104792594909668,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.0797823667526245,
+        "light": 0.49865788221359253
+      },
+      "alpha_coverage_delta": -0.004413907490079361,
+      "overlap_rgb_mae": 2.4993648529052734,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9826656449301886,
+        "visible_premult_rgb_error": 4.952079611286605,
+        "occluded_soft_alpha_iou": 0.7701851865908446,
+        "occluded_premult_rgb_error": 46.113227221318915,
+        "reference_visible_alpha_fraction": 0.7352296393672232
+      }
+    },
+    {
+      "layer": 5,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9999998807907104,
+      "alpha_mae": 2.7126736313221045e-05,
+      "fractional_edge_alpha_mae": 0.3333333432674408,
+      "premult_rgb_mae": 1.5952534675598145,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.595253586769104,
+        "light": 1.5952575206756592
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 1.595254898071289,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9999997132176912,
+        "visible_premult_rgb_error": 1.1816139735494577,
+        "occluded_soft_alpha_iou": 0.999999924125446,
+        "occluded_premult_rgb_error": 1.6651974546689445,
+        "reference_visible_alpha_fraction": 0.1446359132290252
+      }
+    }
+  ],
+  "composite_rgb_mae": 3.009974956512451,
+  "baseline_to_source_mae": 13.793694496154785,
+  "candidate_to_source_mae": 13.633438110351562,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      5,
+      48,
+      84
+    ],
+    "exact": false,
+    "mae": 0.07161880008485343,
+    "max_abs": 3.3794639110565186,
+    "relative_rmse": 0.2236701399857498
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 1.0,
+    "alpha_mae": 7.75049647927517e-06,
+    "fractional_edge_alpha_mae": 0.1666666716337204,
+    "premult_rgb_mae": 3.0099732875823975,
+    "composite_over_background_rgb_mae": {
+      "dark": 3.009974956512451,
+      "light": 3.009974956512451
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9999997615814209,
+    "alpha_mae": 6.200397183420137e-05,
+    "fractional_edge_alpha_mae": 1.454545497894287,
+    "premult_rgb_mae": 13.793697357177734,
+    "composite_over_background_rgb_mae": {
+      "dark": 13.793696403503418,
+      "light": 13.793694496154785
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9999997615814209,
+    "alpha_mae": 6.200397183420137e-05,
+    "fractional_edge_alpha_mae": 1.3333333730697632,
+    "premult_rgb_mae": 13.633439064025879,
+    "composite_over_background_rgb_mae": {
+      "dark": 13.63343620300293,
+      "light": 13.633438110351562
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "step_counts": [
+    12,
+    8
+  ],
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "condition_tensors_exact": {
+    "cond": true,
+    "cond2": true
+  },
+  "visual_review": "Rejected as a replacement: foreground and village layers largely retained; forest retains prominent houses at center, extra foreground rocks and trees, and altered lower boundary. Mountain silhouette also differs. Six-step shift3 candidate was worse, but solver shift differs, so this does not isolate step count."
+}
