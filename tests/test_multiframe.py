@@ -90,3 +90,88 @@ def test_shared_image_refiner_exact():
     a=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_image=False)
     b=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_image=True)
     assert bool(mx.array_equal(a,b).item())
+
+def test_zero_step_elision_exact():
+    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    a=sample(d,sc,ref,cap,None,num_layers=2,steps=3,skip_zero=False)
+    stats={}
+    b=sample(d,sc,ref,cap,None,num_layers=2,steps=3,stats=stats)
+    assert stats["skipped_zero"]==[3] and stats["model_steps"]==[1,2]
+    assert bool(mx.array_equal(a,b).item())
+
+def test_last_block_query_elision():
+    d=tiny()
+    x=mx.random.normal((1,4,3,4,6));ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8));t=mx.array([.5])
+    a=d(x,t,cap,reference=ref);mx.eval(a)
+    d.trim_last_block=True
+    b=d(x,t,cap,reference=ref);mx.eval(b)
+    assert np.allclose(np.asarray(a),np.asarray(b),atol=1e-5)
+
+def test_scaled_fp16_attention_large_values():
+    from ming_layer.kernels import scaled_fp16_attention
+    q=mx.random.normal((1,2,32,16)).astype(mx.bfloat16)
+    k=mx.random.normal((1,2,32,16)).astype(mx.bfloat16)
+    v=mx.random.normal((1,2,32,16)).astype(mx.bfloat16)*100000
+    a=mx.fast.scaled_dot_product_attention(q,k,v,scale=.25)
+    b=scaled_fp16_attention(q,k,v,scale=.25)
+    assert bool(mx.all(mx.isfinite(b)).item())
+    z=(a-b).astype(mx.float32)
+    assert float((mx.sqrt(mx.mean(z*z))/mx.sqrt(mx.mean(a.astype(mx.float32)**2))).item())<.01
+
+def test_cfg_reuse_schedule():
+    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    stats={}
+    z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,cfg_reuse=2,cfg_batch=True,stats=stats)
+    assert stats['model_steps']==list(range(1,8))
+    assert stats['cfg_refresh']==[1,2,4,6,7]
+    assert bool(mx.all(mx.isfinite(z)).item())
+
+def test_block_residual_cache():
+    from ming_layer.dit import TransformerBlock
+    d=tiny()
+    d.layers.append(TransformerBlock(32,2,1e-5,True))
+    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    stats={}
+    z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,cfg_batch=True,block_cache_threshold=1000,stats=stats)
+    logs=stats["block_cache"]["batch"]
+    assert [r["step"] for r in logs if r["hit"]]==[3,5]
+    assert bool(mx.all(mx.isfinite(z)).item())
+    # A full refresh must not change the computation.
+    a=sample(d,sc,ref,cap,None,num_layers=2,steps=3,cfg_batch=True)
+    b=sample(d,sc,ref,cap,None,num_layers=2,steps=3,cfg_batch=True,block_cache_threshold=1000)
+    assert bool(mx.array_equal(a,b).item())
+
+def test_scaled_fp16_projection_large_values():
+    import mlx.nn as nn
+    from ming_layer.optimization import ScaledFP16Linear
+    l=nn.Linear(128,64,bias=False);l.set_dtype(mx.bfloat16)
+    f=ScaledFP16Linear(l)
+    x=mx.random.normal((2,7,128)).astype(mx.bfloat16)*1000000
+    a=l(x);b=f(x)
+    assert bool(mx.all(mx.isfinite(b)).item())
+    err=mx.sqrt(mx.mean((a.astype(mx.float32)-b.astype(mx.float32))**2))/mx.sqrt(mx.mean(a.astype(mx.float32)**2))
+    assert float(err.item())<.01
+
+def test_refinement_init_and_schedule():
+    from ming_layer.refinement import resize_latents
+    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    clean=resize_latents(mx.random.normal((1,4,3,2,3)),4,6)
+    stats={}
+    z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,initial_clean=clean,start_step=5,stats=stats,return_full=True)
+    assert stats['model_steps']==[6,7] and stats['skipped_zero']==[8]
+    assert z.shape==(1,4,3,4,6)
+    assert bool(mx.all(mx.isfinite(z)).item())
+
+def test_chunked_ffn():
+    from ming_layer.dit import FeedForward
+    f=FeedForward(32,64)
+    x=mx.random.normal((2,17,32))
+    a=f(x);mx.eval(a)
+    f.chunk_size=4
+    b=f(x);mx.eval(b)
+    assert np.allclose(np.asarray(a),np.asarray(b),atol=1e-5)

@@ -106,6 +106,7 @@ class Attention(nn.Module):
         super().__init__()
         self.n_heads = n_heads
         self.head_dim = dim // n_heads
+        self.fp16_attention = False
         self.to_q = nn.Linear(dim, dim, bias=False)
         self.to_k = nn.Linear(dim, dim, bias=False)
         self.to_v = nn.Linear(dim, dim, bias=False)
@@ -114,43 +115,62 @@ class Attention(nn.Module):
             self.norm_q = RMSNorm(self.head_dim, eps)
             self.norm_k = RMSNorm(self.head_dim, eps)
 
-    def __call__(self, x, mask, cos, sin):
+    def __call__(self, x, mask, cos, sin, *, query_tokens=None):
         B, L, _ = x.shape
+        Q = L if query_tokens is None else query_tokens
+        if not 0 < Q <= L:
+            raise ValueError("invalid query token count")
         if "qkv" in self:
             q, k, v = (a.reshape(B, L, self.n_heads, self.head_dim) for a in mx.split(self.qkv(x), 3, axis=-1))
+            q = q[:, :Q]
         else:
-            q = self.to_q(x).reshape(B, L, self.n_heads, self.head_dim)
+            q = self.to_q(x[:, :Q]).reshape(B, Q, self.n_heads, self.head_dim)
             k = self.to_k(x).reshape(B, L, self.n_heads, self.head_dim)
             v = self.to_v(x).reshape(B, L, self.n_heads, self.head_dim)
         if FUSED and "norm_q" in self and kernels.supported(q, self.norm_q.weight):
-            q = kernels.qk_norm_rope(q, self.norm_q.weight, cos, sin, self.norm_q.eps)
+            q = kernels.qk_norm_rope(q, self.norm_q.weight, cos[:Q], sin[:Q], self.norm_q.eps)
             k = kernels.qk_norm_rope(k, self.norm_k.weight, cos, sin, self.norm_k.eps)
-            o = mx.fast.scaled_dot_product_attention(q, k, v.transpose(0, 2, 1, 3), scale=self.head_dim**-0.5, mask=mask)
-            return self.to_out[0](o.transpose(0, 2, 1, 3).reshape(B, L, -1))
-        if "norm_q" in self:
-            q = self.norm_q(q)
-            k = self.norm_k(k)
-        q, k, v = (t.transpose(0, 2, 1, 3) for t in (q, k, v))
-        q = apply_rope(q, cos, sin)
-        k = apply_rope(k, cos, sin)
-        o = mx.fast.scaled_dot_product_attention(q, k, v, scale=self.head_dim**-0.5, mask=mask)
-        o = o.transpose(0, 2, 1, 3).reshape(B, L, -1)
-        return self.to_out[0](o)
+            v = v.transpose(0, 2, 1, 3)
+        else:
+            if "norm_q" in self:
+                q = self.norm_q(q)
+                k = self.norm_k(k)
+            q, k, v = (t.transpose(0, 2, 1, 3) for t in (q, k, v))
+            q = apply_rope(q, cos[:Q], sin[:Q])
+            k = apply_rope(k, cos, sin)
+        if self.fp16_attention and q.dtype == mx.bfloat16:
+            o = kernels.scaled_fp16_attention(q,k,v,scale=self.head_dim**-0.5,mask=mask)
+        else:
+            o = mx.fast.scaled_dot_product_attention(q,k,v,scale=self.head_dim**-0.5,mask=mask)
+        return self.to_out[0](o.transpose(0, 2, 1, 3).reshape(B, Q, -1))
 
 
 class FeedForward(nn.Module):
     def __init__(self, dim, hidden):
         super().__init__()
+        self.chunk_size=0
         self.w1 = nn.Linear(dim, hidden, bias=False)
         self.w2 = nn.Linear(hidden, dim, bias=False)
         self.w3 = nn.Linear(dim, hidden, bias=False)
 
-    def __call__(self, x):
+    def _compute(self, x):
         if "gate_up" in self:
             gate, up = mx.split(self.gate_up(x), 2, axis=-1)
         else:
             gate, up = self.w1(x), self.w3(x)
         return self.w2(nn.silu(gate) * up)
+
+    def __call__(self,x):
+        # FFN is tokenwise. Bound activation memory without changing attention.
+        if not self.chunk_size or x.shape[1]<=self.chunk_size:
+            return self._compute(x)
+        mx.eval(x)
+        parts=[]
+        for start in range(0,x.shape[1],self.chunk_size):
+            part=self._compute(x[:,start:start+self.chunk_size])
+            mx.eval(part)
+            parts.append(part)
+        return mx.concatenate(parts,axis=1)
 
 
 class TransformerBlock(nn.Module):
@@ -166,18 +186,18 @@ class TransformerBlock(nn.Module):
         if modulation:
             self.adaLN_modulation = [nn.Linear(min(dim, ADALN_EMBED_DIM), 4 * dim)]
 
-    def __call__(self, x, mask, cos, sin, adaln=None):
+    def __call__(self, x, mask, cos, sin, adaln=None, *, query_tokens=None):
         if self.modulation:
             mod = self.adaLN_modulation[0](adaln)[:, None, :]
             scale_msa, gate_msa, scale_mlp, gate_mlp = mx.split(mod, 4, axis=-1)
             gate_msa, gate_mlp = mx.tanh(gate_msa), mx.tanh(gate_mlp)
             scale_msa, scale_mlp = 1.0 + scale_msa, 1.0 + scale_mlp
-            a = self.attention(self.attention_norm1(x) * scale_msa, mask, cos, sin)
-            x = x + gate_msa * self.attention_norm2(a)
+            a = self.attention(self.attention_norm1(x) * scale_msa, mask, cos, sin, query_tokens=query_tokens)
+            x = (x if query_tokens is None else x[:, :query_tokens]) + gate_msa * self.attention_norm2(a)
             x = x + gate_mlp * self.ffn_norm2(self.feed_forward(self.ffn_norm1(x) * scale_mlp))
         else:
-            a = self.attention(self.attention_norm1(x), mask, cos, sin)
-            x = x + self.attention_norm2(a)
+            a = self.attention(self.attention_norm1(x), mask, cos, sin, query_tokens=query_tokens)
+            x = (x if query_tokens is None else x[:, :query_tokens]) + self.attention_norm2(a)
             x = x + self.ffn_norm2(self.feed_forward(self.ffn_norm1(x)))
         return x
 
@@ -242,6 +262,7 @@ class DiT(nn.Module):
         self._rope_cache = {}
         self.eval_interval = 1
         self.trim_output = False
+        self.trim_last_block = False
 
     # ---------------------------------------------------------------- helpers
     def encode_condition(self, cond):
@@ -355,7 +376,7 @@ class DiT(nn.Module):
         x, adaln, lay, (B,C,F,H,W,total,single,cap_len) = prepared
         return mx.concatenate([x,x],0), mx.concatenate([adaln,adaln],0), lay, (2*B,C,F,H,W,total,single,cap_len)
 
-    def denoise_prepared(self, prepared, cap_feats, cap_feats_2=None, *, prepared_context=None):
+    def denoise_prepared(self, prepared, cap_feats, cap_feats_2=None, *, prepared_context=None, residual_cache=None, cache_force=False, cache_step=None):
         x, adaln, lay, (B,C,F,H,W,total,single,cap_len) = prepared
         p=self.patch;key=f"{p}-{self.fpatch}";mu=lay.get("mask_uni")
         c = self.prepare_context(cap_feats, cap_feats_2, H, W, total, B) if prepared_context is None else prepared_context
@@ -363,13 +384,29 @@ class DiT(nn.Module):
             raise ValueError("prepared context shape/dtype mismatch")
 
         u = mx.concatenate([x, c], axis=1)
+        n_out=F*(H//p)*(W//p)
+        cache_first=cache_after=None
+        cache_hit=False
         for i, layer in enumerate(self.layers):
-            u = layer(u, mu, *lay["uni"], adaln)
+            if i==0 and residual_cache is not None and len(self.layers)>1:
+                before=u
+                u=layer(u,mu,*lay["uni"],adaln)
+                mx.eval(u)
+                reused,cache_first=residual_cache.probe(before,u,n_out,force=cache_force,step=cache_step)
+                if reused is not None:
+                    u=reused;cache_hit=True;break
+                cache_after=u
+                del before
+            elif self.trim_last_block and i==len(self.layers)-1:
+                u = layer(u, mu, *lay["uni"], adaln,query_tokens=n_out)
+            else:
+                u = layer(u, mu, *lay["uni"], adaln)
             if (i+1) % self.eval_interval == 0:mx.eval(u)
+        if cache_first is not None and not cache_hit:
+            residual_cache.update(cache_first,cache_after,u,n_out)
         # Final projection/norm are tokenwise. No caption, alignment or
         # reference-frame rows need to enter them.
-        n_out=F*(H//p)*(W//p)
-        if self.trim_output:
+        if self.trim_output or self.trim_last_block or cache_hit:
             u = self.all_final_layer[key](u[:, :n_out], adaln).astype(mx.float32)
         else:
             u = self.all_final_layer[key](u, adaln)[:, :n_out].astype(mx.float32)

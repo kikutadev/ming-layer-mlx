@@ -143,7 +143,9 @@ def studio_to_official(w):
         out[k]=v
     return out
 
-def load_dit(weights=WEIGHTS, *, bits=None, fused=False, eval_interval=1, trim_output=False, quant_execution="packed"):
+def load_dit(weights=WEIGHTS, *, bits=None, fused=False, eval_interval=1, trim_output=False, quant_execution="packed", trim_last_block=False, fp16_attention=False, fp16_projections=False, ffn_chunk=0):
+    if ffn_chunk<0:raise ValueError("ffn_chunk must be nonnegative")
+    if fp16_projections and bits:raise ValueError("scaled FP16 projections and quantized projections are mutually exclusive")
     if quant_execution=="dequant" and bits is None:raise ValueError("dequant requires --dit-bits")
     model=DiT(config('transformer/config.json'),config('mlp/config.json'))
     w=studio_to_official(mx.load(str(weights/'dit/ming_image_0.2_design_layer_bf16.safetensors')))
@@ -157,6 +159,16 @@ def load_dit(weights=WEIGHTS, *, bits=None, fused=False, eval_interval=1, trim_o
         from .optimization import optimize_dit
         optimize_dit(model,bits=bits,fused=fused,quant_execution=quant_execution)
     mx.eval(model.parameters())
+    if fp16_projections:
+        from .optimization import enable_fp16_projections
+        enable_fp16_projections(model)
+    if ffn_chunk:
+        for blocks in (model.noise_refiner,model.context_refiner,model.layers):
+            for block in blocks:block.feed_forward.chunk_size=ffn_chunk
+    model.trim_last_block=trim_last_block
+    if fp16_attention:
+        from .optimization import enable_fp16_attention
+        model.fp16_attention_count=enable_fp16_attention(model)
     return model
 
 def reference_latent(image,size,weights=WEIGHTS):
@@ -167,14 +179,14 @@ def reference_latent(image,size,weights=WEIGHTS):
     z=vae.encode(x);mx.eval(z);del vae;release()
     return z
 
-def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=512,encode_only=False,from_conditions=None,dit_bits=None,fused_projections=False,cfg_batch=False,eval_interval=1,trim_output=False,quant_execution="packed"):
+def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=512,encode_only=False,from_conditions=None,dit_bits=None,fused_projections=False,cfg_batch=False,eval_interval=1,trim_output=False,quant_execution="packed",trim_last_block=False,fp16_attention=False,cfg_reuse=1,skip_zero=True,block_cache_threshold=0.,block_cache_max_hits=1,fp16_projections=False,refine_from=None,refine_start_step=10,ffn_chunk=0):
     if num_layers<1 or steps<1 or not 0<=cfg or seed<0:raise ValueError('invalid inference arguments')
     if out.exists() and any(out.iterdir()):raise FileExistsError(f'create-only output: {out}')
     out.mkdir(exist_ok=True,parents=True)
     image=Image.open(image_path)
     report=dict(model='inclusionAI/Ming-Image-0.2-Design-Layer',source_revision='8cee63bf56703672f8a3a3b0a92fb34b9424d1ec',llm='Q8 shared MLLM',dit='BF16 converted Layer',input_sha256=hashlib.sha256(image_path.read_bytes()).hexdigest(),prompt=prompt,num_layers=num_layers,steps=steps,cfg=cfg,seed=seed,resolution=resolution,stage='started')
     def record(): (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
-    report['optimization']=dict(dit_bits=dit_bits,fused_projections=fused_projections,cfg_batch=cfg_batch,eval_interval=eval_interval,trim_output=trim_output,quant_execution=quant_execution,shared_image_refiner=True)
+    report['optimization']=dict(dit_bits=dit_bits,fused_projections=fused_projections,cfg_batch=cfg_batch,eval_interval=eval_interval,trim_output=trim_output,quant_execution=quant_execution,shared_image_refiner=True,trim_last_block=trim_last_block,fp16_attention=fp16_attention,fp16_projections=fp16_projections,ffn_chunk=ffn_chunk,cfg_reuse=cfg_reuse,skip_zero=skip_zero,block_cache_threshold=block_cache_threshold,block_cache_max_hits=block_cache_max_hits)
     if dit_bits:report['dit']=f'Q{dit_bits} affine, BF16 non-projection weights'
     record();start=time.monotonic()
     mx.set_cache_limit(256<<20)
@@ -189,9 +201,17 @@ def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=51
     report['stage']='encoded';record()
     if encode_only:return report
     ref=reference_latent(image,size)
+    initial_clean=None
+    if refine_from is not None:
+        from .refinement import prepare_refinement
+        initial_clean,provenance=prepare_refinement(refine_from,ref,report)
+        report['refinement']=provenance
+        report['refinement']['start_step']=refine_start_step
+        record()
     mx.reset_peak_memory();t=time.monotonic()
-    dit=load_dit(bits=dit_bits,fused=fused_projections,eval_interval=eval_interval,trim_output=trim_output,quant_execution=quant_execution);report['dit_load_s']=time.monotonic()-t
+    dit=load_dit(bits=dit_bits,fused=fused_projections,eval_interval=eval_interval,trim_output=trim_output,quant_execution=quant_execution,trim_last_block=trim_last_block,fp16_attention=fp16_attention,fp16_projections=fp16_projections,ffn_chunk=ffn_chunk);report['dit_load_s']=time.monotonic()-t
     report['dit_load_peak_gib']=mx.get_peak_memory()/2**30
+    report['fp16_attention_count']=getattr(dit,'fp16_attention_count',0)
     report['dit_resident_gib']=mx.get_active_memory()/2**30
     mx.reset_peak_memory()
     timings=[];last=time.monotonic()
@@ -201,10 +221,12 @@ def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=51
         report['step_s']=timings;report['dit_peak_gib']=mx.get_peak_memory()/2**30
         print('denoise',i,'/',steps,'seconds',timings[-1],'peak GiB',report['dit_peak_gib'],flush=True)
         record()
-    z=sample(dit,config('scheduler/scheduler_config.json'),ref,cond,cond2,num_layers=num_layers,steps=steps,seed=seed,cfg=cfg,callback=callback,cfg_batch=cfg_batch)
-    mx.eval(z);report['stage']='denoised';record()
-    mx.save_safetensors(str(out/'latents.safetensors'),{'latents':z})
-    del dit,ref,cond,cond2;release()
+    sample_stats={}
+    report['sampling_stats']=sample_stats
+    all_z=sample(dit,config('scheduler/scheduler_config.json'),ref,cond,cond2,num_layers=num_layers,steps=steps,seed=seed,cfg=cfg,callback=callback,cfg_batch=cfg_batch,cfg_reuse=cfg_reuse,skip_zero=skip_zero,stats=sample_stats,block_cache_threshold=block_cache_threshold,block_cache_max_hits=block_cache_max_hits,initial_clean=initial_clean,start_step=refine_start_step-1 if refine_from is not None else 0,return_full=True)
+    z=all_z[:,:,1:];mx.eval(z);report['stage']='denoised';record()
+    mx.save_safetensors(str(out/'latents.safetensors'),{'latents':z,'frame0':all_z[:,:,:1]})
+    del dit,ref,cond,cond2,initial_clean,all_z;release()
     mx.reset_peak_memory();t=time.monotonic()
     vae=load_vae(WEIGHTS/'vae.safetensors',config('vae/config.json'))
     layers=[]
@@ -224,5 +246,5 @@ def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=51
     return report
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--image',type=Path,required=True);p.add_argument('--prompt-file',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--layers',type=int,required=True);p.add_argument('--steps',type=int,default=12);p.add_argument('--cfg',type=float,default=2.);p.add_argument('--seed',type=int,default=42);p.add_argument('--resolution',type=int,choices=[512,1024],default=512);p.add_argument('--encode-only',action='store_true');p.add_argument('--from-conditions',type=Path);p.add_argument('--dit-bits',type=int,choices=[4,6,8]);p.add_argument('--fused-projections',action='store_true');p.add_argument('--cfg-batch',action='store_true');p.add_argument('--eval-interval',type=int,default=1);p.add_argument('--trim-output',action='store_true');p.add_argument('--quant-execution',choices=['packed','dequant'],default='packed');a=p.parse_args()
-    run(a.image,a.prompt_file.read_text().strip(),a.out,num_layers=a.layers,steps=a.steps,cfg=a.cfg,seed=a.seed,resolution=a.resolution,encode_only=a.encode_only,from_conditions=a.from_conditions,dit_bits=a.dit_bits,fused_projections=a.fused_projections,cfg_batch=a.cfg_batch,eval_interval=a.eval_interval,trim_output=a.trim_output,quant_execution=a.quant_execution)
+    p=argparse.ArgumentParser();p.add_argument('--image',type=Path,required=True);p.add_argument('--prompt-file',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--layers',type=int,required=True);p.add_argument('--steps',type=int,default=12);p.add_argument('--cfg',type=float,default=2.);p.add_argument('--seed',type=int,default=42);p.add_argument('--resolution',type=int,choices=[512,1024],default=512);p.add_argument('--encode-only',action='store_true');p.add_argument('--from-conditions',type=Path);p.add_argument('--dit-bits',type=int,choices=[4,6,8]);p.add_argument('--fused-projections',action='store_true');p.add_argument('--cfg-batch',action='store_true');p.add_argument('--eval-interval',type=int,default=1);p.add_argument('--trim-output',action='store_true');p.add_argument('--quant-execution',choices=['packed','dequant'],default='packed');p.add_argument('--trim-last-block',action='store_true');p.add_argument('--fp16-attention',action='store_true');p.add_argument('--cfg-reuse',type=int,default=1);p.add_argument('--keep-zero-step',action='store_true');p.add_argument('--block-cache-threshold',type=float,default=0.);p.add_argument('--block-cache-max-hits',type=int,default=1);p.add_argument('--fp16-projections',action='store_true');p.add_argument('--refine-from',type=Path);p.add_argument('--refine-start-step',type=int,default=10);p.add_argument('--ffn-chunk',type=int,default=0);a=p.parse_args()
+    run(a.image,a.prompt_file.read_text().strip(),a.out,num_layers=a.layers,steps=a.steps,cfg=a.cfg,seed=a.seed,resolution=a.resolution,encode_only=a.encode_only,from_conditions=a.from_conditions,dit_bits=a.dit_bits,fused_projections=a.fused_projections,cfg_batch=a.cfg_batch,eval_interval=a.eval_interval,trim_output=a.trim_output,quant_execution=a.quant_execution,trim_last_block=a.trim_last_block,fp16_attention=a.fp16_attention,cfg_reuse=a.cfg_reuse,skip_zero=not a.keep_zero_step,block_cache_threshold=a.block_cache_threshold,block_cache_max_hits=a.block_cache_max_hits,fp16_projections=a.fp16_projections,refine_from=a.refine_from,refine_start_step=a.refine_start_step,ffn_chunk=a.ffn_chunk)

@@ -1,0 +1,98 @@
+{
+  "scope": "actual 1024 FFN activation only, extra active MLX peak above resident",
+  "shape": [
+    1,
+    21312,
+    3840
+  ],
+  "modes": {
+    "0": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.7119321250356734,
+        0.7059292499907315,
+        0.7042694999836385
+      ],
+      "extra_peak_gib": [
+        1.371917724609375,
+        1.371917724609375,
+        1.371917724609375
+      ],
+      "median_s": 0.7059292499907315,
+      "median_extra_peak_gib": 1.371917724609375
+    },
+    "2048": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.6948545002378523,
+        0.6888337922282517,
+        0.6948477081023157
+      ],
+      "extra_peak_gib": [
+        0.30487060546875,
+        0.30487060546875,
+        0.30487060546875
+      ],
+      "median_s": 0.6948477081023157,
+      "median_extra_peak_gib": 0.30487060546875
+    },
+    "4096": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.6960889589972794,
+        0.6973307919688523,
+        0.6909894580021501
+      ],
+      "extra_peak_gib": [
+        0.380859375,
+        0.380859375,
+        0.380859375
+      ],
+      "median_s": 0.6960889589972794,
+      "median_extra_peak_gib": 0.380859375
+    },
+    "8192": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.7035581250675023,
+        0.7038570828735828,
+        0.7040933747775853
+      ],
+      "extra_peak_gib": [
+        0.5859375,
+        0.5859375,
+        0.5859375
+      ],
+      "median_s": 0.7038570828735828,
+      "median_extra_peak_gib": 0.5859375
+    }
+  }
+}

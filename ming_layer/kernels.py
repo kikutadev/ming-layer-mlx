@@ -58,3 +58,43 @@ def qk_norm_rope(x, weight, cos, sin, eps):
         output_shapes=[(B, H, L, D)],
         output_dtypes=[mx.bfloat16],
     )[0]
+
+def scaled_fp16_attention(q,k,v,*,scale,mask=None):
+    """Experimental mixed precision SDPA. Q/K are bounded by checked RMSNorm
+    weights; scale V per batch/head by a power of two to avoid FP16 overflow.
+    Softmax is FP32 inside MLX. Rescale in FP32 before BF16 rounding.
+    """
+    vmax=mx.max(mx.abs(v.astype(mx.float32)),axis=(-2,-1),keepdims=True)
+    power=mx.maximum(0,mx.ceil(mx.log2(mx.maximum(vmax,1.0)/32768.0)))
+    factor=mx.power(2.0,power)
+    half_v=(v.astype(mx.float32)/factor).astype(mx.float16)
+    out=mx.fast.scaled_dot_product_attention(q.astype(mx.float16),k.astype(mx.float16),half_v,scale=scale,mask=mask)
+    return (out.astype(mx.float32)*factor).astype(q.dtype)
+
+_SCALE_ROWS_SRC = """
+    uint row = threadgroup_position_in_grid.x;
+    uint j = thread_position_in_threadgroup.x;
+    float maximum = 0.0f;
+    for (uint c=j; c<D; c+=256) {
+        maximum = metal::max(maximum,metal::abs(static_cast<float>(x[row*D+c])));
+    }
+    float m = simd_max(maximum);
+    threadgroup float partial[8];
+    if (thread_index_in_simdgroup==0) partial[simdgroup_index_in_threadgroup]=m;
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    m=0.0f;
+    for (uint s=0;s<8;s++) m=metal::max(m,partial[s]);
+    float factor=metal::exp2(metal::ceil(metal::log2(metal::max(m*bound[0],0x1.0p-30f))));
+    if (j==0) scales[row]=factor;
+    for (uint c=j;c<D;c+=256) half_x[row*D+c]=static_cast<half>(static_cast<float>(x[row*D+c])/factor);
+"""
+_scale_rows_kernel=mx.fast.metal_kernel(name="ming_scale_fp16_rows",input_names=["x","bound"],output_names=["half_x","scales"],source=_SCALE_ROWS_SRC)
+
+def scale_fp16_rows(x,bound):
+    """Fused dynamic power-of-two scaling for a dense half GEMM."""
+    if x.dtype==mx.bfloat16 and mx.default_device()==mx.gpu:
+        D=x.shape[-1];rows=x.size//D
+        return _scale_rows_kernel(inputs=[x,bound.reshape(1)],template=[("D",D)],grid=(rows*256,1,1),threadgroup=(256,1,1),output_shapes=[x.shape,(*x.shape[:-1],1)],output_dtypes=[mx.float16,mx.float32])
+    f=x.astype(mx.float32)
+    scale=mx.power(2.0,mx.ceil(mx.log2(mx.maximum(mx.max(mx.abs(f),axis=-1,keepdims=True)*bound,2.0**-30))))
+    return (f/scale).astype(mx.float16),scale

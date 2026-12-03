@@ -1,0 +1,69 @@
+{
+  "scope": "native 1024 warm-start refinement versus upscaled coarse RGBA; not equivalent to full 1024 from noise",
+  "coarse_size": [
+    608,
+    416
+  ],
+  "refined_size": [
+    1248,
+    832
+  ],
+  "refinement": {
+    "source": "cafe-3-bf16-512-s42",
+    "source_resolution": 512,
+    "source_bucket": [
+      416,
+      608
+    ],
+    "latent_sha256": "70def0a8ae5824e7f24175909d5700b60eda7a7833bd4c92c82d2b2831876c5f",
+    "frame0": "reference_latent_substitute",
+    "method": "bicubic latent resize + FlowMatch noise + native-resolution denoising",
+    "start_step": 10
+  },
+  "sampling_stats": {
+    "model_steps": [
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 10,
+    "start_sigma": 0.5714285969734192
+  },
+  "refinement_seconds": 269.84297433309257,
+  "combined_seconds": 576.0621963329613,
+  "peak_gib": 16.668372314423323,
+  "layers": [
+    {
+      "layer": 1,
+      "alpha_iou": 0.8972424151396816,
+      "alpha_mae": 2.3738644123077393
+    },
+    {
+      "layer": 2,
+      "alpha_iou": 0.9697423927707232,
+      "alpha_mae": 2.239372491836548
+    },
+    {
+      "layer": 3,
+      "alpha_iou": 1.0,
+      "alpha_mae": 0.24233967065811157
+    }
+  ],
+  "face_box": [
+    260,
+    0,
+    756,
+    512
+  ],
+  "coarse_to_source_mae": 9.515084266662598,
+  "refined_to_source_mae": 17.58671760559082,
+  "coarse_face_mae": 10.325316429138184,
+  "refined_face_mae": 15.737838745117188,
+  "visual_qa": "Rejected: compared full composite, all independent layers, and face crop at native size. Face contours and eyes are smeared; hair, knit detail, window and hand contours are softened or distorted. Native-resolution processing succeeds but this 2-step warm-start is not a quality improvement."
+}

@@ -1,0 +1,181 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "d0cfbd280e508571e1e57cab64111d94a844399e857e1b2e1cfeddc3e56faa20",
+  "prompt": "Decompose this image into 3 layers with the following specifications:\n\nNumber of layers: 3\nLayer 1: Front Hair. The chestnut brown bangs and all hair strands overlapping the forehead, cheeks, neck and front of the shoulders. Preserve individual fine wisps and the original warm highlights. Transparent everywhere else.\nLayer 2: Character Base. The complete seated woman including face, both eyes, eyebrows, mouth, ears, neck, clothing, arms, hands and hair behind the face, excluding the front hair. Reconstruct the hidden forehead and facial skin under the bangs naturally and keep the original drawing style. Transparent outside the character.\nLayer 3: Background. The complete rainy cafe interior including the window, wooden furniture, table, porcelain coffee cup and lights. Reconstruct the area occluded by the woman. No character.",
+  "num_layers": 3,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": true,
+    "cfg_batch": true,
+    "eval_interval": 2,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": true,
+    "fp16_attention": false,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.18,
+    "block_cache_max_hits": 1
+  },
+  "bucket": [
+    416,
+    608
+  ],
+  "dit_load_s": 2.5801917500793934,
+  "dit_load_peak_gib": 11.471216328442097,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 11.471216328442097,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "block_cache": {
+      "positive": [],
+      "negative": [],
+      "batch": [
+        {
+          "step": 1,
+          "score": null,
+          "hit": false,
+          "forced": true
+        },
+        {
+          "step": 2,
+          "score": 0.07489627599716187,
+          "hit": false,
+          "forced": true
+        },
+        {
+          "step": 3,
+          "score": 0.0610337108373642,
+          "hit": true,
+          "forced": false
+        },
+        {
+          "step": 4,
+          "score": 0.10649237036705017,
+          "hit": false,
+          "forced": false
+        },
+        {
+          "step": 5,
+          "score": 0.04318951442837715,
+          "hit": true,
+          "forced": false
+        },
+        {
+          "step": 6,
+          "score": 0.08673933893442154,
+          "hit": false,
+          "forced": false
+        },
+        {
+          "step": 7,
+          "score": 0.05093110725283623,
+          "hit": true,
+          "forced": false
+        },
+        {
+          "step": 8,
+          "score": 0.10575481504201889,
+          "hit": false,
+          "forced": false
+        },
+        {
+          "step": 9,
+          "score": 0.07406007498502731,
+          "hit": true,
+          "forced": false
+        },
+        {
+          "step": 10,
+          "score": 0.17050962150096893,
+          "hit": false,
+          "forced": true
+        },
+        {
+          "step": 11,
+          "score": 0.15500536561012268,
+          "hit": false,
+          "forced": true
+        }
+      ]
+    }
+  },
+  "step_s": [
+    28.313401999883354,
+    27.49526674998924,
+    1.705741707701236,
+    27.95203262474388,
+    1.726814332883805,
+    27.398547749966383,
+    1.685835334006697,
+    27.594586667139083,
+    1.712676125112921,
+    27.38895787484944,
+    26.30844408366829,
+    0.0005840002559125423
+  ],
+  "dit_peak_gib": 14.062477732077241,
+  "layers": [
+    {
+      "size": [
+        608,
+        416
+      ],
+      "alpha_coverage": 0.07415944458502025
+    },
+    {
+      "size": [
+        608,
+        416
+      ],
+      "alpha_coverage": 0.2618887588562753
+    },
+    {
+      "size": [
+        608,
+        416
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 1.0898302919231355,
+  "decode_peak_gib": 2.0611005034297705,
+  "total_s": 203.54770179186016
+}

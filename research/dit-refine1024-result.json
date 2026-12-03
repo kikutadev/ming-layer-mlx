@@ -1,0 +1,97 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "d0cfbd280e508571e1e57cab64111d94a844399e857e1b2e1cfeddc3e56faa20",
+  "prompt": "Decompose this image into 3 layers with the following specifications:\n\nNumber of layers: 3\nLayer 1: Front Hair. The chestnut brown bangs and all hair strands overlapping the forehead, cheeks, neck and front of the shoulders. Preserve individual fine wisps and the original warm highlights. Transparent everywhere else.\nLayer 2: Character Base. The complete seated woman including face, both eyes, eyebrows, mouth, ears, neck, clothing, arms, hands and hair behind the face, excluding the front hair. Reconstruct the hidden forehead and facial skin under the bangs naturally and keep the original drawing style. Transparent outside the character.\nLayer 3: Background. The complete rainy cafe interior including the window, wooden furniture, table, porcelain coffee cup and lights. Reconstruct the area occluded by the woman. No character.",
+  "num_layers": 3,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 1024,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": true,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": true,
+    "fp16_attention": true,
+    "fp16_projections": true,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1
+  },
+  "bucket": [
+    832,
+    1248
+  ],
+  "refinement": {
+    "source": "cafe-3-bf16-512-s42",
+    "source_resolution": 512,
+    "source_bucket": [
+      416,
+      608
+    ],
+    "latent_sha256": "70def0a8ae5824e7f24175909d5700b60eda7a7833bd4c92c82d2b2831876c5f",
+    "frame0": "reference_latent_substitute",
+    "method": "bicubic latent resize + FlowMatch noise + native-resolution denoising",
+    "start_step": 10
+  },
+  "dit_load_s": 7.304727124981582,
+  "dit_load_peak_gib": 12.960665568709373,
+  "fp16_attention_count": 34,
+  "dit_resident_gib": 11.480582397431135,
+  "sampling_stats": {
+    "model_steps": [
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 10,
+    "start_sigma": 0.5714285969734192
+  },
+  "step_s": [
+    129.44859708379954,
+    128.26831408310682,
+    0.0005677919834852219
+  ],
+  "dit_peak_gib": 16.668372314423323,
+  "layers": [
+    {
+      "size": [
+        1248,
+        832
+      ],
+      "alpha_coverage": 0.0784225915310651
+    },
+    {
+      "size": [
+        1248,
+        832
+      ],
+      "alpha_coverage": 0.2696737857495069
+    },
+    {
+      "size": [
+        1248,
+        832
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 3.796969917137176,
+  "decode_peak_gib": 4.623508932068944,
+  "total_s": 269.84297433309257
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 306.21922199986875,
+    "denoise_s": 302.84829950192943,
+    "peak_gib": 12.232720039784908
+  },
+  "candidate": {
+    "total_s": 203.54770179186016,
+    "denoise_s": 199.28288925020024,
+    "peak_gib": 14.062477732077241,
+    "load_peak_gib": 11.471216328442097,
+    "resident_gib": 11.471216328442097
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "alpha_iou": 0.9831389183457052,
+      "alpha_mae": 0.49149560928344727,
+      "premult_rgb_mae": 0.236162006855011,
+      "overlap_rgb_mae": 1.542102575302124
+    },
+    {
+      "layer": 2,
+      "alpha_iou": 0.9983254382524214,
+      "alpha_mae": 0.22716346383094788,
+      "premult_rgb_mae": 0.3020287752151489,
+      "overlap_rgb_mae": 0.9614406228065491
+    },
+    {
+      "layer": 3,
+      "alpha_iou": 1.0,
+      "alpha_mae": 0.061993926763534546,
+      "premult_rgb_mae": 1.4303371906280518,
+      "overlap_rgb_mae": 1.4268527030944824
+    }
+  ],
+  "composite_rgb_mae": 1.0009765625,
+  "baseline_to_source_mae": 7.583699703216553,
+  "candidate_to_source_mae": 7.492094039916992,
+  "visual_qa": "Compared composite and individual hair/person/background RGBA side by side. Minor hair wisps and RGB variations; no obvious large additional artifact. Existing low-resolution face softness remains."
+}

@@ -64,3 +64,13 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 
 ### 高解像度の速度改善
 次は1024で実用的な生成時間と顔の境界品質を目指す。ゼロ幅のEuler更新の除去と最終joint blockの未使用query/FFN省略は数学的に等価な高速化として検証する。混合精度AttentionはQ/Kの範囲とVのオーバーフローを管理し、近似CFG再利用は実画像の独立レイヤー品質で採否を決める。従来BF16の同一入力を比較基準とし、採用していない近似は既定で無効にする。
+
+### 演算削減と1024再推論の検証
+- 標準12ステップの最後はsigma=0→0で有限値のEuler更新が恒等なので省略（11実評価）。既定で有効、`--keep-zero-step` で比較可能。最終joint blockの参照/文章query・FFNを省く `--trim-last-block` はopt-in。全key/valueへのAttentionは維持する。
+- `--cfg-reuse 2` は初期2回・最後2回の有効ステップを必ずCFG正負で計算し、中間では前回のガイダンス差分だけを再利用。カフェ512/3層/12step/seed42、BF16重み・CFGバッチ・FP16 Attention・最終block省略・eval間隔2を組み合わせ272.24秒、13.61GiB、髪/人物alpha IoU 98.70%/99.86%、合成MAE0.95/255。
+- `--block-cache-threshold .18 --block-cache-max-hits 1 --cfg-batch --fused-projections --trim-last-block --eval-interval 2` は第一joint blockを毎回実行し、第一block残差の相対L1変化量が閾値内なら残り29blockの残差を前回から再利用する。BF16重み/Attentionの同条件生成203.55秒、14.06GiB。step3,5,7,9がhit（1.69–1.73秒、full step26.31–28.31秒）。従来306.22秒から33.5%短縮だが別時点の測定。髪/人物alpha IoU 98.31%/99.83%、合成MAE1.00/255。目視で追加の大きな破綻なし。別原画/1024での品質一般化、厳密な全工程速度比較は未確認。近似cacheとCFG差分再利用は既定で無効。
+- 混合精度: Q/KはRMSNorm重みでFP16範囲を評価、Vはhead単位にpower-of-two scaling。線形層は重み行と入力tokenをpower-of-twoで正規化し、L1境界からFP16出力が安全な範囲に収まるようMetal kernelでscaleを計算。FP32で元のscaleに戻してBF16出力。実重み第1blockの1024 (21312 tokens)、4回交互測定BF16 3.500s、AttentionのみFP16 3.333s、線形のみFP16 3.492s、両方3.203s。両方の相対RMSE0.000359。512では両方0.613s/BF16 0.598sで優位なし。FP16経路は既定で無効、`--fp16-attention --fp16-projections` で指定。量子化との併用は不可。
+- 1024 warm start: 512出力のlatentをbicubicで拡大し、参照latentを1024でencode、sigma=.5714286から2回のDiT更新で1248×832の3層を生成。scaled FP16 projections/attention、逐次CFG。269.84秒、16.67GiB、VAE復号も完走。初期512生成を含む576.06秒。元の512出力にframe0がないため参照latentで代替した。以後の生成ではframe0も保存。原画との合成MAE9.52→17.59、顔crop10.33→15.74。顔、髪、衣装のぼけ/歪みを目視確認したため不採用。単なる拡大ではなく高解像度DiTを実行したが、初期noiseからの1024全生成とは別物。低解像度初期値の流用を品質向上の代替としない。
+- 再現コード・実測: `research/dit-{fast512,residual512,refine1024}-{result,compare}.json`、`research/dit-scaled-precision-{512,1024}.json`。次の品質優先作業は1024で初期noiseから全有効ステップの分解、独立顔パーツ/毛束のQA。長列でのblock cacheは別原画の生成品質を確認してから適用する。
+- FFN token chunking: `--ffn-chunk 2048`。1024実FFN入力21312 tokens、融合BF16線形、3回交互測定。追加MLXピーク（常駐分を除外）は無分割1.372GiB、2048分割0.305GiB、4096分割0.381GiB、8192分割0.586GiB。すべて出力bit一致。中央値0.706/0.695/0.696/0.704秒。2048分割で約77.8%削減し時間悪化なし。全モデルでのピークと生成時間は未計測。既定無効。詳細 research/dit-ffn-chunk-1024.json。
+- 19件テスト成功。検証の一時QA画像は削除。高解像度warm-start候補は生成原本と再現情報のみ保持し、作品側へ公開しない。

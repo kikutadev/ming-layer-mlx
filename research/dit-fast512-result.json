@@ -1,0 +1,103 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "d0cfbd280e508571e1e57cab64111d94a844399e857e1b2e1cfeddc3e56faa20",
+  "prompt": "Decompose this image into 3 layers with the following specifications:\n\nNumber of layers: 3\nLayer 1: Front Hair. The chestnut brown bangs and all hair strands overlapping the forehead, cheeks, neck and front of the shoulders. Preserve individual fine wisps and the original warm highlights. Transparent everywhere else.\nLayer 2: Character Base. The complete seated woman including face, both eyes, eyebrows, mouth, ears, neck, clothing, arms, hands and hair behind the face, excluding the front hair. Reconstruct the hidden forehead and facial skin under the bangs naturally and keep the original drawing style. Transparent outside the character.\nLayer 3: Background. The complete rainy cafe interior including the window, wooden furniture, table, porcelain coffee cup and lights. Reconstruct the area occluded by the woman. No character.",
+  "num_layers": 3,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": true,
+    "cfg_batch": true,
+    "eval_interval": 2,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": true,
+    "fp16_attention": true,
+    "cfg_reuse": 2,
+    "skip_zero": true
+  },
+  "bucket": [
+    416,
+    608
+  ],
+  "dit_load_s": 2.4741135826334357,
+  "dit_load_peak_gib": 11.471217289566994,
+  "fp16_attention_count": 34,
+  "dit_resident_gib": 11.471216328442097,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ]
+  },
+  "step_s": [
+    27.19843070814386,
+    25.92137199966237,
+    13.288690791931003,
+    25.48122199997306,
+    13.090457125101238,
+    24.44130695797503,
+    12.807372458279133,
+    35.154223499819636,
+    19.77948954096064,
+    35.20161075005308,
+    35.228380917105824,
+    0.0005510831251740456
+  ],
+  "dit_peak_gib": 13.607933901250362,
+  "layers": [
+    {
+      "size": [
+        608,
+        416
+      ],
+      "alpha_coverage": 0.07389454706477733
+    },
+    {
+      "size": [
+        608,
+        416
+      ],
+      "alpha_coverage": 0.26182549974696356
+    },
+    {
+      "size": [
+        608,
+        416
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 1.6080180001445115,
+  "decode_peak_gib": 2.0611005034297705,
+  "total_s": 272.24051491590217
+}

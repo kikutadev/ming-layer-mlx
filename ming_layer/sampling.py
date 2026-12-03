@@ -1,10 +1,15 @@
 """Layer denoising using precomputed image and text conditions (native MLX)."""
 import mlx.core as mx
 import numpy as np
+import math
 from .torch_rng import randn
 from .scheduler import FlowMatchEuler
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True):
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False):
+    if not math.isfinite(block_cache_threshold) or block_cache_threshold<0:raise ValueError("block_cache_threshold must be >= 0")
+    if block_cache_threshold>0 and not cache_image:raise ValueError("block cache requires shared image refiner")
+    if cfg_reuse<1:raise ValueError("cfg_reuse must be >= 1")
+    if cfg_reuse>1 and cfg<=1:raise ValueError("cfg_reuse requires CFG")
     if type(num_layers) is not int or num_layers < 1:
         raise ValueError("num_layers must be a positive integer")
     if reference.ndim != 4 or reference.shape[0] != 1:
@@ -14,6 +19,14 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     noise = randn((frames,c,h,w), seed)
     latents = mx.array(noise.transpose(1,0,2,3)[None])
     ts, sigmas = FlowMatchEuler(scheduler_config).schedule(steps,(h//2)*(w//2))
+    if not 0<=start_step<len(ts):raise ValueError("start_step out of schedule")
+    if initial_clean is None and start_step!=0:raise ValueError("nonzero start requires clean latents")
+    if initial_clean is not None:
+        if initial_clean.shape!=latents.shape:raise ValueError("initial latent shape mismatch")
+        sigma=float(sigmas[start_step])
+        if sigma<=0:raise ValueError("refinement must start before terminal zero sigma")
+        latents=(1.-sigma)*initial_clean.astype(mx.float32)+sigma*latents
+        mx.eval(latents)
     # Upstream zeroes raw condition tensors, before projecting them.
     pos = dit.encode_condition(cond) if cond is not None else None
     neg = dit.encode_condition(mx.zeros_like(cond)) if cond is not None else None
@@ -32,27 +45,53 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         bc=pair(ctx_pos,ctx_neg)
         mx.eval(*[v for v in (bp,bp2,br,bc) if v is not None])
     cap_len=(0 if pos is None else pos.shape[1])+(0 if cond2 is None else cond2.shape[1])
-    for i,t in enumerate(ts):
+    active=[i for i in range(start_step,len(ts)) if sigmas[i+1]!=sigmas[i]]
+    last_active=active[-1] if active else -1
+    previous_delta=None;refresh_index=-1
+    caches={}
+    if block_cache_threshold>0:
+        from .residual_cache import BlockResidualCache
+        caches={name:BlockResidualCache(block_cache_threshold,block_cache_max_hits) for name in ("positive","negative","batch")}
+    def cache_args(name,i):
+        if not caches:return {}
+        return dict(residual_cache=caches[name],cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1)
+    if stats is not None:
+        stats.update(model_steps=[],cfg_refresh=[],skipped_zero=[],start_step=start_step+1,start_sigma=float(sigmas[start_step]))
+        if caches:stats["block_cache"]={k:v.log for k,v in caches.items()}
+    for i in range(start_step,len(ts)):
+        t=ts[i]
+        if skip_zero and sigmas[i+1]==sigmas[i]:
+            if stats is not None:stats["skipped_zero"].append(i+1)
+            if callback is not None:callback(i+1,latents)
+            continue
+        # Refresh initial steps and the last two effective steps. A frozen
+        # guidance residual is approximate and opt-in; never reuse noise
+        # prediction itself. All positive branches still run.
+        refresh=cfg>1 and (cfg_reuse==1 or previous_delta is None or i<start_step+2 or i>=last_active-1 or i-refresh_index>=cfg_reuse)
+        if stats is not None:
+            stats["model_steps"].append(i+1)
+            if refresh:stats["cfg_refresh"].append(i+1)
         tt = mx.array([(1000-float(t))/1000],dtype=mx.float32)
         noisy = latents.astype(dtype)
         prepared = dit.prepare_image(noisy,tt,cap_len,ref) if cache_image else None
-        if cfg_batch and cfg > 1:
+        if cfg_batch and refresh:
             if prepared is not None:
-                out = dit.denoise_prepared(dit.repeat_prepared_image(prepared),bp,bp2,prepared_context=bc)
+                out = dit.denoise_prepared(dit.repeat_prepared_image(prepared),bp,bp2,prepared_context=bc,**cache_args("batch",i))
             else:
                 out = dit(pair(noisy,noisy),pair(tt,tt),bp,bp2,br,prepared_context=bc)
             positive,negative = out[:1],out[1:]
-            velocity = positive + cfg*(positive-negative)
+            previous_delta=positive-negative;refresh_index=i
+            velocity = positive + cfg*previous_delta
         else:
-            positive = dit.denoise_prepared(prepared,pos,cond2,prepared_context=ctx_pos) if prepared is not None else dit(noisy,tt,pos,cond2,ref,prepared_context=ctx_pos)
+            positive = dit.denoise_prepared(prepared,pos,cond2,prepared_context=ctx_pos,**cache_args("positive",i)) if prepared is not None else dit(noisy,tt,pos,cond2,ref,prepared_context=ctx_pos)
             mx.eval(positive)
-            if cfg > 1:
-                negative = dit.denoise_prepared(prepared,neg,neg2,prepared_context=ctx_neg) if prepared is not None else dit(noisy,tt,neg,neg2,ref,prepared_context=ctx_neg)
-                velocity = positive + cfg*(positive-negative)
-            else:
-                velocity = positive
+            if refresh:
+                negative = dit.denoise_prepared(prepared,neg,neg2,prepared_context=ctx_neg,**cache_args("negative",i)) if prepared is not None else dit(noisy,tt,neg,neg2,ref,prepared_context=ctx_neg)
+                previous_delta=positive-negative;refresh_index=i
+            velocity = positive + cfg*previous_delta if cfg>1 else positive
         latents = latents - float(sigmas[i+1]-sigmas[i])*velocity
         mx.eval(latents)
+        if not bool(mx.all(mx.isfinite(latents)).item()):raise RuntimeError(f"non-finite latents at step {i+1}")
         if callback is not None:
             callback(i+1,latents)
-    return latents[:,:,1:]
+    return latents if return_full else latents[:,:,1:]
