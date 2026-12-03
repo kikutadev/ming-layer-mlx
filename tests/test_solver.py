@@ -41,3 +41,26 @@ def test_ab2_sample_schedule_and_isolation():
     assert stats['skipped_zero']==[8]
     with pytest.raises(ValueError):sample(d,sc,ref,cap,None,num_layers=2,steps=8,solver='ab2',block_cache_threshold=.18)
     with pytest.raises(ValueError):sample(d,sc,ref,cap,None,num_layers=2,steps=8,solver='ab2',cfg_reuse=2)
+
+def test_six_step_shift3_schedule():
+    import json
+    import numpy as np
+    from pathlib import Path
+    from ming_layer.scheduler import FlowMatchEuler
+    cfg=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    _,native=FlowMatchEuler(cfg).schedule(6,988)
+    ts,trial=FlowMatchEuler(dict(cfg,shift=3.)).schedule(6,988)
+    assert cfg["shift"]==6.
+    assert trial.dtype==np.float32 and trial[0]==1. and trial[-1]==trial[-2]==0.
+    assert np.count_nonzero(np.diff(trial))==np.count_nonzero(np.diff(native))==5
+    assert np.all(np.diff(trial)<=0)
+    assert np.max(trial[:-1]-trial[1:])<np.max(native[:-1]-native[1:])
+    np.testing.assert_array_equal(ts,trial[:-1]*np.float32(1000))
+
+@pytest.mark.parametrize("shift",[0.,-1.,float("nan"),float("inf")])
+def test_pipeline_rejects_invalid_schedule_shift(tmp_path,shift):
+    from ming_layer.pipeline import run
+    output=tmp_path/"output"
+    with pytest.raises(ValueError,match="scheduler_shift"):
+        run(tmp_path/"unused.png","test",output,num_layers=1,scheduler_shift=shift)
+    assert not output.exists()

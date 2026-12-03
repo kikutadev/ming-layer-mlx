@@ -1,9 +1,9 @@
 """Compare completed runs, preserving the distinction between hidden and visible pixels."""
-import argparse,json
+import argparse,json,hashlib
 from pathlib import Path
 import numpy as np
 from PIL import Image
-p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('candidate',type=Path);p.add_argument('--source',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--board',type=Path);p.add_argument('--compare-steps',action='store_true',help='Allow only the step count to differ in quality sweeps');p.add_argument('--crop',nargs=4,type=float,metavar=('X0','Y0','X1','Y1'),help='Optional normalized ROI for source reconstruction comparison');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('candidate',type=Path);p.add_argument('--source',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--board',type=Path);p.add_argument('--compare-steps',action='store_true',help='Allow the step count to differ in matched-input quality sweeps');p.add_argument('--crop',nargs=4,type=float,metavar=('X0','Y0','X1','Y1'),help='Optional normalized ROI for source reconstruction comparison');a=p.parse_args()
 def load(d):
     report=json.loads((d/'result.json').read_text())
     assert report['stage']=='generated_pending_visual_qa'
@@ -14,6 +14,7 @@ b,x,c0=load(a.baseline);c,y,c1=load(a.candidate)
 for key in ('model','source_revision','input_sha256','prompt','num_layers','steps','cfg','seed','resolution','bucket'):
     if key=='steps' and a.compare_steps:continue
     assert b[key]==c[key],key
+assert hashlib.sha256(a.source.read_bytes()).hexdigest()==b['input_sha256'], 'source provenance mismatch'
 assert all(i.size==j.size for i,j in zip(x,y))
 src=Image.open(a.source).convert('RGBA').convert('RGBa').resize(c0.size,Image.Resampling.LANCZOS).convert('RGBA')
 ref=np.asarray(src.convert('RGB'),dtype=np.float32)

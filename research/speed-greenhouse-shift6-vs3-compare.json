@@ -1,0 +1,127 @@
+{
+  "scope": "6 Euler shift6 vs 6 Euler shift3. All optimization settings except shift, source/prompt/seed/CFG/condition tensors identical. No competing known GPU jobs observed at sampled times; single run each.",
+  "baseline": {
+    "total_s": 121.65376083413139,
+    "denoise_s": 120.19625141751021,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 120.53721099998802,
+    "denoise_s": 119.18797474866733,
+    "peak_gib": 0.9508997425436974,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9832605216488602,
+      "soft_alpha_iou": 0.972411572933197,
+      "alpha_mae": 0.6687001585960388,
+      "fractional_edge_alpha_mae": 0.7199416160583496,
+      "premult_rgb_mae": 0.46132561564445496,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.37498682737350464,
+        "light": 0.6053962707519531
+      },
+      "alpha_coverage_delta": 0.00014628669028339536,
+      "overlap_rgb_mae": 2.9731948375701904
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9955682970492871,
+      "soft_alpha_iou": 0.9934525489807129,
+      "alpha_mae": 0.5317441821098328,
+      "fractional_edge_alpha_mae": 0.7209333777427673,
+      "premult_rgb_mae": 0.770160973072052,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.7151152491569519,
+        "light": 0.7842732667922974
+      },
+      "alpha_coverage_delta": 8.698127530365474e-05,
+      "overlap_rgb_mae": 1.8023221492767334
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9996517300605774,
+      "alpha_mae": 0.08871299028396606,
+      "fractional_edge_alpha_mae": 0.2866853177547455,
+      "premult_rgb_mae": 3.008769989013672,
+      "composite_over_background_rgb_mae": {
+        "dark": 3.0041751861572266,
+        "light": 2.995670795440674
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 3.004020929336548
+    }
+  ],
+  "composite_rgb_mae": 2.0256528854370117,
+  "baseline_to_source_mae": 9.416398048400879,
+  "candidate_to_source_mae": 9.499075889587402,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.04353934021240608,
+    "max_abs": 1.6002464294433594,
+    "relative_rmse": 0.10717244598131184
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998141527175903,
+    "alpha_mae": 0.04737316444516182,
+    "fractional_edge_alpha_mae": 0.25179144740104675,
+    "premult_rgb_mae": 2.0281453132629395,
+    "composite_over_background_rgb_mae": {
+      "dark": 2.025869131088257,
+      "light": 2.0299479961395264
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.999325156211853,
+    "alpha_mae": 0.1720568686723709,
+    "fractional_edge_alpha_mae": 1.0518962144851685,
+    "premult_rgb_mae": 9.411820411682129,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.4164457321167,
+      "light": 9.450540542602539
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993050694465637,
+    "alpha_mae": 0.17718876898288727,
+    "fractional_edge_alpha_mae": 1.0515251159667969,
+    "premult_rgb_mae": 9.493254661560059,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.49865436553955,
+      "light": 9.535225868225098
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_qa": {
+    "status": "candidate",
+    "findings": [
+      "Both produce plausible composite and layers.",
+      "Shift3 better agrees with 12-step composite and foreground.",
+      "Source composite error is slightly higher and hidden background not demonstrably improved."
+    ]
+  }
+}

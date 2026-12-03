@@ -1,0 +1,131 @@
+{
+  "scope": "Same source, prompt, seed, CFG, cached conditions and streamed BF16 path; 12 Euler vs 6 Euler with native static shift6. Different run dates, observational timing.",
+  "baseline": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 121.65376083413139,
+    "denoise_s": 120.19625141751021,
+    "peak_gib": 0.9508997425436974,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.985595639761225,
+      "soft_alpha_iou": 0.9741989374160767,
+      "alpha_mae": 0.6256049275398254,
+      "fractional_edge_alpha_mae": 0.6724762916564941,
+      "premult_rgb_mae": 0.47218403220176697,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.3890421986579895,
+        "light": 0.5809255242347717
+      },
+      "alpha_coverage_delta": -0.0003518787955465591,
+      "overlap_rgb_mae": 3.0776240825653076
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9953420815386157,
+      "soft_alpha_iou": 0.9932176470756531,
+      "alpha_mae": 0.5506824254989624,
+      "fractional_edge_alpha_mae": 0.746805727481842,
+      "premult_rgb_mae": 0.8294938206672668,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.7733030915260315,
+        "light": 0.8404144048690796
+      },
+      "alpha_coverage_delta": 0.00010279605263158187,
+      "overlap_rgb_mae": 1.971481442451477
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9996558427810669,
+      "alpha_mae": 0.08766131103038788,
+      "fractional_edge_alpha_mae": 0.28097477555274963,
+      "premult_rgb_mae": 3.2892565727233887,
+      "composite_over_background_rgb_mae": {
+        "dark": 3.284891366958618,
+        "light": 3.2767837047576904
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 3.284846544265747
+    }
+  ],
+  "composite_rgb_mae": 2.1899631023406982,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.416398048400879,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.049588298929318333,
+    "max_abs": 1.1363475322723389,
+    "relative_rmse": 0.12104067769255736
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998155236244202,
+    "alpha_mae": 0.047033146023750305,
+    "fractional_edge_alpha_mae": 0.25138944387435913,
+    "premult_rgb_mae": 2.192019462585449,
+    "composite_over_background_rgb_mae": {
+      "dark": 2.19002103805542,
+      "light": 2.1947669982910156
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.999325156211853,
+    "alpha_mae": 0.1720568686723709,
+    "fractional_edge_alpha_mae": 1.0518962144851685,
+    "premult_rgb_mae": 9.411820411682129,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.4164457321167,
+      "light": 9.450540542602539
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "step_counts": [
+    12,
+    6
+  ],
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_qa": {
+    "status": "candidate",
+    "findings": [
+      "Visible face, hair, hands, dress and foreground flowers largely retained.",
+      "Hidden bench and plants are blurrier than 12-step baseline.",
+      "Not a cross-domain quality pass."
+    ]
+  }
+}

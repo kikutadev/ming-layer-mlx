@@ -26,6 +26,9 @@ specs=[
  ('cafe-cache','カフェ・3層','常駐＋キャッシュ','dit-residual512-compare','cafe-3-bf16-512-s42','cafe-3-bf16-residualcache-512-s42','候補','毛束と色に小さな差。'),
  ('cafe-steps','カフェ・3層','20 → 12ステップ','cafe-euler20-vs12-compare','cafe-3-bf16-512-20step-s42','cafe-3-bf16-512-s42','候補','毛束・顔の見た目は概ね同等。背景補完のぼけは残る。常駐／逐次の違いがあるため速度比は参考値。'),
  ('greenhouse-euler8','温室・3層','12 → 8 Euler','speed-greenhouse-euler-8-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-euler-8-s42','候補','花・人物の形状を概ね維持。隠れた植物に差。別時点の時間比は参考値。'),
+ ('greenhouse-euler6','温室・3層','12 → 6 Euler','speed-greenhouse-euler-6-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-euler-6-s42','候補','人物と花は概ね維持。隠れたベンチ・植物にぼけが増える。'),
+ ('greenhouse-shift3','温室・3層','12 Euler → 6 Euler / shift 3','speed-greenhouse-euler-6-shift3-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-euler-6-shift3-s42','候補','6 step標準より前景・合成が12 stepに近い。隠れた背景のぼけは残る。'),
+ ('greenhouse-shift-pair','温室・3層','6 Euler / shift 6 → 3','speed-greenhouse-shift6-vs3-compare','speed-greenhouse-euler-6-s42','speed-greenhouse-euler-6-shift3-s42','候補','更新回数は同じ。前景の基準一致度が向上する一方、原画とのRGB誤差は微増。'),
  ('greenhouse-ab2','温室・3層','12 Euler → 8 AB2','speed-greenhouse-ab2-8-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-ab2-8-s42','候補','人物・花の分離は概ね維持。隠れた植物に差。8ステップEulerより明確な画質優位なし。GPU競合あり。'),
  ('greenhouse-euler-ab2','温室・3層','8 Euler → 8 AB2','speed-greenhouse-euler-ab2-8-compare','speed-greenhouse-euler-8-s42','speed-greenhouse-ab2-8-s42','候補','同じ7実更新。AB2の明確な画質優位なし。GPU負荷が異なる。'),
  ('snow-cache','雪国・5層','常駐＋連続キャッシュ','speed-snow-village-guarded2-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-bf16-guarded-s42','不採用','空の色が大幅に変化。山の輪郭・森林の分離も劣化。')]
@@ -42,18 +45,23 @@ for id,title,method,report,base,cand,status,note in specs:
   result.append({'size':m['bucket'][::-1],'layers':m['num_layers'],'steps':m['steps'],'cfg':m['cfg'],'seed':m['seed'],'input_sha':m['input_sha256'],'prompt':m['prompt']})
  assert all(result[0][k]==result[1][k] for k in result[0] if k!='steps'),id
  if result[0]['steps']!=result[1]['steps']:assert r['step_counts']==[result[0]['steps'],result[1]['steps']],id
- full.append(dict(id=id,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae')} for x in r['layers']]))
+ layer_names=['手前の花','人物','温室・背景'] if id.startswith('greenhouse') else ['前髪・横髪','人物','背景'] if id.startswith('cafe') else ['手前の木・雪草・岩','村・橋・道','森林','遠くの雪山','空']
+ assert len(layer_names)==result[0]['layers']
+ full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae')} for x in r['layers']]))
 solvers=[]
 for label,run,comparison in [
  ('12 Euler','greenhouse-3-stream-all-512-s42',None),
  ('8 Euler','speed-greenhouse-euler-8-s42','speed-greenhouse-euler-8-compare'),
- ('8 AB2','speed-greenhouse-ab2-8-s42','speed-greenhouse-ab2-8-compare')]:
+ ('8 AB2','speed-greenhouse-ab2-8-s42','speed-greenhouse-ab2-8-compare'),
+ ('6 Euler (shift 6)','speed-greenhouse-euler-6-s42','speed-greenhouse-euler-6-compare'),
+ ('6 Euler (shift 3)','speed-greenhouse-euler-6-shift3-s42','speed-greenhouse-euler-6-shift3-compare')]:
  m=json.loads((ROOT/'outputs'/run/'result.json').read_text())
  r=read(comparison or 'speed-greenhouse-euler-8-compare')
  solvers.append(dict(label=label,updates=len(m['sampling_stats']['model_steps']),seconds=m['total_s'],
   source_mae=r['candidate_to_source_mae'] if comparison else r['baseline_to_source_mae'],
   reference_mae=r['composite_rgb_mae'] if comparison else 0.,
-  min_foreground_soft_iou=min(x['soft_alpha_iou'] for x in r['layers'][:2]) if comparison else 1.))
+  min_foreground_soft_iou=min(x['soft_alpha_iou'] for x in r['layers'][:2]) if comparison else 1.,
+  background_mae=r['layers'][-1]['premult_rgb_mae'] if comparison else 0.))
 quant=read('dit-dequant-bench')
 out={'host':'Apple M1 Max / 32GB / 32 GPU cores','encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
 (D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')

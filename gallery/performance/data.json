@@ -151,6 +151,11 @@
   "full": [
     {
       "id": "greenhouse",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
       "title": "温室・3層",
       "method": "逐次読み込み",
       "status": "同じRGBA",
@@ -206,6 +211,11 @@
     },
     {
       "id": "greenhouse-cache",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
       "title": "温室・3層",
       "method": "逐次＋キャッシュ",
       "status": "候補",
@@ -261,6 +271,11 @@
     },
     {
       "id": "cafe-cache",
+      "layer_names": [
+        "前髪・横髪",
+        "人物",
+        "背景"
+      ],
       "title": "カフェ・3層",
       "method": "常駐＋キャッシュ",
       "status": "候補",
@@ -316,6 +331,11 @@
     },
     {
       "id": "cafe-steps",
+      "layer_names": [
+        "前髪・横髪",
+        "人物",
+        "背景"
+      ],
       "title": "カフェ・3層",
       "method": "20 → 12ステップ",
       "status": "候補",
@@ -371,6 +391,11 @@
     },
     {
       "id": "greenhouse-euler8",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
       "title": "温室・3層",
       "method": "12 → 8 Euler",
       "status": "候補",
@@ -425,7 +450,192 @@
       ]
     },
     {
+      "id": "greenhouse-euler6",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
+      "title": "温室・3層",
+      "method": "12 → 6 Euler",
+      "status": "候補",
+      "note": "人物と花は概ね維持。隠れたベンチ・植物にぼけが増える。",
+      "baseline": {
+        "total_s": 366.0517716249451,
+        "denoise_s": 364.49723270814866,
+        "peak_gib": 0.9508997425436974
+      },
+      "candidate": {
+        "total_s": 121.65376083413139,
+        "denoise_s": 120.19625141751021,
+        "peak_gib": 0.9508997425436974,
+        "load_peak_gib": 0.02908051759004593,
+        "resident_gib": 0.02908051759004593
+      },
+      "composite_mae": 2.1899631023406982,
+      "layers": 3,
+      "size": [
+        608,
+        416
+      ],
+      "steps": 12,
+      "candidate_steps": 6,
+      "timing": [
+        "条件生成済みから",
+        "条件生成済みから"
+      ],
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.985595639761225,
+          "soft": 0.9741989374160767,
+          "premult_mae": 0.47218403220176697,
+          "alpha_mae": 0.6256049275398254
+        },
+        {
+          "layer": 2,
+          "iou": 0.9953420815386157,
+          "soft": 0.9932176470756531,
+          "premult_mae": 0.8294938206672668,
+          "alpha_mae": 0.5506824254989624
+        },
+        {
+          "layer": 3,
+          "iou": 1.0,
+          "soft": 0.9996558427810669,
+          "premult_mae": 3.2892565727233887,
+          "alpha_mae": 0.08766131103038788
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-shift3",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
+      "title": "温室・3層",
+      "method": "12 Euler → 6 Euler / shift 3",
+      "status": "候補",
+      "note": "6 step標準より前景・合成が12 stepに近い。隠れた背景のぼけは残る。",
+      "baseline": {
+        "total_s": 366.0517716249451,
+        "denoise_s": 364.49723270814866,
+        "peak_gib": 0.9508997425436974
+      },
+      "candidate": {
+        "total_s": 120.53721099998802,
+        "denoise_s": 119.18797474866733,
+        "peak_gib": 0.9508997425436974,
+        "load_peak_gib": 0.02908051759004593,
+        "resident_gib": 0.02908051759004593
+      },
+      "composite_mae": 1.5797538757324219,
+      "layers": 3,
+      "size": [
+        608,
+        416
+      ],
+      "steps": 12,
+      "candidate_steps": 6,
+      "timing": [
+        "条件生成済みから",
+        "条件生成済みから"
+      ],
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.9877120110764971,
+          "soft": 0.9765063524246216,
+          "premult_mae": 0.360135555267334,
+          "alpha_mae": 0.5689919590950012
+        },
+        {
+          "layer": 2,
+          "iou": 0.9963924692796212,
+          "soft": 0.9945680499076843,
+          "premult_mae": 0.5748562216758728,
+          "alpha_mae": 0.4407341182231903
+        },
+        {
+          "layer": 3,
+          "iou": 1.0,
+          "soft": 0.9996687769889832,
+          "premult_mae": 3.329617500305176,
+          "alpha_mae": 0.0843876525759697
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-shift-pair",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
+      "title": "温室・3層",
+      "method": "6 Euler / shift 6 → 3",
+      "status": "候補",
+      "note": "更新回数は同じ。前景の基準一致度が向上する一方、原画とのRGB誤差は微増。",
+      "baseline": {
+        "total_s": 121.65376083413139,
+        "denoise_s": 120.19625141751021,
+        "peak_gib": 0.9508997425436974
+      },
+      "candidate": {
+        "total_s": 120.53721099998802,
+        "denoise_s": 119.18797474866733,
+        "peak_gib": 0.9508997425436974,
+        "load_peak_gib": 0.02908051759004593,
+        "resident_gib": 0.02908051759004593
+      },
+      "composite_mae": 2.0256528854370117,
+      "layers": 3,
+      "size": [
+        608,
+        416
+      ],
+      "steps": 6,
+      "candidate_steps": 6,
+      "timing": [
+        "条件生成済みから",
+        "条件生成済みから"
+      ],
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.9832605216488602,
+          "soft": 0.972411572933197,
+          "premult_mae": 0.46132561564445496,
+          "alpha_mae": 0.6687001585960388
+        },
+        {
+          "layer": 2,
+          "iou": 0.9955682970492871,
+          "soft": 0.9934525489807129,
+          "premult_mae": 0.770160973072052,
+          "alpha_mae": 0.5317441821098328
+        },
+        {
+          "layer": 3,
+          "iou": 1.0,
+          "soft": 0.9996517300605774,
+          "premult_mae": 3.008769989013672,
+          "alpha_mae": 0.08871299028396606
+        }
+      ]
+    },
+    {
       "id": "greenhouse-ab2",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
       "title": "温室・3層",
       "method": "12 Euler → 8 AB2",
       "status": "候補",
@@ -481,6 +691,11 @@
     },
     {
       "id": "greenhouse-euler-ab2",
+      "layer_names": [
+        "手前の花",
+        "人物",
+        "温室・背景"
+      ],
       "title": "温室・3層",
       "method": "8 Euler → 8 AB2",
       "status": "候補",
@@ -536,6 +751,13 @@
     },
     {
       "id": "snow-cache",
+      "layer_names": [
+        "手前の木・雪草・岩",
+        "村・橋・道",
+        "森林",
+        "遠くの雪山",
+        "空"
+      ],
       "title": "雪国・5層",
       "method": "常駐＋連続キャッシュ",
       "status": "不採用",
@@ -611,7 +833,8 @@
       "seconds": 366.0517716249451,
       "source_mae": 9.601787567138672,
       "reference_mae": 0.0,
-      "min_foreground_soft_iou": 1.0
+      "min_foreground_soft_iou": 1.0,
+      "background_mae": 0.0
     },
     {
       "label": "8 Euler",
@@ -619,7 +842,8 @@
       "seconds": 184.24679008312523,
       "source_mae": 9.461915016174316,
       "reference_mae": 1.7764884233474731,
-      "min_foreground_soft_iou": 0.9729083776473999
+      "min_foreground_soft_iou": 0.9729083776473999,
+      "background_mae": 2.5077641010284424
     },
     {
       "label": "8 AB2",
@@ -627,7 +851,26 @@
       "seconds": 285.4917269158177,
       "source_mae": 9.468315124511719,
       "reference_mae": 1.7864938974380493,
-      "min_foreground_soft_iou": 0.9700397849082947
+      "min_foreground_soft_iou": 0.9700397849082947,
+      "background_mae": 2.6880693435668945
+    },
+    {
+      "label": "6 Euler (shift 6)",
+      "updates": 5,
+      "seconds": 121.65376083413139,
+      "source_mae": 9.416398048400879,
+      "reference_mae": 2.1899631023406982,
+      "min_foreground_soft_iou": 0.9741989374160767,
+      "background_mae": 3.2892565727233887
+    },
+    {
+      "label": "6 Euler (shift 3)",
+      "updates": 5,
+      "seconds": 120.53721099998802,
+      "source_mae": 9.499075889587402,
+      "reference_mae": 1.5797538757324219,
+      "min_foreground_soft_iou": 0.9765063524246216,
+      "background_mae": 3.329617500305176
     }
   ],
   "quant": [
