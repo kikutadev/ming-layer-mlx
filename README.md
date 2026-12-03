@@ -86,3 +86,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 - `--checkpoint-every 1` は潜在画像と完了stepをatomic safetensorsで更新する。`--resume-from <checkpoint> --out <new_dir>` で同一条件・scheduler・演算設定・実行コード・MLX版の一致を確認して再開する。小型モデルで中断なしとbit一致。近似cacheとwarm-startには未対応。
 - 初期noiseからの1248×832/3層/12step設定BF16生成を開始。FFN 2048分割、近似cacheなし。初回148.57s/13.345GiB。全11有効step完了・RGBA品質は未確認。並行実験でGPU競合が生じたため、このrunの速度は統制比較に使わない。現在のrunはcheckpoint実装前に起動したため途中再開不可。生成の正本は outputs/cafe-3-bf16-native-1024-s42/result.json。完走してから顔cropと独立レイヤーを確認し、品質基準を決める。
 - テスト27件成功（最終既定設定変更前）、変更後compileallとdiffチェック成功。次の計測はGPUを単独利用してstreamed CFG lockstep/通常の同一1024 step比較、VAEタイル実画像検証、ネイティブ全生成のQA。生成速度の新記録をメモリ削減から推測しない。
+
+### 汎用性と計測の受入基準
+単一のカフェ・seed42で最適化を一般化しない。公式の6層ポスター・6層bbox・11層rigging、既存カフェ/温室、RGBA入力を含む実画像で条件生成の全常駐/逐次を同一マシン・独立プロセス・逐次実行で比較。MLX active peakとmacOSのプロセスlifetime physical footprint、実ディスク読込量を区別する。条件出力はbit一致が採用基準。DiTは実画像・層数・解像度・seedを変え、基準BF16との実生成比較と第一ステップの厳密比較を区別。近似キャッシュは完成RGBAの目視と透過境界で採否判断。1024 native基準は既に完走済み、顔と個別レイヤーを比較して判定する。GPU負荷を重複させない。
