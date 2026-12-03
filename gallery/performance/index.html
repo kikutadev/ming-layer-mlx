@@ -6,12 +6,13 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
+<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#target-section">固定構図編集</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
 <section id="stage-section"><h2>掲載事例の工程別実測</h2><p class="note">実生成の計測区間を条件生成、拡散処理、VAE復号、その他に分ける。条件生成済みの測定は別記。GPU競合や設定は各事例の計測条件を参照。拡散処理の比率は計測区間内の値。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>層 / 解像度</th><th>条件生成</th><th>拡散処理</th><th>VAE復号</th><th>重み読込・その他</th><th>合計</th><th>拡散処理比率</th></tr></thead><tbody id="stage-rows"></tbody></table></div>
 <p class="note">条件生成は記録されたvision・LLM・connectorの合計。拡散時間はstep時間の合計（逐次重み読込やcheckpoint等を含む）。残差時間は参照latent生成・初期化・出力等を含む。各工程のピークメモリは加算できない。</p></section>
 <section id="solver-section" hidden><h2>ステップ数・積分法</h2><p class="note">温室・3層、608×416、BF16逐次、同一条件テンソル・seed42。原画・12 Eulerとの画質比較。時間は別時点の計測で、処理負荷は揃っていない。</p>
 <div class="scroll"><table><thead><tr><th>方式</th><th>実更新回数</th><th>生成時間</th><th>原画とのRGB平均誤差</th><th>12 EulerとのRGB平均誤差</th><th>前景ソフトα一致度</th><th>背景レイヤーのRGB差</th></tr></thead><tbody id="solver"></tbody></table></div><p class="note">色差は小さいほど近い。ソフトα一致度は花と人物のうち低い値。背景のRGB差は12 Eulerとの透過考慮平均絶対誤差。隠れ領域の正しさを保証する指標ではない。</p></section>
-<section><h2>全レイヤー生成の比較</h2><p class="note">同じ原画・分解指示・seed。計測区間には条件生成を含まない測定もある。別時点・実行条件の異なる比較の時間比は参考値。</p>
+<section id="full-section"><h2>全レイヤー生成の比較</h2><p class="note">同じ原画・分解指示・seed。計測区間には条件生成を含まない測定もある。別時点・実行条件の異なる比較の時間比は参考値。</p>
 <div class="scroll"><table><thead><tr><th>入力・方式</th><th>拡散処理時間</th><th>計測区間の合計時間</th><th>MLXピーク</th><th>画質判定</th></tr></thead><tbody id="full"></tbody></table></div>
 <h3>生成画像の比較</h3><div class="compare-controls"><label>比較対象 <select id="experiment"></select></label><label>表示 <select id="layer"></select></label><label>背景 <select id="background"><option value="#777">グレー</option><option value="#f0f0f0">明色</option><option value="#101010">暗色</option></select></label></div>
 <div class="compare"><figure><figcaption id="baseline-label">BF16 基準</figcaption><img id="baseline" alt="基準の生成画像"><div class="layer-stack" id="baseline-stack" role="img" aria-label="基準のレイヤー除去結果" hidden></div></figure><figure><figcaption id="candidate-label">高速化候補</figcaption><img id="candidate" alt="候補の生成画像"><div class="layer-stack" id="candidate-stack" role="img" aria-label="候補のレイヤー除去結果" hidden></div></figure></div>
@@ -25,7 +26,7 @@
 <div class="compare-controls"><label>候補 <select id="target-mode"></select></label><label>表示 <select id="target-view"><option value="edit">原画の森林を無彩色化</option><option value="mask">可視マスク</option><option value="raw">原画と生成RGBA</option></select></label></div>
 <div class="compare"><figure><figcaption id="target-ref-label">5層の基準マスクで編集</figcaption><img id="target-ref" alt="基準の編集画像"></figure><figure><figcaption id="target-cand-label">1層の生成マスクで編集</figcaption><img id="target-cand" alt="候補の編集画像"></figure></div>
 <p id="target-metrics" class="note"></p><p id="target-native" class="note" hidden><a id="target-native-link" download>原画解像度の編集PNG</a> · <a href="visible-snow-mask5-6/native-reference-edit.png" download>基準の編集PNG</a> <span id="target-native-metrics"></span></p><p class="note">同一解像度・seed・CFGですが指示、層数、step、計測時点が異なります。条件生成の有無を表に記載。基準マスクは5層生成から算出し、正解マスクではありません。最後の1層を背景として出す傾向は仮説です。</p></section>
-<section><h2>可視領域だけを編集する場合</h2><p class="note">固定構図の色編集では完全に隠れたRGBは合成に寄与しません。実出力から完全遮蔽された16×16画素パッチを数えた幾何学的な候補量です。既に生成した基準RGBAを使うため、推論前にマスクを取得するコストや疎Attention・VAEの影響は含みません。実際の高速化率ではありません。</p>
+<section id="visible-section"><h2>可視領域だけを編集する場合</h2><p class="note">固定構図の色編集では完全に隠れたRGBは合成に寄与しません。実出力から完全遮蔽された16×16画素パッチを数えた幾何学的な候補量です。既に生成した基準RGBAを使うため、推論前にマスクを取得するコストや疎Attention・VAEの影響は含みません。実際の高速化率ではありません。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>出力層</th><th>全画像トークン</th><th>完全遮蔽パッチ</th><th>全画像トークン比</th><th>境界16pxを残す場合</th></tr></thead><tbody id="visible-budget"></tbody></table></div><p class="note">全画像トークンには参照画像・非出力frame0を含み、テキスト・paddingを除外。完全遮蔽のみ対象（半透明は残す）。Attentionでは隠れたトークンも可視部分に影響し得るため、実際に省けるかは別途検証が必要。</p></section>
 <section id="resolution-section"><h2>高解像度生成の品質と速度</h2>
 <p class="note">同じ原画・指示・seed・CFGの過去の実測を掲載。512生成と1024新規生成、512 latentからの1024追加2更新を比較する。実行設定・GPU負荷・計測区間は異なるため、解像度だけの速度比ではない。</p>
@@ -35,10 +36,12 @@
 <p id="res-note" class="review"></p><p id="res-metric" class="note"></p>
 <p class="note">原画との色差は1024の評価サイズで比較。個別層のIoUは512を拡大した結果との一致度であり、正解マスクとの比較ではない。生RGBAは変換せず保存し、ブラウザの表示サイズのみ揃える。</p></section>
 <section id="vae-section"><h2>VAE復号：数値を変えない省メモリ化</h2><p class="note">実latentの1回復号。ResNet単位で評価・解放し、演算結果とRGBAの一致を検証。全工程の速度ではない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>通常 → 分割評価時間</th><th>MLXピーク 通常 → 分割評価</th><th>RGBA</th></tr></thead><tbody id="vae-rows"></tbody></table></div></section>
-<section><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>
+<section id="dit-section"><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>
 <div class="scroll"><table><thead><tr><th>入力</th><th>解像度設定 / 層</th><th>トークン</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>latent</th></tr></thead><tbody id="dit"></tbody></table></div></section>
-<section><h2>条件生成：7入力 × 2方式 × 2回</h2><p class="note">各方式2回の中央値。メモリはmacOSのプロセス生存期間ピークphysical footprint。DiTのMLXピークと直接比較しない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>条件テンソル</th></tr></thead><tbody id="encoder"></tbody></table></div></section>
-<section><h2>量子化：実重み1ブロック</h2><p class="note">5984トークン、ウォームアップ後4回の中央値。BF16比。全生成ではない。</p><div class="scroll"><table><thead><tr><th>方式</th><th>時間</th><th>BF16に対する速度</th><th>相対RMSE</th></tr></thead><tbody id="quant"></tbody></table></div></section>
+<section id="encoder-section"><h2>条件生成：7入力 × 2方式 × 2回</h2><p class="note">各方式2回の中央値。メモリはmacOSのプロセス生存期間ピークphysical footprint。DiTのMLXピークと直接比較しない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>条件テンソル</th></tr></thead><tbody id="encoder"></tbody></table></div></section>
+<section id="quant-section"><h2>量子化：実重み1ブロック</h2><p class="note">5984トークン、ウォームアップ後4回の中央値。BF16比。全生成ではない。</p><div class="scroll"><table><thead><tr><th>方式</th><th>時間</th><th>BF16に対する速度</th><th>相対RMSE</th></tr></thead><tbody id="quant"></tbody></table></div></section>
+<section id="comic-control-section"><h2>通常画像処理の対照：矩形コマ分離</h2><p class="note">公式4コマ漫画の手指定矩形4枚と残りの枠・余白を分離し再合成。Mingの推論ではなく、既知の矩形に対するCPU処理。読込・座標指定・保存を除く7回の中央値。自動コマ検出やコマ内の意味的分離は含まない。</p>
+<div class="scroll"><table><thead><tr><th>解像度</th><th>分離＋再合成</th><th>原画RGBとの一致</th></tr></thead><tbody id="comic-control-rows"></tbody></table></div><p class="note">矩形を切り出す用途では原画画素を保持できる。人物・文字・効果線の分離や遮蔽補完は別の課題。Mingのコマ分離比較は未実施。</p></section>
 <p><a href="data.json">集計データ（JSON）</a></p><p id="error" role="alert"></p>
 </main><script type="module" src="performance.mjs"></script>
 </html>

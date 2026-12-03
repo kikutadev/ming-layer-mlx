@@ -4,6 +4,7 @@ const pair=(a,b,fmt)=>fmt(a)+' → '+fmt(b);
 function row(parent,values){const tr=document.createElement('tr');for(const v of values){const td=document.createElement('td');if(v instanceof Node)td.append(v);else td.textContent=v;tr.append(td)}$(parent).append(tr)}
 try{
  const res=await fetch('data.json',{cache:'no-cache'});if(!res.ok)throw Error('データ取得失敗');const d=await res.json();$('host').textContent=d.host;
+ for(const x of d.comic_control?.sizes||[])row('comic-control-rows',[x.size.join('×'),(1000*x.median_s).toFixed(1)+' ms',x.exact_recompose?'完全一致':'差あり']);
  for(const x of d.stages||[]){
   const a=document.createElement('a');a.href='../#'+x.id;a.textContent=x.name;
   row('stage-rows',[a,x.layers+' / '+x.size.join('×'),x.condition_s==null?'計測外':time(x.condition_s),dur(x.denoise_s),time(x.decode_s),time(x.load_s+x.other_s),dur(x.total_s),(100*x.denoise_s/x.total_s).toFixed(1)+'%']);
