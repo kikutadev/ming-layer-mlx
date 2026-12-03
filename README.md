@@ -113,3 +113,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 
 ### 生成品質の改善
 ゴールは顔・瞳・毛束の忠実度、半透明境界と独立レイヤーの品質、遮蔽補完の改善。メモリ削減だけを品質改善としない。公式Layer対応は512/1024であり2048は外挿。まず既存カフェの同一原画・prompt・seed・CFGで12対20ステップを比較し、VAEの原画roundtripと同一latentのBF16/FP32復号で劣化源を切り分ける。近似cacheは使わず、個別RGBA・顔crop・髪を外した頭部・背景の目視を受入条件とする。高解像度、30/50step、局所分解、公式PyTorch比較は段階的に検証。未検証の品質向上を断定しない。
+- 1248×832の実カフェでVAEの劣化を切り分けた。原画をBF16 VAEでencode/decodeした顔crop RGB MAE2.982/255、Ming生成の同領域10.857/255。BF16 checkpointをFP32演算に昇格して同じ生成latentをdecodeしても10.861/255。目視も明確な改善なし。VAE精度を変更しない。原画入力は両方式とも正規化後BF16化。research/vae-quality-cafe1024.json。
+- 既存native1024生RGBAへの原画保護候補: 全alphaを変更せず、各層alpha/透過率とも.995以上、境界から7px以上、原画と合成の局所低周波RGBが近い領域にだけ原画RGBを混合。1536×1024、顔crop MAE11.919→9.576/255、全体12.929→11.654。髪/衣装の線が回復。髪を外す/35px移動して目視し、大きな追加ghostは見当たらず。背景変更なし。α境界や瞳形状は未改善。native生成改善と区別し、現行作品を置換しない。research/source_fidelity.py, research/source-fidelity-cafe1024.json、候補原本 outputs/cafe-3-native1024-source-guarded。
+- カフェ512/3層/20step/seed42/CFG2の完全BF16・全逐次生成を実行開始。12step基準と同一原画・条件。checkpoint-every 1、全有効stepで保存。完走してから比較し30/50stepの追加要否を判断する。実行ログ weights/logs/quality-20step.log、原本 outputs/cafe-3-bf16-512-20step-s42。2048 Layerは公式の対応外で、未実施。
