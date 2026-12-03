@@ -1,0 +1,164 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+  "prompt": "Decompose this image into 6 layers with the following specifications:\n\nNumber of layers: 6\nLayer 1: The centered lower-middle typography stack reading \"MERRY\" in a dark teal high-contrast serif, \"CHRISTMAS\" directly below in a large bold red serif, and \"AND HAPPY NEW YEAR\" beneath that in a widely letter-spaced dark teal sans-serif.\nLayer 2: A short horizontal flat-illustrated green holly-leaf garland dotted with small red berries, finished by a red ribbon bow tied at its center, placed just under the text and above the bottom baubles.\nLayer 3: A centered stylized red line-art Christmas tree formed by swirling spiral ribbons, decorated with scattered red five-point stars and small red dots, topped by a single larger red star.\nLayer 4: The six flat hanging ornaments suspended by thin dotted gold strings along the top edge \u2014 left to right, a dark-teal circular snowflake medallion, a red three-lobed bauble with white floral motifs, a dark-teal twisted icicle, then mirrored on the right by a dark-teal twisted icicle, a red floral bauble, and a dark-teal snowflake medallion.\nLayer 5: Two flat-illustrated pine branches with brown stems and green needles stretching inward from the top-left and top-right corners, framing the upper edge.\nLayer 6: The soft-focus photographic winter background showing frosted snowy pine branches across the top, glowing white bokeh light circles through the middle, and a row of frosted silver, pale-blue, and red glitter baubles (including an etched glass snow-globe with a white deer on the left) along the bottom.",
+  "num_layers": 6,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 0
+  },
+  "bucket": [
+    544,
+    448
+  ],
+  "vision_s": 2.248896332923323,
+  "vision_peak_gib": 1.5457501523196697,
+  "llm_streaming": true,
+  "llm_s": 4.285415916703641,
+  "llm_peak_gib": 1.141789528541267,
+  "connector_streaming": true,
+  "connector_s": 1.8558429582044482,
+  "connector_peak_gib": 0.3617692310363054,
+  "dit_load_s": 0.008441707585006952,
+  "dit_load_peak_gib": 0.030118120834231377,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.030118120834231377,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    76.3732007923536,
+    76.0021911249496,
+    75.0772888334468,
+    67.86855737492442,
+    67.46779533289373,
+    66.2188619999215,
+    54.172879124991596,
+    46.169010625220835,
+    45.98840200016275,
+    46.875787291210145,
+    46.714903542306274,
+    0.0016435002908110619
+  ],
+  "dit_peak_gib": 1.2222386877983809,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        448,
+        544
+      ],
+      "alpha_coverage": 0.02928046218487395
+    },
+    {
+      "size": [
+        448,
+        544
+      ],
+      "alpha_coverage": 0.013380547531512604
+    },
+    {
+      "size": [
+        448,
+        544
+      ],
+      "alpha_coverage": 0.010976070115546218
+    },
+    {
+      "size": [
+        448,
+        544
+      ],
+      "alpha_coverage": 0.037306328781512604
+    },
+    {
+      "size": [
+        448,
+        544
+      ],
+      "alpha_coverage": 0.01924402573529412
+    },
+    {
+      "size": [
+        448,
+        544
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 2.708008292131126,
+  "decode_peak_gib": 1.064426900818944,
+  "total_s": 680.9876016671769
+}

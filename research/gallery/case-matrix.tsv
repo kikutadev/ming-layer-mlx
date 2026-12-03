@@ -24,7 +24,7 @@ anim-hair-cloth	アニメーション	髪布	遮蔽境界と風による形状�
 anim-weather	アニメーション	天候	雨雪・雲・背景を別素材化、天候変化の自然さ	ego新規＋Muse	未着手
 anim-camera	アニメーション	カメラ	視差と隠れ領域、連続移動の自然さ	温室＋Muse	部分デモ済
 anim-motiongraphic	アニメーション	モーショングラフィックス	文字・図形・装飾を独立しタイミングと可読性	ego新規＋Muse	未着手
-graphic-poster	グラフィック	ポスター	文字・細線・装飾・写真背景の分離、文字保持	gallery-poster-6	推論中
+graphic-poster	グラフィック	ポスター	文字・細線・装飾・写真背景の分離、文字保持	gallery-poster-6	掲載済
 graphic-banner	グラフィック	バナー	文字・商品・CTA・背景を別々に配置	phone-ad	準備済
 graphic-flyer	グラフィック	チラシ	複数写真と価格・日本語文字・余白を保持	ego新規	未着手
 graphic-magazine	グラフィック	雑誌表紙	文字と写真、レイアウトを分け可読性を検収	fashion-design	準備済
@@ -65,7 +65,7 @@ fx-weather	エフェクト	雨雪	細い雨・雪と背景を独立、色と透�
 3d-billboard	3D支援	ビルボード	透過RGBAを平面・複数方向に配置、輪郭確認	ego新規	未着手
 3d-25d	3D支援	2.5D	前景・主体・背景の実RGBA、控えめな視差で編集	greenhouse	掲載済
 edit-remove	編集修復	物体除去	指定物体のみを除去、背後と他領域を確認	interior-bbox	準備済
-edit-text	編集修復	文字除去	文字だけを除去し残りの背景・絵を維持	gallery-poster-6	推論中
+edit-text	編集修復	文字除去	文字だけを除去し残りの背景・絵を維持	gallery-poster-6	掲載済
 edit-background	編集修復	背景復元	元画像と生成補完を比較、隠れ領域の真値は別テスト	温室（部分）	部分デモ済
 edit-color	編集修復	色変更	選択レイヤーだけ色変更、外部画素変化を測定	cafe-hair	掲載済
 edit-file	編集修復	編集用ファイル	各レイヤーと順序、透過を保持する編集可能ファイル	既存ORA/ZIP	部分デモ済

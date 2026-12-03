@@ -1,0 +1,14 @@
+{
+ "status":"reviewed",
+ "title":"冬のグリーティング",
+ "category":"ポスター / 文字・装飾",
+ "description":"文字、リボン、線画のツリー、吊り飾り、松の枝、写真背景を分ける。文字の除去・再配置や装飾の色変更を試せる。",
+ "source":"inclusionAI / Ming-Image 公式ポスター参照画像（MITリポジトリ、revision 041945f5c36d20cbf0fc6debc0a810a747e19644）。自作原画ではない。",
+ "source_url":"https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/christmas_poster_input.png",
+ "layers":["文字","リボン・ヒイラギ","ツリー線画","吊り飾り","松の枝","写真背景"],
+ "depth":[0,0,0,0,0,0],
+ "operations":[{"label":"文字を除去","hide":[0]},{"label":"装飾を除去","hide":[1,2,3,4]},{"label":"ツリーの色変更","hide":[],"hue":[2,140]},{"label":"背景写真だけ","hide":[0,1,2,3,4]}],
+ "review":"英語3行の文字が読める状態で独立し、線画、リボン、吊り飾り、松の枝が指定順に分離。文字の裏の写真背景にも目立つ文字残留は見られない。512級のため細い枝・糸・文字縁にぼけがあり、前景5層にはalpha 1〜7の微弱な残留画素が広く分布。生出力をそのまま提示し、完全な印刷用文字・ベクター・透明背景とはみなさない。",
+ "scope":"このギャラリー用に新規実行。BF16省メモリ経路、全工程、条件生成を含む。近似キャッシュなし。",
+ "video":"なし（操作デモのみ）"
+}
