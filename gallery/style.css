@@ -3,3 +3,5 @@
 .downloads{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.downloads .download{white-space:nowrap}@media(max-width:720px){.downloads{gap:4px;flex-direction:column;align-items:flex-end}}
 
 #rotation-control{gap:4px}#rotation-control input{width:96px}#rotation-value{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+
+#stage.native{display:block;max-height:65vh;overflow:auto}#stage.native canvas{width:var(--native-width);max-width:none;height:auto;margin:auto;image-rendering:auto}

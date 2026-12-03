@@ -4,10 +4,12 @@ let data,original,layers=[],selected=0,mode='composite',camera=0,margin=0,drag=n
 const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(src));img.src=src});
 function draw(){
  if(!ready)return;
- const w=data.width,h=data.height;
+ const sourceMode=mode==='original'||mode==='bbox';
+ const w=sourceMode?original.naturalWidth:data.width,h=sourceMode?original.naturalHeight:data.height;
  const pad=mode==='composite'?Math.round(w*margin):0;
  if(canvas.width!==w+2*pad||canvas.height!==h+2*pad){canvas.width=w+2*pad;canvas.height=h+2*pad;canvas.style.setProperty('--aspect',canvas.width/canvas.height)}
  ctx.clearRect(0,0,canvas.width,canvas.height);
+ canvas.style.setProperty('--native-width',canvas.width+'px');
  if(mode==='original'||mode==='bbox'){
   ctx.drawImage(original,0,0,w,h);
   if(mode==='bbox'&&data.boxes?.[selected]){
@@ -44,7 +46,7 @@ function reset(){layers.forEach(l=>Object.assign(l,{x:0,y:0,visible:true,opacity
 async function open(id){
  const t=++token;ready=false;drag=null;document.documentElement.dataset.ready='false';$('error').textContent='';
  const base=root+encodeURIComponent(id)+'/';
- const d=await fetch(base+'case.json').then(r=>{if(!r.ok)throw Error('Case unavailable');return r.json()});
+ const d=await fetch(base+'case.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Case unavailable');return r.json()});
  const [r,o,...ims]=await Promise.all([fetch(base+'result.json').then(r=>r.json()),load(base+'original.png'),...d.files.map(f=>load(base+f))]);
  if(t!==token)return;
  data=d;$('bbox-mode').hidden=!d.boxes;$('camera-control').hidden=!d.depth.some(v=>v!==0);original=o;canvas.width=d.width;canvas.height=d.height;canvas.style.setProperty("--aspect",d.width/d.height);layers=[];$('layers').replaceChildren();$('operations').replaceChildren();
@@ -61,6 +63,7 @@ async function open(id){
  ready=true;$('case').hidden=false;reset();document.querySelectorAll('.case-card').forEach(a=>a.setAttribute('aria-current',String(a.dataset.id===id)));document.documentElement.dataset.ready='true';
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('reset').onclick=reset;
+$('native-view').onclick=()=>{const b=$('native-view'),v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));$('stage').classList.toggle('native',v);};
 $('camera').oninput=e=>{camera=+e.target.value/100;setMode('composite')};$('opacity').oninput=e=>{layers[selected].opacity=+e.target.value/100;draw()};
 $('rotation').oninput=e=>{layers[selected].angle=+e.target.value;margin=data.rotateMargin||0;$('rotation-value').value=e.target.value+'°';setMode('composite')};
 $('hue').oninput=e=>{const l=layers[selected];l.hue=+e.target.value;l.filtered=null;draw()};
@@ -72,4 +75,4 @@ canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;canvas.style.cursor='gr
 $('export').onclick=()=>{if(!ready)return;canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=data.id+'-edit.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};
 window.galleryQA={state:()=>({ready,mode,camera,margin,id:data?.id,layers:layers.map(({x,y,visible,opacity,hue,angle})=>({x,y,visible,opacity,hue,angle})),size:[canvas.width,canvas.height]}),pixels:()=>canvas.toDataURL()};
 const fail=e=>{$('error').textContent=String(e)};
-fetch('./cases.json').then(r=>r.json()).then(async list=>{$('case-total').textContent=list.length+'事例';for(const d of list){const a=document.createElement('a');a.className='case-card';a.href='#'+d.id;a.dataset.id=d.id;const im=document.createElement('img');im.src=root+d.id+'/cover.webp';im.alt=d.title;const body=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');title.textContent=d.title;sub.textContent=d.category;body.append(title,sub);a.append(im,body);a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#'+d.id);open(d.id).catch(fail)};$('cards').append(a)}const id=list.some(d=>d.id===location.hash.slice(1))?location.hash.slice(1):list[0].id;await open(id)}).catch(fail);
+fetch('./cases.json',{cache:'no-cache'}).then(r=>r.json()).then(async list=>{$('case-total').textContent=list.length+'事例';for(const d of list){const a=document.createElement('a');a.className='case-card';a.href='#'+d.id;a.dataset.id=d.id;const im=document.createElement('img');im.src=root+d.id+'/cover.webp';im.alt=d.title;const body=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');title.textContent=d.title;sub.textContent=d.category;body.append(title,sub);a.append(im,body);a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#'+d.id);open(d.id).catch(fail)};$('cards').append(a)}const id=list.some(d=>d.id===location.hash.slice(1))?location.hash.slice(1):list[0].id;await open(id)}).catch(fail);
