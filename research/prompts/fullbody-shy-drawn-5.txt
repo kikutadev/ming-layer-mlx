@@ -1,0 +1,7 @@
+Decompose this anime character illustration into 5 layers. Preserve the artwork and pose.
+Number of layers: 5
+Layer 1: Both joined hands and both bent lavender hoodie sleeves, including the sleeve shoulder attachments and hidden sleeve shapes. The clasped fingers are connected in this pose. No face, torso or hair. Transparent elsewhere.
+Layer 2: The complete remaining hoodie torso and hood, head, front hair, face, neck, legs and slippers. Reconstruct the hoodie chest that is hidden under the hands and sleeves. Exclude rear ponytail. Transparent elsewhere.
+Layer 3: The whole long purple rear ponytail and its hidden hair behind the torso. No face or clothing. Transparent elsewhere.
+Layer 4: Any small free hanging frontal locks of hair in front of the shoulders, excluding the main head and rear ponytail. Transparent elsewhere.
+Layer 5: Plain white background, no character.
