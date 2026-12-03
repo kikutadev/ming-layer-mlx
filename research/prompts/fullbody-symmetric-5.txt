@@ -1,0 +1,7 @@
+Separate the exact centered, symmetric full-body anime illustration into five RGBA layers, with every layer aligned to the original coordinates. Preserve the fine purple artwork, the neutral upright front view, and the symmetric A-pose. Do not change scale, pose, proportions or the design.
+Number of layers: 5
+Layer 1: The entire screen-left lavender hoodie sleeve and exposed left hand, including the cuff, all five fingers, and the full hidden shoulder attachment. Exclude all torso, head, legs and hair. Transparent elsewhere.
+Layer 2: The entire screen-right lavender hoodie sleeve and exposed right hand, including the cuff, all five fingers, and the full hidden shoulder attachment. Exclude all torso, head, legs and hair. Transparent elsewhere.
+Layer 3: The complete remaining character: head with front bangs, face, ears, neck, hood, sleeveless main body of the hoodie, pocket, tights, both slippers. Reconstruct the sides of the hoodie and shoulder joints hidden by the sleeves. Exclude the rear ponytail and both sleeves and hands. Transparent elsewhere.
+Layer 4: The entire long purple ponytail and rear hair, including the hair hidden behind the head, both shoulders, sleeves, and torso. No skin, front face, hands, clothing or legs. Transparent elsewhere.
+Layer 5: Pure white background, no character.
