@@ -53,3 +53,40 @@ def test_cached_context_exact():
     a=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_context=False)
     b=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_context=True)
     assert bool(mx.array_equal(a,b).item())
+
+def test_fused_and_trimmed():
+    from ming_layer.optimization import optimize_dit
+    d=tiny()
+    x=mx.random.normal((1,4,3,4,6))
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8));t=mx.array([.5])
+    a=d(x,t,cap,reference=ref);mx.eval(a)
+    optimize_dit(d,fused=True)
+    d.trim_output=True
+    b=d(x,t,cap,reference=ref);mx.eval(b)
+    assert np.allclose(np.asarray(a),np.asarray(b),atol=1e-5)
+
+def test_batch_cfg():
+    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8));direct=mx.random.normal((1,3,32))
+    a=sample(d,sc,ref,cap,direct,num_layers=2,steps=2,cfg_batch=False)
+    b=sample(d,sc,ref,cap,direct,num_layers=2,steps=2,cfg_batch=True)
+    assert np.allclose(np.asarray(a),np.asarray(b),atol=1e-4)
+
+def test_dequant_linear():
+    import mlx.nn as nn
+    from ming_layer.optimization import DequantLinear
+    l=nn.Linear(64,32,bias=False)
+    l.set_dtype(mx.bfloat16)
+    q=nn.QuantizedLinear.from_linear(l,bits=8,group_size=64)
+    d=DequantLinear(q)
+    x=mx.random.normal((2,4,64)).astype(mx.bfloat16)
+    w=mx.dequantize(q.weight,q.scales,q.biases,bits=8,group_size=64,dtype=mx.bfloat16)
+    assert bool(mx.array_equal(d(x),x@w.T).item())
+    assert sum(a.nbytes for _,a in __import__('mlx.utils',fromlist=['tree_flatten']).tree_flatten(d.parameters()))<l.weight.nbytes
+
+def test_shared_image_refiner_exact():
+    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8));direct=mx.random.normal((1,3,32))
+    a=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_image=False)
+    b=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_image=True)
+    assert bool(mx.array_equal(a,b).item())

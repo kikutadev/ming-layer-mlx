@@ -143,12 +143,20 @@ def studio_to_official(w):
         out[k]=v
     return out
 
-def load_dit(weights=WEIGHTS):
+def load_dit(weights=WEIGHTS, *, bits=None, fused=False, eval_interval=1, trim_output=False, quant_execution="packed"):
+    if quant_execution=="dequant" and bits is None:raise ValueError("dequant requires --dit-bits")
     model=DiT(config('transformer/config.json'),config('mlp/config.json'))
     w=studio_to_official(mx.load(str(weights/'dit/ming_image_0.2_design_layer_bf16.safetensors')))
     index=config('transformer/diffusion_pytorch_model.safetensors.index.json')['weight_map']
     if set(w)!=set(index):raise ValueError(f"DiT keys missing={sorted(set(index)-set(w))[:20]}, extra={sorted(set(w)-set(index))[:20]}")
-    model.load_weights(list(w.items()),strict=True);mx.eval(model.parameters())
+    model.load_weights(list(w.items()),strict=True)
+    del w
+    if eval_interval<1:raise ValueError("eval_interval must be positive")
+    model.eval_interval=eval_interval;model.trim_output=trim_output
+    if bits or fused:
+        from .optimization import optimize_dit
+        optimize_dit(model,bits=bits,fused=fused,quant_execution=quant_execution)
+    mx.eval(model.parameters())
     return model
 
 def reference_latent(image,size,weights=WEIGHTS):
@@ -159,13 +167,15 @@ def reference_latent(image,size,weights=WEIGHTS):
     z=vae.encode(x);mx.eval(z);del vae;release()
     return z
 
-def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=512,encode_only=False,from_conditions=None):
+def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=512,encode_only=False,from_conditions=None,dit_bits=None,fused_projections=False,cfg_batch=False,eval_interval=1,trim_output=False,quant_execution="packed"):
     if num_layers<1 or steps<1 or not 0<=cfg or seed<0:raise ValueError('invalid inference arguments')
     if out.exists() and any(out.iterdir()):raise FileExistsError(f'create-only output: {out}')
     out.mkdir(exist_ok=True,parents=True)
     image=Image.open(image_path)
     report=dict(model='inclusionAI/Ming-Image-0.2-Design-Layer',source_revision='8cee63bf56703672f8a3a3b0a92fb34b9424d1ec',llm='Q8 shared MLLM',dit='BF16 converted Layer',input_sha256=hashlib.sha256(image_path.read_bytes()).hexdigest(),prompt=prompt,num_layers=num_layers,steps=steps,cfg=cfg,seed=seed,resolution=resolution,stage='started')
     def record(): (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+    report['optimization']=dict(dit_bits=dit_bits,fused_projections=fused_projections,cfg_batch=cfg_batch,eval_interval=eval_interval,trim_output=trim_output,quant_execution=quant_execution,shared_image_refiner=True)
+    if dit_bits:report['dit']=f'Q{dit_bits} affine, BF16 non-projection weights'
     record();start=time.monotonic()
     mx.set_cache_limit(256<<20)
     size=bucket(image.height,image.width,resolution);report['bucket']=list(size)
@@ -180,7 +190,10 @@ def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=51
     if encode_only:return report
     ref=reference_latent(image,size)
     mx.reset_peak_memory();t=time.monotonic()
-    dit=load_dit();report['dit_load_s']=time.monotonic()-t
+    dit=load_dit(bits=dit_bits,fused=fused_projections,eval_interval=eval_interval,trim_output=trim_output,quant_execution=quant_execution);report['dit_load_s']=time.monotonic()-t
+    report['dit_load_peak_gib']=mx.get_peak_memory()/2**30
+    report['dit_resident_gib']=mx.get_active_memory()/2**30
+    mx.reset_peak_memory()
     timings=[];last=time.monotonic()
     def callback(i,lat):
         nonlocal last
@@ -188,7 +201,7 @@ def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=51
         report['step_s']=timings;report['dit_peak_gib']=mx.get_peak_memory()/2**30
         print('denoise',i,'/',steps,'seconds',timings[-1],'peak GiB',report['dit_peak_gib'],flush=True)
         record()
-    z=sample(dit,config('scheduler/scheduler_config.json'),ref,cond,cond2,num_layers=num_layers,steps=steps,seed=seed,cfg=cfg,callback=callback)
+    z=sample(dit,config('scheduler/scheduler_config.json'),ref,cond,cond2,num_layers=num_layers,steps=steps,seed=seed,cfg=cfg,callback=callback,cfg_batch=cfg_batch)
     mx.eval(z);report['stage']='denoised';record()
     mx.save_safetensors(str(out/'latents.safetensors'),{'latents':z})
     del dit,ref,cond,cond2;release()
@@ -211,5 +224,5 @@ def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=51
     return report
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--image',type=Path,required=True);p.add_argument('--prompt-file',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--layers',type=int,required=True);p.add_argument('--steps',type=int,default=12);p.add_argument('--cfg',type=float,default=2.);p.add_argument('--seed',type=int,default=42);p.add_argument('--resolution',type=int,choices=[512,1024],default=512);p.add_argument('--encode-only',action='store_true');p.add_argument('--from-conditions',type=Path);a=p.parse_args()
-    run(a.image,a.prompt_file.read_text().strip(),a.out,num_layers=a.layers,steps=a.steps,cfg=a.cfg,seed=a.seed,resolution=a.resolution,encode_only=a.encode_only,from_conditions=a.from_conditions)
+    p=argparse.ArgumentParser();p.add_argument('--image',type=Path,required=True);p.add_argument('--prompt-file',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--layers',type=int,required=True);p.add_argument('--steps',type=int,default=12);p.add_argument('--cfg',type=float,default=2.);p.add_argument('--seed',type=int,default=42);p.add_argument('--resolution',type=int,choices=[512,1024],default=512);p.add_argument('--encode-only',action='store_true');p.add_argument('--from-conditions',type=Path);p.add_argument('--dit-bits',type=int,choices=[4,6,8]);p.add_argument('--fused-projections',action='store_true');p.add_argument('--cfg-batch',action='store_true');p.add_argument('--eval-interval',type=int,default=1);p.add_argument('--trim-output',action='store_true');p.add_argument('--quant-execution',choices=['packed','dequant'],default='packed');a=p.parse_args()
+    run(a.image,a.prompt_file.read_text().strip(),a.out,num_layers=a.layers,steps=a.steps,cfg=a.cfg,seed=a.seed,resolution=a.resolution,encode_only=a.encode_only,from_conditions=a.from_conditions,dit_bits=a.dit_bits,fused_projections=a.fused_projections,cfg_batch=a.cfg_batch,eval_interval=a.eval_interval,trim_output=a.trim_output,quant_execution=a.quant_execution)

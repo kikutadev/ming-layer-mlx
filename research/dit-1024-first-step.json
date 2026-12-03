@@ -1,0 +1,51 @@
+{
+  "scope": "1024 official bucket, 3 export layers + discarded frame + reference, first of 12 steps, sequential BF16 CFG2; not complete generation",
+  "bucket": [
+    832,
+    1248
+  ],
+  "vae": {
+    "seconds": 1.4808942498639226,
+    "peak_gib": 2.6856732293963432,
+    "shape": [
+      1,
+      16,
+      104,
+      156
+    ]
+  },
+  "load": {
+    "seconds": 4.973432208877057,
+    "peak_gib": 11.464960224926472
+  },
+  "tokens": 21312,
+  "branches": {
+    "positive": {
+      "seconds": 82.72293541720137,
+      "peak_gib": 13.851480146870017,
+      "finite": true,
+      "shape": [
+        1,
+        16,
+        4,
+        104,
+        156
+      ]
+    },
+    "negative": {
+      "seconds": 80.56295320903882,
+      "peak_gib": 13.855355879291892,
+      "finite": true,
+      "shape": [
+        1,
+        16,
+        4,
+        104,
+        156
+      ]
+    }
+  },
+  "first_step_finite": true,
+  "cfg_seconds": 163.2858886262402,
+  "peak_gib": 13.855355879291892
+}

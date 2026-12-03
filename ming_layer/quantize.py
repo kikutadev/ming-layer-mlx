@@ -19,7 +19,7 @@ import mlx.nn as nn
 
 LLM_PATTERNS = [r"\.attention\.(query_key_value|dense)$", r"\.mlp\.(gate_proj|up_proj|down_proj)$",
                 r"\.shared_experts\.(gate_proj|up_proj|down_proj)$", r"\.switch_mlp\.(gate_proj|up_proj|down_proj)$"]
-DIT_PATTERNS = [r"\.attention\.(to_q|to_k|to_v)$", r"\.attention\.to_out\.0$", r"\.feed_forward\.(w1|w2|w3)$"]
+DIT_PATTERNS = [r"\.attention\.(to_q|to_k|to_v|qkv)$", r"\.attention\.to_out\.0$", r"\.feed_forward\.(w1|w2|w3|gate_up)$"]
 
 
 def _predicate(name):

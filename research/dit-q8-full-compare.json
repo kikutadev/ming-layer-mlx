@@ -1,0 +1,42 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 306.21922199986875,
+    "denoise_s": 302.84829950192943,
+    "peak_gib": 12.232720039784908
+  },
+  "candidate": {
+    "total_s": 325.33947020815685,
+    "denoise_s": 321.79916283348575,
+    "peak_gib": 8.427483221516013,
+    "load_peak_gib": 11.646356709301472,
+    "resident_gib": 6.219934590160847
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "alpha_iou": 0.9904990659194022,
+      "alpha_mae": 0.33764153718948364,
+      "premult_rgb_mae": 0.19040431082248688,
+      "overlap_rgb_mae": 1.4188356399536133
+    },
+    {
+      "layer": 2,
+      "alpha_iou": 0.998671597856442,
+      "alpha_mae": 0.20064999163150787,
+      "premult_rgb_mae": 0.2585141360759735,
+      "overlap_rgb_mae": 0.8115895986557007
+    },
+    {
+      "layer": 3,
+      "alpha_iou": 1.0,
+      "alpha_mae": 0.06393914669752121,
+      "premult_rgb_mae": 1.2245129346847534,
+      "overlap_rgb_mae": 1.2205489873886108
+    }
+  ],
+  "composite_rgb_mae": 0.9967435002326965,
+  "baseline_to_source_mae": 7.583699703216553,
+  "candidate_to_source_mae": 7.50294303894043,
+  "visual_qa": "Composite, individual hair, person and background inspected side by side with BF16. Similar shapes, color, hidden regions. No obvious new large artifact. Existing 512 face softness and background blur remain; not acceptance as final cafe art."
+}

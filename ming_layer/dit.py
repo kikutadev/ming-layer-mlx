@@ -116,9 +116,12 @@ class Attention(nn.Module):
 
     def __call__(self, x, mask, cos, sin):
         B, L, _ = x.shape
-        q = self.to_q(x).reshape(B, L, self.n_heads, self.head_dim)
-        k = self.to_k(x).reshape(B, L, self.n_heads, self.head_dim)
-        v = self.to_v(x).reshape(B, L, self.n_heads, self.head_dim)
+        if "qkv" in self:
+            q, k, v = (a.reshape(B, L, self.n_heads, self.head_dim) for a in mx.split(self.qkv(x), 3, axis=-1))
+        else:
+            q = self.to_q(x).reshape(B, L, self.n_heads, self.head_dim)
+            k = self.to_k(x).reshape(B, L, self.n_heads, self.head_dim)
+            v = self.to_v(x).reshape(B, L, self.n_heads, self.head_dim)
         if FUSED and "norm_q" in self and kernels.supported(q, self.norm_q.weight):
             q = kernels.qk_norm_rope(q, self.norm_q.weight, cos, sin, self.norm_q.eps)
             k = kernels.qk_norm_rope(k, self.norm_k.weight, cos, sin, self.norm_k.eps)
@@ -143,7 +146,11 @@ class FeedForward(nn.Module):
         self.w3 = nn.Linear(dim, hidden, bias=False)
 
     def __call__(self, x):
-        return self.w2(nn.silu(self.w1(x)) * self.w3(x))
+        if "gate_up" in self:
+            gate, up = mx.split(self.gate_up(x), 2, axis=-1)
+        else:
+            gate, up = self.w1(x), self.w3(x)
+        return self.w2(nn.silu(gate) * up)
 
 
 class TransformerBlock(nn.Module):
@@ -233,6 +240,8 @@ class DiT(nn.Module):
         if not self.use_identity_mlp:
             self.mlp = ToClipMLP(mlp_cfg.get("diffusion_c_input_dim", 2048), cap_dim)
         self._rope_cache = {}
+        self.eval_interval = 1
+        self.trim_output = False
 
     # ---------------------------------------------------------------- helpers
     def encode_condition(self, cond):
@@ -303,10 +312,8 @@ class DiT(nn.Module):
         return c
 
     # ---------------------------------------------------------------- forward
-    def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None, *, prepared_context=None):
-        """Noisy latents [B,C,F,H,W]; reference [B,C,R,H,W], appended after output frames.
-        Legacy single-frame 4D tensors are accepted. Only generated frames are returned.
-        """
+    def prepare_image(self, latents, t, cap_len, reference=None):
+        """The image stream before joint attention is identical for both CFG branches."""
         single = latents.ndim == 4
         if single:
             latents = latents[:, :, None]
@@ -325,7 +332,6 @@ class DiT(nn.Module):
             raise ValueError("checkpoint does not support multi-frame output")
         key = f"{p}-{self.fpatch}"
         dtype = self.all_x_embedder[key].weight.dtype
-        cap_len = (0 if cap_feats is None else cap_feats.shape[1]) + (0 if cap_feats_2 is None else cap_feats_2.shape[1])
         lay = self._layout(H, W, cap_len, total)
         adaln = self.t_embedder(t * self.t_scale)
         x = latents.reshape(B, C, total, H // p, p, W // p, p).transpose(0, 2, 3, 5, 4, 6, 1)
@@ -342,17 +348,36 @@ class DiT(nn.Module):
             x = layer(x, mx_, *lay["x"], adaln)
             mx.eval(x)
 
+        return x, adaln, lay, (B,C,F,H,W,total,single,cap_len)
+
+    @staticmethod
+    def repeat_prepared_image(prepared):
+        x, adaln, lay, (B,C,F,H,W,total,single,cap_len) = prepared
+        return mx.concatenate([x,x],0), mx.concatenate([adaln,adaln],0), lay, (2*B,C,F,H,W,total,single,cap_len)
+
+    def denoise_prepared(self, prepared, cap_feats, cap_feats_2=None, *, prepared_context=None):
+        x, adaln, lay, (B,C,F,H,W,total,single,cap_len) = prepared
+        p=self.patch;key=f"{p}-{self.fpatch}";mu=lay.get("mask_uni")
         c = self.prepare_context(cap_feats, cap_feats_2, H, W, total, B) if prepared_context is None else prepared_context
         if c.shape != (B, cap_len + lay["cap_pad"], x.shape[-1]) or c.dtype != x.dtype:
             raise ValueError("prepared context shape/dtype mismatch")
 
         u = mx.concatenate([x, c], axis=1)
-        for layer in self.layers:
+        for i, layer in enumerate(self.layers):
             u = layer(u, mu, *lay["uni"], adaln)
-            mx.eval(u)
-        u = self.all_final_layer[key](u, adaln)
-
-        u = u[:, : lay["n_img"]].astype(mx.float32)
-        u = u.reshape(B, total, H // p, W // p, p, p, C).transpose(0, 6, 1, 2, 4, 3, 5)
-        u = u.reshape(B, C, total, H, W)[:, :, :F]
+            if (i+1) % self.eval_interval == 0:mx.eval(u)
+        # Final projection/norm are tokenwise. No caption, alignment or
+        # reference-frame rows need to enter them.
+        n_out=F*(H//p)*(W//p)
+        if self.trim_output:
+            u = self.all_final_layer[key](u[:, :n_out], adaln).astype(mx.float32)
+        else:
+            u = self.all_final_layer[key](u, adaln)[:, :n_out].astype(mx.float32)
+        u = u.reshape(B, F, H // p, W // p, p, p, C).transpose(0, 6, 1, 2, 4, 3, 5)
+        u = u.reshape(B, C, F, H, W)
         return u[:, :, 0] if single else u
+
+    def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None, *, prepared_context=None):
+        """Noisy latents [B,C,F,H,W]; reference frames are appended, never exported."""
+        cap_len=(0 if cap_feats is None else cap_feats.shape[1])+(0 if cap_feats_2 is None else cap_feats_2.shape[1])
+        return self.denoise_prepared(self.prepare_image(latents,t,cap_len,reference),cap_feats,cap_feats_2,prepared_context=prepared_context)

@@ -1,0 +1,78 @@
+{
+  "scope": "actual captured joint block, warmed, alternating order, BF16",
+  "shape": [
+    1,
+    5984,
+    3840
+  ],
+  "modes": {
+    "baseline": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.4701707079075277,
+        0.4775329171679914,
+        0.48289495799690485,
+        0.4629917908459902
+      ],
+      "median_s": 0.47385181253775954
+    },
+    "qkv": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.4766299156472087,
+        0.4672164162620902,
+        0.4703507502563298,
+        0.44885300006717443
+      ],
+      "median_s": 0.46878358325921
+    },
+    "gate_up": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.47969608288258314,
+        0.4721492091193795,
+        0.47202420933172107,
+        0.46435608295723796
+      ],
+      "median_s": 0.4720867092255503
+    },
+    "both": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "seconds": [
+        0.4636305836029351,
+        0.44587862491607666,
+        0.4807562092319131,
+        0.4695449168793857
+      ],
+      "median_s": 0.4665877502411604
+    }
+  }
+}

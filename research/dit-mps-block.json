@@ -1,0 +1,31 @@
+{
+  "scope": "one actual first joint block, BF16, same activation and weights, PyTorch MPS functional upstream math (not official end-to-end pipeline)",
+  "torch_version": "2.10.0",
+  "shape": [
+    1,
+    5984,
+    3840
+  ],
+  "cpu_fallback": false,
+  "mae": 9.737027721712366e-05,
+  "relative_rmse": 0.0007380169699899852,
+  "finite": true,
+  "timings": {
+    "mlx": [
+      0.4883355419151485,
+      0.43521624989807606,
+      0.41895612468943
+    ],
+    "mps": [
+      0.7818422913551331,
+      0.7765670837834477,
+      0.9762049997225404
+    ]
+  },
+  "median_s": {
+    "mlx": 0.43521624989807606,
+    "mps": 0.7818422913551331
+  },
+  "mps_allocated_gib": 0.3826265335083008,
+  "mps_driver_gib": 12.885894775390625
+}
