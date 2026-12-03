@@ -1,4 +1,4 @@
-"""Evaluate native-resolution refinement against the *same* coarse decomposition.
+"""Evaluate native-resolution generation or refinement against the *same* coarse decomposition.
 
 The source is not a layer ground truth; alpha IoU measures continuity with
 the coarse prediction, not segmentation correctness. Inspect the board before
@@ -47,7 +47,7 @@ layers=[]
 for i,(old,new) in enumerate(zip(coarse,y)):
     u=np.asarray(old.getchannel('A'));v=np.asarray(new.getchannel('A'));m=u>127;n=v>127
     layers.append(dict(layer=i+1,alpha_iou=float((m&n).sum()/max(1,(m|n).sum())),alpha_mae=mae(u,v)))
-report=dict(scope='native 1024 warm-start refinement versus upscaled coarse RGBA; not equivalent to full 1024 from noise',coarse_size=list(c0.size),refined_size=list(c1.size),refinement=c['refinement'],sampling_stats=c['sampling_stats'],refinement_seconds=c['total_s'],combined_seconds=b['total_s']+c['total_s'],peak_gib=c['dit_peak_gib'],layers=layers,face_box=list(box),coarse_to_source_mae=mae(c0_up.convert('RGB'),src),refined_to_source_mae=mae(c1.convert('RGB'),src),coarse_face_mae=mae(c0_up.convert('RGB').crop(box),src.crop(box)),refined_face_mae=mae(c1.convert('RGB').crop(box),src.crop(box)))
+report=dict(scope='native 1024 warm-start refinement versus upscaled coarse RGBA; not equivalent to full 1024 from noise' if 'refinement' in c else 'native 1024 from noise versus upscaled coarse RGBA; source composite is not individual layer ground truth',coarse_size=list(c0.size),refined_size=list(c1.size),refinement=c.get('refinement'),sampling_stats=c['sampling_stats'],refinement_seconds=c['total_s'],combined_seconds=b['total_s']+c['total_s'] if 'refinement' in c else c['total_s'],peak_gib=c['dit_peak_gib'],layers=layers,face_box=list(box),coarse_to_source_mae=mae(c0_up.convert('RGB'),src),refined_to_source_mae=mae(c1.convert('RGB'),src),coarse_face_mae=mae(c0_up.convert('RGB').crop(box),src.crop(box)),refined_face_mae=mae(c1.convert('RGB').crop(box),src.crop(box)))
 a.report.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
 print(json.dumps(report,indent=2))
 if a.board:

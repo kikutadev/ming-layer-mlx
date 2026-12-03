@@ -89,3 +89,9 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 
 ### 汎用性と計測の受入基準
 単一のカフェ・seed42で最適化を一般化しない。公式の6層ポスター・6層bbox・11層rigging、既存カフェ/温室、RGBA入力を含む実画像で条件生成の全常駐/逐次を同一マシン・独立プロセス・逐次実行で比較。MLX active peakとmacOSのプロセスlifetime physical footprint、実ディスク読込量を区別する。条件出力はbit一致が採用基準。DiTは実画像・層数・解像度・seedを変え、基準BF16との実生成比較と第一ステップの厳密比較を区別。近似キャッシュは完成RGBAの目視と透過境界で採否判断。1024 native基準は既に完走済み、顔と個別レイヤーを比較して判定する。GPU負荷を重複させない。
+
+### 条件生成の独立プロセス・7ケース再検証
+公式素材3種（poster6層、bbox6層、rigging11層）、カフェ、温室、透明RGBA猫、写真風人物の7ケースで同一Q8重みの常駐と逐次を各2回（28実行）。順序を交互に反転し、同時GPUベンチなし、OSファイルキャッシュは消去しない。全条件テンソルのdtype/shape/FP32変換後のSHA256がケース内4回で一致。失敗なし。macOS kernel lifetime physical footprintの実測範囲は常駐16.511–16.627GiB、逐次1.679–1.753GiB。条件生成全工程の中央値9.342→5.601秒。LLM stage中央値6.791→2.891秒、Connectorは1.055→1.214秒。ディスク読込計上量中央値19.62→20.55GiBで、全weightの読込を省略したわけではない。冷キャッシュ性能、他Macでの性能、画像生成全体の高速化とは区別。research/encoder-matrix.json。
+- Native 1024カフェBF16/3層/11有効更新が全完走、1248×832 RGBA、1879.47秒/DiT peak13.356GiB。512拡大より顔/髪/衣装が鮮明だが、隠れた背景はぼけ/ghost残存、原画とのRGB MAEも9.52→12.63。全面的な品質改善ではなく採用候補。research/dit-native1024-{result,compare}.json。
+- VAE row tilingの実1024検証: 128行でカフェdecoder 4.613→2.296GiB、RGBA MAE0.128/255、encoder latent relative RMSE2.02%。透明RGBA猫decoder 4.664→2.317GiB、RGBA MAE0.255/255、encoder relative RMSE2.27%。実画像ではbit一致しないため既定無効のまま。research/vae-tiles-{cafe,rgba}1024.json。小型convテストの完全一致を全モデルの保証としない。
+- `--stream-dit --stream-refiners` はjointだけでなく画像/文章refinerも逐次ロードするBF16経路。小型モデルbit一致テストを追加（28件成功）。同一条件の実DiT first-step比較はresearch/bench_dit_matrix.py。全生成の品質と速度は別途検証する。

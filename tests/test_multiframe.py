@@ -290,3 +290,15 @@ def test_vae_conv_halo_tiles():
         b=c(x);mx.eval(b)
         assert a.shape==b.shape
         assert bool(mx.array_equal(a,b).item())
+
+def test_streamed_refiners_exact():
+    d=tiny()
+    x=mx.random.normal((1,4,3,4,6));ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8));t=mx.array([.5])
+    a=d(x,t,cap,reference=ref);mx.eval(a)
+    nr=list(d.noise_refiner);cr=list(d.context_refiner)
+    d.noise_refiner=[];d.context_refiner=[]
+    d._stream_noise=lambda:iter_generator(nr)
+    d._stream_context=lambda:iter_generator(cr)
+    b=d(x,t,cap,reference=ref);mx.eval(b)
+    assert bool(mx.array_equal(a,b).item())

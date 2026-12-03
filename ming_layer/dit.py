@@ -349,10 +349,18 @@ class DiT(nn.Module):
         if lay["cap_pad"]:
             pad_val = self.cap_pad_token if self.padding_mode == "learned" else mx.zeros((1, c.shape[-1]), c.dtype)
             c = mx.concatenate([c, mx.broadcast_to(pad_val[None], (batch, lay["cap_pad"], c.shape[-1])).astype(c.dtype)], 1)
-        for layer in self.context_refiner:
-            c = layer(c, lay.get("mask_cap"), *lay["cap"])
-            mx.eval(c)
-        return c
+        return self._run_refiners(c,self.context_refiner,getattr(self,"_stream_context",None),lay.get("mask_cap"),*lay["cap"])
+
+    @staticmethod
+    def _run_refiners(x,resident,source,*args):
+        layers=resident if source is None else source()
+        try:
+            for layer in layers:
+                x=layer(x,*args);mx.eval(x)
+                if source is not None:del layer
+        finally:
+            if source is not None:layers.close()
+        return x
 
     # ---------------------------------------------------------------- forward
     def prepare_image(self, latents, t, cap_len, reference=None):
@@ -387,9 +395,7 @@ class DiT(nn.Module):
             pad_val = self.x_pad_token if self.padding_mode == "learned" else mx.zeros((1, x.shape[-1]), x.dtype)
             x = mx.concatenate([x[:, : lay["n_img"]], mx.broadcast_to(pad_val[None], (B, lay["img_pad"], x.shape[-1])).astype(x.dtype)], 1)
         mx_, mc, mu = lay.get("mask_x"), lay.get("mask_cap"), lay.get("mask_uni")
-        for layer in self.noise_refiner:
-            x = layer(x, mx_, *lay["x"], adaln)
-            mx.eval(x)
+        x=self._run_refiners(x,self.noise_refiner,getattr(self,"_stream_noise",None),mx_,*lay["x"],adaln)
 
         return x, adaln, lay, (B,C,F,H,W,total,single,cap_len)
 
