@@ -1,0 +1,4 @@
+Decompose this image into exactly two aligned RGBA layers for fixed-position color editing.
+Number of layers: 2
+Layer 1: Only the currently visible blue-green snowy forest and wooded hills behind the village. Exclude houses, bridge, stream, road, foreground trees and rocks, distant mountains, and sky. Preserve original positions and visible fine branches. Leave occluded forest and all other pixels transparent. Do not reconstruct the hidden forest.
+Layer 2: Everything else in the image, including the foreground, buildings, bridge, road, distant mountains and sky. Fill the entire canvas as the background.

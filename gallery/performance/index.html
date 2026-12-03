@@ -15,6 +15,13 @@
 <p class="note">「除去」を選ぶと、指定した1層を外した残りの生RGBAを再合成します。重複や隠れ領域の復元を左右で比較できます。「無彩色化」は位置・αを変えない色編集です。編集差分の誤差は編集前からの変化量を比較し、元の合成誤差と分離します。数値は透過考慮RGBの計算値です。</p><p id="review" class="review"></p><p id="quality" class="note"></p><p id="occlusion" class="note"></p>
 <details><summary>比較の実行条件・原画との差</summary><div class="scroll"><table><thead><tr><th>項目</th><th>基準</th><th>候補</th></tr></thead><tbody id="settings"></tbody></table></div><p class="note">原画との色差は再合成の忠実度であり、個別レイヤーや遮蔽補完の正解を示さない。背景色別の差は各レイヤーを同じ無地背景に重ねたときの基準との差。可視・遮蔽部の一致度は基準の上位レイヤーの透過率で重み付けしたソフトα IoU。RGB差は透過考慮RGBの差を両者のαの和集合量で正規化。隠れ領域の正解ではありません。</p></details>
 </section>
+<section id="target-section"><h2>対象限定生成：雪国の森林</h2>
+<p class="note">同じ原画から全5層を生成する方式と、森林の可視部のみを1層で抽出する指示を比較。RGB編集は原画にマスクを適用した後処理で、モデル生成RGBを使わない。</p>
+<div class="scroll"><table><thead><tr><th>方式</th><th>出力層 / step</th><th>画像トークン</th><th>全工程</th><th>DiTピーク</th></tr></thead><tbody id="target-times"></tbody></table></div>
+<p id="target-result" class="review bad"></p>
+<div class="compare-controls"><label>表示 <select id="target-view"><option value="edit">原画の森林を無彩色化</option><option value="mask">可視マスク</option><option value="raw">原画と生成RGBA</option></select></label></div>
+<div class="compare"><figure><figcaption id="target-ref-label">5層の基準マスクで編集</figcaption><img id="target-ref" alt="基準の編集画像"></figure><figure><figcaption id="target-cand-label">1層の生成マスクで編集</figcaption><img id="target-cand" alt="候補の編集画像"></figure></div>
+<p id="target-metrics" class="note"></p><p class="note">同一解像度・seed・CFGですが指示、層数、step、計測時点が異なります。両方とも条件生成込み。基準マスクは5層生成から算出し、正解マスクではありません。最後の1層を背景として出す傾向は仮説です。</p></section>
 <section><h2>可視領域だけを編集する場合</h2><p class="note">固定構図の色編集では完全に隠れたRGBは合成に寄与しません。実出力から完全遮蔽された16×16画素パッチを数えた幾何学的な候補量です。既に生成した基準RGBAを使うため、推論前にマスクを取得するコストや疎Attention・VAEの影響は含みません。実際の高速化率ではありません。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>出力層</th><th>全画像トークン</th><th>完全遮蔽パッチ</th><th>全画像トークン比</th><th>境界16pxを残す場合</th></tr></thead><tbody id="visible-budget"></tbody></table></div><p class="note">全画像トークンには参照画像・非出力frame0を含み、テキスト・paddingを除外。完全遮蔽のみ対象（半透明は残す）。Attentionでは隠れたトークンも可視部分に影響し得るため、実際に省けるかは別途検証が必要。</p></section>
 <section><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>

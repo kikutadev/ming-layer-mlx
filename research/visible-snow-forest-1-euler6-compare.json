@@ -1,0 +1,28 @@
+{
+  "scope": "Different prompt, layer count and steps. Source RGB desaturated using candidate alpha; not generated RGB. Reference mask derived from five-layer result, not ground truth.",
+  "baseline": {
+    "seconds": 657.0738233332522,
+    "denoise_s": 647.4185689156875,
+    "peak_gib": 1.1591588538140059,
+    "layers": 5,
+    "steps": 12,
+    "tokens": 7056
+  },
+  "candidate": {
+    "seconds": 83.92515866691247,
+    "denoise_s": 77.54929120652378,
+    "peak_gib": 0.7603937666863203,
+    "layers": 1,
+    "steps": 6,
+    "tokens": 3024
+  },
+  "masks": {
+    "soft_iou": 0.11638156315931558,
+    "excess_fraction": 0.8836183094715933,
+    "missed_fraction": 9.403534441968292e-06,
+    "outside_reference_alpha_5pct": 0.8642269765229854
+  },
+  "edit_mae": 16.316553509424605,
+  "input_sha256": "4d650f0def3d0979e78b0038432c4c57f622f6a071956e51f133c8f21afd63d6",
+  "visual_review": "Rejected: the single exported layer is an opaque reconstruction of the complete scene, not a forest extraction. The original-preserving edit turns almost the entire image gray. Last-layer/background convention suspected but not yet isolated."
+}
