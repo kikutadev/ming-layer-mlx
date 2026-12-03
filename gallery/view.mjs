@@ -1,15 +1,21 @@
+import {visibleMask,renderOriginalHue} from './visible-mask.mjs';
 const $=id=>document.getElementById(id);
 const root='./cases/',canvas=$('canvas'),ctx=canvas.getContext('2d');
 let data,original,layers=[],selected=0,mode='composite',camera=0,margin=0,drag=null,ready=false,token=0;
 const load=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(src));img.src=src});
 function draw(){
  if(!ready)return;
- const sourceMode=mode==='original'||mode==='bbox';
+ const sourceMode=mode==='original'||mode==='bbox'||mode==='visible';
  const w=sourceMode?original.naturalWidth:data.width,h=sourceMode?original.naturalHeight:data.height;
  const pad=mode==='composite'?Math.round(w*margin):0;
  if(canvas.width!==w+2*pad||canvas.height!==h+2*pad){canvas.width=w+2*pad;canvas.height=h+2*pad;canvas.style.setProperty('--aspect',canvas.width/canvas.height)}
  ctx.clearRect(0,0,canvas.width,canvas.height);
  canvas.style.setProperty('--native-width',canvas.width+'px');$('view-size').textContent=canvas.width+' × '+canvas.height;
+ if(mode==='visible'){
+  const l=layers[selected];
+  if(!l.visibleMask)l.visibleMask=visibleMask(layers.map(x=>x.img),selected);
+  renderOriginalHue(ctx,original,l.visibleMask,l.sourceHue||0);return;
+ }
  if(mode==='original'||mode==='bbox'){
   ctx.drawImage(original,0,0,w,h);
   if(mode==='bbox'&&data.boxes?.[selected]){
@@ -37,12 +43,19 @@ function draw(){
  }
  ctx.globalAlpha=1;
 }
-function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));draw()}
+function modeControls(){
+ const fixed=mode==='visible';
+ $('camera-control').hidden=fixed||!data.depth.some(v=>v!==0);
+ $('rotation-control').hidden=fixed||!data.pivots?.[selected];
+ $('opacity-control').hidden=fixed;
+ $('hint').textContent=fixed?'選択レイヤーの可視αで原画を色相編集します。位置・α・他の層は固定。再生成RGBは使いません。':'レイヤーを選択してドラッグすると移動できます。';
+}
+function setMode(m){if(!ready)return;mode=m;$('hue').value=m==='visible'?(layers[selected].sourceHue||0):layers[selected].hue;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));modeControls();draw()}
 function update(){
  for(let i=0;i<layers.length;i++){const l=layers[i];l.select.setAttribute('aria-current',String(i===selected));l.eye.setAttribute('aria-pressed',String(l.visible));l.eye.textContent=l.visible?'●':'○'}
- $('rotation-control').hidden=!data.pivots?.[selected];$('rotation').value=layers[selected].angle;$('rotation-value').value=layers[selected].angle+'°';$('opacity').value=Math.round(layers[selected].opacity*100);$('hue').value=layers[selected].hue;draw()
+ modeControls();$('rotation').value=layers[selected].angle;$('rotation-value').value=layers[selected].angle+'°';$('opacity').value=Math.round(layers[selected].opacity*100);$('hue').value=mode==='visible'?(layers[selected].sourceHue||0):layers[selected].hue;draw()
 }
-function reset(){layers.forEach(l=>Object.assign(l,{x:0,y:0,visible:true,opacity:1,hue:0,angle:0,filtered:null}));camera=0;margin=0;$('camera').value=0;selected=0;setMode('composite');update()}
+function reset(){layers.forEach(l=>Object.assign(l,{x:0,y:0,visible:true,opacity:1,hue:0,angle:0,filtered:null,sourceHue:0}));camera=0;margin=0;$('camera').value=0;selected=0;setMode('composite');update()}
 async function open(id){
  const t=++token;ready=false;drag=null;document.documentElement.dataset.ready='false';$('error').textContent='';
  const base=root+encodeURIComponent(id)+'/';
@@ -66,10 +79,10 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.data
 $('native-view').onclick=()=>{const b=$('native-view'),v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));$('stage').classList.toggle('native',v);};
 $('camera').oninput=e=>{camera=+e.target.value/100;setMode('composite')};$('opacity').oninput=e=>{layers[selected].opacity=+e.target.value/100;draw()};
 $('rotation').oninput=e=>{layers[selected].angle=+e.target.value;margin=data.rotateMargin||0;$('rotation-value').value=e.target.value+'°';setMode('composite')};
-$('hue').oninput=e=>{const l=layers[selected];l.hue=+e.target.value;l.filtered=null;draw()};
+$('hue').oninput=e=>{const l=layers[selected];if(mode==='visible')l.sourceHue=+e.target.value;else{l.hue=+e.target.value;l.filtered=null;}draw()};
 $('bg').onchange=e=>{const v=e.target.value;$('stage').style.backgroundImage=v==='checker'?'':'none';$('stage').style.backgroundColor=v==='checker'?'':v};
 function pt(e){const b=canvas.getBoundingClientRect();return [(e.clientX-b.x)*canvas.width/b.width,(e.clientY-b.y)*canvas.height/b.height]}
-canvas.onpointerdown=e=>{if(!ready||mode==='original'||mode==='bbox')return;drag={i:selected,p:pt(e),x:layers[selected].x,y:layers[selected].y};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'};
+canvas.onpointerdown=e=>{if(!ready||mode==='original'||mode==='bbox'||mode==='visible')return;drag={i:selected,p:pt(e),x:layers[selected].x,y:layers[selected].y};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'};
 canvas.onpointermove=e=>{if(!drag||!ready)return;const p=pt(e),l=layers[drag.i];l.x=drag.x+p[0]-drag.p[0];l.y=drag.y+p[1]-drag.p[1];draw()};
 canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;canvas.style.cursor='grab'};
 $('export').onclick=()=>{if(!ready)return;canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=data.id+'-edit.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};
