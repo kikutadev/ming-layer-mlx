@@ -1725,6 +1725,228 @@
       ]
     },
     {
+      "id": "poster-euler8",
+      "layer_names": [
+        "文字",
+        "リボン・ヒイラギ",
+        "ツリー線画",
+        "吊り飾り",
+        "松の枝",
+        "写真背景"
+      ],
+      "title": "ポスター・6層",
+      "method": "12 → 8 Euler",
+      "status": "候補",
+      "note": "3行の文字、ツリー線画、吊り飾り6個を保持。松の細針と半透明境界に差。背景に目立つ文字残留なし。GPU競合あり、時間比は参考。",
+      "baseline": {
+        "total_s": 680.9876016671769,
+        "denoise_s": 668.9305215426721,
+        "peak_gib": 1.2222386877983809
+      },
+      "candidate": {
+        "total_s": 382.74010458309203,
+        "denoise_s": 380.10162187507376,
+        "peak_gib": 1.2222386822104454,
+        "load_peak_gib": 0.03011811524629593,
+        "resident_gib": 0.03011811524629593
+      },
+      "composite_mae": 1.762561321258545,
+      "layers": 6,
+      "size": [
+        448,
+        544
+      ],
+      "steps": 12,
+      "candidate_steps": 8,
+      "timing": [
+        "条件生成込み",
+        "条件生成済みから"
+      ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.064426900818944,
+          "decode_s": 2.708008292131126
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 7,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0305829010903835,
+          "decode_s": 2.3210813752375543
+        }
+      ],
+      "source_mae": [
+        6.6414361000061035,
+        6.685417175292969
+      ],
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.961215788749828,
+          "soft": 0.9409991502761841,
+          "premult_mae": 0.17310674488544464,
+          "alpha_mae": 0.5016084313392639,
+          "edge_mae": 0.5312104821205139,
+          "background_mae": {
+            "dark": 0.10729330778121948,
+            "light": 0.39737340807914734
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9409991457405271,
+            "visible_premult_rgb_error": 5.192155774456195,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7093562751440083,
+            "edit_delta_mae": 0.07111428239203159,
+            "edit_delta_visible_normalized": 2.13299807310595,
+            "visible_weight_fraction": 0.03334005936933596
+          }
+        },
+        {
+          "layer": 2,
+          "iou": 0.9691842900302114,
+          "soft": 0.9200727939605713,
+          "premult_mae": 0.13893893361091614,
+          "alpha_mae": 0.3549845814704895,
+          "edge_mae": 0.36673703789711,
+          "background_mae": {
+            "dark": 0.07808396965265274,
+            "light": 0.2807452976703644
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9209835770518601,
+            "visible_premult_rgb_error": 7.939982408498216,
+            "occluded_soft_alpha_iou": 0.8343238448762399,
+            "occluded_premult_rgb_error": 11.479153753820427,
+            "reference_visible_alpha_fraction": 0.989950290192792
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.6931006887998534,
+            "edit_delta_mae": 0.059487961424642785,
+            "edit_delta_visible_normalized": 3.450420259906252,
+            "visible_weight_fraction": 0.01724078719218368
+          }
+        },
+        {
+          "layer": 3,
+          "iou": 0.9540910773787487,
+          "soft": 0.901288628578186,
+          "premult_mae": 0.11733550578355789,
+          "alpha_mae": 0.3766125738620758,
+          "edge_mae": 0.3905412256717682,
+          "background_mae": {
+            "dark": 0.05245262011885643,
+            "light": 0.26541709899902344
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9028440630646669,
+            "visible_premult_rgb_error": 7.765865979147557,
+            "occluded_soft_alpha_iou": 0.8206371987283514,
+            "occluded_premult_rgb_error": 11.804189657098156,
+            "reference_visible_alpha_fraction": 0.9820048996938554
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7156582404747989,
+            "edit_delta_mae": 0.0494391819033553,
+            "edit_delta_visible_normalized": 3.3666376496219184,
+            "visible_weight_fraction": 0.014685032085026271
+          }
+        },
+        {
+          "layer": 4,
+          "iou": 0.9874330674243252,
+          "soft": 0.9671350121498108,
+          "premult_mae": 0.1918039470911026,
+          "alpha_mae": 0.34902670979499817,
+          "edge_mae": 0.36538031697273254,
+          "background_mae": {
+            "dark": 0.1336345076560974,
+            "light": 0.3390025794506073
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9681581012539451,
+            "visible_premult_rgb_error": 4.5537530454783015,
+            "occluded_soft_alpha_iou": 0.9038142533105445,
+            "occluded_premult_rgb_error": 7.805267768907619,
+            "reference_visible_alpha_fraction": 0.9846152823561105
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7037480818283457,
+            "edit_delta_mae": 0.08164143397258611,
+            "edit_delta_visible_normalized": 1.9904497306784734,
+            "visible_weight_fraction": 0.04101657666318328
+          }
+        },
+        {
+          "layer": 5,
+          "iou": 0.8773189706762418,
+          "soft": 0.8860489130020142,
+          "premult_mae": 0.24378490447998047,
+          "alpha_mae": 0.7291147112846375,
+          "edge_mae": 0.7511614561080933,
+          "background_mae": {
+            "dark": 0.16608265042304993,
+            "light": 0.4889856278896332
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.8874904093611036,
+            "visible_premult_rgb_error": 9.665264208849022,
+            "occluded_soft_alpha_iou": 0.8404870271284421,
+            "occluded_premult_rgb_error": 11.306521270458031,
+            "reference_visible_alpha_fraction": 0.970039820498974
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.6806744559199407,
+            "edit_delta_mae": 0.06831460265600606,
+            "edit_delta_visible_normalized": 2.8072237088542082,
+            "visible_weight_fraction": 0.024335289859705993
+          }
+        },
+        {
+          "layer": 6,
+          "iou": 1.0,
+          "soft": 0.999996542930603,
+          "premult_mae": 0.869164228439331,
+          "alpha_mae": 0.000894498429261148,
+          "edge_mae": 0.3913823962211609,
+          "background_mae": {
+            "dark": 0.8691529631614685,
+            "light": 0.8693375587463379
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9999960556300665,
+            "visible_premult_rgb_error": 0.8053298896702104,
+            "occluded_soft_alpha_iou": 0.9999995120831154,
+            "occluded_premult_rgb_error": 1.3108404629959014,
+            "reference_visible_alpha_fraction": 0.8737114548156872
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.6859364994032213,
+            "edit_delta_mae": 0.2979170691766105,
+            "edit_delta_visible_normalized": 0.3395631147829299,
+            "visible_weight_fraction": 0.8773540358382501
+          }
+        }
+      ]
+    },
+    {
       "id": "snow-euler8",
       "layer_names": [
         "手前の木・雪草・岩",
