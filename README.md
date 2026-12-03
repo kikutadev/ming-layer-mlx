@@ -131,3 +131,6 @@ living-illustration/assets/fullbody/neutral.png はユーザー参照からego�
 
 ## 外部実装の参考資料
 [Studio Yebisu Layer分解の調査と援用方針](research/yebisu-layer-findings.md) — 階層分解、感度別量子化、PSD出力の検証候補。参照原本のrevisionとSHA256を固定。
+
+### 速度優先の再検証
+512級の多層生成で10分以上かかることが実用上の障害。作例追加より速度を優先する。32GB Macでは常駐BF16経路も比較対象にし、単なる最小メモリ化を目標にしない。最優先はDiTの実評価回数削減（frame guard付き残差cache、CFG再利用、少stepのscheduler）、次に同一評価の高速化（CFG batch、融合投影、最終block query省略、同期削減）。各候補は従来12step BF16の同一原画・prompt・seedと比較、個別RGBAのsoft/binary alpha IoU、暗/明背景上の差、合成MAE、独立部位の目視を確認。新規多層・写実・文字の品質を検証するまで既定変更しない。実用目標は512多層2〜3分以内（未達、目標値）。最初に雪国5層の保存済み条件を使用した常駐BF16＋guard付きcache候補を実生成する。別GPU処理との競合は記録し、単独実行時の厳密な速度比較と混同しない。
