@@ -226,6 +226,13 @@
           "background_mae": {
             "dark": 0.0,
             "light": 0.0
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 1.0,
+            "visible_premult_rgb_error": 0.0,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -238,6 +245,13 @@
           "background_mae": {
             "dark": 0.0,
             "light": 0.0
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 1.0,
+            "visible_premult_rgb_error": 0.0,
+            "occluded_soft_alpha_iou": 1.0,
+            "occluded_premult_rgb_error": 0.0,
+            "reference_visible_alpha_fraction": 0.9588499301061825
           }
         },
         {
@@ -250,6 +264,13 @@
           "background_mae": {
             "dark": 0.0,
             "light": 0.0
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 1.0,
+            "visible_premult_rgb_error": 0.0,
+            "occluded_soft_alpha_iou": 1.0,
+            "occluded_premult_rgb_error": 0.0,
+            "reference_visible_alpha_fraction": 0.6018612410336952
           }
         }
       ]
@@ -331,6 +352,13 @@
           "background_mae": {
             "dark": 0.19210605323314667,
             "light": 0.3824513852596283
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9814811276461103,
+            "visible_premult_rgb_error": 2.7848954756704165,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -343,6 +371,13 @@
           "background_mae": {
             "dark": 0.4022594094276428,
             "light": 0.47854065895080566
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9961580672899194,
+            "visible_premult_rgb_error": 1.3846893506470055,
+            "occluded_soft_alpha_iou": 0.9915959622020332,
+            "occluded_premult_rgb_error": 1.6786044350624185,
+            "reference_visible_alpha_fraction": 0.9588499301061825
           }
         },
         {
@@ -355,6 +390,13 @@
           "background_mae": {
             "dark": 1.8745031356811523,
             "light": 1.8828744888305664
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9997364030729927,
+            "visible_premult_rgb_error": 1.200193469980078,
+            "occluded_soft_alpha_iou": 0.9997219955667508,
+            "occluded_premult_rgb_error": 2.9090348675512376,
+            "reference_visible_alpha_fraction": 0.6018612410336952
           }
         }
       ]
@@ -433,7 +475,14 @@
           "premult_mae": 0.236162006855011,
           "alpha_mae": 0.49149560928344727,
           "edge_mae": null,
-          "background_mae": null
+          "background_mae": null,
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9754021564294867,
+            "visible_premult_rgb_error": 3.013891150655698,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
+          }
         },
         {
           "layer": 2,
@@ -442,7 +491,14 @@
           "premult_mae": 0.3020287752151489,
           "alpha_mae": 0.22716346383094788,
           "edge_mae": null,
-          "background_mae": null
+          "background_mae": null,
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9973052219125248,
+            "visible_premult_rgb_error": 0.9935548614487965,
+            "occluded_soft_alpha_iou": 0.9899601346471048,
+            "occluded_premult_rgb_error": 2.6136614211004754,
+            "reference_visible_alpha_fraction": 0.9084719138253394
+          }
         },
         {
           "layer": 3,
@@ -451,7 +507,14 @@
           "premult_mae": 1.4303371906280518,
           "alpha_mae": 0.061993926763534546,
           "edge_mae": null,
-          "background_mae": null
+          "background_mae": null,
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9997825714774855,
+            "visible_premult_rgb_error": 0.955690986588367,
+            "occluded_soft_alpha_iou": 0.9997008366821346,
+            "occluded_premult_rgb_error": 2.456689025186756,
+            "reference_visible_alpha_fraction": 0.6828530802407673
+          }
         }
       ]
     },
@@ -532,6 +595,13 @@
           "background_mae": {
             "dark": 0.2361133098602295,
             "light": 0.4623595178127289
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9736460552342144,
+            "visible_premult_rgb_error": 3.8527191361438757,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -544,6 +614,13 @@
           "background_mae": {
             "dark": 0.36937519907951355,
             "light": 0.5483207106590271
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9964118817686254,
+            "visible_premult_rgb_error": 1.3656313259013122,
+            "occluded_soft_alpha_iou": 0.9874424294228519,
+            "occluded_premult_rgb_error": 3.298484890722367,
+            "reference_visible_alpha_fraction": 0.9088383780805979
           }
         },
         {
@@ -556,6 +633,13 @@
           "background_mae": {
             "dark": 1.9061498641967773,
             "light": 1.905392050743103
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.999765416966371,
+            "visible_premult_rgb_error": 1.244593852039115,
+            "occluded_soft_alpha_iou": 0.9996437014234948,
+            "occluded_premult_rgb_error": 3.3510426516210092,
+            "reference_visible_alpha_fraction": 0.6830421151015454
           }
         }
       ]
@@ -637,6 +721,13 @@
           "background_mae": {
             "dark": 0.3413580060005188,
             "light": 0.5642699599266052
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9729084039233498,
+            "visible_premult_rgb_error": 4.463064607150073,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -649,6 +740,13 @@
           "background_mae": {
             "dark": 0.6025746464729309,
             "light": 0.6693591475486755
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9944731356788792,
+            "visible_premult_rgb_error": 2.031354142367376,
+            "occluded_soft_alpha_iou": 0.988227922317543,
+            "occluded_premult_rgb_error": 2.5986631487595777,
+            "reference_visible_alpha_fraction": 0.9588499301061825
           }
         },
         {
@@ -661,6 +759,13 @@
           "background_mae": {
             "dark": 2.503671646118164,
             "light": 2.500919818878174
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9997183948132149,
+            "visible_premult_rgb_error": 1.6281325742476092,
+            "occluded_soft_alpha_iou": 0.9996666432654335,
+            "occluded_premult_rgb_error": 3.8433928607063996,
+            "reference_visible_alpha_fraction": 0.6018612410336952
           }
         }
       ]
@@ -742,6 +847,13 @@
           "background_mae": {
             "dark": 0.3890421986579895,
             "light": 0.5809255242347717
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9741989187655566,
+            "visible_premult_rgb_error": 4.965800369216587,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -754,6 +866,13 @@
           "background_mae": {
             "dark": 0.7733030915260315,
             "light": 0.8404144048690796
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9936330318286696,
+            "visible_premult_rgb_error": 2.532656812565522,
+            "occluded_soft_alpha_iou": 0.9835679320129664,
+            "occluded_premult_rgb_error": 4.289861892999934,
+            "reference_visible_alpha_fraction": 0.9588499301061825
           }
         },
         {
@@ -766,6 +885,13 @@
           "background_mae": {
             "dark": 3.284891366958618,
             "light": 3.2767837047576904
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9996977067720239,
+            "visible_premult_rgb_error": 2.0302389737973696,
+            "occluded_soft_alpha_iou": 0.9995927431278003,
+            "occluded_premult_rgb_error": 5.199875120038645,
+            "reference_visible_alpha_fraction": 0.6018612410336952
           }
         }
       ]
@@ -847,6 +973,13 @@
           "background_mae": {
             "dark": 0.2789660692214966,
             "light": 0.48496013879776
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9765063721286567,
+            "visible_premult_rgb_error": 3.791841348495561,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -859,6 +992,13 @@
           "background_mae": {
             "dark": 0.526447594165802,
             "light": 0.5943707227706909
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9948890653954952,
+            "visible_premult_rgb_error": 1.7757000984615858,
+            "occluded_soft_alpha_iou": 0.9871006465006321,
+            "occluded_premult_rgb_error": 2.525895769546421,
+            "reference_visible_alpha_fraction": 0.9588499301061825
           }
         },
         {
@@ -871,6 +1011,13 @@
           "background_mae": {
             "dark": 3.3251187801361084,
             "light": 3.3194823265075684
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9997148160393329,
+            "visible_premult_rgb_error": 1.5154624852174396,
+            "occluded_soft_alpha_iou": 0.9995991268756714,
+            "occluded_premult_rgb_error": 6.079734665464462,
+            "reference_visible_alpha_fraction": 0.6018612410336952
           }
         }
       ]
@@ -952,6 +1099,13 @@
           "background_mae": {
             "dark": 0.37498682737350464,
             "light": 0.6053962707519531
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9724116005913954,
+            "visible_premult_rgb_error": 4.85336405145089,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -964,6 +1118,13 @@
           "background_mae": {
             "dark": 0.7151152491569519,
             "light": 0.7842732667922974
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9937105998117619,
+            "visible_premult_rgb_error": 2.389930956022346,
+            "occluded_soft_alpha_iou": 0.9874286218314082,
+            "occluded_premult_rgb_error": 3.0777137100286796,
+            "reference_visible_alpha_fraction": 0.9590047513530464
           }
         },
         {
@@ -976,6 +1137,13 @@
           "background_mae": {
             "dark": 3.0041751861572266,
             "light": 2.995670795440674
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9996957702317258,
+            "visible_premult_rgb_error": 1.8420065507906704,
+            "occluded_soft_alpha_iou": 0.9995853250830943,
+            "occluded_premult_rgb_error": 4.778922297057231,
+            "reference_visible_alpha_fraction": 0.6018044158792515
           }
         }
       ]
@@ -1057,6 +1225,13 @@
           "background_mae": {
             "dark": 0.36763954162597656,
             "light": 0.6324816942214966
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9700397936281677,
+            "visible_premult_rgb_error": 4.720958408763763,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -1069,6 +1244,13 @@
           "background_mae": {
             "dark": 0.6092392802238464,
             "light": 0.6908435225486755
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9944327935204937,
+            "visible_premult_rgb_error": 2.0444390232671443,
+            "occluded_soft_alpha_iou": 0.9868240558435587,
+            "occluded_premult_rgb_error": 2.5696647425531722,
+            "reference_visible_alpha_fraction": 0.9588499301061825
           }
         },
         {
@@ -1081,6 +1263,13 @@
           "background_mae": {
             "dark": 2.6835978031158447,
             "light": 2.68007493019104
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9997181415549151,
+            "visible_premult_rgb_error": 1.625509522236634,
+            "occluded_soft_alpha_iou": 0.9996577427505667,
+            "occluded_premult_rgb_error": 4.300720970895313,
+            "reference_visible_alpha_fraction": 0.6018612410336952
           }
         }
       ]
@@ -1162,6 +1351,13 @@
           "background_mae": {
             "dark": 0.2606855034828186,
             "light": 0.4847571849822998
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9772675009878415,
+            "visible_premult_rgb_error": 3.514046457697714,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -1174,6 +1370,13 @@
           "background_mae": {
             "dark": 0.4666953980922699,
             "light": 0.5607366561889648
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9952288403571387,
+            "visible_premult_rgb_error": 1.572010240330862,
+            "occluded_soft_alpha_iou": 0.9859050492576995,
+            "occluded_premult_rgb_error": 2.6423989391415357,
+            "reference_visible_alpha_fraction": 0.9588809237331729
           }
         },
         {
@@ -1186,6 +1389,13 @@
           "background_mae": {
             "dark": 2.936096429824829,
             "light": 2.934597969055176
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9997372672035661,
+            "visible_premult_rgb_error": 1.3338096943128184,
+            "occluded_soft_alpha_iou": 0.999639886535697,
+            "occluded_premult_rgb_error": 5.370811293944009,
+            "reference_visible_alpha_fraction": 0.601196209163774
           }
         }
       ]
@@ -1269,6 +1479,13 @@
           "background_mae": {
             "dark": 2.397418260574341,
             "light": 1.781505823135376
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9720410195401573,
+            "visible_premult_rgb_error": 7.956719529495449,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -1281,6 +1498,13 @@
           "background_mae": {
             "dark": 9.048262596130371,
             "light": 8.676036834716797
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9944918425742316,
+            "visible_premult_rgb_error": 4.651997127928371,
+            "occluded_soft_alpha_iou": 0.9806628367982136,
+            "occluded_premult_rgb_error": 39.14634774132861,
+            "reference_visible_alpha_fraction": 0.6638313269293616
           }
         },
         {
@@ -1293,6 +1517,13 @@
           "background_mae": {
             "dark": 66.8082046508789,
             "light": 28.06946563720703
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9673784942948482,
+            "visible_premult_rgb_error": 11.918003226087848,
+            "occluded_soft_alpha_iou": 0.4429065861802027,
+            "occluded_premult_rgb_error": 113.46674025201844,
+            "reference_visible_alpha_fraction": 0.2945586999502383
           }
         },
         {
@@ -1305,6 +1536,13 @@
           "background_mae": {
             "dark": 2.607635021209717,
             "light": 0.8317767977714539
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9764885804224758,
+            "visible_premult_rgb_error": 6.506536017148817,
+            "occluded_soft_alpha_iou": 0.5068361527472864,
+            "occluded_premult_rgb_error": 99.67447573807328,
+            "reference_visible_alpha_fraction": 0.7352296393672232
           }
         },
         {
@@ -1317,6 +1555,13 @@
           "background_mae": {
             "dark": 3.33251690864563,
             "light": 3.3325142860412598
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9999995356269699,
+            "visible_premult_rgb_error": 1.383559830610814,
+            "occluded_soft_alpha_iou": 0.999999936388,
+            "occluded_premult_rgb_error": 3.662074137723639,
+            "reference_visible_alpha_fraction": 0.1446359132290252
           }
         }
       ]
@@ -1400,6 +1645,13 @@
           "background_mae": {
             "dark": 1.741544246673584,
             "light": 1.3285835981369019
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9794809215685066,
+            "visible_premult_rgb_error": 5.881316997285095,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
           }
         },
         {
@@ -1412,6 +1664,13 @@
           "background_mae": {
             "dark": 2.623610019683838,
             "light": 2.3343563079833984
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9957309543440068,
+            "visible_premult_rgb_error": 3.0785451378200688,
+            "occluded_soft_alpha_iou": 0.9793459119212709,
+            "occluded_premult_rgb_error": 8.26643954886671,
+            "reference_visible_alpha_fraction": 0.6638313269293616
           }
         },
         {
@@ -1424,6 +1683,13 @@
           "background_mae": {
             "dark": 5.87758731842041,
             "light": 5.126458168029785
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9552368754708063,
+            "visible_premult_rgb_error": 10.884672330825826,
+            "occluded_soft_alpha_iou": 0.9373251549185005,
+            "occluded_premult_rgb_error": 17.52348072344438,
+            "reference_visible_alpha_fraction": 0.2945586999502383
           }
         },
         {
@@ -1436,6 +1702,13 @@
           "background_mae": {
             "dark": 2.768345355987549,
             "light": 1.1918234825134277
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9719443466786436,
+            "visible_premult_rgb_error": 12.46243360474742,
+            "occluded_soft_alpha_iou": 0.6256229877746936,
+            "occluded_premult_rgb_error": 74.86494972140767,
+            "reference_visible_alpha_fraction": 0.7352296393672232
           }
         },
         {
@@ -1448,6 +1721,13 @@
           "background_mae": {
             "dark": 24.893409729003906,
             "light": 24.892257690429688
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9999607938229506,
+            "visible_premult_rgb_error": 71.90855160509264,
+            "occluded_soft_alpha_iou": 0.9999993095747216,
+            "occluded_premult_rgb_error": 16.94359918641894,
+            "reference_visible_alpha_fraction": 0.1446359132290252
           }
         }
       ]

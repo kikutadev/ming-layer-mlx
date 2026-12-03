@@ -3,6 +3,7 @@ import argparse,json,hashlib
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from layer_occlusion import layer_occlusion
 p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('candidate',type=Path);p.add_argument('--source',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--board',type=Path);p.add_argument('--compare-steps',action='store_true',help='Allow the step count to differ in matched-input quality sweeps');p.add_argument('--crop',nargs=4,type=float,metavar=('X0','Y0','X1','Y1'),help='Optional normalized ROI for source reconstruction comparison');a=p.parse_args()
 def load(d):
     report=json.loads((d/'result.json').read_text())
@@ -49,6 +50,8 @@ for i,(u,v) in enumerate(zip(x,y)):
     ua=np.asarray(u.getchannel('A'));va=np.asarray(v.getchannel('A'));m=ua>127;n=va>127
     union=(m|n).sum();overlap=m&n
     layers.append(dict(layer=i+1,**compare_visible(u,v),overlap_rgb_mae=mae(np.asarray(u)[overlap,:3],np.asarray(v)[overlap,:3]) if overlap.any() else None))
+for row, occlusion in zip(layers, layer_occlusion(x,y)):
+    row["occlusion"]=occlusion
 report=dict(scope='same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison',baseline=dict(total_s=b['total_s'],denoise_s=sum(b['step_s']),peak_gib=b['dit_peak_gib']),candidate=dict(total_s=c['total_s'],denoise_s=sum(c['step_s']),peak_gib=c['dit_peak_gib'],load_peak_gib=c.get('dit_load_peak_gib'),resident_gib=c.get('dit_resident_gib')),layers=layers,composite_rgb_mae=mae(np.asarray(c0.convert('RGB')),np.asarray(c1.convert('RGB'))),baseline_to_source_mae=mae(np.asarray(c0.convert('RGB')),ref),candidate_to_source_mae=mae(np.asarray(c1.convert('RGB')),ref))
 if all((d/'latents.safetensors').is_file() for d in (a.baseline,a.candidate)):
     import mlx.core as mx

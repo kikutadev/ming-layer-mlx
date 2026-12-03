@@ -1,7 +1,10 @@
 """Publish measured performance, with explicit scope and unchanged RGBA examples."""
 from pathlib import Path
-import json, shutil, statistics, hashlib
+import json, shutil, statistics, hashlib, sys
+from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'research'))
+from layer_occlusion import layer_occlusion
 R=ROOT/'research'; D=ROOT/'gallery/performance'; D.mkdir(exist_ok=True)
 def read(n):return json.loads((R/(n+'.json')).read_text())
 def pair(r,mode):return next(x for x in r if x['mode']==mode)
@@ -54,7 +57,8 @@ for id,title,method,report,base,cand,status,note in specs:
  if result[0]['steps']!=result[1]['steps']:assert r['step_counts']==[result[0]['steps'],result[1]['steps']],id
  layer_names=['手前の花','人物','温室・背景'] if id.startswith('greenhouse') else ['前髪・横髪','人物','背景'] if id.startswith('cafe') else ['手前の木・雪草・岩','村・橋・道','森林','遠くの雪山','空']
  assert len(layer_names)==result[0]['layers']
- full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,settings=settings,source_mae=[r.get('baseline_to_source_mae'),r.get('candidate_to_source_mae')],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae'),'edge_mae':x.get('fractional_edge_alpha_mae'),'background_mae':x.get('composite_over_background_rgb_mae')} for x in r['layers']]))
+ occlusion=layer_occlusion(*[[Image.open(dest/(mode+f'-layer-{i:02d}.png')).convert('RGBA') for i in range(1,result[0]['layers']+1)] for mode in ('baseline','candidate')])
+ full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,settings=settings,source_mae=[r.get('baseline_to_source_mae'),r.get('candidate_to_source_mae')],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae'),'edge_mae':x.get('fractional_edge_alpha_mae'),'background_mae':x.get('composite_over_background_rgb_mae'),'occlusion':occlusion[i]} for i,x in enumerate(r['layers'])]))
 solvers=[]
 for label,run,comparison in [
  ('12 Euler','greenhouse-3-stream-all-512-s42',None),
