@@ -1,5 +1,222 @@
 {
   "host": "Apple M1 Max / 32GB / 32 GPU cores",
+  "resolution": [
+    {
+      "id": "resolution-cafe-native",
+      "title": "カフェ・3層：512 → 1024",
+      "status": "候補",
+      "note": "目・髪・編み物・窓の雨が鮮明になる。一方で顔の形やハイライトが原画から変化し、隠れた背景のぼけ・残像は残る。",
+      "layer_names": [
+        "前髪・横髪",
+        "人物",
+        "背景"
+      ],
+      "baseline": {
+        "size": [
+          608,
+          416
+        ],
+        "seconds": 306.21922199986875,
+        "peak": 12.232720039784908,
+        "condition_included": false,
+        "updates": null,
+        "stream": null,
+        "decode_peak": 2.0611005034297705
+      },
+      "candidate": {
+        "size": [
+          1248,
+          832
+        ],
+        "seconds": 1879.4727939162403,
+        "peak": 13.356446405872703,
+        "condition_included": false,
+        "updates": 11,
+        "stream": null,
+        "decode_peak": 4.623508932068944
+      },
+      "combined_seconds": 1879.4727939162403,
+      "source_mae": [
+        9.515084266662598,
+        12.63133430480957
+      ],
+      "alpha": [
+        0.8567169065631468,
+        0.9632759204175053,
+        1.0
+      ],
+      "alpha_kind": "α IoU (閾値128)",
+      "refinement": false
+    },
+    {
+      "id": "resolution-cafe-refine",
+      "title": "カフェ・3層：512 → 1024の2更新refine",
+      "status": "不採用",
+      "note": "顔・目・手の形や細部がぼける。512生成からの追加2更新は速いが、品質改善にはならなかった。",
+      "layer_names": [
+        "前髪・横髪",
+        "人物",
+        "背景"
+      ],
+      "baseline": {
+        "size": [
+          608,
+          416
+        ],
+        "seconds": 306.21922199986875,
+        "peak": 12.232720039784908,
+        "condition_included": false,
+        "updates": null,
+        "stream": null,
+        "decode_peak": 2.0611005034297705
+      },
+      "candidate": {
+        "size": [
+          1248,
+          832
+        ],
+        "seconds": 269.84297433309257,
+        "peak": 16.668372314423323,
+        "condition_included": false,
+        "updates": 2,
+        "stream": null,
+        "decode_peak": 4.623508932068944
+      },
+      "combined_seconds": 576.0621963329613,
+      "source_mae": [
+        9.515084266662598,
+        17.58671760559082
+      ],
+      "alpha": [
+        0.8972424151396816,
+        0.9697423927707232,
+        1.0
+      ],
+      "alpha_kind": "α IoU (閾値128)",
+      "refinement": true
+    },
+    {
+      "id": "resolution-face-native",
+      "title": "顔パーツ・6層：512 → 1024",
+      "status": "不採用",
+      "note": "顔の素体から髪の残留が減る一方、背景に大きく髪と頭部が残り、右側の髪は独立層から背景側へ移る。目・口に皮膚を含み、表情リグには不十分。",
+      "layer_names": [
+        "髪",
+        "眉",
+        "目",
+        "口",
+        "顔の素体",
+        "背景"
+      ],
+      "baseline": {
+        "size": [
+          512,
+          512
+        ],
+        "seconds": 566.3962310831994,
+        "peak": 12.586793091148138,
+        "condition_included": true,
+        "updates": null,
+        "stream": null,
+        "decode_peak": 2.119938399642706
+      },
+      "candidate": {
+        "size": [
+          1024,
+          1024
+        ],
+        "seconds": 3681.744835333433,
+        "peak": 2.6333948504179716,
+        "condition_included": false,
+        "updates": 11,
+        "stream": true,
+        "decode_peak": 2.888569351285696
+      },
+      "combined_seconds": 3681.744835333433,
+      "source_mae": [
+        11.522429466247559,
+        25.67362403869629
+      ],
+      "alpha": [
+        0.758415162563324,
+        0.7683377861976624,
+        0.8233025074005127,
+        0.7737992405891418,
+        0.8281108736991882,
+        0.9991552829742432
+      ],
+      "alpha_kind": "ソフトα IoU",
+      "refinement": false
+    }
+  ],
+  "vae": [
+    {
+      "name": "カフェ人物",
+      "size": [
+        1248,
+        832
+      ],
+      "baseline": {
+        "seconds": 1.2505682078190148,
+        "peak_gib": 4.613499158993363,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        },
+        "rgba_exact": true,
+        "rgba_mae": 0.0
+      },
+      "candidate": {
+        "seconds": 1.36749487509951,
+        "peak_gib": 2.857487190514803,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        },
+        "rgba_exact": true,
+        "rgba_mae": 0.0
+      }
+    },
+    {
+      "name": "透明猫",
+      "size": [
+        1024,
+        1024
+      ],
+      "baseline": {
+        "seconds": 1.2408783338032663,
+        "peak_gib": 4.663731092587113,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        },
+        "rgba_exact": true,
+        "rgba_mae": 0.0
+      },
+      "candidate": {
+        "seconds": 1.4412479591555893,
+        "peak_gib": 2.883335579186678,
+        "finite": true,
+        "error": {
+          "exact": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "relative_rmse": 0.0
+        },
+        "rgba_exact": true,
+        "rgba_mae": 0.0
+      }
+    }
+  ],
   "visible_target": {
     "scope": "Different prompt, layer count and steps. Source RGB desaturated using candidate alpha; not generated RGB. Reference mask derived from five-layer result, not ground truth.",
     "baseline": {

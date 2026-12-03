@@ -40,6 +40,35 @@ try{
   $('target-mode').onchange=targetView;$('target-view').onchange=targetView;targetView();
  }
  for(const x of d.visible_budget?.cases||[])row('visible-budget',[x.name,x.layers,x.no_halo.image_tokens.toLocaleString(),x.no_halo.patches.toLocaleString(),(100*x.no_halo.image_fraction).toFixed(2)+'%',(100*x.halo16.image_fraction).toFixed(2)+'%']);
+ const resOptions=d.resolution||[];
+ for(const x of resOptions){
+  $('resolution-choice').add(new Option(x.title,x.id));
+  const timing=document.createElement('div');
+  timing.textContent=pair(x.baseline.seconds,x.candidate.seconds,dur);
+  const scope=document.createElement('small');
+  scope.textContent=(x.baseline.condition_included?'条件込み':'条件済み')+' → '+(x.candidate.condition_included?'条件込み':'条件済み')+(x.refinement?' / 512から合計 '+dur(x.combined_seconds):'');timing.append(scope);
+  row('resolution-rows',[x.title,pair(x.baseline.size,x.candidate.size,v=>v.join('×')),timing,pair(x.baseline.peak,x.candidate.peak,mem),pair(...x.source_mae,v=>v.toFixed(2)),x.status]);
+ }
+ function resShow(){
+  const x=resOptions.find(x=>x.id===$('resolution-choice').value);if(!x)return;
+  const v=$('resolution-layer').value;
+  for(const [mode,id] of [['baseline','res-base'],['candidate','res-cand']]){
+   $(id).src=x.id+'/'+(v==='original.png'?v:mode+'-'+v);
+   $(id).style.background=$('resolution-bg').value;
+  }
+  $('res-base-label').textContent=v==='original.png'?'原画':x.baseline.size.join('×');
+  $('res-cand-label').textContent=v==='original.png'?'原画':x.candidate.size.join('×')+(x.refinement?' / 追加2更新':'');
+  $('res-note').textContent=x.status+'：'+x.note;
+  $('res-note').className='review'+(x.status==='不採用'?' bad':'');
+  const n=Number(v.match(/^layer-(\d+)/)?.[1])-1;
+  $('res-metric').textContent=Number.isInteger(n)&&x.alpha[n]!=null?x.alpha_kind+'：'+(100*x.alpha[n]).toFixed(2)+'%':'原画との平均RGB差：'+pair(...x.source_mae,v=>v.toFixed(2))+' / 255';
+ }
+ function resSelect(){
+  const x=resOptions.find(x=>x.id===$('resolution-choice').value);if(!x)return;
+  $('resolution-layer').replaceChildren(new Option('再合成','composite.png'),new Option('原画','original.png'),...x.layer_names.map((n,i)=>new Option(n,'layer-'+String(i+1).padStart(2,'0')+'.png')));resShow();
+ }
+ if(resOptions.length){$('resolution-choice').onchange=resSelect;$('resolution-layer').onchange=resShow;$('resolution-bg').onchange=resShow;resSelect();}
+ for(const x of d.vae||[])row('vae-rows',[x.name+' / '+x.size.join('×'),pair(x.baseline.seconds,x.candidate.seconds,time),pair(x.baseline.peak_gib,x.candidate.peak_gib,mem),x.candidate.rgba_exact?'完全一致':'差あり']);
  for(const x of d.dit)row('dit',[x.name,x.resolution+' / '+x.layers+'層',x.tokens.toLocaleString(),pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
  for(const x of d.encoder)row('encoder',[x.name,pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
  const base=d.quant.find(x=>x.mode==='bf16').seconds;

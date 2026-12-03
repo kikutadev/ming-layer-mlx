@@ -24,6 +24,14 @@
 <p id="target-metrics" class="note"></p><p id="target-native" class="note" hidden><a id="target-native-link" download>原画解像度の編集PNG</a> · <a href="visible-snow-mask5-6/native-reference-edit.png" download>基準の編集PNG</a> <span id="target-native-metrics"></span></p><p class="note">同一解像度・seed・CFGですが指示、層数、step、計測時点が異なります。条件生成の有無を表に記載。基準マスクは5層生成から算出し、正解マスクではありません。最後の1層を背景として出す傾向は仮説です。</p></section>
 <section><h2>可視領域だけを編集する場合</h2><p class="note">固定構図の色編集では完全に隠れたRGBは合成に寄与しません。実出力から完全遮蔽された16×16画素パッチを数えた幾何学的な候補量です。既に生成した基準RGBAを使うため、推論前にマスクを取得するコストや疎Attention・VAEの影響は含みません。実際の高速化率ではありません。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>出力層</th><th>全画像トークン</th><th>完全遮蔽パッチ</th><th>全画像トークン比</th><th>境界16pxを残す場合</th></tr></thead><tbody id="visible-budget"></tbody></table></div><p class="note">全画像トークンには参照画像・非出力frame0を含み、テキスト・paddingを除外。完全遮蔽のみ対象（半透明は残す）。Attentionでは隠れたトークンも可視部分に影響し得るため、実際に省けるかは別途検証が必要。</p></section>
+<section id="resolution-section"><h2>高解像度生成の品質と速度</h2>
+<p class="note">同じ原画・指示・seed・CFGの過去の実測を掲載。512生成と1024新規生成、512 latentからの1024追加2更新を比較する。実行設定・GPU負荷・計測区間は異なるため、解像度だけの速度比ではない。</p>
+<div class="scroll"><table><thead><tr><th>比較</th><th>出力画素</th><th>計測時間</th><th>DiTピーク</th><th>原画との差（RGB平均誤差）</th><th>判定</th></tr></thead><tbody id="resolution-rows"></tbody></table></div>
+<div class="compare-controls"><label>比較 <select id="resolution-choice"></select></label><label>表示 <select id="resolution-layer"></select></label><label>背景 <select id="resolution-bg"><option value="#777">グレー</option><option value="#fff">白</option><option value="#111">黒</option></select></label></div>
+<div class="compare"><figure><figcaption id="res-base-label">512基準</figcaption><img id="res-base" alt="512基準"></figure><figure><figcaption id="res-cand-label">1024候補</figcaption><img id="res-cand" alt="1024候補"></figure></div>
+<p id="res-note" class="review"></p><p id="res-metric" class="note"></p>
+<p class="note">原画との色差は1024の評価サイズで比較。個別層のIoUは512を拡大した結果との一致度であり、正解マスクとの比較ではない。生RGBAは変換せず保存し、ブラウザの表示サイズのみ揃える。</p></section>
+<section id="vae-section"><h2>VAE復号：数値を変えない省メモリ化</h2><p class="note">実latentの1回復号。ResNet単位で評価・解放し、演算結果とRGBAの一致を検証。全工程の速度ではない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>通常 → 分割評価時間</th><th>MLXピーク 通常 → 分割評価</th><th>RGBA</th></tr></thead><tbody id="vae-rows"></tbody></table></div></section>
 <section><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>
 <div class="scroll"><table><thead><tr><th>入力</th><th>解像度設定 / 層</th><th>トークン</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>latent</th></tr></thead><tbody id="dit"></tbody></table></div></section>
 <section><h2>条件生成：7入力 × 2方式 × 2回</h2><p class="note">各方式2回の中央値。メモリはmacOSのプロセス生存期間ピークphysical footprint。DiTのMLXピークと直接比較しない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>条件テンソル</th></tr></thead><tbody id="encoder"></tbody></table></div></section>
