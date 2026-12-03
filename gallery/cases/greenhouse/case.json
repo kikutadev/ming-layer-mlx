@@ -57,6 +57,7 @@
   ],
   "timing": "条件生成済みのデータからレイヤー生成まで",
   "id": "greenhouse",
+  "ora": "layers.ora",
   "width": 608,
   "height": 416,
   "mae": 9.639541625976562,

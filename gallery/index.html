@@ -7,7 +7,7 @@
 <main>
 <nav aria-label="検証事例" class="case-nav"><div id="cards" class="cards"></div></nav>
 <section id="case" hidden>
-<div class="case-head"><div><p id="category" class="category"></p><h2 id="name"></h2><p class="purpose"><strong>目的</strong> <span id="purpose"></span></p></div><a id="zip" class="download" download>RGBA ZIP</a></div>
+<div class="case-head"><div><p id="category" class="category"></p><h2 id="name"></h2><p class="purpose"><strong>目的</strong> <span id="purpose"></span></p></div><div class="downloads"><a id="ora" class="download" download>OpenRaster (.ora)</a><a id="zip" class="download" download>RGBA ZIP</a></div></div>
 <div class="workspace">
  <div class="art"><div class="artbar"><div class="tabs"><button data-mode="composite" aria-pressed="true">再合成</button><button data-mode="original">原画</button><button data-mode="solo">選択レイヤー</button></div><button id="reset">リセット</button></div><div id="stage"><canvas id="canvas" aria-label="レイヤー編集プレビュー"></canvas></div><div class="controls"><label id="camera-control">カメラ視差 <input id="camera" type="range" min="-100" max="100" value="0"></label><label>背景 <select id="bg"><option value="checker">透明</option><option value="#ffffff">白</option><option value="#333333">黒</option></select></label></div><p id="hint" class="hint">レイヤーを選択してドラッグすると移動できます。</p></div>
  <aside><h3>レイヤー <span id="count"></span></h3><div id="layers"></div><h3>編集例</h3><div id="operations"></div><label class="opacity">色相 <input id="hue" type="range" min="0" max="360" value="0"></label><label class="opacity">不透明度 <input id="opacity" type="range" min="0" max="100" value="100"></label><button id="export">表示中の画像をPNGで保存</button></aside>

@@ -6,7 +6,13 @@
     "rgb_mae": 9.601787567138672,
     "background_visible_mae": 10.601222038269043,
     "background_visible_fraction": 0.5898753795546559,
-    "note": "visible background comparison only; hidden completion has no ground truth"
+    "note": "visible background comparison only; hidden completion has no ground truth",
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    }
   },
   "cafe-hair": {
     "source_hash_verified": true,
@@ -17,7 +23,13 @@
     "background_visible_fraction": 0.6745581391765286,
     "note": "visible background comparison only; hidden completion has no ground truth; hue rendered by browser, small rounding differences with Python composite possible",
     "hue_mean_change_inside_hair": 20.87798309326172,
-    "hue_mean_change_outside_hair": 0.21682454645633698
+    "hue_mean_change_outside_hair": 0.21682454645633698,
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    }
   },
   "poster": {
     "source_hash_verified": true,
@@ -26,6 +38,12 @@
     "rgb_mae": 6.641594886779785,
     "visual_review": "all six layers reviewed; all three English lines readable, background no visible residual lettering in enlarged text region; thin lines slightly blurred, extensive alpha 1-7 dust",
     "total_s": 680.9876016671769,
-    "dit_peak_gib": 1.2222386877983809
+    "dit_peak_gib": 1.2222386877983809,
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    }
   }
 }

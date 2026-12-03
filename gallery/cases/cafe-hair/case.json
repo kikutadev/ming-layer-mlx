@@ -59,6 +59,7 @@
   ],
   "timing": "条件生成済みのデータからレイヤー生成まで",
   "id": "cafe-hair",
+  "ora": "layers.ora",
   "width": 1248,
   "height": 832,
   "mae": 12.733992576599121,

@@ -1,10 +1,37 @@
 """Package verified native inference, never silently enhance raw layer pixels."""
-import argparse, hashlib, json, shutil, zipfile
+import argparse, hashlib, json, shutil, zipfile, io
+from xml.etree import ElementTree as ET
 from pathlib import Path
 import numpy as np
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write_ora(path,files,names,size,merged):
+ w,h=size
+ root=ET.Element('image',{'w':str(w),'h':str(h),'name':'Ming layers','version':'0.0.3'})
+ stack=ET.SubElement(root,'stack')
+ with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED) as z:
+  z.writestr('mimetype','image/openraster',compress_type=zipfile.ZIP_STORED)
+  for i,(f,name) in enumerate(zip(files,names)):
+   src=f'data/layer{i:02d}.png'
+   ET.SubElement(stack,'layer',{'name':name,'src':src,'opacity':'1.0','visibility':'visible','composite-op':'svg:src-over','x':'0','y':'0'})
+   z.write(f,src)
+  z.writestr('stack.xml',ET.tostring(root,encoding='utf-8',xml_declaration=True))
+  buf=io.BytesIO();merged.save(buf,format='PNG');z.writestr('mergedimage.png',buf.getvalue())
+  thumb=merged.copy();thumb.thumbnail((256,256),Image.Resampling.LANCZOS)
+  buf=io.BytesIO();thumb.save(buf,format='PNG');z.writestr('Thumbnails/thumbnail.png',buf.getvalue())
+ with zipfile.ZipFile(path) as z:
+  assert z.testzip() is None
+  assert z.infolist()[0].filename=='mimetype' and z.infolist()[0].compress_type==zipfile.ZIP_STORED
+  root=ET.fromstring(z.read('stack.xml'))
+  assert (int(root.attrib['w']),int(root.attrib['h']))==size
+  nodes=list(root.find('stack'))
+  assert [n.attrib['name'] for n in nodes]==names
+  for n,f in zip(nodes,files):
+   assert z.read(n.attrib['src'])==f.read_bytes()
+  restored=Image.new('RGBA',size)
+  for n in reversed(nodes):restored.alpha_composite(Image.open(io.BytesIO(z.read(n.attrib['src']))).convert('RGBA'))
+  assert restored.tobytes()==Image.open(io.BytesIO(z.read('mergedimage.png'))).convert('RGBA').tobytes()==merged.tobytes()
 def main():
  p=argparse.ArgumentParser()
  p.add_argument('id');p.add_argument('source',type=Path);p.add_argument('run',type=Path);p.add_argument('review',type=Path)
@@ -29,7 +56,8 @@ def main():
  orig=Image.open(a.source).convert('RGB').resize((w,h),Image.Resampling.LANCZOS)
  compwhite=Image.new('RGBA',(w,h),'white');compwhite.alpha_composite(comp)
  mae=float(np.abs(np.array(orig,dtype=np.float32)-np.array(compwhite.convert('RGB'),dtype=np.float32)).mean())
- review.update(id=a.id,width=w,height=h,mae=mae,source_sha256=r['input_sha256'],seconds=r['total_s'],peak=r['dit_peak_gib'],num_layers=r['num_layers'],seed=r['seed'],steps=r['steps'],files=[f.name for f in files],alpha=[dict(nonzero=float((np.asarray(i)[...,3]>0).mean()),opaque=float((np.asarray(i)[...,3]>=254).mean())) for i in im])
+ write_ora(d/'layers.ora',files,review['layers'],(w,h),comp)
+ review.update(id=a.id,ora='layers.ora',width=w,height=h,mae=mae,source_sha256=r['input_sha256'],seconds=r['total_s'],peak=r['dit_peak_gib'],num_layers=r['num_layers'],seed=r['seed'],steps=r['steps'],files=[f.name for f in files],alpha=[dict(nonzero=float((np.asarray(i)[...,3]>0).mean()),opaque=float((np.asarray(i)[...,3]>=254).mean())) for i in im])
  (d/'case.json').write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n')
  with zipfile.ZipFile(d/'layers.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
   for f in files:z.write(d/f.name,f.name)

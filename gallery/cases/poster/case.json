@@ -78,6 +78,7 @@
   ],
   "timing": "条件生成を含む全工程",
   "id": "poster",
+  "ora": "layers.ora",
   "width": 448,
   "height": 544,
   "mae": 6.641594886779785,
