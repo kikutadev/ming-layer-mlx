@@ -61,3 +61,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 - MPS比較: 同じBF16実重み、同じカフェ第1 joint block入力、CPU fallback無効のPyTorch 2.10.0実装（公式ブロック数式を再実装）とMLXを3回交互計測。中央値MLX 0.4352s/MPS 0.7818s、1.80倍、相対RMSE 0.000738。公式PyTorchの全パイプライン比較ではない。MPS driver allocationはピークではないためMLXピークと比較しない。
 - 省メモリ実行の再現オプション: `--dit-bits 8 --quant-execution dequant --fused-projections --cfg-batch --trim-output`。BF16既定を比較基準とし、品質最優先では量子化・CFGバッチを指定しない。全11件テスト成功。
 - ベンチの詳細は `research/dit-{block-bench,fusion-bench,dequant-bench,load-bench,attention-512,attention-1024,mps-block,1024-first-step,q8-full-result,q8-full-compare}.json`。対応する研究スクリプトで再現可能。残りは1024の全12step実生成と顔パーツの品質、長列での混合精度Attentionの全ステップ安全性、Q6/Q4全生成の品質、全体速度の統制比較。顔の画質改善を省メモリ化と混同しない。
+
+### 高解像度の速度改善
+次は1024で実用的な生成時間と顔の境界品質を目指す。ゼロ幅のEuler更新の除去と最終joint blockの未使用query/FFN省略は数学的に等価な高速化として検証する。混合精度AttentionはQ/Kの範囲とVのオーバーフローを管理し、近似CFG再利用は実画像の独立レイヤー品質で採否を決める。従来BF16の同一入力を比較基準とし、採用していない近似は既定で無効にする。
