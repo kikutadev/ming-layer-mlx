@@ -139,6 +139,29 @@
         "exported_fraction": 0.09087301587301587,
         "image_fraction": 0.06490929705215419
       }
+    },
+    {
+      "id": "glass-perfume",
+      "name": "香水ボトル",
+      "layers": 5,
+      "size": [
+        512,
+        512
+      ],
+      "no_halo": {
+        "patches": 333,
+        "exported_tokens": 5120,
+        "image_tokens": 7168,
+        "exported_fraction": 0.0650390625,
+        "image_fraction": 0.04645647321428571
+      },
+      "halo16": {
+        "patches": 126,
+        "exported_tokens": 5120,
+        "image_tokens": 7168,
+        "exported_fraction": 0.024609375,
+        "image_fraction": 0.017578125
+      }
     }
   ]
 }

@@ -91,5 +91,20 @@
     "total_s": 657.0738233332522,
     "dit_peak_gib": 1.1591588538140059,
     "visual_review": "All five layers inspected. Left/right camera extremes native canvas alpha min 255; no obvious exposed holes at configured small displacement. Some houses retained in forest; lower sky is white and reconstructed snow road simplified. 512-class fine detail blur. No large-scroll or physically reconstructed depth claim."
+  },
+  "glass-perfume": {
+    "source_hash_verified": true,
+    "native_rgba_hash_verified": true,
+    "zip_content_verified": true,
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    },
+    "rgb_mae": 18.330095926920574,
+    "total_s": 416.61515995813534,
+    "dit_peak_gib": 1.1685205977410078,
+    "visual_review": "All five layers and label/cap/background ablation inspected; glass over white, black, coral retains original blue stripes. Partial product-editing case, failed transparent relighting/background replacement."
   }
 }

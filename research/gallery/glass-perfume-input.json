@@ -16,5 +16,5 @@
   "cfg": 2,
   "seed": 42,
   "acceptance": "Inspect the label removed, clean background, isolated glass over black/white and alternate colored backgrounds, shadow/reflection in isolation. A single RGBA layer cannot in general encode refractive background displacements; do not claim physically correct refraction or independent glass/liquid decomposition.",
-  "status": "prepared_not_run"
+  "status": "reviewed_partial"
 }
