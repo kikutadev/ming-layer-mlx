@@ -117,7 +117,8 @@
     "cfg": 2,
     "seed": 42,
     "acceptance": "Official bbox prompt. Verify five isolated shelf objects and reconstructed occluded wall/shelf.",
-    "status": "prepared_not_run"
+    "status": "reviewed_published",
+    "result": "gallery/cases/interior-bbox/result.json"
   },
   {
     "id": "ui-store",

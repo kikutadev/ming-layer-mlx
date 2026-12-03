@@ -40,6 +40,11 @@ def main():
  assert r['stage']=='generated_pending_visual_qa'
  assert sha(a.source)==r['input_sha256']
  assert review['status']=='reviewed' and len(review['layers'])==r['num_layers']
+ assert review['purpose'].strip() and review['timing'].strip()
+ assert review['findings'] and all(all(f[k].strip() for k in ('item','result','detail')) for f in review['findings'])
+ if 'boxes' in review:
+  assert len(review['boxes'])==r['num_layers']-1
+  assert all(len(b)==4 and 0<=b[0]<b[2]<=1000 and 0<=b[1]<b[3]<=1000 for b in review['boxes'])
  files=sorted(a.run.glob('layer-*.png'));assert len(files)==r['num_layers']
  im=[Image.open(f).convert('RGBA') for f in files]
  assert all(i.size==im[0].size for i in im)

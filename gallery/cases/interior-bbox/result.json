@@ -1,0 +1,164 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "e11ccaa32bb633a797db20bae8bcfd316ef6e8e9933829a268df0c8e67db4f75",
+  "prompt": "Decompose this image into 6 layers with the following specifications:\n\nNumber of layers: 6\nLayer 1: The foreground element at bbox [491, 546, 624, 813] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The cat figurine.\nLayer 2: The foreground element at bbox [292, 548, 383, 756] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The vase.\nLayer 3: The foreground element at bbox [612, 613, 926, 820] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The books.\nLayer 4: The foreground element at bbox [402, 162, 697, 725] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The framed picture.\nLayer 5: The foreground element at bbox [202, 360, 394, 719] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The table lamp.\nLayer 6: The remaining background.",
+  "num_layers": 6,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 0
+  },
+  "bucket": [
+    416,
+    576
+  ],
+  "vision_s": 0.9599380828440189,
+  "vision_peak_gib": 1.5506177060306072,
+  "llm_streaming": true,
+  "llm_s": 3.0479635829105973,
+  "llm_peak_gib": 1.1400347091257572,
+  "connector_streaming": true,
+  "connector_s": 1.2758163339458406,
+  "connector_peak_gib": 0.3616776783019304,
+  "dit_load_s": 0.007952542044222355,
+  "dit_load_peak_gib": 0.030057085677981377,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.030057085677981377,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    41.53151383297518,
+    39.9381308327429,
+    39.98551124986261,
+    39.9637829172425,
+    40.08507200004533,
+    39.91319349966943,
+    47.23290975019336,
+    40.26016587484628,
+    43.269707875326276,
+    63.87876487476751,
+    82.48812279198319,
+    0.0014015422202646732
+  ],
+  "dit_peak_gib": 1.2067204993218184,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        576,
+        416
+      ],
+      "alpha_coverage": 0.02416366185897436
+    },
+    {
+      "size": [
+        576,
+        416
+      ],
+      "alpha_coverage": 0.01157268295940171
+    },
+    {
+      "size": [
+        576,
+        416
+      ],
+      "alpha_coverage": 0.05774656116452991
+    },
+    {
+      "size": [
+        576,
+        416
+      ],
+      "alpha_coverage": 0.1468265892094017
+    },
+    {
+      "size": [
+        576,
+        416
+      ],
+      "alpha_coverage": 0.03841980502136752
+    },
+    {
+      "size": [
+        576,
+        416
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 5.793320749886334,
+  "decode_peak_gib": 1.2868390120565891,
+  "total_s": 530.1749024163
+}

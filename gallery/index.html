@@ -9,7 +9,7 @@
 <section id="case" hidden>
 <div class="case-head"><div><p id="category" class="category"></p><h2 id="name"></h2><p class="purpose"><strong>目的</strong> <span id="purpose"></span></p></div><div class="downloads"><a id="ora" class="download" download>OpenRaster (.ora)</a><a id="zip" class="download" download>RGBA ZIP</a></div></div>
 <div class="workspace">
- <div class="art"><div class="artbar"><div class="tabs"><button data-mode="composite" aria-pressed="true">再合成</button><button data-mode="original">原画</button><button data-mode="solo">選択レイヤー</button></div><button id="reset">リセット</button></div><div id="stage"><canvas id="canvas" aria-label="レイヤー編集プレビュー"></canvas></div><div class="controls"><label id="camera-control">カメラ視差 <input id="camera" type="range" min="-100" max="100" value="0"></label><label>背景 <select id="bg"><option value="checker">透明</option><option value="#ffffff">白</option><option value="#333333">黒</option></select></label></div><p id="hint" class="hint">レイヤーを選択してドラッグすると移動できます。</p></div>
+ <div class="art"><div class="artbar"><div class="tabs"><button data-mode="composite" aria-pressed="true">再合成</button><button data-mode="original">原画</button><button data-mode="solo">選択レイヤー</button><button data-mode="bbox" id="bbox-mode" hidden>指定範囲</button></div><button id="reset">リセット</button></div><div id="stage"><canvas id="canvas" aria-label="レイヤー編集プレビュー"></canvas></div><div class="controls"><label id="camera-control">カメラ視差 <input id="camera" type="range" min="-100" max="100" value="0"></label><label>背景 <select id="bg"><option value="checker">透明</option><option value="#ffffff">白</option><option value="#333333">黒</option></select></label></div><p id="hint" class="hint">レイヤーを選択してドラッグすると移動できます。</p></div>
  <aside><h3>レイヤー <span id="count"></span></h3><div id="layers"></div><h3>編集例</h3><div id="operations"></div><label class="opacity">色相 <input id="hue" type="range" min="0" max="360" value="0"></label><label class="opacity">不透明度 <input id="opacity" type="range" min="0" max="100" value="100"></label><button id="export">表示中の画像をPNGで保存</button></aside>
 </div>
 <section class="results">
@@ -17,7 +17,7 @@
 <table class="findings"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">確認内容</th></tr></thead><tbody id="findings"></tbody></table>
 <div class="measurement"><h3>実測値</h3><dl id="metrics"></dl><p id="timing"></p></div>
 </section>
-<details><summary>生成条件・原画出典</summary><dl id="conditions"></dl><p id="source"></p><p id="scope"></p><pre id="prompt"></pre><a id="json">計測データ（JSON）</a></details>
+<details><summary>生成条件・原画出典</summary><dl id="conditions"></dl><p id="source"></p><pre id="prompt"></pre><a id="json">計測データ（JSON）</a></details>
 </section>
 <p id="error" role="alert"></p>
 </main>

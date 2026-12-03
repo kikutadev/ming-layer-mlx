@@ -45,5 +45,21 @@
       "merged_rgba_roundtrip_identical": true,
       "external_editor_import": "not tested"
     }
+  },
+  "interior-bbox": {
+    "source_hash_verified": true,
+    "native_rgba_hash_verified": true,
+    "zip_content_verified": true,
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    },
+    "rgb_mae": 8.269661903381348,
+    "total_s": 530.1749024163,
+    "dit_peak_gib": 1.2067204993218184,
+    "location_metrics": "interior-bbox-location.json",
+    "visual_review": "five objects separated, hidden parts of books/frame/lamp and cleared wall/shelf visually plausible. Fine detail blur and weak alpha dust. Glass optical fidelity not established."
   }
 }

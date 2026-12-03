@@ -13,5 +13,10 @@
     "id": "poster",
     "title": "冬のグリーティング",
     "category": "ポスター / 文字・装飾"
+  },
+  {
+    "id": "interior-bbox",
+    "title": "棚の上の小物",
+    "category": "室内 / 座標指定分離"
   }
 ]

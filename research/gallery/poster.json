@@ -2,7 +2,6 @@
   "status": "reviewed",
   "title": "冬のグリーティング",
   "category": "ポスター / 文字・装飾",
-  "description": "文字、リボン、線画のツリー、吊り飾り、松の枝、写真背景を分ける。文字の除去・再配置や装飾の色変更を試せる。",
   "source": "inclusionAI / Ming-Image 公式作例",
   "source_url": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/christmas_poster_input.png",
   "layers": [
@@ -56,8 +55,6 @@
       ]
     }
   ],
-  "scope": "条件生成込み。BF16・重み逐次読み込み。",
-  "video": "なし（操作デモのみ）",
   "purpose": "文字や装飾だけを独立して編集し、写真背景を復元できるか。",
   "findings": [
     {

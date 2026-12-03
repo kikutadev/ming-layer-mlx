@@ -12,7 +12,7 @@ game-destruction	2Dゲーム	破壊物	外装を除去し内部が見える、�
 bg-parallax	ゲーム背景	多重スクロール	横長原画で前中遠景を分け、端の露出や穴を確認	ego新規	未着手
 bg-building-trees	ゲーム背景	建物樹木	建物と樹木を移動し隠れた部分を比較	cabin-autumn	準備済
 bg-map	ゲーム背景	マップ	タイルや建物が独立、配置・縮尺を維持	ego新規	未着手
-bg-props	ゲーム背景	室内物体	オブジェクトを独立配置、接触影と背後を確認	interior-bbox	準備済
+bg-props	ゲーム背景	室内物体	オブジェクトを独立配置、接触影と背後を確認	interior-bbox	掲載済
 bg-terrain	ゲーム背景	地形	地面・崖・草・水の境界を確認、つなぎ目を検収	ego新規	未着手
 comic-panels	漫画	コマ分離	矩形と枠を保ち文字も壊さずコマを独立	comic-panels	準備済
 comic-bubble	漫画	吹き出し	文字と吹き出しを独立、隠れた背景・線画を補完	ego新規	未着手
@@ -64,7 +64,7 @@ fx-weather	エフェクト	雨雪	細い雨・雪と背景を独立、色と透�
 3d-occlusion	3D支援	遮蔽補完	隠れ領域の独立面、既知の真値付き比較も行う	温室（真値なし）	部分デモ済
 3d-billboard	3D支援	ビルボード	透過RGBAを平面・複数方向に配置、輪郭確認	ego新規	未着手
 3d-25d	3D支援	2.5D	前景・主体・背景の実RGBA、控えめな視差で編集	greenhouse	掲載済
-edit-remove	編集修復	物体除去	指定物体のみを除去、背後と他領域を確認	interior-bbox	準備済
+edit-remove	編集修復	物体除去	指定物体のみを除去、背後と他領域を確認	interior-bbox	掲載済
 edit-text	編集修復	文字除去	文字だけを除去し残りの背景・絵を維持	gallery-poster-6	掲載済
 edit-background	編集修復	背景復元	元画像と生成補完を比較、隠れ領域の真値は別テスト	温室（部分）	部分デモ済
 edit-color	編集修復	色変更	選択レイヤーだけ色変更、外部画素変化を測定	cafe-hair	掲載済

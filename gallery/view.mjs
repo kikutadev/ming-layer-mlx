@@ -6,7 +6,15 @@ function draw(){
  if(!ready)return;
  const w=canvas.width,h=canvas.height;
  ctx.clearRect(0,0,w,h);
- if(mode==='original'){ctx.drawImage(original,0,0,w,h);return}
+ if(mode==='original'||mode==='bbox'){
+  ctx.drawImage(original,0,0,w,h);
+  if(mode==='bbox'&&data.boxes?.[selected]){
+   const [x0,y0,x1,y1]=data.boxes[selected].map((v,i)=>v*(i%2?h:w)/1000);
+   ctx.save();ctx.fillStyle='rgba(26,32,30,.24)';ctx.beginPath();ctx.rect(0,0,w,h);ctx.rect(x0,y0,x1-x0,y1-y0);ctx.fill('evenodd');
+   ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(2,w/220);ctx.strokeRect(x0,y0,x1-x0,y1-y0);ctx.strokeStyle='#276a50';ctx.lineWidth=Math.max(1,w/440);ctx.strokeRect(x0,y0,x1-x0,y1-y0);ctx.restore();
+  }
+  return
+ }
  for(let i=layers.length-1;i>=0;i--){
   const l=layers[i];if(mode==='solo'?i!==selected:!l.visible)continue;
   let z=1,dx=0;
@@ -25,13 +33,13 @@ function update(){
 }
 function reset(){layers.forEach(l=>Object.assign(l,{x:0,y:0,visible:true,opacity:1,hue:0,filtered:null}));camera=0;$('camera').value=0;selected=0;setMode('composite');update()}
 async function open(id){
- const t=++token;ready=false;document.documentElement.dataset.ready='false';$('error').textContent='';
+ const t=++token;ready=false;drag=null;document.documentElement.dataset.ready='false';$('error').textContent='';
  const base=root+encodeURIComponent(id)+'/';
  const d=await fetch(base+'case.json').then(r=>{if(!r.ok)throw Error('Case unavailable');return r.json()});
  const [r,o,...ims]=await Promise.all([fetch(base+'result.json').then(r=>r.json()),load(base+'original.png'),...d.files.map(f=>load(base+f))]);
  if(t!==token)return;
- data=d;$('camera-control').hidden=!d.depth.some(v=>v!==0);original=o;canvas.width=d.width;canvas.height=d.height;canvas.style.setProperty("--aspect",d.width/d.height);layers=[];$('layers').replaceChildren();$('operations').replaceChildren();
- $('name').textContent=d.title;$('category').textContent=d.category;$('purpose').textContent=d.purpose;$('scope').textContent=d.scope;$('timing').textContent='計測範囲：'+d.timing;
+ data=d;$('bbox-mode').hidden=!d.boxes;$('camera-control').hidden=!d.depth.some(v=>v!==0);original=o;canvas.width=d.width;canvas.height=d.height;canvas.style.setProperty("--aspect",d.width/d.height);layers=[];$('layers').replaceChildren();$('operations').replaceChildren();
+ $('name').textContent=d.title;$('category').textContent=d.category;$('purpose').textContent=d.purpose;$('timing').textContent='計測範囲：'+d.timing;
  $('findings').replaceChildren(...d.findings.map(f=>{const tr=document.createElement('tr');for(const [i,v] of [f.item,f.result,f.detail].entries()){const td=document.createElement(i===0?'th':'td');if(i===0)td.scope='row';if(i===1)td.className='verdict';td.textContent=v;tr.append(td)}return tr}));
  $('count').textContent=d.num_layers;$('source').textContent=d.source;if(d.source_url){const a=document.createElement('a');a.href=d.source_url;a.textContent=' 参照原画';a.rel='noopener noreferrer';a.target='_blank';$('source').append(a);}$('prompt').textContent=r.prompt;$('json').href=base+'result.json';$('zip').href=base+'layers.zip';$('ora').hidden=!d.ora;if(d.ora)$('ora').href=base+d.ora;
  const secs=Math.round(d.seconds),duration=Math.floor(secs/60)+'分'+String(secs%60).padStart(2,'0')+'秒';
@@ -48,8 +56,8 @@ $('camera').oninput=e=>{camera=+e.target.value/100;setMode('composite')};$('opac
 $('hue').oninput=e=>{const l=layers[selected];l.hue=+e.target.value;l.filtered=null;draw()};
 $('bg').onchange=e=>{const v=e.target.value;$('stage').style.backgroundImage=v==='checker'?'':'none';$('stage').style.backgroundColor=v==='checker'?'':v};
 function pt(e){const b=canvas.getBoundingClientRect();return [(e.clientX-b.x)*canvas.width/b.width,(e.clientY-b.y)*canvas.height/b.height]}
-canvas.onpointerdown=e=>{if(!ready||mode==='original')return;drag={i:selected,p:pt(e),x:layers[selected].x,y:layers[selected].y};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'};
-canvas.onpointermove=e=>{if(!drag)return;const p=pt(e),l=layers[drag.i];l.x=drag.x+p[0]-drag.p[0];l.y=drag.y+p[1]-drag.p[1];draw()};
+canvas.onpointerdown=e=>{if(!ready||mode==='original'||mode==='bbox')return;drag={i:selected,p:pt(e),x:layers[selected].x,y:layers[selected].y};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'};
+canvas.onpointermove=e=>{if(!drag||!ready)return;const p=pt(e),l=layers[drag.i];l.x=drag.x+p[0]-drag.p[0];l.y=drag.y+p[1]-drag.p[1];draw()};
 canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;canvas.style.cursor='grab'};
 $('export').onclick=()=>{if(!ready)return;canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=data.id+'-edit.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')};
 window.galleryQA={state:()=>({ready,mode,camera,id:data?.id,layers:layers.map(({x,y,visible,opacity,hue})=>({x,y,visible,opacity,hue})),size:[canvas.width,canvas.height]}),pixels:()=>canvas.toDataURL()};
