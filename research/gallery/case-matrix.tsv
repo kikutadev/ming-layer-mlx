@@ -9,7 +9,7 @@ game-enemy	2Dゲーム	敵キャラ	部位独立、移動・攻撃を自然な�
 game-boss	2Dゲーム	ボス部位	装甲・関節・発光を独立、動かした接続部を確認	robot-front	部分デモ済
 game-items	2Dゲーム	武器アイテム	複数アイテムを個別RGBAに出力、同一尺度で表示	ego新規	未着手
 game-destruction	2Dゲーム	破壊物	外装を除去し内部が見える、破壊前後の独立素材	ego新規	未着手
-bg-parallax	ゲーム背景	多重スクロール	横長原画で前中遠景を分け、端の露出や穴を確認	snow-village	準備済
+bg-parallax	ゲーム背景	多重スクロール	横長原画で前中遠景を分け、端の露出や穴を確認	snow-village	部分デモ済
 bg-building-trees	ゲーム背景	建物樹木	建物と樹木を移動し隠れた部分を比較	cabin-autumn	準備済
 bg-map	ゲーム背景	マップ	タイルや建物が独立、配置・縮尺を維持	ego新規	未着手
 bg-props	ゲーム背景	室内物体	オブジェクトを独立配置、接触影と背後を確認	interior-bbox	掲載済

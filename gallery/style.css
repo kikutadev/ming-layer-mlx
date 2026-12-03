@@ -5,3 +5,5 @@
 #rotation-control{gap:4px}#rotation-control input{width:96px}#rotation-value{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
 
 #stage.native{display:block;max-height:65vh;overflow:auto}#stage.native canvas{width:var(--native-width);max-width:none;height:auto;margin:auto;image-rendering:auto}
+
+.view-size{align-self:center;color:#656b64;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:3px}

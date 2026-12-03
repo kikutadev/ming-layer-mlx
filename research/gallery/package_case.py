@@ -52,6 +52,7 @@ def main():
   assert all(0<=i<r['num_layers'] for i in op.get('hide',[]))
   assert all(0<=i<r['num_layers'] and abs(angle)<=60 and review['pivots'][i] is not None for i,angle in op.get('rotate',[]))
   assert 0<=op.get('margin',0)<=.5
+  assert -1<=op.get('camera',0)<=1
  files=sorted(a.run.glob('layer-*.png'));assert len(files)==r['num_layers']
  im=[Image.open(f).convert('RGBA') for f in files]
  assert all(i.size==im[0].size for i in im)

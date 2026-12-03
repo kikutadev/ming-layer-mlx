@@ -1,0 +1,157 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "4d650f0def3d0979e78b0038432c4c57f622f6a071956e51f133c8f21afd63d6",
+  "prompt": "Decompose this exact panoramic fantasy snow village painting into 5 aligned RGBA layers. Preserve composition, proportions, original brushwork, and atmospheric perspective. Reconstruct occluded areas in their correct locations.\nNumber of layers: 5\nLayer 1: All close foreground snow-covered pine branches and trunks on both sides, foreground rocks, snow-covered grasses and small shrubs along the bottom edge. Preserve delicate individual needles and branches. No village buildings, bridge, street, or distant trees.\nLayer 2: The complete village at middle distance: houses, stone street, bridge, stream, walls, lanterns and chimney smoke. Reconstruct the hidden sides of houses and the street behind close trees and rocks. No close foreground trees or distant forest.\nLayer 3: The blue-green snowy forest and wooded hills behind the village, including reconstructed trees hidden by rooftops and the bridge. No foreground elements, buildings, high mountains or sky.\nLayer 4: The distant pale snow-covered mountain range and its hidden lower slopes. No trees, village or sky.\nLayer 5: The dawn sky, pink clouds and atmospheric background, including sky hidden by all other objects. Remove foreground, mountains, buildings and trees.",
+  "num_layers": 5,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 0
+  },
+  "bucket": [
+    384,
+    672
+  ],
+  "vision_s": 1.2665854580700397,
+  "vision_peak_gib": 1.5947003476321697,
+  "llm_streaming": true,
+  "llm_s": 3.2317415419965982,
+  "llm_peak_gib": 1.1147195901721716,
+  "connector_streaming": true,
+  "connector_s": 1.2226163330487907,
+  "connector_peak_gib": 0.3605790454894304,
+  "dit_load_s": 0.008334415964782238,
+  "dit_load_peak_gib": 0.029385698959231377,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.029385698959231377,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    52.7044074581936,
+    53.00770837534219,
+    43.79382329201326,
+    61.2238555829972,
+    63.358148500323296,
+    62.24333050008863,
+    63.4868303751573,
+    62.54660645779222,
+    61.677231666166335,
+    61.80421991599724,
+    61.57117612473667,
+    0.0012306668795645237
+  ],
+  "dit_peak_gib": 1.1591588538140059,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        672,
+        384
+      ],
+      "alpha_coverage": 0.3128293960813492
+    },
+    {
+      "size": [
+        672,
+        384
+      ],
+      "alpha_coverage": 0.5564352368551587
+    },
+    {
+      "size": [
+        672,
+        384
+      ],
+      "alpha_coverage": 0.3945041232638889
+    },
+    {
+      "size": [
+        672,
+        384
+      ],
+      "alpha_coverage": 0.07165333581349206
+    },
+    {
+      "size": [
+        672,
+        384
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 3.224135957658291,
+  "decode_peak_gib": 1.068851949647069,
+  "total_s": 657.0738233332522
+}

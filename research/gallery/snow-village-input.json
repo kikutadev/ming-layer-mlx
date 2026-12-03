@@ -16,5 +16,6 @@
   "cfg": 2,
   "seed": 42,
   "acceptance": "Five independently movable depth layers, correct source geometry and branch detail, plausible buildings and forest behind foreground, inspect actual parallax extremes and revealed boundaries. No animation/video claim.",
-  "status": "prepared_not_run"
+  "status": "reviewed_published",
+  "result": "gallery/cases/snow-village/result.json"
 }
