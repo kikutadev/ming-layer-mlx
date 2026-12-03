@@ -3,7 +3,7 @@
   "title": "冬のグリーティング",
   "category": "ポスター / 文字・装飾",
   "description": "文字、リボン、線画のツリー、吊り飾り、松の枝、写真背景を分ける。文字の除去・再配置や装飾の色変更を試せる。",
-  "source": "inclusionAI / Ming-Image 公式ポスター参照画像（MITリポジトリ、revision 041945f5c36d20cbf0fc6debc0a810a747e19644）。自作原画ではない。",
+  "source": "inclusionAI / Ming-Image 公式作例",
   "source_url": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/christmas_poster_input.png",
   "layers": [
     "文字",
@@ -56,9 +56,27 @@
       ]
     }
   ],
-  "review": "英語3行の文字が読める状態で独立し、線画、リボン、吊り飾り、松の枝が指定順に分離。文字の裏の写真背景にも目立つ文字残留は見られない。512級のため細い枝・糸・文字縁にぼけがあり、前景5層にはalpha 1〜7の微弱な残留画素が広く分布。生出力をそのまま提示し、完全な印刷用文字・ベクター・透明背景とはみなさない。",
-  "scope": "このギャラリー用に新規実行。BF16省メモリ経路、全工程、条件生成を含む。近似キャッシュなし。",
+  "scope": "条件生成込み。BF16・重み逐次読み込み。",
   "video": "なし（操作デモのみ）",
+  "purpose": "文字や装飾だけを独立して編集し、写真背景を復元できるか。",
+  "findings": [
+    {
+      "item": "文字・装飾の分離",
+      "result": "確認",
+      "detail": "指定した6層を生成。英語3行の文字は判読可能。"
+    },
+    {
+      "item": "文字の除去",
+      "result": "確認",
+      "detail": "文字を非表示にしても背景に目立つ文字の残留がない。"
+    },
+    {
+      "item": "細線・透明度",
+      "result": "課題あり",
+      "detail": "枝・糸・文字縁にぼけ。前景5層に微弱な透過ノイズが残る。"
+    }
+  ],
+  "timing": "条件生成を含む全工程",
   "id": "poster",
   "width": 448,
   "height": 544,

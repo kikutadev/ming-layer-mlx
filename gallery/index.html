@@ -3,19 +3,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ming Layer MLX — Case studies</title>
 <link rel="stylesheet" href="style.css">
-<header><a href="./" class="brand">Ming Layer / MLX</a><span>Case studies</span></header>
+<header><a href="./" class="brand">Ming Layer MLX</a><span id="case-total"></span></header>
 <main>
-<section class="intro"><p class="eyebrow">IMAGE DECOMPOSITION · APPLE SILICON</p><h1>一枚の絵を、編集できる素材へ。</h1><p>実際にMacで生成したRGBAレイヤーを、原画・個別レイヤー・再合成・編集操作で比較する事例集。</p><div id="cards" class="cards"></div></section>
+<nav aria-label="検証事例" class="case-nav"><div id="cards" class="cards"></div></nav>
 <section id="case" hidden>
-<div class="case-head"><div><p id="category" class="eyebrow"></p><h2 id="name"></h2><p id="description"></p></div><a id="zip" class="download" download>RGBA ZIP</a></div>
+<div class="case-head"><div><p id="category" class="category"></p><h2 id="name"></h2><p class="purpose"><strong>目的</strong> <span id="purpose"></span></p></div><a id="zip" class="download" download>RGBA ZIP</a></div>
 <div class="workspace">
- <div class="art"><div class="artbar"><div class="tabs"><button data-mode="composite" aria-pressed="true">再合成</button><button data-mode="original">原画</button><button data-mode="solo">選択レイヤー</button></div><button id="reset">リセット</button></div><div id="stage"><canvas id="canvas" aria-label="レイヤー編集プレビュー"></canvas></div><div class="controls"><label>カメラ視差 <input id="camera" type="range" min="-100" max="100" value="0"></label><label>背景 <select id="bg"><option value="checker">透明</option><option value="#ffffff">白</option><option value="#333333">黒</option></select></label></div><p id="hint" class="hint">レイヤーを選び、絵の上をドラッグして移動。視差スライダーで奥行きを確認できます。</p></div>
- <aside><h3>Layers <span id="count"></span></h3><div id="layers"></div><h3>編集例</h3><div id="operations"></div><label class="opacity">色相 <input id="hue" type="range" min="0" max="360" value="0"></label><label class="opacity">不透明度 <input id="opacity" type="range" min="0" max="100" value="100"></label><button id="export">表示中の画像をPNGで保存</button></aside>
+ <div class="art"><div class="artbar"><div class="tabs"><button data-mode="composite" aria-pressed="true">再合成</button><button data-mode="original">原画</button><button data-mode="solo">選択レイヤー</button></div><button id="reset">リセット</button></div><div id="stage"><canvas id="canvas" aria-label="レイヤー編集プレビュー"></canvas></div><div class="controls"><label id="camera-control">カメラ視差 <input id="camera" type="range" min="-100" max="100" value="0"></label><label>背景 <select id="bg"><option value="checker">透明</option><option value="#ffffff">白</option><option value="#333333">黒</option></select></label></div><p id="hint" class="hint">レイヤーを選択してドラッグすると移動できます。</p></div>
+ <aside><h3>レイヤー <span id="count"></span></h3><div id="layers"></div><h3>編集例</h3><div id="operations"></div><label class="opacity">色相 <input id="hue" type="range" min="0" max="360" value="0"></label><label class="opacity">不透明度 <input id="opacity" type="range" min="0" max="100" value="100"></label><button id="export">表示中の画像をPNGで保存</button></aside>
 </div>
-<section class="details"><div><h3>検証結果</h3><p id="review"></p><p id="scope" class="hint"></p></div><dl id="metrics"></dl></section>
-<details><summary>再現条件・プロンプト</summary><p id="source"></p><pre id="prompt"></pre><a id="json">実測JSON</a></details>
+<section class="results">
+<h3>検証結果</h3>
+<table class="findings"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">確認内容</th></tr></thead><tbody id="findings"></tbody></table>
+<div class="measurement"><h3>実測値</h3><dl id="metrics"></dl><p id="timing"></p></div>
+</section>
+<details><summary>生成条件・原画出典</summary><dl id="conditions"></dl><p id="source"></p><p id="scope"></p><pre id="prompt"></pre><a id="json">計測データ（JSON）</a></details>
 </section>
 <p id="error" role="alert"></p>
-</main><footer>Native Ming-Image-0.2-Design-Layer / MLX · 生RGBAを表示、編集はブラウザ内で実行</footer>
+</main>
 <script type="module" src="view.mjs"></script>
 </html>
