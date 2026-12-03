@@ -14,11 +14,17 @@ try{
  if(d.solvers?.length){$('solver-section').hidden=false;for(const x of d.solvers)row('solver',[x.label,x.updates,dur(x.seconds),x.source_mae.toFixed(2)+' / 255',x.reference_mae.toFixed(2)+' / 255',(100*x.min_foreground_soft_iou).toFixed(2)+'%',x.background_mae.toFixed(2)+' / 255']);}
  const target=d.visible_target;
  if(target){
-  for(const [name,x] of [['全5層',target.baseline],['可視森林1層',target.candidate]])row('target-times',[name,x.layers+'層 / '+x.steps,x.tokens.toLocaleString(),dur(x.seconds),mem(x.peak_gib)]);
-  $('target-result').textContent='不採用：森林の抽出指示に反して原画全体を不透明な1層で生成。編集するとほぼ全体が無彩色になる。';
-  $('target-metrics').textContent='基準可視マスクとのソフトα IoU '+(target.masks.soft_iou*100).toFixed(2)+'% / 基準に対する過剰α量 '+(target.masks.excess_fraction*100).toFixed(2)+'% / 編集後RGB差 '+target.edit_mae.toFixed(2)+' / 255';
-  function targetView(){const mode=$('target-view').value;const [ref,cand,left,right]=mode==='raw'?['source.png','candidate-rgba.png','原画（出力解像度）','生RGBA']:mode==='mask'?['reference-mask.png','candidate-mask.png','5層から算出した森林可視α','1層の生成α']:['reference-edit.png','candidate-edit.png','5層の基準マスクで編集','1層の生成マスクで編集'];$('target-ref').src='visible-snow-forest/'+ref;$('target-cand').src='visible-snow-forest/'+cand;$('target-ref-label').textContent=left;$('target-cand-label').textContent=right;}
-  $('target-view').onchange=targetView;targetView();
+  const second=d.visible_target_2;
+  for(const [name,x] of [['全5層',target.baseline],['可視森林1層',target.candidate],...(second?[['森林＋背景2層',second.candidate]]:[])])row('target-times',[name,x.layers+'層 / '+x.steps,x.tokens.toLocaleString(),dur(x.seconds),mem(x.peak_gib)]);
+  function targetView(){
+   const two=$('target-mode').value==='2'&&second;
+   const t=two?second:target,dir=two?'visible-snow-forest-2':'visible-snow-forest';
+   $('target-result').textContent=two?'不採用：透過レイヤーは生成されたが、遠景の森林ではなく左右の前景樹木を抽出。':'不採用：森林の抽出指示に反して原画全体を不透明な1層で生成。編集するとほぼ全体が無彩色になる。';
+   $('target-metrics').textContent='基準可視マスクとのソフトα IoU '+(t.masks.soft_iou*100).toFixed(2)+'% / 基準に対する過剰α量 '+(t.masks.excess_fraction*100).toFixed(2)+'% / 編集後RGB差 '+t.edit_mae.toFixed(2)+' / 255';
+   const mode=$('target-view').value;const [ref,cand,left,right]=mode==='raw'?['source.png','candidate-rgba.png','原画（出力解像度）','生RGBA']:mode==='mask'?['reference-mask.png','candidate-mask.png','5層から算出した森林可視α','生成α']:['reference-edit.png','candidate-edit.png','5層の基準マスクで編集','候補の生成マスクで編集'];
+   $('target-ref').src=dir+'/'+ref;$('target-cand').src=dir+'/'+cand;$('target-ref-label').textContent=left;$('target-cand-label').textContent=right;
+  }
+  $('target-mode').onchange=targetView;$('target-view').onchange=targetView;targetView();
  }
  for(const x of d.visible_budget?.cases||[])row('visible-budget',[x.name,x.layers,x.no_halo.image_tokens.toLocaleString(),x.no_halo.patches.toLocaleString(),(100*x.no_halo.image_fraction).toFixed(2)+'%',(100*x.halo16.image_fraction).toFixed(2)+'%']);
  for(const x of d.dit)row('dit',[x.name,x.resolution+' / '+x.layers+'層',x.tokens.toLocaleString(),pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
