@@ -14,18 +14,48 @@ b,x,c0=load(a.baseline);c,y,c1=load(a.candidate)
 for key in ('input_sha256','prompt','num_layers','steps','cfg','seed','resolution','bucket'):
     assert b[key]==c[key],key
 assert all(i.size==j.size for i,j in zip(x,y))
-src=Image.open(a.source).convert('RGB').resize(c0.size,Image.Resampling.LANCZOS)
-ref=np.asarray(src,dtype=np.float32)
+src=Image.open(a.source).convert('RGBA').convert('RGBa').resize(c0.size,Image.Resampling.LANCZOS).convert('RGBA')
+ref=np.asarray(src.convert('RGB'),dtype=np.float32)
 def mae(u,v):return float(np.abs(u.astype(np.float32)-v.astype(np.float32)).mean())
 def premult(im):
     q=np.asarray(im,dtype=np.float32)
     return q[...,:3]*q[...,3:4]/255
+def compare_visible(u,v):
+    ua=np.asarray(u.getchannel('A'),dtype=np.float32)
+    va=np.asarray(v.getchannel('A'),dtype=np.float32)
+    m=ua>127;n=va>127;union=(m|n).sum()
+    # Fractional alpha comparison covers thin and translucent details
+    # that may never cross a binary segmentation threshold.
+    soft_union=np.maximum(ua,va).sum()
+    boundary=((ua>0)&(ua<255))|((va>0)&(va<255))
+    composited={}
+    for name,color in [('dark',(16,16,16,255)),('light',(240,240,240,255))]:
+        p=Image.new('RGBA',u.size,color);p.alpha_composite(u)
+        q=Image.new('RGBA',v.size,color);q.alpha_composite(v)
+        composited[name]=mae(np.asarray(p.convert('RGB')),np.asarray(q.convert('RGB')))
+    return dict(
+        rgba_exact=bool(np.array_equal(np.asarray(u),np.asarray(v))),
+        alpha_iou=float((m&n).sum()/union) if union else 1.,
+        soft_alpha_iou=float(np.minimum(ua,va).sum()/soft_union) if soft_union else 1.,
+        alpha_mae=mae(ua,va),
+        fractional_edge_alpha_mae=mae(ua[boundary],va[boundary]) if boundary.any() else None,
+        premult_rgb_mae=mae(premult(u),premult(v)),
+        composite_over_background_rgb_mae=composited,
+        alpha_coverage_delta=float(n.mean()-m.mean()))
 layers=[]
 for i,(u,v) in enumerate(zip(x,y)):
     ua=np.asarray(u.getchannel('A'));va=np.asarray(v.getchannel('A'));m=ua>127;n=va>127
     union=(m|n).sum();overlap=m&n
-    layers.append(dict(layer=i+1,alpha_iou=float(overlap.sum()/max(1,union)),alpha_mae=mae(ua,va),premult_rgb_mae=mae(premult(u),premult(v)),overlap_rgb_mae=mae(np.asarray(u)[overlap,:3],np.asarray(v)[overlap,:3]) if overlap.any() else None))
+    layers.append(dict(layer=i+1,**compare_visible(u,v),overlap_rgb_mae=mae(np.asarray(u)[overlap,:3],np.asarray(v)[overlap,:3]) if overlap.any() else None))
 report=dict(scope='same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison',baseline=dict(total_s=b['total_s'],denoise_s=sum(b['step_s']),peak_gib=b['dit_peak_gib']),candidate=dict(total_s=c['total_s'],denoise_s=sum(c['step_s']),peak_gib=c['dit_peak_gib'],load_peak_gib=c.get('dit_load_peak_gib'),resident_gib=c.get('dit_resident_gib')),layers=layers,composite_rgb_mae=mae(np.asarray(c0.convert('RGB')),np.asarray(c1.convert('RGB'))),baseline_to_source_mae=mae(np.asarray(c0.convert('RGB')),ref),candidate_to_source_mae=mae(np.asarray(c1.convert('RGB')),ref))
+report['composite_visible']=compare_visible(c0,c1)
+report['baseline_vs_source_visible']=compare_visible(src,c0)
+report['candidate_vs_source_visible']=compare_visible(src,c1)
+report['source_mode']=Image.open(a.source).mode
+if report['source_mode']=='RGBA':
+    # Raw hidden RGB is arbitrary for a transparent source.
+    del report['baseline_to_source_mae'],report['candidate_to_source_mae']
+report['quality_scope']='Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.'
 a.report.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n');print(json.dumps(report,indent=2))
 if a.board:
     w,h=c0.size;board=Image.new('RGB',(2*w,(len(x)+1)*h),'#4d4d4d')
