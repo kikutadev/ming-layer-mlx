@@ -1,0 +1,6 @@
+Decompose this exact image into 5 RGBA layers, preserving the illustration.
+Layer 1: Screen-left open hand and its bent sleeve, including shoulder attachment and hidden fabric. No hair or torso.
+Layer 2: Screen-right open hand and its bent sleeve, including shoulder attachment and hidden fabric. No hair or torso.
+Layer 3: Complete remaining character including head, front hair, neck, hood, hoodie torso, both tights and slippers. Reconstruct fabric hidden by both sleeves. Exclude rear ponytail.
+Layer 4: Complete rear purple ponytail, including the parts hidden behind the torso and sleeves. No clothing or skin.
+Layer 5: Pure white background with no character.
