@@ -1,8 +1,13 @@
 # Ming Layer MLX
-目的: Ming-Image-0.2-Design-LayerをApple M1 Max 32GBでネイティブMLX推論し、キャラクターの遮蔽順RGBAパーツと矩形指定の抽出結果をゲーム・漫画制作で利用する。
-完了条件: 公式512/1024 bucket、12 steps、CFG 2.0、公式サンプルから実PNGレイヤーを出力。合成と個別パーツを目視評価し、速度・メモリ・量子化誤差を測定。CUDA/ComfyUI不要。
-計画: 公式コードと既存T2I MLX移植を比較→画像条件・多層DiT・VAEの差分を実装→分割ダウンロード/変換→少数レイヤーから実推論→rigging・bboxの比較。
-現状: レイヤー分解の全体推論は未実施。公式重み60.71 GiB、空き約68 GiBのため全量一括DL禁止。重みはGit外。まず部品単位で検証する。
+Ming-Image-0.2-Design-LayerをApple Silicon上でネイティブMLX推論する実装。実制作で使用できるRGBAレイヤー分離・遮蔽補完・矩形指定抽出の範囲を検証し、品質と速度・メモリ効率の限界を追求する。
+
+- [事例ギャラリー](https://ming-case-gallery.living-illustration.pages.dev/)
+- [検証計画・掲載基準](research/gallery/PLAN.md)
+- [全70用途の個別検証状況](research/gallery/case-matrix.tsv)
+
+512/1024のネイティブ実推論、最大9層のキャラクター実生成を確認済み。省メモリBF16経路を比較基準とし、精度・高速化の採否は実画像と計測で判断する。全用途・高解像度多層・混合精度の品質と速度は継続検証中。CUDA/ComfyUI不要。モデル重みはGit外に保存。
+
+以下は移植・最適化の実験記録。各節の残課題や現状は記録時点のもの。
 
 ## 初期移植の実績
 - 公式コード `inclusionAI/Ming-Image` revision `041945f5c36d20cbf0fc6debc0a810a747e19644` を research/upstream にクローン。
@@ -12,7 +17,7 @@
 - 公式RGBA VAE: single-frame encoder/decoderの重みを厳密ロード、実画像を512x512にリサイズして往復。結果は research/vae-smoke.json（分解品質の検証ではない）。
 - 小型乱数モデルのテスト3件成功。実DiT・MLLM重み未ロード。まだ画像からRGBAレイヤーを生成するCLIはない。
 
-## 残り
+## 初期移植時の残課題（履歴）
 1. BailingMM2のvision tower・画像トークン挿入・位置ID・connectorを移植し、公式の画像入力と照合。T2I移植のtext-only encoderだけでは不十分。
 2. safetensors indexに従うコンポーネント別・シャード別変換を実装。原本と変換済み全量を同時保管しない。MLLMとDiTの量子化を別々に評価し、BF16の品質を基準にする。
 3. 実DiTで512 bucket・2〜3層、逐次CFG、各段階のメモリ解放を検証。次いで公式rigging 11層とbbox 6層。1024は実測を見て拡張。
