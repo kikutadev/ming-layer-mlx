@@ -1,0 +1,7 @@
+Decompose this image into 4 layers with the following specifications:
+
+Number of layers: 4
+Layer 1: Screen-left arm with the complete sleeve and hand. Include the shoulder attachment and the hidden upper sleeve shape. Do not include the torso, hair, face, legs, or the other arm. Preserve all visible clothing details. Transparent elsewhere.
+Layer 2: The complete remaining character including face, head, front hair, neck, hood, hoodie torso, screen-right arm, both legs and slippers. Reconstruct the missing fabric underneath the screen-left sleeve. Exclude the rear ponytail behind the shoulders. Transparent elsewhere.
+Layer 3: The complete purple rear ponytail with individual wisps, including the hair behind the character and under the hoodie. No face, skin, or clothes. Transparent elsewhere.
+Layer 4: White background alone, no character or silhouette.
