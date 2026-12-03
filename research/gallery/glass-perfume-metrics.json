@@ -16,7 +16,10 @@
         1.0
       ],
       "glass_opaque_fraction": 1.0,
-      "glass_fractional_alpha_fraction": 0.0
+      "glass_fractional_alpha_fraction": 0.0,
+      "glass_alpha255_fraction": 1.0,
+      "glass_black_white_rgb_mae": 0.0,
+      "recomposite_source_rgb_mae": 13.035072207486001
     },
     "clear_center": {
       "box_original": [
@@ -33,7 +36,10 @@
         1.0
       ],
       "glass_opaque_fraction": 1.0,
-      "glass_fractional_alpha_fraction": 0.0
+      "glass_fractional_alpha_fraction": 0.0,
+      "glass_alpha255_fraction": 1.0,
+      "glass_black_white_rgb_mae": 0.0,
+      "recomposite_source_rgb_mae": 21.47089947089947
     },
     "clear_right": {
       "box_original": [
@@ -50,7 +56,10 @@
         1.0
       ],
       "glass_opaque_fraction": 1.0,
-      "glass_fractional_alpha_fraction": 0.0
+      "glass_fractional_alpha_fraction": 0.0,
+      "glass_alpha255_fraction": 1.0,
+      "glass_black_white_rgb_mae": 0.0,
+      "recomposite_source_rgb_mae": 13.237373737373737
     },
     "liquid": {
       "box_original": [
@@ -67,7 +76,10 @@
         1.0
       ],
       "glass_opaque_fraction": 1.0,
-      "glass_fractional_alpha_fraction": 0.0
+      "glass_fractional_alpha_fraction": 0.0,
+      "glass_alpha255_fraction": 1.0,
+      "glass_black_white_rgb_mae": 0.0,
+      "recomposite_source_rgb_mae": 9.432312925170068
     },
     "label_interior": {
       "box_original": [
@@ -84,7 +96,10 @@
         1.0
       ],
       "glass_opaque_fraction": 1.0,
-      "glass_fractional_alpha_fraction": 0.0
+      "glass_fractional_alpha_fraction": 0.0,
+      "glass_alpha255_fraction": 0.9992202729044835,
+      "glass_black_white_rgb_mae": 0.0007797270955165692,
+      "recomposite_source_rgb_mae": 13.250682261208578
     },
     "cap_interior": {
       "box_original": [
@@ -101,7 +116,10 @@
         1.0
       ],
       "glass_opaque_fraction": 0.646985446985447,
-      "glass_fractional_alpha_fraction": 0.30207900207900207
+      "glass_fractional_alpha_fraction": 0.30207900207900207,
+      "glass_alpha255_fraction": 0.532016632016632,
+      "glass_black_white_rgb_mae": 71.62182952182953,
+      "recomposite_source_rgb_mae": 5.0403326403326405
     },
     "far_background": {
       "box_original": [
@@ -118,7 +136,10 @@
         1.0
       ],
       "glass_opaque_fraction": 0.0,
-      "glass_fractional_alpha_fraction": 0.9420508944318469
+      "glass_fractional_alpha_fraction": 0.9420508944318469,
+      "glass_alpha255_fraction": 0.0,
+      "glass_black_white_rgb_mae": 254.04711514235325,
+      "recomposite_source_rgb_mae": 33.44234483917024
     },
     "floor_shadow": {
       "box_original": [
@@ -135,7 +156,10 @@
         1.0
       ],
       "glass_opaque_fraction": 0.0,
-      "glass_fractional_alpha_fraction": 0.8830769230769231
+      "glass_fractional_alpha_fraction": 0.8830769230769231,
+      "glass_alpha255_fraction": 0.0,
+      "glass_black_white_rgb_mae": 254.08564102564102,
+      "recomposite_source_rgb_mae": 50.50102564102564
     }
   },
   "size": [

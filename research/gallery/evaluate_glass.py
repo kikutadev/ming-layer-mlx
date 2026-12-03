@@ -34,12 +34,20 @@ def main():
     assert merged.tobytes()==Image.open(run/'composite.png').convert('RGBA').tobytes()
     aa=np.stack([np.asarray(x)[...,3]/255 for x in layers])
     rows={}
+    # Measure actual response to a white versus black backdrop, in the saved RGB
+    # composites. This is a source-over sensitivity test, not a refraction model.
+    glass_white=np.asarray(composite(layers,{2},'#ffffff').convert('RGB'),dtype=float)
+    glass_black=np.asarray(composite(layers,{2},'#000000').convert('RGB'),dtype=float)
+    orig=np.asarray(original,dtype=float);full=np.asarray(merged.convert('RGB'),dtype=float)
     for name,box in REGIONS.items():
         x0,y0,x1,y1=[round(v*(w if i%2==0 else h)/1254) for i,v in enumerate(box)]
         masks=aa[:,y0:y1,x0:x1]
         rows[name]={'box_original':box,'mean_alpha_by_layer':masks.mean(axis=(1,2)).tolist(),
                     'glass_opaque_fraction':float((masks[2]>=254/255).mean()),
-                    'glass_fractional_alpha_fraction':float(((masks[2]>0)&(masks[2]<254/255)).mean())}
+                    'glass_fractional_alpha_fraction':float(((masks[2]>0)&(masks[2]<254/255)).mean()),
+                    'glass_alpha255_fraction':float((masks[2]==1).mean()),
+                    'glass_black_white_rgb_mae':float(np.abs(glass_white[y0:y1,x0:x1]-glass_black[y0:y1,x0:x1]).mean()),
+                    'recomposite_source_rgb_mae':float(np.abs(orig[y0:y1,x0:x1]-full[y0:y1,x0:x1]).mean())}
     out=run/'glass-review';out.mkdir(exist_ok=True)
     panels=[('Original',original),('All layers',merged)]
     panels.extend((name,composite(layers,{i},'#777777')) for i,name in enumerate(['Label','Cap','Glass and liquid','Shadow and reflection','Background']))
