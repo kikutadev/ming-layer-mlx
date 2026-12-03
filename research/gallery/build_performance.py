@@ -24,19 +24,22 @@ specs=[
  ('greenhouse','温室・3層','逐次読み込み','greenhouse-stream-all-compare','greenhouse-3-bf16-512-s42','greenhouse-3-stream-all-512-s42','同じRGBA','全レイヤーとlatentが一致。'),
  ('greenhouse-cache','温室・3層','逐次＋キャッシュ','greenhouse-stream-guarded-compare','greenhouse-3-stream-all-512-s42','greenhouse-3-stream-guarded-512-s42','候補','花の縁・衣装・背景色に小さな差。'),
  ('cafe-cache','カフェ・3層','常駐＋キャッシュ','dit-residual512-compare','cafe-3-bf16-512-s42','cafe-3-bf16-residualcache-512-s42','候補','毛束と色に小さな差。'),
+ ('cafe-steps','カフェ・3層','20 → 12ステップ','cafe-euler20-vs12-compare','cafe-3-bf16-512-20step-s42','cafe-3-bf16-512-s42','候補','毛束・顔の見た目は概ね同等。背景補完のぼけは残る。常駐／逐次の違いがあるため速度比は参考値。'),
  ('snow-cache','雪国・5層','常駐＋連続キャッシュ','speed-snow-village-guarded2-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-bf16-guarded-s42','不採用','空の色が大幅に変化。山の輪郭・森林の分離も劣化。')]
 full=[]
 for id,title,method,report,base,cand,status,note in specs:
  r=read(report);dest=D/id;dest.mkdir(exist_ok=True)
- result=[]
+ result=[]; timing=[]
  for mode,run in [('baseline',base),('candidate',cand)]:
   p=ROOT/'outputs'/run;m=json.loads((p/'result.json').read_text());assert m['stage']=='generated_pending_visual_qa'
   files=['composite.png']+[f'layer-{i:02d}.png' for i in range(1,m['num_layers']+1)]
   for f in files:
    out=dest/(mode+'-'+f);shutil.copy2(p/f,out);assert hashlib.sha256(out.read_bytes()).digest()==hashlib.sha256((p/f).read_bytes()).digest()
+  timing.append('条件生成込み' if 'llm_s' in m else '条件生成済みから')
   result.append({'size':m['bucket'][::-1],'layers':m['num_layers'],'steps':m['steps'],'cfg':m['cfg'],'seed':m['seed'],'input_sha':m['input_sha256'],'prompt':m['prompt']})
- assert result[0]==result[1],id
- full.append(dict(id=id,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae')} for x in r['layers']]))
+ assert all(result[0][k]==result[1][k] for k in result[0] if k!='steps'),id
+ if result[0]['steps']!=result[1]['steps']:assert r['step_counts']==[result[0]['steps'],result[1]['steps']],id
+ full.append(dict(id=id,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae')} for x in r['layers']]))
 quant=read('dit-dequant-bench')
 out={'host':'Apple M1 Max / 32GB / 32 GPU cores','encoder':enc,'dit':dit,'full':full,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
 (D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
