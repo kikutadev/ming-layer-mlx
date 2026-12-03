@@ -219,3 +219,53 @@ class BailingLLM(nn.Module):
         if n in keep_layers:
             out[n] = self.norm(h)
         return out
+
+class StreamingBailingLLM:
+    """Single-pass conditioner: materialize each Q8 decoder layer once.
+
+    No autoregressive KV cache is needed. Keep lazy safetensors references for
+    unused layers and remove each consumed weight, so the GPU resident set is
+    independent of decoder depth. Exact same quantized modules and math.
+    """
+    def __init__(self,cfg,files):
+        self.cfg=cfg
+        self.weights={}
+        for f in files:
+            shard=mx.load(str(f))
+            if set(self.weights)&set(shard):raise ValueError("duplicate streamed LLM weights")
+            self.weights.update(shard)
+        del shard
+
+    def _take(self,prefix):
+        return [(k[len(prefix):],self.weights.pop(k)) for k in list(self.weights) if k.startswith(prefix)]
+
+    def word_embeddings(self,ids):
+        emb=nn.Embedding(self.cfg["vocab_size"],self.cfg["hidden_size"])
+        emb.load_weights(self._take("word_embeddings."),strict=True)
+        out=emb(ids);mx.eval(out)
+        del emb
+        mx.clear_cache()
+        return out
+
+    def __call__(self,inputs_embeds,pos3,image_mask,keep_layers=()):
+        import gc
+        from .quantize import _predicate
+        cos,sin=video_rope_cos_sin(pos3,self.cfg,inputs_embeds.dtype)
+        h=inputs_embeds;out={}
+        n=self.cfg["num_hidden_layers"]
+        for i in range(n):
+            if i in keep_layers:out[i]=h
+            layer=DecoderLayer(self.cfg,i)
+            pred=_predicate("llm")
+            nn.quantize(layer,group_size=64,bits=8,class_predicate=lambda path,module:pred("layers.0."+path,module))
+            layer.load_weights(self._take(f"layers.{i}."),strict=True)
+            h=layer(h,cos,sin,"causal",image_mask)
+            mx.eval(h)
+            del layer
+            gc.collect();mx.clear_cache()
+        norm=RMSNorm(self.cfg["hidden_size"],self.cfg["rms_norm_eps"])
+        norm.load_weights(self._take("norm."),strict=True)
+        if n in keep_layers:
+            out[n]=norm(h);mx.eval(out[n])
+        if self.weights:raise ValueError(f"unused LLM weights: {list(self.weights)[:5]}")
+        return out

@@ -5,8 +5,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import mlx.core as mx
 import mlx.nn as nn
 from PIL import Image
-from ming_layer.pipeline import config,load_dit,reference_latent,bucket
-from ming_layer.dit import TransformerBlock
+from ming_layer.pipeline import config,studio_to_official,reference_latent,bucket,WEIGHTS
+from ming_layer.dit import DiT,TransformerBlock
 from ming_layer.torch_rng import randn
 from ming_layer.scheduler import FlowMatchEuler
 from ming_layer.quantize import quantize_module
@@ -17,28 +17,31 @@ def capture_block(resolution=512):
     ref=reference_latent(im,bucket(im.height,im.width,resolution))
     _,c,h,w=ref.shape
     data=mx.load('weights/cafe-conditions.safetensors')
-    d=load_dit()
+    # The first joint input only needs the embedding and refiner stacks.
+    # Load the actual first joint block, not the remaining 29 blocks.
+    cfg=config('transformer/config.json')
+    prefix_cfg=dict(cfg,n_layers=1)
+    d=DiT(prefix_cfg,config('mlp/config.json'))
+    raw=mx.load(str(WEIGHTS/'dit/ming_image_0.2_design_layer_bf16.safetensors'))
+    partial={k:v for k,v in raw.items() if not k.startswith('layers.') or k.startswith('layers.0.')}
+    del raw
+    d.load_weights(list(studio_to_official(partial).items()),strict=True)
+    del partial
+    mx.eval(d.parameters())
     pos=d.encode_condition(data['cond']);pos2=data['cond2']
     x=mx.array(randn((4,c,h,w),42).transpose(1,0,2,3)[None]).astype(mx.bfloat16)
     ts,_=FlowMatchEuler(config('scheduler/scheduler_config.json')).schedule(12,(h//2)*(w//2))
     t=mx.array([(1000-float(ts[0]))/1000],dtype=mx.float32)
-    target=d.layers[0]; captured={}
-    original=TransformerBlock.__call__
-    class Captured(Exception):pass
-    def capture(self,x,mask,cos,sin,adaln=None):
-        if self is target:
-            captured.update(x=x,mask=mask,cos=cos,sin=sin,adaln=adaln)
-            mx.eval(x,cos,sin,adaln)
-            raise Captured()
-        return original(self,x,mask,cos,sin,adaln)
-    TransformerBlock.__call__=capture
-    try:d(x,t,pos,pos2,ref)
-    except Captured:pass
-    finally:TransformerBlock.__call__=original
-    assert captured
+    cap_len=pos.shape[1]+pos2.shape[1]
+    image,adaln,lay,_=d.prepare_image(x,t,cap_len,ref)
+    caption=d.prepare_context(pos,pos2,h,w,5)
+    u=mx.concatenate([image,caption],axis=1)
+    cos,sin=lay["uni"];mx.eval(u,adaln,cos,sin)
+    captured=dict(x=u,mask=lay.get("mask_uni"),cos=cos,sin=sin,adaln=adaln)
     from mlx.utils import tree_flatten
-    weights=dict(tree_flatten(target.parameters()))
-    del d,target,ref,pos,pos2,data,x;gc.collect();mx.clear_cache()
+    weights=dict(tree_flatten(d.layers[0].parameters()))
+    del d,ref,pos,pos2,data,x,image,caption,lay,u,adaln,cos,sin
+    gc.collect();mx.clear_cache()
     cfg=config('transformer/config.json')
     def make(dtype):
         b=TransformerBlock(cfg['dim'],cfg['n_heads'],cfg['norm_eps'],cfg['qk_norm'])

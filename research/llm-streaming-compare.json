@@ -1,0 +1,77 @@
+{
+  "scope": "same original image and prompt, original cached Q8 conditions versus new streamed encoder; simultaneous native DiT work, times not controlled",
+  "baseline": {
+    "vision_s": 1.0218492080457509,
+    "vision_peak_gib": 1.5475201718509197,
+    "llm_s": 8.404518666677177,
+    "llm_peak_gib": 16.39090092293918,
+    "connector_s": 0.8648892920464277,
+    "connector_peak_gib": 5.734289366751909
+  },
+  "streamed": {
+    "vision_s": 3.3972567501477897,
+    "vision_peak_gib": 1.5916638486087322,
+    "llm_s": 4.711208417080343,
+    "llm_peak_gib": 1.0927306395024061,
+    "connector_s": 1.7850520829670131,
+    "connector_peak_gib": 5.7458712588995695
+  },
+  "conditions": {
+    "cond2": {
+      "shape": [
+        1,
+        754,
+        3840
+      ],
+      "exact": true,
+      "mae": 0.0,
+      "relative_rmse": 0.0
+    },
+    "cond": {
+      "shape": [
+        1,
+        256,
+        2560
+      ],
+      "exact": true,
+      "mae": 0.0,
+      "relative_rmse": 0.0
+    }
+  },
+  "streamed_both": {
+    "vision_s": 3.020635916851461,
+    "vision_peak_gib": 1.5916638486087322,
+    "llm_s": 3.6930062496103346,
+    "llm_peak_gib": 1.0927306395024061,
+    "connector_s": 1.5528419576585293,
+    "connector_peak_gib": 0.3596635181456804
+  },
+  "streamed_both_conditions": {
+    "cond2": {
+      "exact": true,
+      "mae": 0.0
+    },
+    "cond": {
+      "exact": true,
+      "mae": 0.0
+    }
+  },
+  "greenhouse_streamed_both": {
+    "vision_s": 4.825285708066076,
+    "vision_peak_gib": 1.5475201718509197,
+    "llm_s": 7.622257083188742,
+    "llm_peak_gib": 1.1027410719543695,
+    "connector_s": 2.886207167059183,
+    "connector_peak_gib": 0.35787822864949703
+  },
+  "greenhouse_conditions": {
+    "cond2": {
+      "exact": true,
+      "mae": 0.0
+    },
+    "cond": {
+      "exact": true,
+      "mae": 0.0
+    }
+  }
+}

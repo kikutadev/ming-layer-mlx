@@ -1,9 +1,10 @@
 """Strict weight conversion for official single-frame RGBA VAE."""
 import re
 import mlx.core as mx
-from .vae import LayerVAE
+from .vae import LayerVAE,Conv,UpBlock
 
-def load_vae(path,config):
+def load_vae(path,config,*,tile_rows=0):
+    if tile_rows<0:raise ValueError("tile_rows must be nonnegative")
     model=LayerVAE(config)
     weights={}
     for k,v in mx.load(str(path)).items():
@@ -24,4 +25,13 @@ def load_vae(path,config):
         weights[k]=v.astype(mx.bfloat16)
     model.load_weights(list(weights.items()),strict=True)
     mx.eval(model.parameters())
+    if tile_rows:configure_vae_tiles(model,tile_rows)
+    return model
+
+
+def configure_vae_tiles(model,tile_rows):
+    if tile_rows<0:raise ValueError("tile_rows must be nonnegative")
+    for m in model.modules():
+        if isinstance(m,Conv):m.tile_rows=tile_rows
+        elif isinstance(m,UpBlock):m.eval_resnets=bool(tile_rows)
     return model

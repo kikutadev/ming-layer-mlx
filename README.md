@@ -77,3 +77,12 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 
 ### 1024ネイティブ品質基準
 カフェの同一原画・条件・seed42・3層・公式1024 bucketで初期noiseから全11有効Euler更新を行う。BF16重み/attention/逐次CFGを基準にし、FFNの2048 token分割だけ許容（実入力でbit一致を確認済み）。近似cache、混合精度、低解像度warm-startなし。全RGBA、顔のnative crop、遮蔽補完、個別alphaを確認し、512の単純拡大と比較。高解像度の品質基準が得られるまで作品を置換しない。高速経路は同じ設定に対して評価する。
+
+### 常駐重みと中間メモリの追加削減
+- MLLM Q8を単一forwardの各層で遅延ロード/解放（20層・256 experts）。同一カフェ条件のLLMピーク16.391→1.093GiB、93.3%削減。28層のFP32 Connectorも各層だけBF16化し、5.734→0.360GiB。カフェと温室の2種類の実画像でcond/cond2ともbit一致。両方を既定に変更。比較用に `--no-stream-llm --no-stream-connector` を指定可能。MLX計測値でありOS全体のRSSではない。別時点・GPU並行負荷下の時間は速度比較に使わない。詳細 research/llm-streaming-compare.json。
+- `--stream-dit` はBF16のjoint blockを1個ずつロードし、評価後に解放する。1024・実重みのロード時常駐量1.356GiB（従来11.46GiB）。正条件の全30ブロック完走時ピーク3.349GiB。負条件は同時GPU負荷によるMetal Impacting Interactivityで中断、CFG全体・最終RGBA・実重み全体のbit一致は未確認。正負を同一block内で別々に評価するlockstepも実装し、小型モデルで通常経路とのbit一致と1回のweight走査を確認。実重みlockstep未計測。既定無効。research/dit-stream1024-first-step.json に失敗を含む実測を記録。
+- `--fused-projections --packed-qkv` は融合QKV出力からsplitの連続メモリコピーを省略し、Q/K正規化・RoPE・V転置を単一Metal kernelで処理する。21312×11520の合成投影出力（実norm重み）で3出力bit一致、追加ピーク0.762→0.457GiB（40.0%削減）。実1024第1 joint block入力でもbit一致、追加ピーク1.829→1.677GiB。全生成は未検証。 `--fused-mod-norm` の実block相対RMSE 0.00001105、bit一致せず追加peakも単独では減らなかったため既定無効。実1024本体と並行測定したため速度比較は無効。research/dit-packed-qkv-1024.json, research/dit-fused-block-1024.json。
+- `--vae-tile-rows 128` は出力行ごとに必要な畳み込みhaloを保持し、残差ブロックごとに評価する実験経路。stride/paddingを変えた小型BF16 convはbit一致。実1024 VAEのメモリ/画質検証はGPU負荷を抑えるため未実施。既定無効。
+- `--checkpoint-every 1` は潜在画像と完了stepをatomic safetensorsで更新する。`--resume-from <checkpoint> --out <new_dir>` で同一条件・scheduler・演算設定・実行コード・MLX版の一致を確認して再開する。小型モデルで中断なしとbit一致。近似cacheとwarm-startには未対応。
+- 初期noiseからの1248×832/3層/12step設定BF16生成を開始。FFN 2048分割、近似cacheなし。初回148.57s/13.345GiB。全11有効step完了・RGBA品質は未確認。並行実験でGPU競合が生じたため、このrunの速度は統制比較に使わない。現在のrunはcheckpoint実装前に起動したため途中再開不可。生成の正本は outputs/cafe-3-bf16-native-1024-s42/result.json。完走してから顔cropと独立レイヤーを確認し、品質基準を決める。
+- テスト27件成功（最終既定設定変更前）、変更後compileallとdiffチェック成功。次の計測はGPUを単独利用してstreamed CFG lockstep/通常の同一1024 step比較、VAEタイル実画像検証、ネイティブ全生成のQA。生成速度の新記録をメモリ削減から推測しない。

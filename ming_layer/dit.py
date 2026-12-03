@@ -107,6 +107,7 @@ class Attention(nn.Module):
         self.n_heads = n_heads
         self.head_dim = dim // n_heads
         self.fp16_attention = False
+        self.packed_qkv = False
         self.to_q = nn.Linear(dim, dim, bias=False)
         self.to_k = nn.Linear(dim, dim, bias=False)
         self.to_v = nn.Linear(dim, dim, bias=False)
@@ -120,24 +121,35 @@ class Attention(nn.Module):
         Q = L if query_tokens is None else query_tokens
         if not 0 < Q <= L:
             raise ValueError("invalid query token count")
-        if "qkv" in self:
-            q, k, v = (a.reshape(B, L, self.n_heads, self.head_dim) for a in mx.split(self.qkv(x), 3, axis=-1))
-            q = q[:, :Q]
+        packed = (
+            self.packed_qkv and FUSED and Q==L and "qkv" in self
+            and "norm_q" in self and self.head_dim==128
+            and x.dtype==mx.bfloat16 and self.norm_q.weight.dtype==mx.bfloat16
+            and self.norm_k.weight.dtype==mx.bfloat16 and self.norm_q.eps==self.norm_k.eps
+        )
+        if packed:
+            q,k,v=kernels.packed_qkv_norm_rope(self.qkv(x),self.norm_q.weight,self.norm_k.weight,cos,sin,self.norm_q.eps,self.n_heads)
         else:
-            q = self.to_q(x[:, :Q]).reshape(B, Q, self.n_heads, self.head_dim)
-            k = self.to_k(x).reshape(B, L, self.n_heads, self.head_dim)
-            v = self.to_v(x).reshape(B, L, self.n_heads, self.head_dim)
-        if FUSED and "norm_q" in self and kernels.supported(q, self.norm_q.weight):
-            q = kernels.qk_norm_rope(q, self.norm_q.weight, cos[:Q], sin[:Q], self.norm_q.eps)
-            k = kernels.qk_norm_rope(k, self.norm_k.weight, cos, sin, self.norm_k.eps)
-            v = v.transpose(0, 2, 1, 3)
-        else:
-            if "norm_q" in self:
-                q = self.norm_q(q)
-                k = self.norm_k(k)
-            q, k, v = (t.transpose(0, 2, 1, 3) for t in (q, k, v))
-            q = apply_rope(q, cos[:Q], sin[:Q])
-            k = apply_rope(k, cos, sin)
+            if "qkv" in self:
+                q, k, v = (a.reshape(B, L, self.n_heads, self.head_dim) for a in mx.split(self.qkv(x), 3, axis=-1))
+                q = q[:, :Q]
+            else:
+                q = self.to_q(x[:, :Q]).reshape(B, Q, self.n_heads, self.head_dim)
+                k = self.to_k(x).reshape(B, L, self.n_heads, self.head_dim)
+                v = self.to_v(x).reshape(B, L, self.n_heads, self.head_dim)
+            if FUSED and "norm_q" in self and kernels.supported(q, self.norm_q.weight):
+                q = kernels.qk_norm_rope(q, self.norm_q.weight, cos[:Q], sin[:Q], self.norm_q.eps)
+                k = kernels.qk_norm_rope(k, self.norm_k.weight, cos, sin, self.norm_k.eps)
+                v = v.transpose(0, 2, 1, 3)
+            else:
+                if "norm_q" in self:
+                    q = self.norm_q(q)
+                    k = self.norm_k(k)
+                q, k, v = (t.transpose(0, 2, 1, 3) for t in (q, k, v))
+                q = apply_rope(q, cos[:Q], sin[:Q])
+                k = apply_rope(k, cos, sin)
+        if mask is not None and mask.ndim>=2 and mask.shape[-2]==L and Q!=L:
+            mask=mask[..., :Q, :]
         if self.fp16_attention and q.dtype == mx.bfloat16:
             o = kernels.scaled_fp16_attention(q,k,v,scale=self.head_dim**-0.5,mask=mask)
         else:
@@ -183,8 +195,17 @@ class TransformerBlock(nn.Module):
         self.attention_norm2 = RMSNorm(dim, norm_eps)
         self.ffn_norm2 = RMSNorm(dim, norm_eps)
         self.modulation = modulation
+        self.fused_mod_norm = False
         if modulation:
             self.adaLN_modulation = [nn.Linear(min(dim, ADALN_EMBED_DIM), 4 * dim)]
+
+    def _mod_norm(self, norm, x, mod, residual=None):
+        if (self.fused_mod_norm and x.dtype == norm.weight.dtype == mod.dtype == mx.bfloat16
+            and mod.shape == (x.shape[0],1,x.shape[-1])
+            and (residual is None or residual.dtype==x.dtype)):
+            return kernels.modulated_rms_norm(x,norm.weight,mod,norm.eps,residual)
+        y=norm(x)*mod
+        return y if residual is None else residual+y
 
     def __call__(self, x, mask, cos, sin, adaln=None, *, query_tokens=None):
         if self.modulation:
@@ -192,9 +213,10 @@ class TransformerBlock(nn.Module):
             scale_msa, gate_msa, scale_mlp, gate_mlp = mx.split(mod, 4, axis=-1)
             gate_msa, gate_mlp = mx.tanh(gate_msa), mx.tanh(gate_mlp)
             scale_msa, scale_mlp = 1.0 + scale_msa, 1.0 + scale_mlp
-            a = self.attention(self.attention_norm1(x) * scale_msa, mask, cos, sin, query_tokens=query_tokens)
-            x = (x if query_tokens is None else x[:, :query_tokens]) + gate_msa * self.attention_norm2(a)
-            x = x + gate_mlp * self.ffn_norm2(self.feed_forward(self.ffn_norm1(x) * scale_mlp))
+            a = self.attention(self._mod_norm(self.attention_norm1,x,scale_msa), mask, cos, sin, query_tokens=query_tokens)
+            x = self._mod_norm(self.attention_norm2,a,gate_msa,x if query_tokens is None else x[:, :query_tokens])
+            ff=self.feed_forward(self._mod_norm(self.ffn_norm1,x,scale_mlp))
+            x = self._mod_norm(self.ffn_norm2,ff,gate_mlp,x)
         else:
             a = self.attention(self.attention_norm1(x), mask, cos, sin, query_tokens=query_tokens)
             x = (x if query_tokens is None else x[:, :query_tokens]) + self.attention_norm2(a)
@@ -387,23 +409,36 @@ class DiT(nn.Module):
         n_out=F*(H//p)*(W//p)
         cache_first=cache_after=None
         cache_hit=False
-        for i, layer in enumerate(self.layers):
-            if i==0 and residual_cache is not None and len(self.layers)>1:
-                before=u
-                u=layer(u,mu,*lay["uni"],adaln)
-                mx.eval(u)
-                reused,cache_first=residual_cache.probe(before,u,n_out,force=cache_force,step=cache_step)
-                if reused is not None:
-                    u=reused;cache_hit=True;break
-                cache_after=u
-                del before
-            elif self.trim_last_block and i==len(self.layers)-1:
-                u = layer(u, mu, *lay["uni"], adaln,query_tokens=n_out)
-            else:
-                u = layer(u, mu, *lay["uni"], adaln)
-            if (i+1) % self.eval_interval == 0:mx.eval(u)
+        source=getattr(self,"_stream_joint",None)
+        joint_count=len(self.layers) if source is None else self._stream_joint_count
+        joint=self.layers if source is None else source()
+        try:
+            for i,layer in enumerate(joint):
+                if i==0 and residual_cache is not None and joint_count>1:
+                    before=u
+                    u=layer(u,mu,*lay["uni"],adaln)
+                    mx.eval(u)
+                    reused,cache_first=residual_cache.probe(before,u,n_out,force=cache_force,step=cache_step)
+                    if reused is not None:
+                        u=reused;cache_hit=True;break
+                    cache_after=u
+                    del before
+                elif self.trim_last_block and i==joint_count-1:
+                    u = layer(u, mu, *lay["uni"], adaln,query_tokens=n_out)
+                else:
+                    u = layer(u, mu, *lay["uni"], adaln)
+                if source is not None or (i+1) % self.eval_interval == 0:mx.eval(u)
+                if source is not None:del layer
+        finally:
+            if source is not None:joint.close()
         if cache_first is not None and not cache_hit:
             residual_cache.update(cache_first,cache_after,u,n_out)
+        return self._finish_joint(u,prepared,cache_hit)
+
+    def _finish_joint(self,u,prepared,cache_hit=False):
+        _,adaln,_,(B,C,F,H,W,total,single,cap_len)=prepared
+        p=self.patch;key=f"{p}-{self.fpatch}"
+        n_out=F*(H//p)*(W//p)
         # Final projection/norm are tokenwise. No caption, alignment or
         # reference-frame rows need to enter them.
         if self.trim_output or self.trim_last_block or cache_hit:
@@ -413,6 +448,29 @@ class DiT(nn.Module):
         u = u.reshape(B, F, H // p, W // p, p, p, C).transpose(0, 6, 1, 2, 4, 3, 5)
         u = u.reshape(B, C, F, H, W)
         return u[:, :, 0] if single else u
+
+    def denoise_streamed_pair(self,prepared,positive_context,negative_context):
+        """Two independent CFG streams, sharing one loaded block at a time."""
+        x,adaln,lay,(B,C,F,H,W,total,single,cap_len)=prepared
+        if getattr(self,"_stream_joint",None) is None:
+            raise ValueError("streamed pair requires a streamed DiT")
+        for c in (positive_context,negative_context):
+            if c.shape!=(B,cap_len+lay["cap_pad"],x.shape[-1]) or c.dtype!=x.dtype:
+                raise ValueError("prepared context shape/dtype mismatch")
+        up=mx.concatenate([x,positive_context],axis=1)
+        un=mx.concatenate([x,negative_context],axis=1)
+        n_out=F*(H//self.patch)*(W//self.patch)
+        mu=lay.get("mask_uni")
+        joint=self._stream_joint()
+        try:
+            for i,layer in enumerate(joint):
+                kwargs={"query_tokens":n_out} if self.trim_last_block and i==self._stream_joint_count-1 else {}
+                up=layer(up,mu,*lay["uni"],adaln,**kwargs);mx.eval(up)
+                un=layer(un,mu,*lay["uni"],adaln,**kwargs);mx.eval(un)
+                del layer
+        finally:
+            joint.close()
+        return self._finish_joint(up,prepared),self._finish_joint(un,prepared)
 
     def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None, *, prepared_context=None):
         """Noisy latents [B,C,F,H,W]; reference frames are appended, never exported."""

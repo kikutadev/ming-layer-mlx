@@ -69,8 +69,13 @@ class Qwen2Encoder(nn.Module):
         self.norm = nn.RMSNorm(cfg["hidden_size"], eps=cfg["rms_norm_eps"])
 
     def __call__(self, x):
-        for layer in self.layers:
-            x = layer(x)
+        source=getattr(self,"_stream_layers",None)
+        if source is None:
+            for layer in self.layers:x=layer(x)
+        else:
+            for layer in source():
+                x=layer(x);mx.eval(x)
+                del layer
         return self.norm(x)
 
 

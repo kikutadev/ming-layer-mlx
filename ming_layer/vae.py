@@ -38,12 +38,29 @@ class Conv(nn.Module):
             self.bias = mx.zeros((cout,))
         self.stride = stride
         self.padding = padding
+        self.tile_rows = 0
 
     def __call__(self, x):
-        y = mx.conv2d(x, self.weight, stride=self.stride, padding=self.padding)
-        if "bias" in self:
-            y = y + self.bias
-        return y
+        kh=self.weight.shape[1]
+        rows=(x.shape[1]+2*self.padding-kh)//self.stride+1
+        if not self.tile_rows or rows<=self.tile_rows:
+            y = mx.conv2d(x, self.weight, stride=self.stride, padding=self.padding)
+            return y+self.bias if "bias" in self else y
+        # Each tile contains the full convolution halo. Horizontal padding
+        # stays in conv2d; vertical padding is applied only at true image edges.
+        mx.eval(x)
+        parts=[]
+        for start in range(0,rows,self.tile_rows):
+            end=min(rows,start+self.tile_rows)
+            lo=start*self.stride-self.padding
+            hi=(end-1)*self.stride-self.padding+kh
+            slab=x[:,max(0,lo):min(x.shape[1],hi)]
+            top=max(0,-lo);bottom=max(0,hi-x.shape[1])
+            if top or bottom:slab=mx.pad(slab,[(0,0),(top,bottom),(0,0),(0,0)])
+            y=mx.conv2d(slab,self.weight,stride=self.stride,padding=(0,self.padding))
+            if "bias" in self:y=y+self.bias
+            mx.eval(y);parts.append(y)
+        return mx.concatenate(parts,axis=1)
 
 
 class ResBlock(nn.Module):
@@ -97,6 +114,7 @@ class UpBlock(nn.Module):
     def __init__(self, cin, cout, num_res_blocks, upsample):
         super().__init__()
         self.resnets = []
+        self.eval_resnets = False
         cur = cin
         for _ in range(num_res_blocks + 1):
             self.resnets.append(ResBlock(cur, cout))
@@ -106,6 +124,7 @@ class UpBlock(nn.Module):
     def __call__(self, x):
         for r in self.resnets:
             x = r(x)
+            if self.eval_resnets:mx.eval(x)
         if self.upsampler is not None:
             x = self.upsampler(x)
         return x

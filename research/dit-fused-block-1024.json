@@ -1,0 +1,68 @@
+{
+  "scope": "real checkpoint and actual first joint block input, fused BF16 projections and 2048-token FFN chunk, additional active memory above resident; not full model",
+  "resolution": 1024,
+  "shape": [
+    1,
+    21312,
+    3840
+  ],
+  "concurrent_gpu_work": true,
+  "modes": {
+    "baseline": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "extra_peak_gib": [
+        1.829275619238615
+      ],
+      "median_extra_peak_gib": 1.829275619238615
+    },
+    "packed_qkv": {
+      "error": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "exact": true,
+      "extra_peak_gib": [
+        1.6768403127789497
+      ],
+      "median_extra_peak_gib": 1.6768403127789497
+    },
+    "mod_norm": {
+      "error": {
+        "mae": 5.509601805897546e-07,
+        "rmse": 4.5803379180142656e-05,
+        "relative_rmse": 1.1054610695282463e-05,
+        "max_abs": 0.03125,
+        "finite": true
+      },
+      "exact": false,
+      "extra_peak_gib": [
+        1.829275630414486
+      ],
+      "median_extra_peak_gib": 1.829275630414486
+    },
+    "both": {
+      "error": {
+        "mae": 5.509601805897546e-07,
+        "rmse": 4.5803379180142656e-05,
+        "relative_rmse": 1.1054610695282463e-05,
+        "max_abs": 0.03125,
+        "finite": true
+      },
+      "exact": false,
+      "extra_peak_gib": [
+        1.6768403239548206
+      ],
+      "median_extra_peak_gib": 1.6768403239548206
+    }
+  }
+}

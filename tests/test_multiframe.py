@@ -175,3 +175,118 @@ def test_chunked_ffn():
     f.chunk_size=4
     b=f(x);mx.eval(b)
     assert np.allclose(np.asarray(a),np.asarray(b),atol=1e-5)
+
+def test_packed_qkv_kernel():
+    from ming_layer.kernels import packed_qkv_norm_rope,qk_norm_rope
+    x=mx.random.normal((2,37,3*3*128)).astype(mx.bfloat16)
+    qw=mx.random.uniform(.1,2.,(128,)).astype(mx.bfloat16)
+    kw=mx.random.uniform(.1,2.,(128,)).astype(mx.bfloat16)
+    a=mx.random.normal((37,64))
+    q,k,v=(t.reshape(2,37,3,128) for t in mx.split(x,3,-1))
+    expected=[qk_norm_rope(q,qw,mx.cos(a),mx.sin(a),1e-5),qk_norm_rope(k,kw,mx.cos(a),mx.sin(a),1e-5),v.transpose(0,2,1,3)]
+    actual=packed_qkv_norm_rope(x,qw,kw,mx.cos(a),mx.sin(a),1e-5,3)
+    assert all(bool(mx.array_equal(a,b).item()) for a,b in zip(expected,actual))
+
+def test_checkpoint_resume_exact(tmp_path):
+    from ming_layer.checkpoint import save_checkpoint,load_checkpoint
+    d=tiny()
+    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    path=tmp_path/'checkpoint.safetensors'
+    def cb(i,z):
+        if i==3:save_checkpoint(path,z,i,'test')
+    a=sample(d,sc,ref,cap,None,num_layers=2,steps=6,callback=cb)
+    z,n=load_checkpoint(path,'test',6)
+    b=sample(d,sc,ref,cap,None,num_layers=2,steps=6,start_step=n,resume_latents=z)
+    assert bool(mx.array_equal(a,b).item())
+    import pytest
+    with pytest.raises(ValueError):load_checkpoint(path,'wrong',6)
+    with pytest.raises(ValueError):
+        sample(d,sc,ref,cap,None,num_layers=2,steps=6,start_step=n,resume_latents=z,cfg_reuse=2)
+
+def test_modulated_rms_norm():
+    from ming_layer.kernels import modulated_rms_norm
+    mx.random.seed(42)
+    for d in (128,3840):
+        x=mx.random.normal((2,17,d),dtype=mx.bfloat16)
+        w=mx.random.uniform(.1,2.,(d,)).astype(mx.bfloat16)
+        m=mx.random.normal((2,1,d),dtype=mx.bfloat16)
+        res=mx.random.normal(x.shape,dtype=mx.bfloat16)
+        y=mx.fast.rms_norm(x,w,1e-5)*m
+        assert bool(mx.array_equal(y,modulated_rms_norm(x,w,m,1e-5)).item())
+        assert bool(mx.array_equal(res+y,modulated_rms_norm(x,w,m,1e-5,res)).item())
+
+def test_fused_modulated_block():
+    from ming_layer.dit import TransformerBlock
+    d=TransformerBlock(128,1,1e-5,True)
+    d.set_dtype(mx.bfloat16)
+    x=mx.random.normal((2,19,128),dtype=mx.bfloat16)
+    ad=mx.random.normal((2,128),dtype=mx.bfloat16)
+    ang=mx.random.normal((19,64))
+    args=(x,None,mx.cos(ang),mx.sin(ang),ad)
+    a=d(*args);mx.eval(a)
+    d.fused_mod_norm=True
+    b=d(*args);mx.eval(b)
+    assert bool(mx.array_equal(a,b).item())
+
+def test_checkpoint_provenance(tmp_path):
+    from ming_layer.checkpoint import fingerprint
+    path=tmp_path/'conditions.safetensors'
+    mx.save_safetensors(str(path),{'cond':mx.ones((1,2,8)),'cond2':mx.ones((1,2,32))})
+    report=dict(model='test',source_revision='test',input_sha256='test',prompt='hair',num_layers=2,steps=6,cfg=2.,seed=42,resolution=512,bucket=[416,608],optimization={})
+    scheduler=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    a=fingerprint(report,scheduler,path)
+    assert a==fingerprint(report,scheduler,path)
+    assert a!=fingerprint(dict(report,prompt='face'),scheduler,path)
+    mx.save_safetensors(str(path),{'cond':mx.zeros((1,2,8)),'cond2':mx.ones((1,2,32))})
+    assert a!=fingerprint(report,scheduler,path)
+
+def test_streamed_joint_exact():
+    from ming_layer.dit import TransformerBlock
+    d=tiny();d.layers.append(TransformerBlock(32,2,1e-5,True))
+    x=mx.random.normal((1,4,3,4,6));ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8));t=mx.array([.5])
+    a=d(x,t,cap,reference=ref);mx.eval(a)
+    blocks=list(d.layers)
+    d.layers=[]
+    d._stream_joint=lambda:iter_generator(blocks)
+    d._stream_joint_count=len(blocks)
+    b=d(x,t,cap,reference=ref);mx.eval(b)
+    assert bool(mx.array_equal(a,b).item())
+
+def iter_generator(blocks):
+    yield from blocks
+
+def test_streamed_cfg_pair_exact():
+    from ming_layer.dit import TransformerBlock
+    d=tiny();d.layers.append(TransformerBlock(32,2,1e-5,True))
+    x=mx.random.normal((1,4,3,4,6));ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8));neg=mx.zeros_like(cap);t=mx.array([.5])
+    prep=d.prepare_image(x,t,5,ref)
+    p=d.prepare_context(cap,None,4,6,4);n=d.prepare_context(neg,None,4,6,4)
+    a=d.denoise_prepared(prep,cap,prepared_context=p)
+    b=d.denoise_prepared(prep,neg,prepared_context=n)
+    mx.eval(a,b)
+    blocks=list(d.layers);d.layers=[]
+    calls=[]
+    def source():
+        for i,block in enumerate(blocks):
+            calls.append(i);yield block
+    d._stream_joint=source;d._stream_joint_count=len(blocks)
+    u,v=d.denoise_streamed_pair(prep,p,n)
+    assert calls==[0,1]
+    assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
+
+def test_vae_conv_halo_tiles():
+    from ming_layer.vae import Conv
+    mx.random.seed(42)
+    for stride,padding,k in [(1,1,3),(2,0,3),(2,1,3),(1,0,1)]:
+        c=Conv(16,32,k,stride=stride,padding=padding)
+        c.weight=mx.random.normal(c.weight.shape,dtype=mx.bfloat16)
+        c.bias=mx.random.normal(c.bias.shape,dtype=mx.bfloat16)
+        x=mx.random.normal((1,37,29,16),dtype=mx.bfloat16)
+        a=c(x);mx.eval(a)
+        c.tile_rows=5
+        b=c(x);mx.eval(b)
+        assert a.shape==b.shape
+        assert bool(mx.array_equal(a,b).item())

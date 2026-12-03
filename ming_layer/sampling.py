@@ -5,7 +5,7 @@ import math
 from .torch_rng import randn
 from .scheduler import FlowMatchEuler
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False):
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None):
     if not math.isfinite(block_cache_threshold) or block_cache_threshold<0:raise ValueError("block_cache_threshold must be >= 0")
     if block_cache_threshold>0 and not cache_image:raise ValueError("block cache requires shared image refiner")
     if cfg_reuse<1:raise ValueError("cfg_reuse must be >= 1")
@@ -19,8 +19,21 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     noise = randn((frames,c,h,w), seed)
     latents = mx.array(noise.transpose(1,0,2,3)[None])
     ts, sigmas = FlowMatchEuler(scheduler_config).schedule(steps,(h//2)*(w//2))
-    if not 0<=start_step<len(ts):raise ValueError("start_step out of schedule")
-    if initial_clean is None and start_step!=0:raise ValueError("nonzero start requires clean latents")
+    if not 0<=start_step<=len(ts):raise ValueError("start_step out of schedule")
+    if resume_latents is not None:
+        if initial_clean is not None or cfg_reuse!=1 or block_cache_threshold>0:
+            raise ValueError("resume requires stateless sampling without refinement")
+        if resume_latents.shape!=latents.shape or resume_latents.dtype!=mx.float32:
+            raise ValueError("invalid resume latent shape or dtype")
+        if not bool(mx.all(mx.isfinite(resume_latents)).item()):
+            raise ValueError("non-finite resume latents")
+        latents=resume_latents
+    elif initial_clean is None and start_step!=0:
+        raise ValueError("nonzero start requires clean or checkpoint latents")
+    if start_step==len(ts):
+        if resume_latents is None:raise ValueError("terminal start requires checkpoint")
+        if stats is not None:stats.update(model_steps=[],cfg_refresh=[],skipped_zero=[],start_step=start_step+1,start_sigma=float(sigmas[-1]))
+        return latents if return_full else latents[:,:,1:]
     if initial_clean is not None:
         if initial_clean.shape!=latents.shape:raise ValueError("initial latent shape mismatch")
         sigma=float(sigmas[start_step])
@@ -58,6 +71,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     if stats is not None:
         stats.update(model_steps=[],cfg_refresh=[],skipped_zero=[],start_step=start_step+1,start_sigma=float(sigmas[start_step]))
         if caches:stats["block_cache"]={k:v.log for k,v in caches.items()}
+        if getattr(dit,"_stream_joint",None) is not None:stats["streamed_cfg_pair"]=[]
     for i in range(start_step,len(ts)):
         t=ts[i]
         if skip_zero and sigmas[i+1]==sigmas[i]:
@@ -74,7 +88,13 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         tt = mx.array([(1000-float(t))/1000],dtype=mx.float32)
         noisy = latents.astype(dtype)
         prepared = dit.prepare_image(noisy,tt,cap_len,ref) if cache_image else None
-        if cfg_batch and refresh:
+        if (refresh and not cfg_batch and not caches and prepared is not None and
+            ctx_pos is not None and ctx_neg is not None and getattr(dit,"_stream_joint",None) is not None):
+            positive,negative=dit.denoise_streamed_pair(prepared,ctx_pos,ctx_neg)
+            previous_delta=positive-negative;refresh_index=i
+            velocity=positive+cfg*previous_delta
+            if stats is not None:stats["streamed_cfg_pair"].append(i+1)
+        elif cfg_batch and refresh:
             if prepared is not None:
                 out = dit.denoise_prepared(dit.repeat_prepared_image(prepared),bp,bp2,prepared_context=bc,**cache_args("batch",i))
             else:
