@@ -183,6 +183,11 @@ def modulated_rms_norm(x,weight,mod,eps,residual=None):
         raise ValueError("unsupported modulated RMSNorm shape/dtype")
     if residual is not None and (residual.shape!=x.shape or residual.dtype!=x.dtype):
         raise ValueError("residual shape/dtype mismatch")
+    # Match the selected MLX device. A Metal custom kernel may otherwise
+    # execute on GPU even when the caller selected CPU for reference tests.
+    if mx.default_device()!=mx.gpu:
+        y=mx.fast.rms_norm(x,weight,eps)*mod
+        return y if residual is None else residual+y
     return _mod_norm_kernel(
         inputs=[x,weight,mod,x if residual is None else residual,mx.array([eps],mx.float32)],
         template=[("L",L),("D",D),("RESIDUAL",residual is not None)],
