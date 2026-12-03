@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ming Layer MLX — 性能検証</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="performance.css">
+<header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
+<main class="performance">
+<h1>性能検証</h1><p id="host"></p>
+<section><h2>全レイヤー生成の比較</h2><p class="note">同じ原画・分解指示・seed。別時点の実行、条件生成の有無やGPU競合が異なるため、速度比は参考値。</p>
+<div class="scroll"><table><thead><tr><th>入力・方式</th><th>拡散処理時間</th><th>全工程の計測時間</th><th>MLXピーク</th><th>画質判定</th></tr></thead><tbody id="full"></tbody></table></div>
+<h3>生成画像の比較</h3><div class="compare-controls"><label>比較対象 <select id="experiment"></select></label><label>表示 <select id="layer"></select></label><label>背景 <select id="background"><option value="#777">グレー</option><option value="#fff">白</option><option value="#222">黒</option></select></label></div>
+<div class="compare"><figure><figcaption>BF16 基準</figcaption><img id="baseline" alt="基準の生成画像"></figure><figure><figcaption id="candidate-label">高速化候補</figcaption><img id="candidate" alt="候補の生成画像"></figure></div>
+<p id="review" class="review"></p><p id="quality" class="note"></p>
+</section>
+<section><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>
+<div class="scroll"><table><thead><tr><th>入力</th><th>解像度設定 / 層</th><th>トークン</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>latent</th></tr></thead><tbody id="dit"></tbody></table></div></section>
+<section><h2>条件生成：7入力 × 2方式 × 2回</h2><p class="note">各方式2回の中央値。メモリはmacOSのプロセス生存期間ピークphysical footprint。DiTのMLXピークと直接比較しない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>条件テンソル</th></tr></thead><tbody id="encoder"></tbody></table></div></section>
+<section><h2>量子化：実重み1ブロック</h2><p class="note">5984トークン、ウォームアップ後4回の中央値。BF16比。全生成ではない。</p><div class="scroll"><table><thead><tr><th>方式</th><th>時間</th><th>BF16に対する速度</th><th>相対RMSE</th></tr></thead><tbody id="quant"></tbody></table></div></section>
+<p><a href="data.json">集計データ（JSON）</a></p><p id="error" role="alert"></p>
+</main><script type="module" src="performance.mjs"></script>
+</html>

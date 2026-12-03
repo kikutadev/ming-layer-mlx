@@ -1,0 +1,376 @@
+{
+  "host": "Apple M1 Max / 32GB / 32 GPU cores",
+  "encoder": [
+    {
+      "name": "カフェ",
+      "exact": true,
+      "resident": {
+        "seconds": 10.363699729787186,
+        "peak": 16.51184616610408
+      },
+      "stream": {
+        "seconds": 5.655294312862679,
+        "peak": 1.6858539283275604
+      }
+    },
+    {
+      "name": "温室",
+      "exact": true,
+      "resident": {
+        "seconds": 9.341974645387381,
+        "peak": 16.521405808627605
+      },
+      "stream": {
+        "seconds": 5.4337945422157645,
+        "peak": 1.6920185014605522
+      }
+    },
+    {
+      "name": "ポスター",
+      "exact": true,
+      "resident": {
+        "seconds": 7.856337167089805,
+        "peak": 16.569974545389414
+      },
+      "stream": {
+        "seconds": 5.512874937150627,
+        "peak": 1.680253941565752
+      }
+    },
+    {
+      "name": "室内小物",
+      "exact": true,
+      "resident": {
+        "seconds": 8.27881535422057,
+        "peak": 16.56613691523671
+      },
+      "stream": {
+        "seconds": 5.261378603987396,
+        "peak": 1.6878222897648811
+      }
+    },
+    {
+      "name": "11層リグ",
+      "exact": true,
+      "resident": {
+        "seconds": 9.387823395896703,
+        "peak": 16.589513424783945
+      },
+      "stream": {
+        "seconds": 5.670185020426288,
+        "peak": 1.6888980567455292
+      }
+    },
+    {
+      "name": "透明猫",
+      "exact": true,
+      "resident": {
+        "seconds": 9.426738916896284,
+        "peak": 16.53626023977995
+      },
+      "stream": {
+        "seconds": 5.570015937555581,
+        "peak": 1.752672255039215
+      }
+    },
+    {
+      "name": "実写人物",
+      "exact": true,
+      "resident": {
+        "seconds": 8.600635500159115,
+        "peak": 16.53743513301015
+      },
+      "stream": {
+        "seconds": 5.440073375357315,
+        "peak": 1.751894023269415
+      }
+    }
+  ],
+  "dit": [
+    {
+      "name": "透明猫",
+      "resolution": 512,
+      "layers": 2,
+      "tokens": 5024,
+      "exact": true,
+      "resident": {
+        "seconds": 21.937937208916992,
+        "peak": 11.992958687245846
+      },
+      "stream": {
+        "seconds": 21.95856958301738,
+        "peak": 0.8867975696921349
+      }
+    },
+    {
+      "name": "室内小物",
+      "resolution": 512,
+      "layers": 6,
+      "tokens": 8672,
+      "exact": true,
+      "resident": {
+        "seconds": 43.36501174978912,
+        "peak": 12.307457588613033
+      },
+      "stream": {
+        "seconds": 44.11168858315796,
+        "peak": 1.2004267200827599
+      }
+    },
+    {
+      "name": "リグ",
+      "resolution": 512,
+      "layers": 11,
+      "tokens": 13376,
+      "exact": true,
+      "resident": {
+        "seconds": 77.26852916600183,
+        "peak": 12.65601410716772
+      },
+      "stream": {
+        "seconds": 78.12838391726837,
+        "peak": 1.643579624593258
+      }
+    },
+    {
+      "name": "カフェ",
+      "resolution": 1024,
+      "layers": 3,
+      "tokens": 21312,
+      "exact": true,
+      "resident": {
+        "seconds": 149.57546470779926,
+        "peak": 13.344819208607078
+      },
+      "stream": {
+        "seconds": 155.78653991688043,
+        "peak": 2.3879572357982397
+      }
+    }
+  ],
+  "full": [
+    {
+      "id": "greenhouse",
+      "title": "温室・3層",
+      "method": "逐次読み込み",
+      "status": "同じRGBA",
+      "note": "全レイヤーとlatentが一致。",
+      "baseline": {
+        "total_s": 418.4297277922742,
+        "denoise_s": 395.1706546242349,
+        "peak_gib": 12.237236646935344
+      },
+      "candidate": {
+        "total_s": 366.0517716249451,
+        "denoise_s": 364.49723270814866,
+        "peak_gib": 0.9508997425436974,
+        "load_peak_gib": 0.02908051759004593,
+        "resident_gib": 0.02908051759004593
+      },
+      "composite_mae": 0.0,
+      "layers": 3,
+      "size": [
+        608,
+        416
+      ],
+      "steps": 12,
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 1.0,
+          "soft": 1.0
+        },
+        {
+          "layer": 2,
+          "iou": 1.0,
+          "soft": 1.0
+        },
+        {
+          "layer": 3,
+          "iou": 1.0,
+          "soft": 1.0
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-cache",
+      "title": "温室・3層",
+      "method": "逐次＋キャッシュ",
+      "status": "候補",
+      "note": "花の縁・衣装・背景色に小さな差。",
+      "baseline": {
+        "total_s": 366.0517716249451,
+        "denoise_s": 364.49723270814866,
+        "peak_gib": 0.9508997425436974
+      },
+      "candidate": {
+        "total_s": 193.64708445919678,
+        "denoise_s": 192.24153645941988,
+        "peak_gib": 1.5373021587729454,
+        "load_peak_gib": 0.02908051759004593,
+        "resident_gib": 0.02908051759004593
+      },
+      "composite_mae": 1.2395977973937988,
+      "layers": 3,
+      "size": [
+        608,
+        416
+      ],
+      "steps": 12,
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.991947703363782,
+          "soft": 0.98148113489151
+        },
+        {
+          "layer": 2,
+          "iou": 0.9976798725811103,
+          "soft": 0.9959698915481567
+        },
+        {
+          "layer": 3,
+          "iou": 1.0,
+          "soft": 0.99973064661026
+        }
+      ]
+    },
+    {
+      "id": "cafe-cache",
+      "title": "カフェ・3層",
+      "method": "常駐＋キャッシュ",
+      "status": "候補",
+      "note": "毛束と色に小さな差。",
+      "baseline": {
+        "total_s": 306.21922199986875,
+        "denoise_s": 302.84829950192943,
+        "peak_gib": 12.232720039784908
+      },
+      "candidate": {
+        "total_s": 203.54770179186016,
+        "denoise_s": 199.28288925020024,
+        "peak_gib": 14.062477732077241,
+        "load_peak_gib": 11.471216328442097,
+        "resident_gib": 11.471216328442097
+      },
+      "composite_mae": 1.0009765625,
+      "layers": 3,
+      "size": [
+        608,
+        416
+      ],
+      "steps": 12,
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.9831389183457052,
+          "soft": null
+        },
+        {
+          "layer": 2,
+          "iou": 0.9983254382524214,
+          "soft": null
+        },
+        {
+          "layer": 3,
+          "iou": 1.0,
+          "soft": null
+        }
+      ]
+    },
+    {
+      "id": "snow-cache",
+      "title": "雪国・5層",
+      "method": "常駐＋連続キャッシュ",
+      "status": "不採用",
+      "note": "空の色が大幅に変化。山の輪郭・森林の分離も劣化。",
+      "baseline": {
+        "total_s": 657.0738233332522,
+        "denoise_s": 647.4185689156875,
+        "peak_gib": 1.1591588538140059
+      },
+      "candidate": {
+        "total_s": 248.84044020902365,
+        "denoise_s": 240.869032795541,
+        "peak_gib": 13.975762028247118,
+        "load_peak_gib": 11.47178090363741,
+        "resident_gib": 11.47178090363741
+      },
+      "composite_mae": 13.565706253051758,
+      "layers": 5,
+      "size": [
+        672,
+        384
+      ],
+      "steps": 12,
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.982640419176338,
+          "soft": 0.9794808626174927
+        },
+        {
+          "layer": 2,
+          "iou": 0.9907918459827442,
+          "soft": 0.9901586174964905
+        },
+        {
+          "layer": 3,
+          "iou": 0.95443138546804,
+          "soft": 0.9425422549247742
+        },
+        {
+          "layer": 4,
+          "iou": 0.8666666666666667,
+          "soft": 0.8494791984558105
+        },
+        {
+          "layer": 5,
+          "iou": 1.0,
+          "soft": 0.9999938011169434
+        }
+      ]
+    }
+  ],
+  "quant": [
+    {
+      "mode": "bf16",
+      "seconds": 0.41933806240558624,
+      "relative_rmse": 0.0
+    },
+    {
+      "mode": "q8_packed",
+      "seconds": 0.5208542917389423,
+      "relative_rmse": 0.0006039589643478394
+    },
+    {
+      "mode": "q8_dequant",
+      "seconds": 0.42068800004199147,
+      "relative_rmse": 0.0006039589643478394
+    },
+    {
+      "mode": "q6_packed",
+      "seconds": 0.5347250835038722,
+      "relative_rmse": 0.001091053825803101
+    },
+    {
+      "mode": "q6_dequant",
+      "seconds": 0.4225023335311562,
+      "relative_rmse": 0.001091053825803101
+    },
+    {
+      "mode": "q4_packed",
+      "seconds": 0.5251882500015199,
+      "relative_rmse": 0.0022231386974453926
+    },
+    {
+      "mode": "q4_dequant",
+      "seconds": 0.42167189670726657,
+      "relative_rmse": 0.0022231386974453926
+    }
+  ]
+}

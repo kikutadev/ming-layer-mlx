@@ -1,0 +1,43 @@
+"""Publish measured performance, with explicit scope and unchanged RGBA examples."""
+from pathlib import Path
+import json, shutil, statistics, hashlib
+ROOT=Path(__file__).resolve().parents[2]
+R=ROOT/'research'; D=ROOT/'gallery/performance'; D.mkdir(exist_ok=True)
+def read(n):return json.loads((R/(n+'.json')).read_text())
+def pair(r,mode):return next(x for x in r if x['mode']==mode)
+names={'cafe':'カフェ','greenhouse':'温室','poster':'ポスター','bbox':'室内小物','rigging':'11層リグ','rgba':'透明猫','portrait':'実写人物'}
+e=read('encoder-matrix'); assert not e['failures']
+enc=[]
+for k,exact in e['exact'].items():
+ row={'name':names[k],'exact':exact}
+ for mode in ('resident','stream'):
+  rs=[x for x in e['runs'] if x['case']==k and x['mode']==mode];assert len(rs)==2
+  row[mode]={'seconds':statistics.median(x['elapsed_s'] for x in rs),'peak':statistics.median(x['process']['lifetime_peak_footprint_gib'] for x in rs)}
+ enc.append(row)
+d=read('dit-matrix');assert not d['failures']
+dit=[]
+for k,exact in d['exact'].items():
+ rs=[x for x in d['runs'] if x['case']==k]
+ a,b=pair(rs,'resident'),pair(rs,'stream_all')
+ dit.append({'name':{'rgba512':'透明猫','bbox512':'室内小物','rigging512':'リグ','cafe1024':'カフェ'}[k],'resolution':a['resolution'],'layers':a['layers'],'tokens':a['joint_tokens'],'exact':exact,'resident':{'seconds':a['step_s'],'peak':a['dit_peak_gib']},'stream':{'seconds':b['step_s'],'peak':b['dit_peak_gib']}})
+specs=[
+ ('greenhouse','温室・3層','逐次読み込み','greenhouse-stream-all-compare','greenhouse-3-bf16-512-s42','greenhouse-3-stream-all-512-s42','同じRGBA','全レイヤーとlatentが一致。'),
+ ('greenhouse-cache','温室・3層','逐次＋キャッシュ','greenhouse-stream-guarded-compare','greenhouse-3-stream-all-512-s42','greenhouse-3-stream-guarded-512-s42','候補','花の縁・衣装・背景色に小さな差。'),
+ ('cafe-cache','カフェ・3層','常駐＋キャッシュ','dit-residual512-compare','cafe-3-bf16-512-s42','cafe-3-bf16-residualcache-512-s42','候補','毛束と色に小さな差。'),
+ ('snow-cache','雪国・5層','常駐＋連続キャッシュ','speed-snow-village-guarded2-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-bf16-guarded-s42','不採用','空の色が大幅に変化。山の輪郭・森林の分離も劣化。')]
+full=[]
+for id,title,method,report,base,cand,status,note in specs:
+ r=read(report);dest=D/id;dest.mkdir(exist_ok=True)
+ result=[]
+ for mode,run in [('baseline',base),('candidate',cand)]:
+  p=ROOT/'outputs'/run;m=json.loads((p/'result.json').read_text());assert m['stage']=='generated_pending_visual_qa'
+  files=['composite.png']+[f'layer-{i:02d}.png' for i in range(1,m['num_layers']+1)]
+  for f in files:
+   out=dest/(mode+'-'+f);shutil.copy2(p/f,out);assert hashlib.sha256(out.read_bytes()).digest()==hashlib.sha256((p/f).read_bytes()).digest()
+  result.append({'size':m['bucket'][::-1],'layers':m['num_layers'],'steps':m['steps'],'cfg':m['cfg'],'seed':m['seed'],'input_sha':m['input_sha256'],'prompt':m['prompt']})
+ assert result[0]==result[1],id
+ full.append(dict(id=id,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou')} for x in r['layers']]))
+quant=read('dit-dequant-bench')
+out={'host':'Apple M1 Max / 32GB / 32 GPU cores','encoder':enc,'dit':dit,'full':full,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
+(D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+print('published data:',len(enc),'encoder cases,',len(dit),'DiT cases,',len(full),'full comparisons,',len(out['quant']),'block modes')
