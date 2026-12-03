@@ -1,0 +1,135 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "42afd56b2d3d4b2fffc7b1ecf992d124425580a9d48d66fb1c82140004d9ee19",
+  "prompt": "Separate the supplied perfume product photograph into 5 aligned RGBA layers. Preserve the exact original photograph and all positions, proportions, glass edges, typography and lighting. Use genuine soft transparency wherever appropriate.\nNumber of layers: 5\nLayer 1: The opaque white paper label on the front of the bottle, with the exact original LUMEN and EAU DE PARFUM typography. No glass or cap. Transparent elsewhere.\nLayer 2: The black cylindrical metal cap including the metallic lower rim, no glass bottle or label. Transparent elsewhere.\nLayer 3: The complete transparent glass perfume bottle and amber liquid, including spray tube, specular highlights and the glass under the removed paper label. Preserve soft transparency in the clear glass and amber liquid rather than baking in opaque background stripes. No cap, label or floor reflection.\nLayer 4: The cast shadow and reflected image of the bottle on the glossy gray stone surface, including soft caustic highlights. Transparent outside the optical effects. No solid bottle or background surface.\nLayer 5: The clean blue and white striped wall and gray stone countertop, reconstruct the region behind the bottle, label, cap, floor shadow and reflection. No perfume bottle or lettering.",
+  "num_layers": 5,
+  "steps": 8,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 0,
+    "solver": "euler"
+  },
+  "bucket": [
+    512,
+    512
+  ],
+  "dit_load_s": 0.004563665948808193,
+  "dit_load_peak_gib": 0.02952302247285843,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.02952302247285843,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "skipped_zero": [
+      8
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "solver": "euler",
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "step_s": [
+    36.054464749991894,
+    50.791905040852726,
+    51.894850083161145,
+    52.85733245825395,
+    55.47431166609749,
+    54.55395320802927,
+    53.90084416605532,
+    0.002595582976937294
+  ],
+  "dit_peak_gib": 1.1685205921530724,
+  "checkpoint_step": 8,
+  "layers": [
+    {
+      "size": [
+        512,
+        512
+      ],
+      "alpha_coverage": 0.0316925048828125
+    },
+    {
+      "size": [
+        512,
+        512
+      ],
+      "alpha_coverage": 0.035381317138671875
+    },
+    {
+      "size": [
+        512,
+        512
+      ],
+      "alpha_coverage": 0.24997329711914062
+    },
+    {
+      "size": [
+        512,
+        512
+      ],
+      "alpha_coverage": 0.09067535400390625
+    },
+    {
+      "size": [
+        512,
+        512
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 3.0326736248098314,
+  "decode_peak_gib": 1.089436050504446,
+  "total_s": 358.851841957774
+}

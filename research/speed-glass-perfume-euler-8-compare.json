@@ -1,0 +1,193 @@
+{
+  "scope": "Matched input, prompt, seed, CFG, resolution, BF16 streamed path, identical condition tensors; official shift6. Baseline includes condition generation; candidate reuses conditions and overlapped another GPU process. Timing ratio is indicative, not a controlled speed comparison.",
+  "baseline": {
+    "total_s": 416.61515995813534,
+    "denoise_s": 408.56932387826964,
+    "peak_gib": 1.1685205977410078
+  },
+  "candidate": {
+    "total_s": 358.851841957774,
+    "denoise_s": 355.53025695541874,
+    "peak_gib": 1.1685205921530724,
+    "load_peak_gib": 0.02952302247285843,
+    "resident_gib": 0.02952302247285843
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9992778045257583,
+      "soft_alpha_iou": 0.974317729473114,
+      "alpha_mae": 0.23345947265625,
+      "fractional_edge_alpha_mae": 0.2483302652835846,
+      "premult_rgb_mae": 0.13794250786304474,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.08340200036764145,
+        "light": 0.25113168358802795
+      },
+      "alpha_coverage_delta": 2.288818359375e-05,
+      "overlap_rgb_mae": 2.244398832321167,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9743177092403791,
+        "visible_premult_rgb_error": 3.8695508886338374,
+        "occluded_soft_alpha_iou": null,
+        "occluded_premult_rgb_error": null,
+        "reference_visible_alpha_fraction": 1.0
+      }
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9977365811597327,
+      "soft_alpha_iou": 0.972671389579773,
+      "alpha_mae": 0.2724113464355469,
+      "fractional_edge_alpha_mae": 0.2841527760028839,
+      "premult_rgb_mae": 0.15495841205120087,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.0951894149184227,
+        "light": 0.2744789123535156
+      },
+      "alpha_coverage_delta": 5.7220458984375e-05,
+      "overlap_rgb_mae": 2.3254473209381104,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9733736364835092,
+        "visible_premult_rgb_error": 3.927515825651223,
+        "occluded_soft_alpha_iou": 0.8691449375272158,
+        "occluded_premult_rgb_error": 9.361800816933238,
+        "reference_visible_alpha_fraction": 0.9935888342432359
+      }
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 0.9973466306784391,
+      "soft_alpha_iou": 0.9957627058029175,
+      "alpha_mae": 0.27337646484375,
+      "fractional_edge_alpha_mae": 0.3697470426559448,
+      "premult_rgb_mae": 0.9311259388923645,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.8898162841796875,
+        "light": 0.9326083064079285
+      },
+      "alpha_coverage_delta": 0.00029754638671875,
+      "overlap_rgb_mae": 3.2442498207092285,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9961378666236534,
+        "visible_premult_rgb_error": 3.1244750795301877,
+        "occluded_soft_alpha_iou": 0.9943312067529709,
+        "occluded_premult_rgb_error": 5.8011445347516455,
+        "reference_visible_alpha_fraction": 0.7928485897167562
+      }
+    },
+    {
+      "layer": 4,
+      "rgba_exact": false,
+      "alpha_iou": 0.940932338391884,
+      "soft_alpha_iou": 0.9290302395820618,
+      "alpha_mae": 1.6536407470703125,
+      "fractional_edge_alpha_mae": 1.726454496383667,
+      "premult_rgb_mae": 1.268192172050476,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.1363931894302368,
+        "light": 0.8157336115837097
+      },
+      "alpha_coverage_delta": 0.004734039306640625,
+      "overlap_rgb_mae": 4.774144172668457,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9212430394276463,
+        "visible_premult_rgb_error": 15.155529660911563,
+        "occluded_soft_alpha_iou": 0.9622940998087997,
+        "occluded_premult_rgb_error": 8.426051024762284,
+        "reference_visible_alpha_fraction": 0.8020411942610272
+      }
+    },
+    {
+      "layer": 5,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 1.0,
+      "alpha_mae": 0.0,
+      "fractional_edge_alpha_mae": null,
+      "premult_rgb_mae": 0.8729222416877747,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.8729222416877747,
+        "light": 0.8729222416877747
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 0.8729222416877747,
+      "occlusion": {
+        "visible_soft_alpha_iou": 1.0,
+        "visible_premult_rgb_error": 0.9173157518160685,
+        "occluded_soft_alpha_iou": 1.0,
+        "occluded_premult_rgb_error": 0.7877932641217159,
+        "reference_visible_alpha_fraction": 0.657252643534465
+      }
+    }
+  ],
+  "composite_rgb_mae": 1.7249399423599243,
+  "baseline_to_source_mae": 18.330095291137695,
+  "candidate_to_source_mae": 19.121633529663086,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      5,
+      64,
+      64
+    ],
+    "exact": false,
+    "mae": 0.02182963597000942,
+    "max_abs": 1.0901011228561401,
+    "relative_rmse": 0.06359538860777347
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 1.0,
+    "alpha_mae": 0.0,
+    "fractional_edge_alpha_mae": null,
+    "premult_rgb_mae": 1.7249399423599243,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.7249399423599243,
+      "light": 1.7249399423599243
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 1.0,
+    "alpha_mae": 0.0,
+    "fractional_edge_alpha_mae": null,
+    "premult_rgb_mae": 18.330095291137695,
+    "composite_over_background_rgb_mae": {
+      "dark": 18.330095291137695,
+      "light": 18.330095291137695
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 1.0,
+    "alpha_mae": 0.0,
+    "fractional_edge_alpha_mae": null,
+    "premult_rgb_mae": 19.121633529663086,
+    "composite_over_background_rgb_mae": {
+      "dark": 19.121633529663086,
+      "light": 19.121633529663086
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "step_counts": [
+    12,
+    8
+  ],
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "condition_tensors_exact": {
+    "cond": true,
+    "cond2": true
+  },
+  "visual_review": "Candidate for fixed-background product part editing: label and cap, reconstructed glass under label and nozzle under cap are preserved. Shadow/reflection details and background differ slightly. All five native layers and removal/alternate backgrounds inspected. Glass and liquid remain fully opaque in four predefined interior regions and retain source stripes; not suitable for transparent background replacement."
+}

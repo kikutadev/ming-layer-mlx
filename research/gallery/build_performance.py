@@ -36,6 +36,7 @@ specs=[
  ('greenhouse-shift-pair','温室・3層','6 Euler / shift 6 → 3','speed-greenhouse-shift6-vs3-compare','speed-greenhouse-euler-6-s42','speed-greenhouse-euler-6-shift3-s42','候補','更新回数は同じ。前景の基準一致度が向上する一方、原画とのRGB誤差は微増。'),
  ('greenhouse-ab2','温室・3層','12 Euler → 8 AB2','speed-greenhouse-ab2-8-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-ab2-8-s42','候補','人物・花の分離は概ね維持。隠れた植物に差。8ステップEulerより明確な画質優位なし。GPU競合あり。'),
  ('greenhouse-euler-ab2','温室・3層','8 Euler → 8 AB2','speed-greenhouse-euler-ab2-8-compare','speed-greenhouse-euler-8-s42','speed-greenhouse-ab2-8-s42','候補','同じ7実更新。AB2の明確な画質優位なし。GPU負荷が異なる。'),
+ ('glass-euler8','香水・5層','12 → 8 Euler','speed-glass-perfume-euler-8-compare','gallery-glass-perfume-5-bf16-512-s42','speed-glass-perfume-euler-8-s42','候補','ラベル・キャップの独立性と背後補完を概ね維持。影反射と背景に差。ガラス内部4領域は両方式ともα255、別背景交換は不合格。候補はGPU競合あり、時間比は参考。'),
  ('poster-euler8','ポスター・6層','12 → 8 Euler','speed-poster-euler-8-compare','gallery-poster-6-bf16-512-s42','speed-poster-euler-8-s42','候補','3行の文字、ツリー線画、吊り飾り6個を保持。松の細針と半透明境界に差。背景に目立つ文字残留なし。GPU競合あり、時間比は参考。'),
  ('snow-euler8','雪国・5層','12 → 8 Euler','speed-snow-village-euler-8-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-euler-8-s42','不採用','前景と村は概ね維持。森林に中央の家屋・前景の岩が残り、下辺や山の形も変化。6 step / shift3より改善するが、shiftも異なる。12 step版の置換はしない。'),
  ('snow-euler6-shift3','雪国・5層','12 Euler → 6 Euler / shift 3','speed-snow-village-euler-6-shift3-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-euler-6-shift3-s42','不採用','再合成は近いが森林層に家屋・橋・雪道が重複。村層にも前景の岩・草が残り、山の透過境界がぼける。条件生成込みの基準と条件再利用の候補で時間比は参考。'),
@@ -59,7 +60,7 @@ for id,title,method,report,base,cand,status,note in specs:
   result.append({'size':m['bucket'][::-1],'layers':m['num_layers'],'steps':m['steps'],'cfg':m['cfg'],'seed':m['seed'],'input_sha':m['input_sha256'],'prompt':m['prompt']})
  assert all(result[0][k]==result[1][k] for k in result[0] if k!='steps'),id
  if result[0]['steps']!=result[1]['steps']:assert r['step_counts']==[result[0]['steps'],result[1]['steps']],id
- layer_names=['手前の花','人物','温室・背景'] if id.startswith('greenhouse') else ['前髪・横髪','人物','背景'] if id.startswith('cafe') else ['文字','リボン・ヒイラギ','ツリー線画','吊り飾り','松の枝','写真背景'] if id.startswith('poster') else ['手前の木・雪草・岩','村・橋・道','森林','遠くの雪山','空']
+ layer_names=['手前の花','人物','温室・背景'] if id.startswith('greenhouse') else ['前髪・横髪','人物','背景'] if id.startswith('cafe') else ['紙ラベル','金属キャップ','ガラス・液体・噴霧口','影・反射・集光','壁・石の台'] if id.startswith('glass') else ['文字','リボン・ヒイラギ','ツリー線画','吊り飾り','松の枝','写真背景'] if id.startswith('poster') else ['手前の木・雪草・岩','村・橋・道','森林','遠くの雪山','空']
  assert len(layer_names)==result[0]['layers']
  stacks=[[Image.open(dest/(mode+f'-layer-{i:02d}.png')).convert('RGBA') for i in range(1,result[0]['layers']+1)] for mode in ('baseline','candidate')]
  occlusion=layer_occlusion(*stacks)

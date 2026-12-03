@@ -304,6 +304,182 @@
       "denoise_s": 408.56932387826964,
       "peak_gib": 1.1685205977410078,
       "visual_review": "All five layers and label/cap/background ablation inspected; glass over white, black, coral retains original blue stripes. Partial product-editing case, failed transparent relighting/background replacement."
+    },
+    {
+      "steps": 8,
+      "scope": "Raw native layers; preselected source ROIs, no ground truth alpha or physically correct refraction claim. White/black/coral are simple source-over composites.",
+      "regions": {
+        "clear_left": {
+          "box_original": [
+            420,
+            505,
+            515,
+            575
+          ],
+          "mean_alpha_by_layer": [
+            0.0034326728038695585,
+            0.003619909502262444,
+            1.0,
+            0.0034534768814687682,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 15.076628352490422
+        },
+        "clear_center": {
+          "box_original": [
+            535,
+            510,
+            585,
+            575
+          ],
+          "mean_alpha_by_layer": [
+            0.0032299339488881967,
+            0.003624165715668983,
+            1.0,
+            0.003810907078880935,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 25.117577895355673
+        },
+        "clear_right": {
+          "box_original": [
+            725,
+            510,
+            780,
+            575
+          ],
+          "mean_alpha_by_layer": [
+            0.00332739156268568,
+            0.0034924407473427076,
+            1.0,
+            0.0036640918993860174,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 16.268799102132437
+        },
+        "liquid": {
+          "box_original": [
+            625,
+            805,
+            710,
+            875
+          ],
+          "mean_alpha_by_layer": [
+            0.0031652661064425773,
+            0.003673469387755102,
+            1.0,
+            0.003241296518607443,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 11.683333333333334
+        },
+        "label_interior": {
+          "box_original": [
+            485,
+            620,
+            705,
+            760
+          ],
+          "mean_alpha_by_layer": [
+            0.9999044452088827,
+            0.0034116882620494593,
+            0.9999946489316974,
+            0.0036379620074150514,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.9998050682261208,
+          "glass_fractional_alpha_fraction": 0.0001949317738791423,
+          "glass_alpha255_fraction": 0.9988304093567252,
+          "glass_black_white_rgb_mae": 0.0013645224171539962,
+          "recomposite_source_rgb_mae": 15.11124106562703
+        },
+        "cap_interior": {
+          "box_original": [
+            530,
+            220,
+            710,
+            380
+          ],
+          "mean_alpha_by_layer": [
+            0.00349190819779055,
+            0.997809302515185,
+            0.7251738616444497,
+            0.0038000896824426232,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.6488565488565489,
+          "glass_fractional_alpha_fraction": 0.30395010395010397,
+          "glass_alpha255_fraction": 0.5546777546777547,
+          "glass_black_white_rgb_mae": 70.08066528066529,
+          "recomposite_source_rgb_mae": 5.635204435204435
+        },
+        "far_background": {
+          "box_original": [
+            990,
+            450,
+            1110,
+            650
+          ],
+          "mean_alpha_by_layer": [
+            0.003584643734036825,
+            0.003566858842302353,
+            0.0036804845394948103,
+            0.0035727871395471768,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.0,
+          "glass_fractional_alpha_fraction": 0.9105568153187201,
+          "glass_alpha255_fraction": 0.0,
+          "glass_black_white_rgb_mae": 254.0614764424288,
+          "recomposite_source_rgb_mae": 32.8039808515999
+        },
+        "floor_shadow": {
+          "box_original": [
+            940,
+            1060,
+            1100,
+            1135
+          ],
+          "mean_alpha_by_layer": [
+            0.0036902966314731017,
+            0.0037305178481649073,
+            0.003666163901458019,
+            0.48238914027149327,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.0,
+          "glass_fractional_alpha_fraction": 0.9271794871794872,
+          "glass_alpha255_fraction": 0.0,
+          "glass_black_white_rgb_mae": 254.06512820512822,
+          "recomposite_source_rgb_mae": 51.81487179487179
+        }
+      },
+      "size": [
+        512,
+        512
+      ],
+      "source_sha": "42afd56b2d3d4b2fffc7b1ecf992d124425580a9d48d66fb1c82140004d9ee19",
+      "source_mae": 19.121632893880207,
+      "total_s": 358.851841957774,
+      "denoise_s": 355.53025695541874,
+      "peak_gib": 1.1685205921530724,
+      "visual_review": "Candidate for fixed-background product part editing: label and cap, reconstructed glass under label and nozzle under cap are preserved. Shadow/reflection details and background differ slightly. All five native layers and removal/alternate backgrounds inspected. Glass and liquid remain fully opaque in four predefined interior regions and retain source stripes; not suitable for transparent background replacement."
     }
   ],
   "chunks": {
@@ -2605,6 +2781,202 @@
             "edit_delta_mae": 0.34834756206957246,
             "edit_delta_visible_normalized": 0.5788040762311054,
             "visible_weight_fraction": 0.6018402018483435
+          }
+        }
+      ]
+    },
+    {
+      "id": "glass-euler8",
+      "layer_names": [
+        "紙ラベル",
+        "金属キャップ",
+        "ガラス・液体・噴霧口",
+        "影・反射・集光",
+        "壁・石の台"
+      ],
+      "title": "香水・5層",
+      "method": "12 → 8 Euler",
+      "status": "候補",
+      "note": "ラベル・キャップの独立性と背後補完を概ね維持。影反射と背景に差。ガラス内部4領域は両方式ともα255、別背景交換は不合格。候補はGPU競合あり、時間比は参考。",
+      "baseline": {
+        "total_s": 416.61515995813534,
+        "denoise_s": 408.56932387826964,
+        "peak_gib": 1.1685205977410078
+      },
+      "candidate": {
+        "total_s": 358.851841957774,
+        "denoise_s": 355.53025695541874,
+        "peak_gib": 1.1685205921530724,
+        "load_peak_gib": 0.02952302247285843,
+        "resident_gib": 0.02952302247285843
+      },
+      "composite_mae": 1.7249399423599243,
+      "layers": 5,
+      "size": [
+        512,
+        512
+      ],
+      "steps": 12,
+      "candidate_steps": 8,
+      "timing": [
+        "条件生成込み",
+        "条件生成済みから"
+      ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0821118373423815,
+          "decode_s": 1.926116082817316
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 7,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.089436050504446,
+          "decode_s": 3.0326736248098314
+        }
+      ],
+      "source_mae": [
+        18.330095291137695,
+        19.121633529663086
+      ],
+      "seed": 42,
+      "alpha": [
+        {
+          "layer": 1,
+          "iou": 0.9992778045257583,
+          "soft": 0.974317729473114,
+          "premult_mae": 0.13794250786304474,
+          "alpha_mae": 0.23345947265625,
+          "edge_mae": 0.2483302652835846,
+          "background_mae": {
+            "dark": 0.08340200036764145,
+            "light": 0.25113168358802795
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9743177092403791,
+            "visible_premult_rgb_error": 3.8695508886338374,
+            "occluded_soft_alpha_iou": null,
+            "occluded_premult_rgb_error": null,
+            "reference_visible_alpha_fraction": 1.0
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.72164800282222,
+            "edit_delta_mae": 0.018545212534985586,
+            "edit_delta_visible_normalized": 0.520228635194672,
+            "visible_weight_fraction": 0.035648196351294424
+          }
+        },
+        {
+          "layer": 2,
+          "iou": 0.9977365811597327,
+          "soft": 0.972671389579773,
+          "premult_mae": 0.15495841205120087,
+          "alpha_mae": 0.2724113464355469,
+          "edge_mae": 0.2841527760028839,
+          "background_mae": {
+            "dark": 0.0951894149184227,
+            "light": 0.2744789123535156
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9733736364835092,
+            "visible_premult_rgb_error": 3.927515825651223,
+            "occluded_soft_alpha_iou": 0.8691449375272158,
+            "occluded_premult_rgb_error": 9.361800816933238,
+            "reference_visible_alpha_fraction": 0.9935888342432359
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7201935182430492,
+            "edit_delta_mae": 0.018147834589607087,
+            "edit_delta_visible_normalized": 0.46719663529220135,
+            "visible_weight_fraction": 0.03884410378567214
+          }
+        },
+        {
+          "layer": 3,
+          "iou": 0.9973466306784391,
+          "soft": 0.9957627058029175,
+          "premult_mae": 0.9311259388923645,
+          "alpha_mae": 0.27337646484375,
+          "edge_mae": 0.3697470426559448,
+          "background_mae": {
+            "dark": 0.8898162841796875,
+            "light": 0.9326083064079285
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9961378666236534,
+            "visible_premult_rgb_error": 3.1244750795301877,
+            "occluded_soft_alpha_iou": 0.9943312067529709,
+            "occluded_premult_rgb_error": 5.8011445347516455,
+            "reference_visible_alpha_fraction": 0.7928485897167562
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7186820982879703,
+            "edit_delta_mae": 0.10205221269263114,
+            "edit_delta_visible_normalized": 0.5085439822515614,
+            "visible_weight_fraction": 0.20067529310011378
+          }
+        },
+        {
+          "layer": 4,
+          "iou": 0.940932338391884,
+          "soft": 0.9290302395820618,
+          "premult_mae": 1.268192172050476,
+          "alpha_mae": 1.6536407470703125,
+          "edge_mae": 1.726454496383667,
+          "background_mae": {
+            "dark": 1.1363931894302368,
+            "light": 0.8157336115837097
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 0.9212430394276463,
+            "visible_premult_rgb_error": 15.155529660911563,
+            "occluded_soft_alpha_iou": 0.9622940998087997,
+            "occluded_premult_rgb_error": 8.426051024762284,
+            "reference_visible_alpha_fraction": 0.8020411942610272
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.7191117981034036,
+            "edit_delta_mae": 0.06929139800320806,
+            "edit_delta_visible_normalized": 0.9354586058236116,
+            "visible_weight_fraction": 0.07407211561456684
+          }
+        },
+        {
+          "layer": 5,
+          "iou": 1.0,
+          "soft": 1.0,
+          "premult_mae": 0.8729222416877747,
+          "alpha_mae": 0.0,
+          "edge_mae": null,
+          "background_mae": {
+            "dark": 0.8729222416877747,
+            "light": 0.8729222416877747
+          },
+          "occlusion": {
+            "visible_soft_alpha_iou": 1.0,
+            "visible_premult_rgb_error": 0.9173157518160685,
+            "occluded_soft_alpha_iou": 1.0,
+            "occluded_premult_rgb_error": 0.7877932641217159,
+            "reference_visible_alpha_fraction": 0.657252643534465
+          },
+          "fixed_edit": {
+            "edited_composite_mae": 1.707864788600303,
+            "edit_delta_mae": 0.20496100386843705,
+            "edit_delta_visible_normalized": 0.31108111636934954,
+            "visible_weight_fraction": 0.6588667491635363
           }
         }
       ]
