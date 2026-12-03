@@ -31,6 +31,7 @@ specs=[
  ('greenhouse-shift-pair','温室・3層','6 Euler / shift 6 → 3','speed-greenhouse-shift6-vs3-compare','speed-greenhouse-euler-6-s42','speed-greenhouse-euler-6-shift3-s42','候補','更新回数は同じ。前景の基準一致度が向上する一方、原画とのRGB誤差は微増。'),
  ('greenhouse-ab2','温室・3層','12 Euler → 8 AB2','speed-greenhouse-ab2-8-compare','greenhouse-3-stream-all-512-s42','speed-greenhouse-ab2-8-s42','候補','人物・花の分離は概ね維持。隠れた植物に差。8ステップEulerより明確な画質優位なし。GPU競合あり。'),
  ('greenhouse-euler-ab2','温室・3層','8 Euler → 8 AB2','speed-greenhouse-euler-ab2-8-compare','speed-greenhouse-euler-8-s42','speed-greenhouse-ab2-8-s42','候補','同じ7実更新。AB2の明確な画質優位なし。GPU負荷が異なる。'),
+ ('snow-euler6-shift3','雪国・5層','12 Euler → 6 Euler / shift 3','speed-snow-village-euler-6-shift3-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-euler-6-shift3-s42','不採用','再合成は近いが森林層に家屋・橋・雪道が重複。村層にも前景の岩・草が残り、山の透過境界がぼける。条件生成込みの基準と条件再利用の候補で時間比は参考。'),
  ('snow-cache','雪国・5層','常駐＋連続キャッシュ','speed-snow-village-guarded2-compare','gallery-snow-village-5-bf16-512-s42','speed-snow-village-bf16-guarded-s42','不採用','空の色が大幅に変化。山の輪郭・森林の分離も劣化。')]
 full=[]
 for id,title,method,report,base,cand,status,note in specs:
