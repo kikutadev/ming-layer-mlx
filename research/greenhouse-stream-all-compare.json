@@ -1,0 +1,120 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 418.4297277922742,
+    "denoise_s": 395.1706546242349,
+    "peak_gib": 12.237236646935344
+  },
+  "candidate": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": true,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 1.0,
+      "alpha_mae": 0.0,
+      "fractional_edge_alpha_mae": 0.0,
+      "premult_rgb_mae": 0.0,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.0,
+        "light": 0.0
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 0.0
+    },
+    {
+      "layer": 2,
+      "rgba_exact": true,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 1.0,
+      "alpha_mae": 0.0,
+      "fractional_edge_alpha_mae": 0.0,
+      "premult_rgb_mae": 0.0,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.0,
+        "light": 0.0
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 0.0
+    },
+    {
+      "layer": 3,
+      "rgba_exact": true,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 1.0,
+      "alpha_mae": 0.0,
+      "fractional_edge_alpha_mae": 0.0,
+      "premult_rgb_mae": 0.0,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.0,
+        "light": 0.0
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 0.0
+    }
+  ],
+  "composite_rgb_mae": 0.0,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.601787567138672,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": true,
+    "mae": 0.0,
+    "max_abs": 0.0,
+    "relative_rmse": 0.0
+  },
+  "composite_visible": {
+    "rgba_exact": true,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 1.0,
+    "alpha_mae": 0.0,
+    "fractional_edge_alpha_mae": 0.0,
+    "premult_rgb_mae": 0.0,
+    "composite_over_background_rgb_mae": {
+      "dark": 0.0,
+      "light": 0.0
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_qa": "All 3 layers and composite compared side by side; identical RGBA. Original baseline still has blurred hidden background and some flower remnants. Not proof of absolute semantic accuracy."
+}

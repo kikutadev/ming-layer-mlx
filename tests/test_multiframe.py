@@ -302,3 +302,59 @@ def test_streamed_refiners_exact():
     d._stream_context=lambda:iter_generator(cr)
     b=d(x,t,cap,reference=ref);mx.eval(b)
     assert bool(mx.array_equal(a,b).item())
+
+def test_cache_frame_guard_catches_small_layer_and_cfg_branch():
+    from ming_layer.residual_cache import BlockResidualCache
+    # 2 CFG rows, 3 output frames of 4 tokens + reference/caption.
+    before=mx.zeros((2,20,8));previous=mx.ones(before.shape)
+    change=mx.zeros(before.shape).at[1,4:8,:].add(.8)
+    after=previous+change
+    for guard in (False,True):
+        c=BlockResidualCache(.18,frame_guard=guard)
+        c.update(previous,previous,previous,12)
+        value,_=c.probe(before,after,12,frame_tokens=4)
+        assert c.log[-1]['score']<.18
+        assert c.log[-1]['worst_group']>.7
+        assert (value is None)==guard
+
+def test_streamed_pair_cache_independent_branches():
+    from ming_layer.dit import TransformerBlock
+    from ming_layer.residual_cache import BlockResidualCache
+    d=tiny();d.layers.append(TransformerBlock(32,2,1e-5,True))
+    x=mx.random.normal((1,4,3,4,6));ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8));neg=mx.zeros_like(cap);t=mx.array([.5])
+    prep=d.prepare_image(x,t,5,ref)
+    p=d.prepare_context(cap,None,4,6,4);n=d.prepare_context(neg,None,4,6,4)
+    a=d.denoise_prepared(prep,cap,prepared_context=p);b=d.denoise_prepared(prep,neg,prepared_context=n);mx.eval(a,b)
+    blocks=list(d.layers);d.layers=[];calls=[]
+    def source():
+        for i,block in enumerate(blocks):calls.append(i);yield block
+    d._stream_joint=source;d._stream_joint_count=len(blocks)
+    caches=[BlockResidualCache(.18,frame_guard=True),BlockResidualCache(.18,frame_guard=True)]
+    u,v=d.denoise_streamed_pair(prep,p,n,residual_caches=caches,cache_force=True,cache_step=1)
+    assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
+    calls.clear()
+    u,v=d.denoise_streamed_pair(prep,p,n,residual_caches=caches,cache_step=2)
+    assert calls==[0] and all(c.log[-1]['hit'] for c in caches)
+    assert np.allclose(np.asarray(a),np.asarray(u),atol=1e-5)
+    assert np.allclose(np.asarray(b),np.asarray(v),atol=1e-5)
+    # Force one branch to miss, not the other, then share the weight traversal.
+    caches[1].first=caches[1].first*100
+    caches[0].hits=caches[1].hits=0
+    calls.clear()
+    u,v=d.denoise_streamed_pair(prep,p,n,residual_caches=caches,cache_step=3)
+    assert calls==[0,1] and caches[0].log[-1]['hit'] and not caches[1].log[-1]['hit']
+    assert bool(mx.array_equal(b,v).item())
+
+def test_attention_head_chunk():
+    from ming_layer.dit import Attention
+    from ming_layer.optimization import fuse_block
+    a=Attention(384,3);a.set_dtype(mx.bfloat16)
+    x=mx.random.normal((2,39,384),dtype=mx.bfloat16)
+    angle=mx.random.normal((39,64))
+    mask=mx.broadcast_to(mx.arange(39)[None,None,None,:]<37,(2,3,39,39))
+    args=(x,mask,mx.cos(angle),mx.sin(angle))
+    for q in (None,23):
+        a.head_chunk=0;y=a(*args,query_tokens=q);mx.eval(y)
+        a.head_chunk=2;z=a(*args,query_tokens=q);mx.eval(z)
+        assert bool(mx.array_equal(y,z).item())

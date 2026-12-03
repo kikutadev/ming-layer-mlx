@@ -11,7 +11,7 @@ def load(d):
     assert len(layers)==report['num_layers']
     return report,layers,Image.open(d/'composite.png').convert('RGBA')
 b,x,c0=load(a.baseline);c,y,c1=load(a.candidate)
-for key in ('input_sha256','prompt','num_layers','steps','cfg','seed','resolution','bucket'):
+for key in ('model','source_revision','input_sha256','prompt','num_layers','steps','cfg','seed','resolution','bucket'):
     assert b[key]==c[key],key
 assert all(i.size==j.size for i,j in zip(x,y))
 src=Image.open(a.source).convert('RGBA').convert('RGBa').resize(c0.size,Image.Resampling.LANCZOS).convert('RGBA')
@@ -48,6 +48,16 @@ for i,(u,v) in enumerate(zip(x,y)):
     union=(m|n).sum();overlap=m&n
     layers.append(dict(layer=i+1,**compare_visible(u,v),overlap_rgb_mae=mae(np.asarray(u)[overlap,:3],np.asarray(v)[overlap,:3]) if overlap.any() else None))
 report=dict(scope='same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison',baseline=dict(total_s=b['total_s'],denoise_s=sum(b['step_s']),peak_gib=b['dit_peak_gib']),candidate=dict(total_s=c['total_s'],denoise_s=sum(c['step_s']),peak_gib=c['dit_peak_gib'],load_peak_gib=c.get('dit_load_peak_gib'),resident_gib=c.get('dit_resident_gib')),layers=layers,composite_rgb_mae=mae(np.asarray(c0.convert('RGB')),np.asarray(c1.convert('RGB'))),baseline_to_source_mae=mae(np.asarray(c0.convert('RGB')),ref),candidate_to_source_mae=mae(np.asarray(c1.convert('RGB')),ref))
+if all((d/'latents.safetensors').is_file() for d in (a.baseline,a.candidate)):
+    import mlx.core as mx
+    mx.set_default_device(mx.cpu)
+    u=np.array(mx.load(str(a.baseline/'latents.safetensors'))['latents'].astype(mx.float32))
+    v=np.array(mx.load(str(a.candidate/'latents.safetensors'))['latents'].astype(mx.float32))
+    assert u.shape==v.shape
+    diff=u.astype(np.float64)-v.astype(np.float64)
+    report['latent_comparison']=dict(shape=list(u.shape),exact=bool(np.array_equal(u,v)),
+        mae=float(np.abs(diff).mean()),max_abs=float(np.abs(diff).max()),
+        relative_rmse=float(np.sqrt(np.mean(diff*diff))/max(1e-12,np.sqrt(np.mean(u.astype(np.float64)**2)))))
 report['composite_visible']=compare_visible(c0,c1)
 report['baseline_vs_source_visible']=compare_visible(src,c0)
 report['candidate_vs_source_visible']=compare_visible(src,c1)

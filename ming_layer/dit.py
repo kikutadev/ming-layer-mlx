@@ -108,6 +108,7 @@ class Attention(nn.Module):
         self.head_dim = dim // n_heads
         self.fp16_attention = False
         self.packed_qkv = False
+        self.head_chunk = 0
         self.to_q = nn.Linear(dim, dim, bias=False)
         self.to_k = nn.Linear(dim, dim, bias=False)
         self.to_v = nn.Linear(dim, dim, bias=False)
@@ -116,11 +117,58 @@ class Attention(nn.Module):
             self.norm_q = RMSNorm(self.head_dim, eps)
             self.norm_k = RMSNorm(self.head_dim, eps)
 
+    def _head_chunked(self,x,mask,cos,sin,Q):
+        """Exact attention topology, bounded Q/K/V activation footprint.
+        All keys remain visible; only independent heads are partitioned.
+        GEMM kernel selection can differ, so numerical parity is measured.
+        """
+        B,L,_=x.shape
+        D=self.head_dim
+        # Only dense, bias-free projections are supported. Quantized or
+        # scaled-FP16 projection modules must use the original path.
+        if "qkv" in self:
+            if not isinstance(self.qkv,nn.Linear):raise ValueError("head chunk requires dense QKV")
+            qw,kw,vw=mx.split(self.qkv.weight,3,axis=0)
+        else:
+            if not all(isinstance(m,nn.Linear) for m in (self.to_q,self.to_k,self.to_v)):
+                raise ValueError("head chunk requires dense QKV")
+            qw,kw,vw=(m.weight for m in (self.to_q,self.to_k,self.to_v))
+        mx.eval(x,qw,kw,vw)
+        outputs=[]
+        for start in range(0,self.n_heads,self.head_chunk):
+            end=min(self.n_heads,start+self.head_chunk)
+            n=end-start
+            sl=slice(start*D,end*D)
+            q=(x[:,:Q]@qw[sl].T).reshape(B,Q,n,D)
+            k=(x@kw[sl].T).reshape(B,L,n,D)
+            v=(x@vw[sl].T).reshape(B,L,n,D)
+            if FUSED and "norm_q" in self and kernels.supported(q,self.norm_q.weight):
+                q=kernels.qk_norm_rope(q,self.norm_q.weight,cos[:Q],sin[:Q],self.norm_q.eps)
+                k=kernels.qk_norm_rope(k,self.norm_k.weight,cos,sin,self.norm_k.eps)
+                v=v.transpose(0,2,1,3)
+            else:
+                if "norm_q" in self:q,k=self.norm_q(q),self.norm_k(k)
+                q,k,v=(z.transpose(0,2,1,3) for z in (q,k,v))
+                q,k=apply_rope(q,cos[:Q],sin[:Q]),apply_rope(k,cos,sin)
+            m=mask
+            if m is not None:
+                if m.ndim>=2 and m.shape[-2]==L and Q!=L:m=m[...,:Q,:]
+                if m.ndim==4 and m.shape[1]==self.n_heads:m=m[:,start:end]
+            if self.fp16_attention and q.dtype==mx.bfloat16:
+                o=kernels.scaled_fp16_attention(q,k,v,scale=D**-0.5,mask=m)
+            else:o=mx.fast.scaled_dot_product_attention(q,k,v,scale=D**-0.5,mask=m)
+            o=o.transpose(0,2,1,3).reshape(B,Q,n*D)
+            mx.eval(o);outputs.append(o)
+            del q,k,v,o
+        return self.to_out[0](mx.concatenate(outputs,axis=-1))
+
     def __call__(self, x, mask, cos, sin, *, query_tokens=None):
         B, L, _ = x.shape
         Q = L if query_tokens is None else query_tokens
         if not 0 < Q <= L:
             raise ValueError("invalid query token count")
+        if self.head_chunk and self.head_chunk<self.n_heads:
+            return self._head_chunked(x,mask,cos,sin,Q)
         packed = (
             self.packed_qkv and FUSED and Q==L and "qkv" in self
             and "norm_q" in self and self.head_dim==128
@@ -424,7 +472,7 @@ class DiT(nn.Module):
                     before=u
                     u=layer(u,mu,*lay["uni"],adaln)
                     mx.eval(u)
-                    reused,cache_first=residual_cache.probe(before,u,n_out,force=cache_force,step=cache_step)
+                    reused,cache_first=residual_cache.probe(before,u,n_out,force=cache_force,step=cache_step,frame_tokens=(H//p)*(W//p))
                     if reused is not None:
                         u=reused;cache_hit=True;break
                     cache_after=u
@@ -455,28 +503,50 @@ class DiT(nn.Module):
         u = u.reshape(B, C, F, H, W)
         return u[:, :, 0] if single else u
 
-    def denoise_streamed_pair(self,prepared,positive_context,negative_context):
-        """Two independent CFG streams, sharing one loaded block at a time."""
+    def denoise_streamed_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None):
+        """Independent CFG streams sharing one loaded block at a time.
+
+        Optional branch-local residual caches can skip either or both tails.
+        The first block is always evaluated, and refreshes share weights.
+        """
         x,adaln,lay,(B,C,F,H,W,total,single,cap_len)=prepared
         if getattr(self,"_stream_joint",None) is None:
             raise ValueError("streamed pair requires a streamed DiT")
         for c in (positive_context,negative_context):
             if c.shape!=(B,cap_len+lay["cap_pad"],x.shape[-1]) or c.dtype!=x.dtype:
                 raise ValueError("prepared context shape/dtype mismatch")
-        up=mx.concatenate([x,positive_context],axis=1)
-        un=mx.concatenate([x,negative_context],axis=1)
-        n_out=F*(H//self.patch)*(W//self.patch)
+        branches=[mx.concatenate([x,c],axis=1) for c in (positive_context,negative_context)]
+        n_frame=(H//self.patch)*(W//self.patch)
+        n_out=F*n_frame
         mu=lay.get("mask_uni")
+        hits=[False,False]
+        first=[None,None]
+        after_first=[None,None]
+        caches=residual_caches if residual_caches is not None else (None,None)
+        if len(caches)!=2:raise ValueError("expected two CFG caches")
         joint=self._stream_joint()
         try:
             for i,layer in enumerate(joint):
                 kwargs={"query_tokens":n_out} if self.trim_last_block and i==self._stream_joint_count-1 else {}
-                up=layer(up,mu,*lay["uni"],adaln,**kwargs);mx.eval(up)
-                un=layer(un,mu,*lay["uni"],adaln,**kwargs);mx.eval(un)
+                for j in range(2):
+                    if hits[j]:continue
+                    before=branches[j]
+                    branches[j]=layer(before,mu,*lay["uni"],adaln,**kwargs)
+                    mx.eval(branches[j])
+                    if i==0 and caches[j] is not None and self._stream_joint_count>1:
+                        reused,first[j]=caches[j].probe(before,branches[j],n_out,force=cache_force,step=cache_step,frame_tokens=n_frame)
+                        if reused is not None:
+                            branches[j]=reused;hits[j]=True
+                        else:after_first[j]=branches[j]
+                    del before
                 del layer
+                if all(hits):break
         finally:
             joint.close()
-        return self._finish_joint(up,prepared),self._finish_joint(un,prepared)
+        for j in range(2):
+            if first[j] is not None and not hits[j]:
+                caches[j].update(first[j],after_first[j],branches[j],n_out)
+        return tuple(self._finish_joint(u,prepared,hit) for u,hit in zip(branches,hits))
 
     def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None, *, prepared_context=None):
         """Noisy latents [B,C,F,H,W]; reference frames are appended, never exported."""

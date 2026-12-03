@@ -101,3 +101,8 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 
 ### 全ステップ検証と高速化の次段階
 温室3層512/seed42の既存BF16完成レイヤーを対照に、同じ条件テンソル・12step設定で全ブロック逐次版と近似cache版を完走させ、latent/RGBA一致・半透明境界・個別レイヤー目視・OS footprintを比較する。cacheの変化量を全体平均だけでなく出力frame/CFG branch別に観測し、局所的な変化を平均で隠さない。近似cacheの採用は完成画質に基づく。新規GPU実験は直列化し、失敗/未完了を明記する。
+
+### 全ステップのBF16省メモリ経路
+温室512/3層/seed42、既存と同一conditionから全11有効Euler更新・VAE復号を完走。全34block逐次、CFG lockstep、FFN 2048分割、VAE resnet評価分割。最終3層latentと3枚RGBA/合成の全要素が既存BF16常駐版と完全一致。DiT peak12.237→0.951GiB、decode peak1.059GiB、プロセスlifetime physical footprint1.549GiB（条件再利用）。366.05秒、旧実行418.43秒だが別時点・条件生成有無・他GPU負荷の差があり速度比較は参考。画質の絶対評価ではなく元BF16品質の保存。遮蔽背景のぼけは残存。research/greenhouse-stream-all-{full,compare}.json。
+- 近似キャッシュの判定に出力frame（frame0含む）、参照frame、caption/pad、CFG branch別の相対L1を記録。 `--block-cache-frame-guard` は各groupの最大値が閾値内の場合だけ再利用する。全体平均に埋没する変化を検出するがpixel-level品質保証ではない。逐次CFGの各branchが独立にtailをスキップでき、必要なblockだけを共通loadする。既定無効。小型テストで一方だけhit/両方hit/強制refreshを確認。
+- `--head-chunk N` はdense Q/K/VをN headsごとに投影・SDPAし、出力を連結して同一out projectionを行う。key範囲を削らない。マスクとquery trimも維持する。GEMM kernelの選択差があり得るため既定無効、実サイズベンチで評価。

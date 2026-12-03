@@ -5,8 +5,9 @@ import math
 from .torch_rng import randn
 from .scheduler import FlowMatchEuler
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None):
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False):
     if not math.isfinite(block_cache_threshold) or block_cache_threshold<0:raise ValueError("block_cache_threshold must be >= 0")
+    if block_cache_frame_guard and block_cache_threshold<=0:raise ValueError("frame guard requires block cache")
     if block_cache_threshold>0 and not cache_image:raise ValueError("block cache requires shared image refiner")
     if cfg_reuse<1:raise ValueError("cfg_reuse must be >= 1")
     if cfg_reuse>1 and cfg<=1:raise ValueError("cfg_reuse requires CFG")
@@ -64,7 +65,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     caches={}
     if block_cache_threshold>0:
         from .residual_cache import BlockResidualCache
-        caches={name:BlockResidualCache(block_cache_threshold,block_cache_max_hits) for name in ("positive","negative","batch")}
+        caches={name:BlockResidualCache(block_cache_threshold,block_cache_max_hits,frame_guard=block_cache_frame_guard) for name in ("positive","negative","batch")}
     def cache_args(name,i):
         if not caches:return {}
         return dict(residual_cache=caches[name],cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1)
@@ -88,9 +89,11 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         tt = mx.array([(1000-float(t))/1000],dtype=mx.float32)
         noisy = latents.astype(dtype)
         prepared = dit.prepare_image(noisy,tt,cap_len,ref) if cache_image else None
-        if (refresh and not cfg_batch and not caches and prepared is not None and
+        if (refresh and not cfg_batch and prepared is not None and
             ctx_pos is not None and ctx_neg is not None and getattr(dit,"_stream_joint",None) is not None):
-            positive,negative=dit.denoise_streamed_pair(prepared,ctx_pos,ctx_neg)
+            positive,negative=dit.denoise_streamed_pair(prepared,ctx_pos,ctx_neg,
+                residual_caches=(caches["positive"],caches["negative"]) if caches else None,
+                cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1)
             previous_delta=positive-negative;refresh_index=i
             velocity=positive+cfg*previous_delta
             if stats is not None:stats["streamed_cfg_pair"].append(i+1)
