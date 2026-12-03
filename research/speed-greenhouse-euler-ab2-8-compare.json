@@ -1,0 +1,127 @@
+{
+  "scope": "8-step Euler versus 8-step AB2; same cached condition tensors and BF16 streamed path, differing solver. Different GPU workload and measurement dates; timing is observational.",
+  "baseline": {
+    "total_s": 184.24679008312523,
+    "denoise_s": 182.22126445779577,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 285.4917269158177,
+    "denoise_s": 283.6795491259545,
+    "peak_gib": 0.9948827251791954,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9872283889769854,
+      "soft_alpha_iou": 0.9772675037384033,
+      "alpha_mae": 0.554999828338623,
+      "fractional_edge_alpha_mae": 0.5965104103088379,
+      "premult_rgb_mae": 0.336444228887558,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.2606855034828186,
+        "light": 0.4847571849822998
+      },
+      "alpha_coverage_delta": 0.0006088689271254999,
+      "overlap_rgb_mae": 2.0421533584594727
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9969195707434353,
+      "soft_alpha_iou": 0.994842529296875,
+      "alpha_mae": 0.4186013340950012,
+      "fractional_edge_alpha_mae": 0.5690422654151917,
+      "premult_rgb_mae": 0.5144714117050171,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.4666953980922699,
+        "light": 0.5607366561889648
+      },
+      "alpha_coverage_delta": 0.00017396255060725396,
+      "overlap_rgb_mae": 1.1576249599456787
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9996984601020813,
+      "alpha_mae": 0.07682818919420242,
+      "fractional_edge_alpha_mae": 0.25123146176338196,
+      "premult_rgb_mae": 2.941051483154297,
+      "composite_over_background_rgb_mae": {
+        "dark": 2.936096429824829,
+        "light": 2.934597969055176
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 2.935669422149658
+    }
+  ],
+  "composite_rgb_mae": 1.4034981727600098,
+  "baseline_to_source_mae": 9.461915016174316,
+  "candidate_to_source_mae": 9.468315124511719,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.036028815019557375,
+    "max_abs": 2.0069445371627808,
+    "relative_rmse": 0.09961711574837433
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998401403427124,
+    "alpha_mae": 0.040774449706077576,
+    "fractional_edge_alpha_mae": 0.2214658409357071,
+    "premult_rgb_mae": 1.4064204692840576,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.4039133787155151,
+      "light": 1.4112052917480469
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993202090263367,
+    "alpha_mae": 0.17332996428012848,
+    "fractional_edge_alpha_mae": 1.0523030757904053,
+    "premult_rgb_mae": 9.456012725830078,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.461637496948242,
+      "light": 9.500051498413086
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993202090263367,
+    "alpha_mae": 0.17332600057125092,
+    "fractional_edge_alpha_mae": 1.0490810871124268,
+    "premult_rgb_mae": 9.462676048278809,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.468019485473633,
+      "light": 9.504413604736328
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_qa": {
+    "status": "candidate",
+    "findings": [
+      "Both preserve visible foreground with small differences.",
+      "AB2 does not show a clear visual or source-fidelity advantage in this case.",
+      "Prefer simpler Euler candidate pending further cases."
+    ]
+  }
+}

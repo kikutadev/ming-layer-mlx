@@ -11,6 +11,7 @@ try{
   row('full',[wrap,pair(x.baseline.denoise_s,x.candidate.denoise_s,dur),measured,pair(x.baseline.peak_gib,x.candidate.peak_gib,mem),q]);
   $('experiment').add(new Option(x.title+' — '+x.method,x.id))
  }
+ if(d.solvers?.length){$('solver-section').hidden=false;for(const x of d.solvers)row('solver',[x.label,x.updates,dur(x.seconds),x.source_mae.toFixed(2)+' / 255',x.reference_mae.toFixed(2)+' / 255',(100*x.min_foreground_soft_iou).toFixed(2)+'%']);}
  for(const x of d.dit)row('dit',[x.name,x.resolution+' / '+x.layers+'層',x.tokens.toLocaleString(),pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
  for(const x of d.encoder)row('encoder',[x.name,pair(x.resident.seconds,x.stream.seconds,time),pair(x.resident.peak,x.stream.peak,mem),x.exact?'完全一致':'差あり']);
  const base=d.quant.find(x=>x.mode==='bf16').seconds;

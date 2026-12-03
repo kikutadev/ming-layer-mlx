@@ -128,6 +128,6 @@
       "Hidden plants and bench background have small differences and preexisting blur."
     ],
     "known_gpu_contention": true,
-    "8_step_euler_comparison": "not_run"
+    "8_step_euler_comparison": "completed; see speed-greenhouse-euler-ab2-8-compare.json"
   }
 }

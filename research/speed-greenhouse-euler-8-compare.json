@@ -1,0 +1,131 @@
+{
+  "scope": "12-step Euler versus 8-step Euler; same BF16 streamed path, identical cached condition tensors, prompt, seed, CFG, resolution. Timings from different dates and GPU contention observed late in candidate.",
+  "baseline": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 184.24679008312523,
+    "denoise_s": 182.22126445779577,
+    "peak_gib": 0.9508997425436974,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9833512583351258,
+      "soft_alpha_iou": 0.9729083776473999,
+      "alpha_mae": 0.6596936583518982,
+      "fractional_edge_alpha_mae": 0.708953320980072,
+      "premult_rgb_mae": 0.42618754506111145,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.3413580060005188,
+        "light": 0.5642699599266052
+      },
+      "alpha_coverage_delta": 0.00043886007085019996,
+      "overlap_rgb_mae": 2.5356550216674805
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9960799539112792,
+      "soft_alpha_iou": 0.9942153692245483,
+      "alpha_mae": 0.4694102704524994,
+      "fractional_edge_alpha_mae": 0.6388117671012878,
+      "premult_rgb_mae": 0.6538861989974976,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.6025746464729309,
+        "light": 0.6693591475486755
+      },
+      "alpha_coverage_delta": 0.0001937310222672184,
+      "overlap_rgb_mae": 1.5040382146835327
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9996978640556335,
+      "alpha_mae": 0.0769902914762497,
+      "fractional_edge_alpha_mae": 0.2486846148967743,
+      "premult_rgb_mae": 2.5077641010284424,
+      "composite_over_background_rgb_mae": {
+        "dark": 2.503671646118164,
+        "light": 2.500919818878174
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 2.503443717956543
+    }
+  ],
+  "composite_rgb_mae": 1.7764884233474731,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.461915016174316,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.03760919030635425,
+    "max_abs": 2.398459732532501,
+    "relative_rmse": 0.08796941396211277
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998281002044678,
+    "alpha_mae": 0.04378321021795273,
+    "fractional_edge_alpha_mae": 0.23521165549755096,
+    "premult_rgb_mae": 1.779098391532898,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.7767454385757446,
+      "light": 1.7822120189666748
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993202090263367,
+    "alpha_mae": 0.17332996428012848,
+    "fractional_edge_alpha_mae": 1.0523030757904053,
+    "premult_rgb_mae": 9.456012725830078,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.461637496948242,
+      "light": 9.500051498413086
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "step_counts": [
+    12,
+    8
+  ],
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_qa": {
+    "status": "candidate",
+    "findings": [
+      "Face, hands, hair, clothing and flowers largely retained.",
+      "Hidden background plants differ; existing blur remains.",
+      "8-step Euler is a candidate, not a cross-domain default."
+    ]
+  }
+}

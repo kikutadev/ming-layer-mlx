@@ -6,6 +6,8 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
+<section id="solver-section" hidden><h2>ステップ数・積分法</h2><p class="note">温室・3層、608×416、BF16逐次、同一条件テンソル・seed42。原画・12 Eulerとの画質比較。時間は別時点の計測で、処理負荷は揃っていない。</p>
+<div class="scroll"><table><thead><tr><th>方式</th><th>実更新回数</th><th>生成時間</th><th>原画とのRGB平均誤差</th><th>12 EulerとのRGB平均誤差</th><th>前景ソフトα一致度</th></tr></thead><tbody id="solver"></tbody></table></div><p class="note">色差は小さいほど近い。ソフトα一致度は花と人物のうち低い値。隠れ領域の正しさを保証する指標ではない。</p></section>
 <section><h2>全レイヤー生成の比較</h2><p class="note">同じ原画・分解指示・seed。計測区間には条件生成を含まない測定もある。別時点・実行条件の異なる比較の時間比は参考値。</p>
 <div class="scroll"><table><thead><tr><th>入力・方式</th><th>拡散処理時間</th><th>計測区間の合計時間</th><th>MLXピーク</th><th>画質判定</th></tr></thead><tbody id="full"></tbody></table></div>
 <h3>生成画像の比較</h3><div class="compare-controls"><label>比較対象 <select id="experiment"></select></label><label>表示 <select id="layer"></select></label><label>背景 <select id="background"><option value="#777">グレー</option><option value="#fff">白</option><option value="#222">黒</option></select></label></div>
