@@ -6,6 +6,9 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
+<section id="stage-section"><h2>掲載事例の工程別実測</h2><p class="note">実生成の計測区間を条件生成、拡散処理、VAE復号、その他に分ける。条件生成済みの測定は別記。GPU競合や設定は各事例の計測条件を参照。拡散処理の比率は計測区間内の値。</p>
+<div class="scroll"><table><thead><tr><th>事例</th><th>層 / 解像度</th><th>条件生成</th><th>拡散処理</th><th>VAE復号</th><th>重み読込・その他</th><th>合計</th><th>拡散処理比率</th></tr></thead><tbody id="stage-rows"></tbody></table></div>
+<p class="note">条件生成は記録されたvision・LLM・connectorの合計。拡散時間はstep時間の合計（逐次重み読込やcheckpoint等を含む）。残差時間は参照latent生成・初期化・出力等を含む。各工程のピークメモリは加算できない。</p></section>
 <section id="solver-section" hidden><h2>ステップ数・積分法</h2><p class="note">温室・3層、608×416、BF16逐次、同一条件テンソル・seed42。原画・12 Eulerとの画質比較。時間は別時点の計測で、処理負荷は揃っていない。</p>
 <div class="scroll"><table><thead><tr><th>方式</th><th>実更新回数</th><th>生成時間</th><th>原画とのRGB平均誤差</th><th>12 EulerとのRGB平均誤差</th><th>前景ソフトα一致度</th><th>背景レイヤーのRGB差</th></tr></thead><tbody id="solver"></tbody></table></div><p class="note">色差は小さいほど近い。ソフトα一致度は花と人物のうち低い値。背景のRGB差は12 Eulerとの透過考慮平均絶対誤差。隠れ領域の正しさを保証する指標ではない。</p></section>
 <section><h2>全レイヤー生成の比較</h2><p class="note">同じ原画・分解指示・seed。計測区間には条件生成を含まない測定もある。別時点・実行条件の異なる比較の時間比は参考値。</p>

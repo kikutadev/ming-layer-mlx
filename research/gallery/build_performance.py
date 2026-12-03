@@ -80,6 +80,15 @@ for label,run,comparison in [
   min_foreground_soft_iou=min(x['soft_alpha_iou'] for x in r['layers'][:2]) if comparison else 1.,
   background_mae=r['layers'][-1]['premult_rgb_mae'] if comparison else 0.))
 quant=read('dit-dequant-bench')
-out={'host':'Apple M1 Max / 32GB / 32 GPU cores','resolution':build_resolution(),'vae':[{ 'name':name, 'size':r['bucket'][::-1], 'baseline':r['modes']['0']['decode'], 'candidate':r['modes']['eval_resnets']['decode']} for name,r in [('カフェ人物',read('vae-eval-cafe1024')),('透明猫',read('vae-eval-rgba1024'))]],'visible_target':read('visible-snow-forest-1-euler6-compare'),'visible_target_2':read('visible-snow-forest-2-euler6-compare'),'visible_target_2_12':read('visible-snow-forest-2-euler12-compare'),'visible_target_mask5':[read('visible-snow-mask5-6-compare'),read('visible-snow-mask5-8-compare')],'visible_budget':read('visible-token-budget'),'encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
+stages=[]
+for case in json.loads((ROOT/'gallery/cases.json').read_text()):
+ r=json.loads((ROOT/'gallery/cases'/case['id']/'result.json').read_text())
+ condition_keys=('vision_s','llm_s','connector_s')
+ cond=sum(r[k] for k in condition_keys) if all(k in r for k in condition_keys) else None
+ denoise=sum(r['step_s']);decode=r['decode_s'];load=r.get('dit_load_s',0)
+ other=r['total_s']-denoise-decode-load-(cond or 0)
+ assert other>=-0.01
+ stages.append(dict(id=case['id'],name=case['title'],size=r['bucket'][::-1],layers=r['num_layers'],steps=r['steps'],condition_s=cond,denoise_s=denoise,load_s=load,decode_s=decode,other_s=max(other,0),total_s=r['total_s'],dit_peak=r['dit_peak_gib'],vae_peak=r.get('decode_peak_gib')))
+out={'host':'Apple M1 Max / 32GB / 32 GPU cores','stages':stages,'resolution':build_resolution(),'vae':[{ 'name':name, 'size':r['bucket'][::-1], 'baseline':r['modes']['0']['decode'], 'candidate':r['modes']['eval_resnets']['decode']} for name,r in [('カフェ人物',read('vae-eval-cafe1024')),('透明猫',read('vae-eval-rgba1024'))]],'visible_target':read('visible-snow-forest-1-euler6-compare'),'visible_target_2':read('visible-snow-forest-2-euler6-compare'),'visible_target_2_12':read('visible-snow-forest-2-euler12-compare'),'visible_target_mask5':[read('visible-snow-mask5-6-compare'),read('visible-snow-mask5-8-compare')],'visible_budget':read('visible-token-budget'),'encoder':enc,'dit':dit,'full':full,'solvers':solvers,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
 (D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
 print('published data:',len(enc),'encoder cases,',len(dit),'DiT cases,',len(full),'full comparisons,',len(out['quant']),'block modes')

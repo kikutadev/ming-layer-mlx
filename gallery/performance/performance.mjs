@@ -4,6 +4,10 @@ const pair=(a,b,fmt)=>fmt(a)+' → '+fmt(b);
 function row(parent,values){const tr=document.createElement('tr');for(const v of values){const td=document.createElement('td');if(v instanceof Node)td.append(v);else td.textContent=v;tr.append(td)}$(parent).append(tr)}
 try{
  const res=await fetch('data.json',{cache:'no-cache'});if(!res.ok)throw Error('データ取得失敗');const d=await res.json();$('host').textContent=d.host;
+ for(const x of d.stages||[]){
+  const a=document.createElement('a');a.href='../#'+x.id;a.textContent=x.name;
+  row('stage-rows',[a,x.layers+' / '+x.size.join('×'),x.condition_s==null?'計測外':time(x.condition_s),dur(x.denoise_s),time(x.decode_s),time(x.load_s+x.other_s),dur(x.total_s),(100*x.denoise_s/x.total_s).toFixed(1)+'%']);
+ }
  for(const x of d.full){
   const b=document.createElement('button');b.className='pick';b.textContent=x.title;b.onclick=()=>{$('experiment').value=x.id;selectExperiment();$('experiment').scrollIntoView({block:'center'})};const wrap=document.createElement('div');wrap.append(b);const sub=document.createElement('small');sub.textContent=x.method+' / '+x.size.join('×')+' / '+(x.steps===x.candidate_steps?x.steps:x.steps+' → '+x.candidate_steps)+' step';wrap.append(sub);
   const q=document.createElement('span');q.textContent=x.status;q.className=x.status==='不採用'?'bad':x.status==='同じRGBA'?'good':'';
