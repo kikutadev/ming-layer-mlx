@@ -16,13 +16,17 @@ PROFILES={
     "stream_guarded_cache": dict(stream_dit=True,stream_refiners=True,ffn_chunk=2048,vae_eval_resnets=True,
                          block_cache_threshold=.18,block_cache_max_hits=1,
                          block_cache_frame_guard=True),
+    "resident_guarded2": dict(fused_projections=True,packed_qkv=True,cfg_batch=True,
+                         trim_last_block=True,eval_interval=2,ffn_chunk=2048,
+                         block_cache_threshold=.18,block_cache_max_hits=2,
+                         block_cache_frame_guard=True),
     "stream_cache": dict(stream_dit=True,stream_refiners=True,ffn_chunk=2048,vae_eval_resnets=True,
                          block_cache_threshold=.18,block_cache_max_hits=1,cfg_batch=True,
                          fused_projections=True,trim_last_block=True,eval_interval=2),
 }
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--case',required=True)
+    p.add_argument('--case',required=True,help='Encoder matrix case or gallery case ID')
     p.add_argument('--profile',choices=list(PROFILES),required=True)
     p.add_argument('--resolution',choices=[512,1024],type=int,default=512)
     p.add_argument('--seed',type=int,default=42)
@@ -34,7 +38,15 @@ def main():
     a=p.parse_args()
     if a.report.exists():raise FileExistsError(str(a.report))
     from ming_layer.pipeline import run
-    image,prompt,n=case(a.case)
+    if (ROOT/'gallery/cases'/a.case/'case.json').is_file():
+        base=ROOT/'gallery/cases'/a.case
+        m=json.loads((base/'result.json').read_text())
+        image,prompt,n=base/'original.png',m['prompt'],m['num_layers']
+        import hashlib
+        if hashlib.sha256(image.read_bytes()).hexdigest()!=m['input_sha256']:
+            raise ValueError('gallery source provenance mismatch')
+    else:
+        image,prompt,n=case(a.case)
     start=time.monotonic()
     result=run(image,prompt,a.out,num_layers=n,steps=a.steps,cfg=a.cfg,seed=a.seed,
                resolution=a.resolution,from_conditions=a.conditions,**PROFILES[a.profile])

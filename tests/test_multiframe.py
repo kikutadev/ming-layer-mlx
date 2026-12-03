@@ -358,3 +358,16 @@ def test_attention_head_chunk():
         a.head_chunk=0;y=a(*args,query_tokens=q);mx.eval(y)
         a.head_chunk=2;z=a(*args,query_tokens=q);mx.eval(z)
         assert bool(mx.array_equal(y,z).item())
+
+
+def test_cache_consecutive_hit_budget():
+    from ming_layer.residual_cache import BlockResidualCache
+    before=mx.zeros((2,20,8));after=mx.ones_like(before)
+    c=BlockResidualCache(.18,max_hits=2,frame_guard=True)
+    c.update(after,after,after,12)
+    for i in range(3):
+        result,first=c.probe(before,after,12,frame_tokens=4,step=i+1)
+        assert (result is not None)==(i<2)
+    c.update(first,after,after,12)
+    assert c.probe(before,after,12,force=True,step=4,frame_tokens=4)[0] is None
+    assert c.probe(before,after,12,step=5,frame_tokens=4)[0] is not None
