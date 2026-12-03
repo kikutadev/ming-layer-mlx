@@ -74,3 +74,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 - 再現コード・実測: `research/dit-{fast512,residual512,refine1024}-{result,compare}.json`、`research/dit-scaled-precision-{512,1024}.json`。次の品質優先作業は1024で初期noiseから全有効ステップの分解、独立顔パーツ/毛束のQA。長列でのblock cacheは別原画の生成品質を確認してから適用する。
 - FFN token chunking: `--ffn-chunk 2048`。1024実FFN入力21312 tokens、融合BF16線形、3回交互測定。追加MLXピーク（常駐分を除外）は無分割1.372GiB、2048分割0.305GiB、4096分割0.381GiB、8192分割0.586GiB。すべて出力bit一致。中央値0.706/0.695/0.696/0.704秒。2048分割で約77.8%削減し時間悪化なし。全モデルでのピークと生成時間は未計測。既定無効。詳細 research/dit-ffn-chunk-1024.json。
 - 19件テスト成功。検証の一時QA画像は削除。高解像度warm-start候補は生成原本と再現情報のみ保持し、作品側へ公開しない。
+
+### 1024ネイティブ品質基準
+カフェの同一原画・条件・seed42・3層・公式1024 bucketで初期noiseから全11有効Euler更新を行う。BF16重み/attention/逐次CFGを基準にし、FFNの2048 token分割だけ許容（実入力でbit一致を確認済み）。近似cache、混合精度、低解像度warm-startなし。全RGBA、顔のnative crop、遮蔽補完、個別alphaを確認し、512の単純拡大と比較。高解像度の品質基準が得られるまで作品を置換しない。高速経路は同じ設定に対して評価する。
