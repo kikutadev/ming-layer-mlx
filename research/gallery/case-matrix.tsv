@@ -17,7 +17,7 @@ bg-terrain	ゲーム背景	地形	地面・崖・草・水の境界を確認、�
 comic-panels	漫画	コマ分離	矩形と枠を保ち文字も壊さずコマを独立	comic-panels	準備済
 comic-bubble	漫画	吹き出し	文字と吹き出しを独立、隠れた背景・線画を補完	ego新規	未着手
 comic-character	漫画	人物背景	線画・トーン・人物の境界と背景補完	ego新規	未着手
-comic-effects	漫画	効果線	効果音・速度線と人物を独立、細い線を維持	comic-effects	準備済
+comic-effects	漫画	効果線	効果音・速度線と人物を独立、細い線を維持	comic-effects	部分デモ済
 comic-motion	漫画	動く漫画	各コマの意味と演技を維持、Muse動画化とMing編集素材を区別	ego新規＋Muse	未着手
 anim-still	アニメーション	一枚絵動画	独立パーツを使い自然な動き、Muse動画と原画の差を確認	ego新規＋Muse	未着手
 anim-hair-cloth	アニメーション	髪布	遮蔽境界と風による形状変化、自然な速度	ego新規＋Muse	未着手

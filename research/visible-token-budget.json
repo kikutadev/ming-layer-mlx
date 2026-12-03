@@ -162,6 +162,29 @@
         "exported_fraction": 0.024609375,
         "image_fraction": 0.017578125
       }
+    },
+    {
+      "id": "comic-effects",
+      "name": "猫と毛糸の漫画",
+      "layers": 4,
+      "size": [
+        512,
+        512
+      ],
+      "no_halo": {
+        "patches": 70,
+        "exported_tokens": 4096,
+        "image_tokens": 6144,
+        "exported_fraction": 0.01708984375,
+        "image_fraction": 0.011393229166666666
+      },
+      "halo16": {
+        "patches": 0,
+        "exported_tokens": 4096,
+        "image_tokens": 6144,
+        "exported_fraction": 0.0,
+        "image_fraction": 0.0
+      }
     }
   ]
 }

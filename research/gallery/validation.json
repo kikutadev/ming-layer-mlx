@@ -106,5 +106,20 @@
     "total_s": 416.61515995813534,
     "dit_peak_gib": 1.1685205977410078,
     "visual_review": "All five layers and label/cap/background ablation inspected; glass over white, black, coral retains original blue stripes. Partial product-editing case, failed transparent relighting/background replacement."
+  },
+  "comic-effects": {
+    "source_hash_verified": true,
+    "native_rgba_hash_verified": true,
+    "zip_content_verified": true,
+    "openraster": {
+      "archive_and_stack_verified": true,
+      "native_layer_bytes_identical": true,
+      "merged_rgba_roundtrip_identical": true,
+      "external_editor_import": "not tested"
+    },
+    "rgb_mae": 18.11847496032715,
+    "total_s": 367.93340095784515,
+    "dit_peak_gib": 1.0599156897515059,
+    "visual_review": "All four layers and removal operations inspected. SWAT glyphs, kitten, yarn and background separated. Motion strokes included in yarn rather than effect layer. Most cast shadows lost; partial editing case, not faithful reconstruction."
   }
 }

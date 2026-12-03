@@ -126,6 +126,24 @@
       "total_s": 416.61515995813534,
       "dit_peak": 1.1685205977410078,
       "vae_peak": 1.0821118373423815
+    },
+    {
+      "id": "comic-effects",
+      "name": "猫と毛糸の漫画",
+      "size": [
+        512,
+        512
+      ],
+      "layers": 4,
+      "steps": 12,
+      "condition_s": 6.0653499169275165,
+      "denoise_s": 359.8895673304796,
+      "load_s": 0.008484459016472101,
+      "decode_s": 1.322877415921539,
+      "other_s": 0.6471218355000019,
+      "total_s": 367.93340095784515,
+      "dit_peak": 1.0599156897515059,
+      "vae_peak": 1.0818676967173815
     }
   ],
   "glass": [
@@ -1381,6 +1399,29 @@
           "image_tokens": 7168,
           "exported_fraction": 0.024609375,
           "image_fraction": 0.017578125
+        }
+      },
+      {
+        "id": "comic-effects",
+        "name": "猫と毛糸の漫画",
+        "layers": 4,
+        "size": [
+          512,
+          512
+        ],
+        "no_halo": {
+          "patches": 70,
+          "exported_tokens": 4096,
+          "image_tokens": 6144,
+          "exported_fraction": 0.01708984375,
+          "image_fraction": 0.011393229166666666
+        },
+        "halo16": {
+          "patches": 0,
+          "exported_tokens": 4096,
+          "image_tokens": 6144,
+          "exported_fraction": 0.0,
+          "image_fraction": 0.0
         }
       }
     ]

@@ -74,7 +74,8 @@
     "cfg": 2,
     "seed": 42,
     "acceptance": "Independent comic effect and character, fur/yarn thin boundaries and clean removal.",
-    "status": "prepared_not_run"
+    "status": "reviewed_published",
+    "result": "gallery/cases/comic-effects/result.json"
   },
   {
     "id": "phone-ad",
