@@ -42,5 +42,16 @@ def timing(m):
 r=dict(scope='Source RGB desaturated using visible alpha; not generated RGB. Reference mask derived from five-layer result, not ground truth. Prompt, layer count, steps or schedule may differ; timing is from separate runs.',
        baseline=timing(b),candidate=timing(c),
        masks=compare_masks(ref,a),edit_mae=float(np.abs(recolor(im,a).astype(float)-recolor(im,ref)).mean()),input_sha256=b['input_sha256'])
+if args.layers==5:
+    source_native=Image.open(source).convert('RGB')
+    native=np.asarray(source_native)
+    masks=[np.asarray(Image.open(dest/(name+'-mask.png')).resize(source_native.size,Image.Resampling.BILINEAR))/255 for name in ('reference','candidate')]
+    x,y=(recolor(native,m) for m in masks)
+    assert np.array_equal(y[masks[1]==0],native[masks[1]==0])
+    for name,img in [('reference',x),('candidate',y)]:
+        Image.fromarray(img).save(dest/('native-'+name+'-edit.png'),optimize=True)
+    r['native_edit']=dict(size=list(source_native.size),mask_interpolation='bilinear; output alpha mask quantized to uint8 before resize',
+        edit_mae=float(np.abs(x.astype(float)-y.astype(float)).mean()),unchanged_pixel_fraction=float(np.all(native==y,axis=-1).mean()),
+        zero_mask_fraction=float((masks[1]==0).mean()),zero_mask_pixels_exact=True)
 (dest/'metrics.json').write_text(json.dumps(r,indent=2)+'\n')
 print(json.dumps(r,indent=2))
