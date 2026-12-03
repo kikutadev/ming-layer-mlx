@@ -6,7 +6,7 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
-<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#target-section">固定構図編集</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
+<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#glass-section">透明素材</a><a href="#target-section">固定構図編集</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
 <section id="stage-section"><h2>掲載事例の工程別実測</h2><p class="note">実生成の計測区間を条件生成、拡散処理、VAE復号、その他に分ける。条件生成済みの測定は別記。GPU競合や設定は各事例の計測条件を参照。拡散処理の比率は計測区間内の値。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>層 / 解像度</th><th>条件生成</th><th>拡散処理</th><th>VAE復号</th><th>重み読込・その他</th><th>合計</th><th>拡散処理比率</th></tr></thead><tbody id="stage-rows"></tbody></table></div>
 <p class="note">条件生成は記録されたvision・LLM・connectorの合計。拡散時間はstep時間の合計（逐次重み読込やcheckpoint等を含む）。残差時間は参照latent生成・初期化・出力等を含む。各工程のピークメモリは加算できない。</p></section>
@@ -19,6 +19,8 @@
 <p class="note">「除去」を選ぶと、指定した1層を外した残りの生RGBAを再合成します。重複や隠れ領域の復元を左右で比較できます。「無彩色化」は位置・αを変えない色編集です。編集差分の誤差は編集前からの変化量を比較し、元の合成誤差と分離します。数値は透過考慮RGBの計算値です。</p><p id="review" class="review"></p><p id="quality" class="note"></p><p id="occlusion" class="note"></p>
 <details><summary>比較の実行条件・原画との差</summary><div class="scroll"><table><thead><tr><th>項目</th><th>基準</th><th>候補</th></tr></thead><tbody id="settings"></tbody></table></div><p class="note">原画との色差は再合成の忠実度であり、個別レイヤーや遮蔽補完の正解を示さない。背景色別の差は各レイヤーを同じ無地背景に重ねたときの基準との差。可視・遮蔽部の一致度は基準の上位レイヤーの透過率で重み付けしたソフトα IoU。RGB差は透過考慮RGBの差を両者のαの和集合量で正規化。隠れ領域の正解ではありません。</p></details>
 </section>
+<section id="glass-section"><h2>透明素材：香水ボトル</h2><p class="note">原画で事前に指定した透明ガラスと液体の内部4領域を測定。ボトルの生RGBAを黒・白の背景に重ねた場合のRGB差は背景への反応を示す。0は背景が透過しないことを示す。物理的な透過率・屈折の正解ではない。</p>
+<div class="scroll"><table><thead><tr><th>step</th><th>領域</th><th>α=255の割合</th><th>黒・白背景間RGB差</th></tr></thead><tbody id="glass-rows"></tbody></table></div><p class="note">別背景にしても内部に元の縞が残る場合は、透明物の背景交換には不合格。<a href="../#glass-perfume">事例ギャラリーのボトル単体・背景変更で確認</a>。</p></section>
 <section id="target-section"><h2>固定構図編集：雪国の森林</h2>
 <p class="note">同じ原画から全5層を生成する方式と、森林の可視部を1層・2層で抽出する指示、全5層の少ステップ生成から可視αのみを使用する方式を比較。RGB編集は原画にマスクを適用した後処理で、モデル生成RGBを使わない。</p>
 <div class="scroll"><table><thead><tr><th>方式</th><th>出力層 / step</th><th>画像トークン</th><th>拡散時間</th><th>計測区間の合計</th><th>DiTピーク</th><th>可視α IoU</th></tr></thead><tbody id="target-times"></tbody></table></div>

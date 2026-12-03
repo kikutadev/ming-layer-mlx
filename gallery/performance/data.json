@@ -128,6 +128,184 @@
       "vae_peak": 1.0821118373423815
     }
   ],
+  "glass": [
+    {
+      "steps": 12,
+      "scope": "Raw native layers; preselected source ROIs, no ground truth alpha or physically correct refraction claim. White/black/coral are simple source-over composites.",
+      "regions": {
+        "clear_left": {
+          "box_original": [
+            420,
+            505,
+            515,
+            575
+          ],
+          "mean_alpha_by_layer": [
+            0.0036129748097293735,
+            0.003581768693330559,
+            1.0,
+            0.0033147830308073714,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 13.035072207486001
+        },
+        "clear_center": {
+          "box_original": [
+            535,
+            510,
+            585,
+            575
+          ],
+          "mean_alpha_by_layer": [
+            0.003389009924957637,
+            0.003451257046028287,
+            1.0,
+            0.0028495348756786667,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 21.47089947089947
+        },
+        "clear_right": {
+          "box_original": [
+            725,
+            510,
+            780,
+            575
+          ],
+          "mean_alpha_by_layer": [
+            0.0034858387799564265,
+            0.003578266323364362,
+            1.0,
+            0.0035584604212055195,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 13.237373737373737
+        },
+        "liquid": {
+          "box_original": [
+            625,
+            805,
+            710,
+            875
+          ],
+          "mean_alpha_by_layer": [
+            0.00335734293717487,
+            0.0035774309723889557,
+            1.0,
+            0.004025610244097639,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 1.0,
+          "glass_black_white_rgb_mae": 0.0,
+          "recomposite_source_rgb_mae": 9.432312925170068
+        },
+        "label_interior": {
+          "box_original": [
+            485,
+            620,
+            705,
+            760
+          ],
+          "mean_alpha_by_layer": [
+            0.9999021518938961,
+            0.0035607537361923326,
+            0.9999969422466842,
+            0.0035852157627183426,
+            1.0
+          ],
+          "glass_opaque_fraction": 1.0,
+          "glass_fractional_alpha_fraction": 0.0,
+          "glass_alpha255_fraction": 0.9992202729044835,
+          "glass_black_white_rgb_mae": 0.0007797270955165692,
+          "recomposite_source_rgb_mae": 13.250682261208578
+        },
+        "cap_interior": {
+          "box_original": [
+            530,
+            220,
+            710,
+            380
+          ],
+          "mean_alpha_by_layer": [
+            0.0034511434511434506,
+            0.9977620154090744,
+            0.7191300803065509,
+            0.0035962659492071256,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.646985446985447,
+          "glass_fractional_alpha_fraction": 0.30207900207900207,
+          "glass_alpha255_fraction": 0.532016632016632,
+          "glass_black_white_rgb_mae": 71.62182952182953,
+          "recomposite_source_rgb_mae": 5.0403326403326405
+        },
+        "far_background": {
+          "box_original": [
+            990,
+            450,
+            1110,
+            650
+          ],
+          "mean_alpha_by_layer": [
+            0.0034710180368443676,
+            0.0035362293065374297,
+            0.003736803363320637,
+            0.0036202135175057676,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.0,
+          "glass_fractional_alpha_fraction": 0.9420508944318469,
+          "glass_alpha255_fraction": 0.0,
+          "glass_black_white_rgb_mae": 254.04711514235325,
+          "recomposite_source_rgb_mae": 33.44234483917024
+        },
+        "floor_shadow": {
+          "box_original": [
+            940,
+            1060,
+            1100,
+            1135
+          ],
+          "mean_alpha_by_layer": [
+            0.003617898441427853,
+            0.003452991452991453,
+            0.003585721468074409,
+            0.47743790849673207,
+            1.0
+          ],
+          "glass_opaque_fraction": 0.0,
+          "glass_fractional_alpha_fraction": 0.8830769230769231,
+          "glass_alpha255_fraction": 0.0,
+          "glass_black_white_rgb_mae": 254.08564102564102,
+          "recomposite_source_rgb_mae": 50.50102564102564
+        }
+      },
+      "size": [
+        512,
+        512
+      ],
+      "source_sha": "42afd56b2d3d4b2fffc7b1ecf992d124425580a9d48d66fb1c82140004d9ee19",
+      "source_mae": 18.330095926920574,
+      "total_s": 416.61515995813534,
+      "denoise_s": 408.56932387826964,
+      "peak_gib": 1.1685205977410078,
+      "visual_review": "All five layers and label/cap/background ablation inspected; glass over white, black, coral retains original blue stripes. Partial product-editing case, failed transparent relighting/background replacement."
+    }
+  ],
   "chunks": {
     "ffn": [
       {

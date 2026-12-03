@@ -17,6 +17,9 @@ try{
   $('experiment').add(new Option(x.title+' — '+x.method,x.id))
  }
  if(d.solvers?.length){$('solver-section').hidden=false;for(const x of d.solvers)row('solver',[x.label,x.updates,dur(x.seconds),x.source_mae.toFixed(2)+' / 255',x.reference_mae.toFixed(2)+' / 255',(100*x.min_foreground_soft_iou).toFixed(2)+'%',x.background_mae.toFixed(2)+' / 255']);}
+ for(const g of d.glass||[])for(const [k,name] of [['clear_left','ガラス左'],['clear_center','ガラス中央'],['clear_right','ガラス右'],['liquid','液体']]){
+  const x=g.regions[k];row('glass-rows',[g.steps,name,(100*x.glass_alpha255_fraction).toFixed(2)+'%',x.glass_black_white_rgb_mae.toFixed(2)+' / 255']);
+ }
  const target=d.visible_target;
  if(target){
   const options=[
