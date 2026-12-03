@@ -16,6 +16,7 @@ PROFILES={
     "stream_guarded_cache": dict(stream_dit=True,stream_refiners=True,ffn_chunk=2048,vae_eval_resnets=True,
                          block_cache_threshold=.18,block_cache_max_hits=1,
                          block_cache_frame_guard=True),
+    "stream_ab2": dict(stream_dit=True,stream_refiners=True,ffn_chunk=2048,vae_eval_resnets=True,solver="ab2"),
     "resident_guarded2": dict(fused_projections=True,packed_qkv=True,cfg_batch=True,
                          trim_last_block=True,eval_interval=2,ffn_chunk=2048,
                          block_cache_threshold=.18,block_cache_max_hits=2,

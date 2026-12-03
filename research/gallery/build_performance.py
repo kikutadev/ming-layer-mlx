@@ -36,7 +36,7 @@ for id,title,method,report,base,cand,status,note in specs:
    out=dest/(mode+'-'+f);shutil.copy2(p/f,out);assert hashlib.sha256(out.read_bytes()).digest()==hashlib.sha256((p/f).read_bytes()).digest()
   result.append({'size':m['bucket'][::-1],'layers':m['num_layers'],'steps':m['steps'],'cfg':m['cfg'],'seed':m['seed'],'input_sha':m['input_sha256'],'prompt':m['prompt']})
  assert result[0]==result[1],id
- full.append(dict(id=id,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou')} for x in r['layers']]))
+ full.append(dict(id=id,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae')} for x in r['layers']]))
 quant=read('dit-dequant-bench')
 out={'host':'Apple M1 Max / 32GB / 32 GPU cores','encoder':enc,'dit':dit,'full':full,'quant':[{'mode':k,'seconds':v['median_s'],'relative_rmse':v['error']['relative_rmse']} for k,v in quant['modes'].items()]}
 (D/'data.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')

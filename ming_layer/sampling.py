@@ -5,7 +5,26 @@ import math
 from .torch_rng import randn
 from .scheduler import FlowMatchEuler
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False):
+def ab2_velocity(velocity, previous_velocity, step_size, previous_step_size, *, max_ratio=2.0):
+    """Variable-step Adams-Bashforth 2 for the increasing-time flow ODE.
+    Extrapolate a linear velocity history over the current interval. A large
+    step-ratio amplifies model error; fall back to Euler rather than extrapolate.
+    The sign convention matches the native Ming update z += (sigma_i-sigma_next)*v.
+    """
+    if step_size <= 0:
+        raise ValueError("AB2 requires a positive step size")
+    if previous_velocity is None or previous_step_size is None or previous_step_size <= 0:
+        return velocity, False
+    ratio=step_size/previous_step_size
+    if not math.isfinite(ratio) or ratio>max_ratio:
+        return velocity, False
+    return velocity+(.5*ratio)*(velocity-previous_velocity), True
+
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler"):
+    if solver not in ("euler","ab2"):
+        raise ValueError("unknown solver")
+    if solver=="ab2" and (resume_latents is not None or initial_clean is not None or start_step or cfg_reuse!=1 or block_cache_threshold>0 or not skip_zero):
+        raise ValueError("experimental AB2 requires fresh sampling, full CFG, no residual cache, and zero-step elision")
     if not math.isfinite(block_cache_threshold) or block_cache_threshold<0:raise ValueError("block_cache_threshold must be >= 0")
     if block_cache_frame_guard and block_cache_threshold<=0:raise ValueError("frame guard requires block cache")
     if block_cache_threshold>0 and not cache_image:raise ValueError("block cache requires shared image refiner")
@@ -62,6 +81,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     active=[i for i in range(start_step,len(ts)) if sigmas[i+1]!=sigmas[i]]
     last_active=active[-1] if active else -1
     previous_delta=None;refresh_index=-1
+    previous_velocity=None;previous_step_size=None
     caches={}
     if block_cache_threshold>0:
         from .residual_cache import BlockResidualCache
@@ -71,6 +91,8 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         return dict(residual_cache=caches[name],cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1)
     if stats is not None:
         stats.update(model_steps=[],cfg_refresh=[],skipped_zero=[],start_step=start_step+1,start_sigma=float(sigmas[start_step]))
+        stats["solver"]=solver
+        if solver=="ab2":stats["ab2_steps"]=[];stats["ab2_euler_steps"]=[]
         if caches:stats["block_cache"]={k:v.log for k,v in caches.items()}
         if getattr(dit,"_stream_joint",None) is not None:stats["streamed_cfg_pair"]=[]
     for i in range(start_step,len(ts)):
@@ -112,7 +134,16 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
                 negative = dit.denoise_prepared(prepared,neg,neg2,prepared_context=ctx_neg,**cache_args("negative",i)) if prepared is not None else dit(noisy,tt,neg,neg2,ref,prepared_context=ctx_neg)
                 previous_delta=positive-negative;refresh_index=i
             velocity = positive + cfg*previous_delta if cfg>1 else positive
-        latents = latents - float(sigmas[i+1]-sigmas[i])*velocity
+        if solver=="ab2":
+            step_size=float(sigmas[i]-sigmas[i+1])
+            effective,used=ab2_velocity(velocity,previous_velocity,step_size,previous_step_size)
+            if stats is not None:
+                stats["ab2_steps" if used else "ab2_euler_steps"].append(i+1)
+            latents=latents+step_size*effective
+            mx.eval(velocity)
+            previous_velocity=velocity;previous_step_size=step_size
+        else:
+            latents = latents - float(sigmas[i+1]-sigmas[i])*velocity
         mx.eval(latents)
         if not bool(mx.all(mx.isfinite(latents)).item()):raise RuntimeError(f"non-finite latents at step {i+1}")
         if callback is not None:
