@@ -110,3 +110,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 ### 温室での全工程キャッシュと多層Attention実測
 - 温室512/3層/seed42、同一condition、同一全逐次BF16経路でframe/CFG branch guard付き近似cacheを検証。step3/5/7/9で両CFGのtailを再利用し、全11有効ステップ完走。193.647秒、DiT peak1.537GiB、macOS lifetime physical footprint1.869GiB。比較対象のcacheなし366.052秒/0.951GiB/1.549GiB。実行時の他GPU負荷・OS file cache状態は異なるため、1.89倍は参考比。cache hit 1.63–1.65秒、同一runのfull step25.68–26.94秒。前景花/人物binary alpha IoU 99.19%/99.77%、soft alpha IoU 98.15%/99.60%、合成RGB MAE1.240/255、latent相対RMSE5.60%。目視では大きな追加破綻なし、背景色/花の縁/衣装微細差あり。完全一致ではない。既定無効。別seed、非イラスト、多層/1024の全生成は未検証。research/greenhouse-stream-guarded-{full,compare}.json。
 - Attention head chunk実測（実checkpoint第1joint block attention重み、実測sequence長13376/21312、合成BF16 activation、2回交互測定）。全head/15/10/5で出力完全一致。13376 tokensの追加peakは0.670/0.383/0.351/0.327GiB、中央値0.758/0.762/0.770/0.773秒。21312 tokensは1.067/0.686/0.508/0.495GiB、1.688/1.732/1.694/1.758秒。10 headsは1024相当で追加peak52.4%減、時間ほぼ同等。常駐分除外のattention単体値であり、DiT全体/実生成のpeakではない。実denoiser activationでの全step確認は今後。既定無効。research/attention-head-chunk.json。
+
+### 生成品質の改善
+ゴールは顔・瞳・毛束の忠実度、半透明境界と独立レイヤーの品質、遮蔽補完の改善。メモリ削減だけを品質改善としない。公式Layer対応は512/1024であり2048は外挿。まず既存カフェの同一原画・prompt・seed・CFGで12対20ステップを比較し、VAEの原画roundtripと同一latentのBF16/FP32復号で劣化源を切り分ける。近似cacheは使わず、個別RGBA・顔crop・髪を外した頭部・背景の目視を受入条件とする。高解像度、30/50step、局所分解、公式PyTorch比較は段階的に検証。未検証の品質向上を断定しない。
