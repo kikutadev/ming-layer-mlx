@@ -1,0 +1,180 @@
+{
+  "scope": "Ego Chromium on M1 Max, warmed hue change plus full canvas getImageData readback, 9 alternating samples. Excludes inference, network, image decode and first mask construction. Zero-alpha comparisons use scaled canvas mask and browser-decoded source RGB. Not segmentation ground truth.",
+  "rows": [
+    {
+      "id": "greenhouse",
+      "layer": 2,
+      "layer_name": "人物",
+      "size": [
+        1536,
+        1024
+      ],
+      "median_ms": 50.700000286102295,
+      "samples_ms": [
+        65.2999997138977,
+        78.7000002861023,
+        87,
+        50.700000286102295,
+        40,
+        47.59999990463257,
+        45.19999980926514,
+        145.2000002861023,
+        24.899999618530273
+      ],
+      "zero_alpha_pixels": 218692,
+      "changed_pixels": 719729,
+      "unchanged_pixels": 853135,
+      "zero_alpha_changed_pixels": 0
+    },
+    {
+      "id": "cafe-hair",
+      "layer": 1,
+      "layer_name": "前髪・横髪",
+      "size": [
+        1536,
+        1024
+      ],
+      "median_ms": 56.40000009536743,
+      "samples_ms": [
+        52.80000019073486,
+        39.19999980926514,
+        89.2000002861023,
+        137.7999997138977,
+        31.200000286102295,
+        67.40000009536743,
+        102.2999997138977,
+        55.30000019073486,
+        56.40000009536743
+      ],
+      "zero_alpha_pixels": 92362,
+      "changed_pixels": 454846,
+      "unchanged_pixels": 1118018,
+      "zero_alpha_changed_pixels": 0
+    },
+    {
+      "id": "poster",
+      "layer": 3,
+      "layer_name": "ツリー線画",
+      "size": [
+        896,
+        1088
+      ],
+      "median_ms": 47.59999990463257,
+      "samples_ms": [
+        23.5,
+        50.59999990463257,
+        55.80000019073486,
+        44,
+        54.59999990463257,
+        34.5,
+        50.80000019073486,
+        38.09999990463257,
+        47.59999990463257
+      ],
+      "zero_alpha_pixels": 152356,
+      "changed_pixels": 82108,
+      "unchanged_pixels": 892740,
+      "zero_alpha_changed_pixels": 0
+    },
+    {
+      "id": "interior-bbox",
+      "layer": 1,
+      "layer_name": "猫の置物",
+      "size": [
+        1200,
+        896
+      ],
+      "median_ms": 35.700000286102295,
+      "samples_ms": [
+        15.5,
+        16.5,
+        37.200000286102295,
+        68.2999997138977,
+        48.59999990463257,
+        35.700000286102295,
+        31.799999713897705,
+        24.90000009536743,
+        53.09999990463257
+      ],
+      "zero_alpha_pixels": 98817,
+      "changed_pixels": 239440,
+      "unchanged_pixels": 835760,
+      "zero_alpha_changed_pixels": 0
+    },
+    {
+      "id": "robot-front",
+      "layer": 1,
+      "layer_name": "画面左の腕",
+      "size": [
+        618,
+        796
+      ],
+      "median_ms": 39,
+      "samples_ms": [
+        54.80000019073486,
+        34,
+        62.200000286102295,
+        33.89999961853027,
+        11.700000286102295,
+        45.40000009536743,
+        47.39999961853027,
+        39,
+        35.5
+      ],
+      "zero_alpha_pixels": 51860,
+      "changed_pixels": 55305,
+      "unchanged_pixels": 436623,
+      "zero_alpha_changed_pixels": 0
+    },
+    {
+      "id": "snow-village",
+      "layer": 3,
+      "layer_name": "森林",
+      "size": [
+        1672,
+        941
+      ],
+      "median_ms": 60,
+      "samples_ms": [
+        25.100000381469727,
+        63.5,
+        63.40000009536743,
+        35.09999990463257,
+        123,
+        81.90000009536743,
+        27.59999990463257,
+        28.40000009536743,
+        60
+      ],
+      "zero_alpha_pixels": 1020248,
+      "changed_pixels": 268610,
+      "unchanged_pixels": 1304742,
+      "zero_alpha_changed_pixels": 0
+    },
+    {
+      "id": "glass-perfume",
+      "layer": 1,
+      "layer_name": "紙ラベル",
+      "size": [
+        1254,
+        1254
+      ],
+      "median_ms": 38.19999980926514,
+      "samples_ms": [
+        31.100000381469727,
+        31.09999990463257,
+        67.80000019073486,
+        31.399999618530273,
+        40.90000009536743,
+        33.5,
+        58.80000019073486,
+        38.19999980926514,
+        70.40000009536743
+      ],
+      "zero_alpha_pixels": 165931,
+      "changed_pixels": 100876,
+      "unchanged_pixels": 1471640,
+      "zero_alpha_changed_pixels": 0
+    }
+  ]
+}

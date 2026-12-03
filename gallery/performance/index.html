@@ -6,7 +6,7 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
-<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#glass-section">透明素材</a><a href="#target-section">固定構図編集</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
+<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#glass-section">透明素材</a><a href="#target-section">固定構図編集</a><a href="#visible-edit-section">編集操作の速度</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
 <section id="stage-section"><h2>掲載事例の工程別実測</h2><p class="note">実生成の計測区間を条件生成、拡散処理、VAE復号、その他に分ける。条件生成済みの測定は別記。GPU競合や設定は各事例の計測条件を参照。拡散処理の比率は計測区間内の値。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>層 / 解像度</th><th>条件生成</th><th>拡散処理</th><th>VAE復号</th><th>重み読込・その他</th><th>合計</th><th>拡散処理比率</th></tr></thead><tbody id="stage-rows"></tbody></table></div>
 <p class="note">条件生成は記録されたvision・LLM・connectorの合計。拡散時間はstep時間の合計（逐次重み読込やcheckpoint等を含む）。残差時間は参照latent生成・初期化・出力等を含む。各工程のピークメモリは加算できない。</p></section>
@@ -28,6 +28,10 @@
 <div class="compare-controls"><label>候補 <select id="target-mode"></select></label><label>表示 <select id="target-view"><option value="edit">原画の森林を無彩色化</option><option value="mask">可視マスク</option><option value="raw">原画と生成RGBA</option></select></label></div>
 <div class="compare"><figure><figcaption id="target-ref-label">5層の基準マスクで編集</figcaption><img id="target-ref" alt="基準の編集画像"></figure><figure><figcaption id="target-cand-label">1層の生成マスクで編集</figcaption><img id="target-cand" alt="候補の編集画像"></figure></div>
 <p id="target-metrics" class="note"></p><p id="target-native" class="note" hidden><a id="target-native-link" download>原画解像度の編集PNG</a> · <a href="visible-snow-mask5-6/native-reference-edit.png" download>基準の編集PNG</a> <span id="target-native-metrics"></span></p><p class="note">同一解像度・seed・CFGですが指示、層数、step、計測時点が異なります。条件生成の有無を表に記載。基準マスクは5層生成から算出し、正解マスクではありません。最後の1層を背景として出す傾向は仮説です。</p></section>
+<section id="visible-edit-section"><h2>原画保持色編集：ブラウザ操作の実測</h2>
+<p class="note">Mingが生成済みのRGBAから可視マスクを算出し、原画の色相だけを変更。ego Chromium上で色相変更から全Canvas画素の読み戻しまでを9回交互に計測した中央値。モデル推論・画像読込・初回マスク生成は含まない。</p>
+<div class="scroll"><table><thead><tr><th>事例 / 対象</th><th>原画解像度</th><th>色変更＋読戻し</th><th>マスク0の画素数</th><th>変更されたマスク0画素</th></tr></thead><tbody id="visible-edit-rows"></tbody></table></div>
+<p class="note">画素一致はブラウザで復号した原画と比較。マスク外への漏れは、このマスクが0の画素で測定するため、マスク自体の誤抽出がないことを保証しない。<a href="../">ギャラリーの「原画の部分色編集」で試す</a>。</p></section>
 <section id="visible-section"><h2>可視領域だけを編集する場合</h2><p class="note">固定構図の色編集では完全に隠れたRGBは合成に寄与しません。実出力から完全遮蔽された16×16画素パッチを数えた幾何学的な候補量です。既に生成した基準RGBAを使うため、推論前にマスクを取得するコストや疎Attention・VAEの影響は含みません。実際の高速化率ではありません。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>出力層</th><th>全画像トークン</th><th>完全遮蔽パッチ</th><th>全画像トークン比</th><th>境界16pxを残す場合</th></tr></thead><tbody id="visible-budget"></tbody></table></div><p class="note">全画像トークンには参照画像・非出力frame0を含み、テキスト・paddingを除外。完全遮蔽のみ対象（半透明は残す）。Attentionでは隠れたトークンも可視部分に影響し得るため、実際に省けるかは別途検証が必要。</p></section>
 <section id="resolution-section"><h2>高解像度生成の品質と速度</h2>

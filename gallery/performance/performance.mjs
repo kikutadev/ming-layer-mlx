@@ -47,6 +47,10 @@ try{
   }
   $('target-mode').onchange=targetView;$('target-view').onchange=targetView;targetView();
  }
+ for(const x of d.visible_edit_browser?.rows||[]){
+  const a=document.createElement('a');a.href='../#'+x.id;a.textContent=(d.stages.find(y=>y.id===x.id)?.name||x.id)+' / '+x.layer_name;
+  row('visible-edit-rows',[a,x.size.join('×'),x.median_ms.toFixed(1)+' ms',x.zero_alpha_pixels.toLocaleString(),x.zero_alpha_changed_pixels.toLocaleString()]);
+ }
  for(const x of d.visible_budget?.cases||[])row('visible-budget',[x.name,x.layers,x.no_halo.image_tokens.toLocaleString(),x.no_halo.patches.toLocaleString(),(100*x.no_halo.image_fraction).toFixed(2)+'%',(100*x.halo16.image_fraction).toFixed(2)+'%']);
  const resOptions=d.resolution||[];
  for(const x of resOptions){
