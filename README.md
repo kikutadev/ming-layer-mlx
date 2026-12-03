@@ -98,3 +98,6 @@ M1 Max 32GB上で同一実重み・同一入力の比較を行い、速度だけ
 - 全34 Transformerブロック逐次の実重み検証（M1 Max 32GB/32GPU cores、MLX 0.32.2）。12-step scheduleの最初のCFG Euler更新を、同一原画/seed/条件、FFN 2048分割、fresh processで常駐版と比較。RGBA猫2層512: MLX peak11.993→0.887GiB、21.94→21.96s。bbox6層512:12.307→1.200GiB、43.37→44.11s。rigging11層512:12.656→1.644GiB、77.27→78.13s。cafe3層1024:13.345→2.388GiB、149.58→155.79s。全4ケースで更新後latentのSHA256一致、有限値、8実行失敗なし。macOS lifetime footprintも12.267→1.234、12.530→1.485、12.950→1.916、13.683→2.739GiB（参照VAEも含む）。常駐量は約22MiB。単一stepの比較であり全12stepのstreamed品質/速度、近似cacheの別原画品質は未確認。ディスクキャッシュは強制消去しない。research/dit-matrix.json。
 - `--vae-eval-resnets` は畳み込みを分割せずdecoderのresnet毎に評価する。カフェnative1024人物latentでdecode peak4.613→2.857GiB、1.251→1.367秒、RGBA/latent decode完全一致。透明猫1024のreference latentでも4.664→2.883GiB、1.241→1.441秒、完全一致。2ケースのMLX peak比較、OS lifetime footprintは各ベンチ全体の値でmode別ではない。128行tileは数値差が出たので別の実験option。速度重視では通常版、メモリ重視ではeval-resnets。research/vae-eval-{cafe,rgba}1024.json。
 - 全工程の比較runner research/bench_full_generation.py（resident/stream_all/cache/stream_cache）。今後は別原画・seed・多層の標準12step完成RGBAを評価して近似cacheの採否を決める。8GB/16GB実機の性能、全体peak、冷キャッシュSSD負荷は未計測。
+
+### 全ステップ検証と高速化の次段階
+温室3層512/seed42の既存BF16完成レイヤーを対照に、同じ条件テンソル・12step設定で全ブロック逐次版と近似cache版を完走させ、latent/RGBA一致・半透明境界・個別レイヤー目視・OS footprintを比較する。cacheの変化量を全体平均だけでなく出力frame/CFG branch別に観測し、局所的な変化を平均で隠さない。近似cacheの採用は完成画質に基づく。新規GPU実験は直列化し、失敗/未完了を明記する。
