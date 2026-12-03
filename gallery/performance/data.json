@@ -184,6 +184,36 @@
         "条件生成込み",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": null,
+          "shift": null,
+          "updates": null,
+          "stream": null,
+          "cfg_batch": null,
+          "cache_threshold": null,
+          "cfg_reuse": null,
+          "dit_bits": null,
+          "decode_peak": 2.054478194564581,
+          "decode_s": 1.0151735837571323
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.076677500270307
+        }
+      ],
+      "source_mae": [
+        9.601787567138672,
+        9.601787567138672
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -191,21 +221,36 @@
           "iou": 1.0,
           "soft": 1.0,
           "premult_mae": 0.0,
-          "alpha_mae": 0.0
+          "alpha_mae": 0.0,
+          "edge_mae": 0.0,
+          "background_mae": {
+            "dark": 0.0,
+            "light": 0.0
+          }
         },
         {
           "layer": 2,
           "iou": 1.0,
           "soft": 1.0,
           "premult_mae": 0.0,
-          "alpha_mae": 0.0
+          "alpha_mae": 0.0,
+          "edge_mae": 0.0,
+          "background_mae": {
+            "dark": 0.0,
+            "light": 0.0
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 1.0,
           "premult_mae": 0.0,
-          "alpha_mae": 0.0
+          "alpha_mae": 0.0,
+          "edge_mae": 0.0,
+          "background_mae": {
+            "dark": 0.0,
+            "light": 0.0
+          }
         }
       ]
     },
@@ -244,6 +289,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.076677500270307
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.18,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.1089260000735521
+        }
+      ],
+      "source_mae": [
+        9.601787567138672,
+        9.580281257629395
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -251,21 +326,36 @@
           "iou": 0.991947703363782,
           "soft": 0.98148113489151,
           "premult_mae": 0.2644006907939911,
-          "alpha_mae": 0.44834104180336
+          "alpha_mae": 0.44834104180336,
+          "edge_mae": 0.48412272334098816,
+          "background_mae": {
+            "dark": 0.19210605323314667,
+            "light": 0.3824513852596283
+          }
         },
         {
           "layer": 2,
           "iou": 0.9976798725811103,
           "soft": 0.9959698915481567,
           "premult_mae": 0.44390103220939636,
-          "alpha_mae": 0.3266028165817261
+          "alpha_mae": 0.3266028165817261,
+          "edge_mae": 0.44580382108688354,
+          "background_mae": {
+            "dark": 0.4022594094276428,
+            "light": 0.47854065895080566
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.99973064661026,
           "premult_mae": 1.8787122964859009,
-          "alpha_mae": 0.06861241161823273
+          "alpha_mae": 0.06861241161823273,
+          "edge_mae": 0.22175651788711548,
+          "background_mae": {
+            "dark": 1.8745031356811523,
+            "light": 1.8828744888305664
+          }
         }
       ]
     },
@@ -304,6 +394,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": null,
+          "shift": null,
+          "updates": null,
+          "stream": null,
+          "cfg_batch": null,
+          "cache_threshold": null,
+          "cfg_reuse": null,
+          "dit_bits": null,
+          "decode_peak": 2.0611005034297705,
+          "decode_s": 0.9755217079073191
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": false,
+          "cfg_batch": true,
+          "cache_threshold": 0.18,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 2.0611005034297705,
+          "decode_s": 1.0898302919231355
+        }
+      ],
+      "source_mae": [
+        7.583699703216553,
+        7.492094039916992
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -311,21 +431,27 @@
           "iou": 0.9831389183457052,
           "soft": null,
           "premult_mae": 0.236162006855011,
-          "alpha_mae": 0.49149560928344727
+          "alpha_mae": 0.49149560928344727,
+          "edge_mae": null,
+          "background_mae": null
         },
         {
           "layer": 2,
           "iou": 0.9983254382524214,
           "soft": null,
           "premult_mae": 0.3020287752151489,
-          "alpha_mae": 0.22716346383094788
+          "alpha_mae": 0.22716346383094788,
+          "edge_mae": null,
+          "background_mae": null
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": null,
           "premult_mae": 1.4303371906280518,
-          "alpha_mae": 0.061993926763534546
+          "alpha_mae": 0.061993926763534546,
+          "edge_mae": null,
+          "background_mae": null
         }
       ]
     },
@@ -364,6 +490,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 19,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.058430191129446,
+          "decode_s": 1.1171645410358906
+        },
+        {
+          "solver": null,
+          "shift": null,
+          "updates": null,
+          "stream": null,
+          "cfg_batch": null,
+          "cache_threshold": null,
+          "cfg_reuse": null,
+          "dit_bits": null,
+          "decode_peak": 2.0611005034297705,
+          "decode_s": 0.9755217079073191
+        }
+      ],
+      "source_mae": [
+        7.581565856933594,
+        7.583699703216553
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -371,21 +527,36 @@
           "iou": 0.9832836456558773,
           "soft": 0.9736460447311401,
           "premult_mae": 0.30133306980133057,
-          "alpha_mae": 0.5256120562553406
+          "alpha_mae": 0.5256120562553406,
+          "edge_mae": 0.5658503174781799,
+          "background_mae": {
+            "dark": 0.2361133098602295,
+            "light": 0.4623595178127289
+          }
         },
         {
           "layer": 2,
           "iou": 0.9978573153066151,
           "soft": 0.9955882430076599,
           "premult_mae": 0.40800052881240845,
-          "alpha_mae": 0.2974482774734497
+          "alpha_mae": 0.2974482774734497,
+          "edge_mae": 0.3534488379955292,
+          "background_mae": {
+            "dark": 0.36937519907951355,
+            "light": 0.5483207106590271
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9997268915176392,
           "premult_mae": 1.9104335308074951,
-          "alpha_mae": 0.06958897411823273
+          "alpha_mae": 0.06958897411823273,
+          "edge_mae": 0.2240595817565918,
+          "background_mae": {
+            "dark": 1.9061498641967773,
+            "light": 1.905392050743103
+          }
         }
       ]
     },
@@ -424,6 +595,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.076677500270307
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 7,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.6606761668808758
+        }
+      ],
+      "source_mae": [
+        9.601787567138672,
+        9.461915016174316
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -431,21 +632,36 @@
           "iou": 0.9833512583351258,
           "soft": 0.9729083776473999,
           "premult_mae": 0.42618754506111145,
-          "alpha_mae": 0.6596936583518982
+          "alpha_mae": 0.6596936583518982,
+          "edge_mae": 0.708953320980072,
+          "background_mae": {
+            "dark": 0.3413580060005188,
+            "light": 0.5642699599266052
+          }
         },
         {
           "layer": 2,
           "iou": 0.9960799539112792,
           "soft": 0.9942153692245483,
           "premult_mae": 0.6538861989974976,
-          "alpha_mae": 0.4694102704524994
+          "alpha_mae": 0.4694102704524994,
+          "edge_mae": 0.6388117671012878,
+          "background_mae": {
+            "dark": 0.6025746464729309,
+            "light": 0.6693591475486755
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9996978640556335,
           "premult_mae": 2.5077641010284424,
-          "alpha_mae": 0.0769902914762497
+          "alpha_mae": 0.0769902914762497,
+          "edge_mae": 0.2486846148967743,
+          "background_mae": {
+            "dark": 2.503671646118164,
+            "light": 2.500919818878174
+          }
         }
       ]
     },
@@ -484,6 +700,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.076677500270307
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 5,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.099702459294349
+        }
+      ],
+      "source_mae": [
+        9.601787567138672,
+        9.416398048400879
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -491,21 +737,36 @@
           "iou": 0.985595639761225,
           "soft": 0.9741989374160767,
           "premult_mae": 0.47218403220176697,
-          "alpha_mae": 0.6256049275398254
+          "alpha_mae": 0.6256049275398254,
+          "edge_mae": 0.6724762916564941,
+          "background_mae": {
+            "dark": 0.3890421986579895,
+            "light": 0.5809255242347717
+          }
         },
         {
           "layer": 2,
           "iou": 0.9953420815386157,
           "soft": 0.9932176470756531,
           "premult_mae": 0.8294938206672668,
-          "alpha_mae": 0.5506824254989624
+          "alpha_mae": 0.5506824254989624,
+          "edge_mae": 0.746805727481842,
+          "background_mae": {
+            "dark": 0.7733030915260315,
+            "light": 0.8404144048690796
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9996558427810669,
           "premult_mae": 3.2892565727233887,
-          "alpha_mae": 0.08766131103038788
+          "alpha_mae": 0.08766131103038788,
+          "edge_mae": 0.28097477555274963,
+          "background_mae": {
+            "dark": 3.284891366958618,
+            "light": 3.2767837047576904
+          }
         }
       ]
     },
@@ -544,6 +805,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.076677500270307
+        },
+        {
+          "solver": "euler",
+          "shift": 3.0,
+          "updates": 5,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.055527999997139
+        }
+      ],
+      "source_mae": [
+        9.601787567138672,
+        9.499075889587402
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -551,21 +842,36 @@
           "iou": 0.9877120110764971,
           "soft": 0.9765063524246216,
           "premult_mae": 0.360135555267334,
-          "alpha_mae": 0.5689919590950012
+          "alpha_mae": 0.5689919590950012,
+          "edge_mae": 0.6120796203613281,
+          "background_mae": {
+            "dark": 0.2789660692214966,
+            "light": 0.48496013879776
+          }
         },
         {
           "layer": 2,
           "iou": 0.9963924692796212,
           "soft": 0.9945680499076843,
           "premult_mae": 0.5748562216758728,
-          "alpha_mae": 0.4407341182231903
+          "alpha_mae": 0.4407341182231903,
+          "edge_mae": 0.5994031429290771,
+          "background_mae": {
+            "dark": 0.526447594165802,
+            "light": 0.5943707227706909
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9996687769889832,
           "premult_mae": 3.329617500305176,
-          "alpha_mae": 0.0843876525759697
+          "alpha_mae": 0.0843876525759697,
+          "edge_mae": 0.266397088766098,
+          "background_mae": {
+            "dark": 3.3251187801361084,
+            "light": 3.3194823265075684
+          }
         }
       ]
     },
@@ -604,6 +910,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 5,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.099702459294349
+        },
+        {
+          "solver": "euler",
+          "shift": 3.0,
+          "updates": 5,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.055527999997139
+        }
+      ],
+      "source_mae": [
+        9.416398048400879,
+        9.499075889587402
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -611,21 +947,36 @@
           "iou": 0.9832605216488602,
           "soft": 0.972411572933197,
           "premult_mae": 0.46132561564445496,
-          "alpha_mae": 0.6687001585960388
+          "alpha_mae": 0.6687001585960388,
+          "edge_mae": 0.7199416160583496,
+          "background_mae": {
+            "dark": 0.37498682737350464,
+            "light": 0.6053962707519531
+          }
         },
         {
           "layer": 2,
           "iou": 0.9955682970492871,
           "soft": 0.9934525489807129,
           "premult_mae": 0.770160973072052,
-          "alpha_mae": 0.5317441821098328
+          "alpha_mae": 0.5317441821098328,
+          "edge_mae": 0.7209333777427673,
+          "background_mae": {
+            "dark": 0.7151152491569519,
+            "light": 0.7842732667922974
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9996517300605774,
           "premult_mae": 3.008769989013672,
-          "alpha_mae": 0.08871299028396606
+          "alpha_mae": 0.08871299028396606,
+          "edge_mae": 0.2866853177547455,
+          "background_mae": {
+            "dark": 3.0041751861572266,
+            "light": 2.995670795440674
+          }
         }
       ]
     },
@@ -664,6 +1015,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.076677500270307
+        },
+        {
+          "solver": "ab2",
+          "shift": 6,
+          "updates": 7,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.1039166413247585,
+          "decode_s": 1.2625467088073492
+        }
+      ],
+      "source_mae": [
+        9.601787567138672,
+        9.468315124511719
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -671,21 +1052,36 @@
           "iou": 0.9788244353182751,
           "soft": 0.9700397849082947,
           "premult_mae": 0.45260632038116455,
-          "alpha_mae": 0.7324455976486206
+          "alpha_mae": 0.7324455976486206,
+          "edge_mae": 0.7862123250961304,
+          "background_mae": {
+            "dark": 0.36763954162597656,
+            "light": 0.6324816942214966
+          }
         },
         {
           "layer": 2,
           "iou": 0.9961310194575914,
           "soft": 0.9941175580024719,
           "premult_mae": 0.6576797366142273,
-          "alpha_mae": 0.47745999693870544
+          "alpha_mae": 0.47745999693870544,
+          "edge_mae": 0.6482840180397034,
+          "background_mae": {
+            "dark": 0.6092392802238464,
+            "light": 0.6908435225486755
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9996941685676575,
           "premult_mae": 2.6880693435668945,
-          "alpha_mae": 0.07793127000331879
+          "alpha_mae": 0.07793127000331879,
+          "edge_mae": 0.24922239780426025,
+          "background_mae": {
+            "dark": 2.6835978031158447,
+            "light": 2.68007493019104
+          }
         }
       ]
     },
@@ -724,6 +1120,36 @@
         "条件生成済みから",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 7,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.0586895905435085,
+          "decode_s": 1.6606761668808758
+        },
+        {
+          "solver": "ab2",
+          "shift": 6,
+          "updates": 7,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.1039166413247585,
+          "decode_s": 1.2625467088073492
+        }
+      ],
+      "source_mae": [
+        9.461915016174316,
+        9.468315124511719
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -731,21 +1157,36 @@
           "iou": 0.9872283889769854,
           "soft": 0.9772675037384033,
           "premult_mae": 0.336444228887558,
-          "alpha_mae": 0.554999828338623
+          "alpha_mae": 0.554999828338623,
+          "edge_mae": 0.5965104103088379,
+          "background_mae": {
+            "dark": 0.2606855034828186,
+            "light": 0.4847571849822998
+          }
         },
         {
           "layer": 2,
           "iou": 0.9969195707434353,
           "soft": 0.994842529296875,
           "premult_mae": 0.5144714117050171,
-          "alpha_mae": 0.4186013340950012
+          "alpha_mae": 0.4186013340950012,
+          "edge_mae": 0.5690422654151917,
+          "background_mae": {
+            "dark": 0.4666953980922699,
+            "light": 0.5607366561889648
+          }
         },
         {
           "layer": 3,
           "iou": 1.0,
           "soft": 0.9996984601020813,
           "premult_mae": 2.941051483154297,
-          "alpha_mae": 0.07682818919420242
+          "alpha_mae": 0.07682818919420242,
+          "edge_mae": 0.25123146176338196,
+          "background_mae": {
+            "dark": 2.936096429824829,
+            "light": 2.934597969055176
+          }
         }
       ]
     },
@@ -786,6 +1227,36 @@
         "条件生成込み",
         "条件生成済みから"
       ],
+      "settings": [
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": true,
+          "cfg_batch": false,
+          "cache_threshold": 0.0,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 1.068851949647069,
+          "decode_s": 3.224135957658291
+        },
+        {
+          "solver": "euler",
+          "shift": 6,
+          "updates": 11,
+          "stream": false,
+          "cfg_batch": true,
+          "cache_threshold": 0.18,
+          "cfg_reuse": 1,
+          "dit_bits": null,
+          "decode_peak": 2.0842938628047705,
+          "decode_s": 2.228525457903743
+        }
+      ],
+      "source_mae": [
+        13.793694496154785,
+        24.018203735351562
+      ],
       "seed": 42,
       "alpha": [
         {
@@ -793,35 +1264,60 @@
           "iou": 0.982640419176338,
           "soft": 0.9794808626174927,
           "premult_mae": 1.869687795639038,
-          "alpha_mae": 1.6633843183517456
+          "alpha_mae": 1.6633843183517456,
+          "edge_mae": 2.1273486614227295,
+          "background_mae": {
+            "dark": 1.741544246673584,
+            "light": 1.3285835981369019
+          }
         },
         {
           "layer": 2,
           "iou": 0.9907918459827442,
           "soft": 0.9901586174964905,
           "premult_mae": 2.722956657409668,
-          "alpha_mae": 1.4110203981399536
+          "alpha_mae": 1.4110203981399536,
+          "edge_mae": 3.025714874267578,
+          "background_mae": {
+            "dark": 2.623610019683838,
+            "light": 2.3343563079833984
+          }
         },
         {
           "layer": 3,
           "iou": 0.95443138546804,
           "soft": 0.9425422549247742,
           "premult_mae": 6.245917320251465,
-          "alpha_mae": 5.8700785636901855
+          "alpha_mae": 5.8700785636901855,
+          "edge_mae": 8.376347541809082,
+          "background_mae": {
+            "dark": 5.87758731842041,
+            "light": 5.126458168029785
+          }
         },
         {
           "layer": 4,
           "iou": 0.8666666666666667,
           "soft": 0.8494791984558105,
           "premult_mae": 3.0240869522094727,
-          "alpha_mae": 3.361603260040283
+          "alpha_mae": 3.361603260040283,
+          "edge_mae": 3.541008710861206,
+          "background_mae": {
+            "dark": 2.768345355987549,
+            "light": 1.1918234825134277
+          }
         },
         {
           "layer": 5,
           "iou": 1.0,
           "soft": 0.9999938011169434,
           "premult_mae": 24.893491744995117,
-          "alpha_mae": 0.0015966021455824375
+          "alpha_mae": 0.0015966021455824375,
+          "edge_mae": 1.2335329055786133,
+          "background_mae": {
+            "dark": 24.893409729003906,
+            "light": 24.892257690429688
+          }
         }
       ]
     }

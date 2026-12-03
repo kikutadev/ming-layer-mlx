@@ -35,19 +35,25 @@ specs=[
 full=[]
 for id,title,method,report,base,cand,status,note in specs:
  r=read(report);dest=D/id;dest.mkdir(exist_ok=True)
- result=[]; timing=[]
+ result=[]; timing=[]; settings=[]
  for mode,run in [('baseline',base),('candidate',cand)]:
   p=ROOT/'outputs'/run;m=json.loads((p/'result.json').read_text());assert m['stage']=='generated_pending_visual_qa'
   files=['composite.png']+[f'layer-{i:02d}.png' for i in range(1,m['num_layers']+1)]
   for f in files:
    out=dest/(mode+'-'+f);shutil.copy2(p/f,out);assert hashlib.sha256(out.read_bytes()).digest()==hashlib.sha256((p/f).read_bytes()).digest()
   timing.append('条件生成込み' if 'llm_s' in m else '条件生成済みから')
+  opt=m.get('optimization',{}); stats=m.get('sampling_stats',{})
+  settings.append(dict(solver=opt.get('solver','euler') if opt else None,shift=(opt.get('scheduler_shift') or 6) if opt else None,
+      updates=len(stats['model_steps']) if 'model_steps' in stats else None,stream=opt.get('stream_dit',False) if opt else None,
+      cfg_batch=opt.get('cfg_batch',False) if opt else None,cache_threshold=opt.get('block_cache_threshold',0) if opt else None,
+      cfg_reuse=opt.get('cfg_reuse',1) if opt else None,dit_bits=opt.get('dit_bits'),
+      decode_peak=m.get('decode_peak_gib'),decode_s=m.get('decode_s')))
   result.append({'size':m['bucket'][::-1],'layers':m['num_layers'],'steps':m['steps'],'cfg':m['cfg'],'seed':m['seed'],'input_sha':m['input_sha256'],'prompt':m['prompt']})
  assert all(result[0][k]==result[1][k] for k in result[0] if k!='steps'),id
  if result[0]['steps']!=result[1]['steps']:assert r['step_counts']==[result[0]['steps'],result[1]['steps']],id
  layer_names=['手前の花','人物','温室・背景'] if id.startswith('greenhouse') else ['前髪・横髪','人物','背景'] if id.startswith('cafe') else ['手前の木・雪草・岩','村・橋・道','森林','遠くの雪山','空']
  assert len(layer_names)==result[0]['layers']
- full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae')} for x in r['layers']]))
+ full.append(dict(id=id,layer_names=layer_names,title=title,method=method,status=status,note=note,baseline=r['baseline'],candidate=r['candidate'],composite_mae=r['composite_rgb_mae'],layers=result[0]['layers'],size=result[0]['size'],steps=result[0]['steps'],candidate_steps=result[1]['steps'],timing=timing,settings=settings,source_mae=[r.get('baseline_to_source_mae'),r.get('candidate_to_source_mae')],seed=result[0]['seed'],alpha=[{'layer':x['layer'],'iou':x.get('alpha_iou'),'soft':x.get('soft_alpha_iou'),'premult_mae':x.get('premult_rgb_mae'),'alpha_mae':x.get('alpha_mae'),'edge_mae':x.get('fractional_edge_alpha_mae'),'background_mae':x.get('composite_over_background_rgb_mae')} for x in r['layers']]))
 solvers=[]
 for label,run,comparison in [
  ('12 Euler','greenhouse-3-stream-all-512-s42',None),

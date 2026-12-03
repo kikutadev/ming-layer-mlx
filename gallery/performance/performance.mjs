@@ -17,8 +17,26 @@ try{
  const base=d.quant.find(x=>x.mode==='bf16').seconds;
  for(const x of d.quant)row('quant',[x.mode,time(x.seconds),(base/x.seconds).toFixed(2)+'×',(x.relative_rmse*100).toFixed(3)+'%']);
  let selected;
- function show(){const f=$('layer').value;$('baseline').src=selected.id+'/baseline-'+f;$('candidate').src=selected.id+'/candidate-'+f;$('baseline').style.background=$('background').value;$('candidate').style.background=$('background').value;const i=$('layer').selectedIndex-1;const x=selected.alpha[i];$('quality').textContent=i<0?'基準との合成RGB平均絶対誤差：'+selected.composite_mae.toFixed(2)+' / 255':('α≥128の重なり（IoU）：'+(x.iou*100).toFixed(2)+'%'+(x.soft==null?'':' / ソフトα IoU：'+(x.soft*100).toFixed(2)+'%')+(x.premult_mae==null?'':' / 透過考慮RGB平均誤差：'+x.premult_mae.toFixed(2)+' / 255'))}
- function selectExperiment(){selected=d.full.find(x=>x.id===$('experiment').value);$('layer').replaceChildren(new Option('再合成','composite.png'));for(let i=1;i<=selected.layers;i++)$('layer').add(new Option(selected.layer_names?.[i-1]||'レイヤー '+i,'layer-'+String(i).padStart(2,'0')+'.png'));$('review').textContent=selected.status+'：'+selected.note;$('review').className='review '+(selected.status==='不採用'?'bad':'');$('baseline-label').textContent='BF16 基準 · '+selected.steps+' step';$('candidate-label').textContent=selected.method+' · '+selected.candidate_steps+' step';show()}
+ function show(){const f=$('layer').value;$('baseline').src=selected.id+'/baseline-'+f;$('candidate').src=selected.id+'/candidate-'+f;$('baseline').style.background=$('background').value;$('candidate').style.background=$('background').value;const i=$('layer').selectedIndex-1;const x=selected.alpha[i];$('quality').textContent=i<0?'基準との合成RGB平均絶対誤差：'+selected.composite_mae.toFixed(2)+' / 255':('α≥128の重なり（IoU）：'+(x.iou*100).toFixed(2)+'%'+(x.soft==null?'':' / ソフトα IoU：'+(x.soft*100).toFixed(2)+'%')+(x.premult_mae==null?'':' / 透過考慮RGB平均誤差：'+x.premult_mae.toFixed(2)+' / 255')+(x.edge_mae==null?'':' / 半透明境界のα平均誤差：'+x.edge_mae.toFixed(2)+' / 255')+(!x.background_mae?'':' / 黒・白背景RGB差：'+x.background_mae.dark.toFixed(2)+' / '+x.background_mae.light.toFixed(2)+' (0–255)'))}
+ function showSettings(){
+  $('settings').replaceChildren();
+  const a=selected.settings||[];
+  if(a.length!==2)return;
+  const val=(v,fmt)=>v==null?'未記録':fmt(v);
+  const pairs=[
+   ['積分法 / shift',x=>val(x.solver,v=>v+' / '+x.shift)],
+   ['有効DiT更新',x=>val(x.updates,String)],
+   ['DiT重み / 読込',x=>val(x.stream,v=>(x.dit_bits?'Q'+x.dit_bits:'BF16')+' / '+(v?'逐次':'常駐'))],
+   ['CFG評価',x=>val(x.cfg_batch,v=>(v?'バッチ':'逐次')+' / 再利用間隔 '+x.cfg_reuse)],
+   ['残差キャッシュ閾値',x=>val(x.cache_threshold,v=>v?String(v):'無効')],
+   ['復号時間',x=>val(x.decode_s,time)],
+   ['復号MLXピーク',x=>val(x.decode_peak,mem)]
+  ];
+  for(const [label,fmt] of pairs)row('settings',[label,...a.map(fmt)]);
+  row('settings',['計測区間',...selected.timing]);
+  row('settings',['原画とのRGB平均誤差',...(selected.source_mae||[null,null]).map(x=>val(x,v=>v.toFixed(2)+' / 255'))]);
+ }
+ function selectExperiment(){selected=d.full.find(x=>x.id===$('experiment').value);$('layer').replaceChildren(new Option('再合成','composite.png'));for(let i=1;i<=selected.layers;i++)$('layer').add(new Option(selected.layer_names?.[i-1]||'レイヤー '+i,'layer-'+String(i).padStart(2,'0')+'.png'));$('review').textContent=selected.status+'：'+selected.note;$('review').className='review '+(selected.status==='不採用'?'bad':'');$('baseline-label').textContent='BF16 基準 · '+selected.steps+' step';$('candidate-label').textContent=selected.method+' · '+selected.candidate_steps+' step';showSettings();show()}
  $('experiment').onchange=selectExperiment;$('layer').onchange=show;$('background').onchange=show;selectExperiment();
  document.documentElement.dataset.ready='true';
 }catch(e){$('error').textContent=String(e)}

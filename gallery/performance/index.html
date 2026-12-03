@@ -13,6 +13,7 @@
 <h3>生成画像の比較</h3><div class="compare-controls"><label>比較対象 <select id="experiment"></select></label><label>表示 <select id="layer"></select></label><label>背景 <select id="background"><option value="#777">グレー</option><option value="#fff">白</option><option value="#222">黒</option></select></label></div>
 <div class="compare"><figure><figcaption id="baseline-label">BF16 基準</figcaption><img id="baseline" alt="基準の生成画像"></figure><figure><figcaption id="candidate-label">高速化候補</figcaption><img id="candidate" alt="候補の生成画像"></figure></div>
 <p id="review" class="review"></p><p id="quality" class="note"></p>
+<details><summary>比較の実行条件・原画との差</summary><div class="scroll"><table><thead><tr><th>項目</th><th>基準</th><th>候補</th></tr></thead><tbody id="settings"></tbody></table></div><p class="note">原画との色差は再合成の忠実度であり、個別レイヤーや遮蔽補完の正解を示さない。背景色別の差は各レイヤーを同じ無地背景に重ねたときの基準との差。</p></details>
 </section>
 <section><h2>拡散モデル：1ステップ</h2><p class="note">12ステップ設定の最初のCFG更新。各方式を独立プロセスで実行。全生成時間ではない。MLXのピーク割当量を計測。</p>
 <div class="scroll"><table><thead><tr><th>入力</th><th>解像度設定 / 層</th><th>トークン</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>latent</th></tr></thead><tbody id="dit"></tbody></table></div></section>
