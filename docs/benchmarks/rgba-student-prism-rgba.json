@@ -1,0 +1,687 @@
+{
+  "scope": "Quantized PNGs on fixed development sources. Mean per-case foreground metrics exclude final background; hidden RGB uses teacher transmittance and alpha. Teacher is not ground truth for Ming cases.",
+  "summary": {
+    "ming": {
+      "cases": 2,
+      "foreground_alpha_iou": 0.2397545889019966,
+      "foreground_visible_iou": 0.21552114337682723,
+      "foreground_hidden_rgb_mae": 0.28721504379063845,
+      "background_hidden_rgb_mae": 0.26047828048467636
+    },
+    "prism": {
+      "cases": 7,
+      "foreground_alpha_iou": 0.1499241769235674,
+      "foreground_visible_iou": 0.09639171917501235,
+      "foreground_hidden_rgb_mae": 0.39999867644574905,
+      "background_hidden_rgb_mae": 0.31637960246631075
+    }
+  },
+  "cases": {
+    "forest-elf": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.06629255414009094,
+        "visible_iou": 0.06629255414009094,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.12639567255973816
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.17720188200473785,
+        "visible_iou": 0.17896206676959991,
+        "hidden_alpha_iou": 0.004187113139778376,
+        "hidden_rgb_mae": 0.11432052403688431,
+        "hidden_target_fraction": 0.0002975528477691114,
+        "visible_rgb_mae": 0.10760451853275299
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.26208165287971497,
+        "visible_iou": 0.13988880813121796,
+        "hidden_alpha_iou": 0.012645168229937553,
+        "hidden_rgb_mae": 0.16972030699253082,
+        "hidden_target_fraction": 0.0031860237941145897,
+        "visible_rgb_mae": 0.08664138615131378
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.14961951971054077,
+        "visible_iou": 0.08421654999256134,
+        "hidden_alpha_iou": 0.0377034917473793,
+        "hidden_rgb_mae": 0.20493093132972717,
+        "hidden_target_fraction": 0.01088699046522379,
+        "visible_rgb_mae": 0.09757029265165329
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.4282734990119934,
+        "visible_iou": 0.31546393036842346,
+        "hidden_alpha_iou": 0.22391578555107117,
+        "hidden_rgb_mae": 0.21871469914913177,
+        "hidden_target_fraction": 0.16537590324878693,
+        "visible_rgb_mae": 0.05812807008624077
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.9258696436882019,
+        "visible_iou": 0.15767841041088104,
+        "hidden_alpha_iou": 0.6602312326431274,
+        "hidden_rgb_mae": 0.20497964322566986,
+        "hidden_target_fraction": 0.7242511510848999,
+        "visible_rgb_mae": 0.07318829745054245
+      }
+    ],
+    "greenhouse": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.18279486894607544,
+        "visible_iou": 0.18279486894607544,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.0666249617934227
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.34283584356307983,
+        "visible_iou": 0.3653601408004761,
+        "hidden_alpha_iou": 0.031995739787817,
+        "hidden_rgb_mae": 0.3975084722042084,
+        "hidden_target_fraction": 0.01305312104523182,
+        "visible_rgb_mae": 0.0754784643650055
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.9384589195251465,
+        "visible_iou": 0.16535188257694244,
+        "hidden_alpha_iou": 0.39477598667144775,
+        "hidden_rgb_mae": 0.31597691774368286,
+        "hidden_target_fraction": 0.39768925309181213,
+        "visible_rgb_mae": 0.10862978547811508
+      }
+    ],
+    "prism-000001258": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.015983030200004578,
+        "visible_iou": 0.015983030200004578,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.033511437475681305
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.12201233953237534,
+        "visible_iou": 0.15384328365325928,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.09165556728839874
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.01631219871342182,
+        "visible_iou": 0.0021990330424159765,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.03274277225136757
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.08147967606782913,
+        "visible_iou": 0.0028113476000726223,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.047274358570575714
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.08222629129886627,
+        "visible_iou": 0.04170668125152588,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.06850522756576538
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.03926331549882889,
+        "visible_iou": 0.00012884412717539817,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.06357995420694351
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.12579292058944702,
+        "visible_iou": 0.0003039436705876142,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.06302813440561295
+      },
+      {
+        "layer": 8,
+        "alpha_iou": 0.6085696220397949,
+        "visible_iou": 0.5151384472846985,
+        "hidden_alpha_iou": 0.005361356306821108,
+        "hidden_rgb_mae": 0.31065529584884644,
+        "hidden_target_fraction": 0.0005042499979026616,
+        "visible_rgb_mae": 0.031703922897577286
+      },
+      {
+        "layer": 9,
+        "alpha_iou": 0.9971403479576111,
+        "visible_iou": 0.7699759006500244,
+        "hidden_alpha_iou": 0.44134265184402466,
+        "hidden_rgb_mae": 0.32409343123435974,
+        "hidden_target_fraction": 0.16100181639194489,
+        "visible_rgb_mae": 0.05111819878220558
+      }
+    ],
+    "prism-000001272": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.029140742495656013,
+        "visible_iou": 0.029140742495656013,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.05859789997339249
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.018931228667497635,
+        "visible_iou": 0.024611476808786392,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.04591985419392586
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.03687321022152901,
+        "visible_iou": 0.03894218057394028,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.16348569095134735
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.058391720056533813,
+        "visible_iou": 0.02002602629363537,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 4.693206934192062e-10,
+        "visible_rgb_mae": 0.07477442920207977
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.1210557296872139,
+        "visible_iou": 0.07548286765813828,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.052801601588726044
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.19895628094673157,
+        "visible_iou": 0.11188679933547974,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.039246510714292526
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.002713087247684598,
+        "visible_iou": 0.0037591122090816498,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.13281495869159698
+      },
+      {
+        "layer": 8,
+        "alpha_iou": 0.17206299304962158,
+        "visible_iou": 0.09738054126501083,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.05662567541003227
+      },
+      {
+        "layer": 9,
+        "alpha_iou": 0.24779383838176727,
+        "visible_iou": 0.27291110157966614,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.038024142384529114
+      },
+      {
+        "layer": 10,
+        "alpha_iou": 0.9971233010292053,
+        "visible_iou": 0.6567389369010925,
+        "hidden_alpha_iou": 0.36266109347343445,
+        "hidden_rgb_mae": 0.2931252717971802,
+        "hidden_target_fraction": 0.2096933126449585,
+        "visible_rgb_mae": 0.046225376427173615
+      }
+    ],
+    "prism-000001277": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.0780869871377945,
+        "visible_iou": 0.0780869871377945,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.09909167140722275
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.037721600383520126,
+        "visible_iou": 0.00237556966021657,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.08805069327354431
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.21570239961147308,
+        "visible_iou": 0.22039853036403656,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.09411629289388657
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.09322350472211838,
+        "visible_iou": 0.012292648665606976,
+        "hidden_alpha_iou": 2.462156226101797e-05,
+        "hidden_rgb_mae": 0.26833006739616394,
+        "hidden_target_fraction": 2.6514451747061685e-05,
+        "visible_rgb_mae": 0.08712039142847061
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.24184100329875946,
+        "visible_iou": 0.22592155635356903,
+        "hidden_alpha_iou": 0.07060065865516663,
+        "hidden_rgb_mae": 0.55564284324646,
+        "hidden_target_fraction": 0.016525201499462128,
+        "visible_rgb_mae": 0.042149223387241364
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.13913807272911072,
+        "visible_iou": 0.06580299884080887,
+        "hidden_alpha_iou": 0.009475909173488617,
+        "hidden_rgb_mae": 0.37286150455474854,
+        "hidden_target_fraction": 0.014806060120463371,
+        "visible_rgb_mae": 0.049801405519247055
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.9976015686988831,
+        "visible_iou": 0.4713837802410126,
+        "hidden_alpha_iou": 0.3371732234954834,
+        "hidden_rgb_mae": 0.5688604116439819,
+        "hidden_target_fraction": 0.24022532999515533,
+        "visible_rgb_mae": 0.08137985318899155
+      }
+    ],
+    "prism-000001281": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.0628616139292717,
+        "visible_iou": 0.0628616139292717,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.10294400155544281
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.11000563204288483,
+        "visible_iou": 0.045037511736154556,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.07480118423700333
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.15198442339897156,
+        "visible_iou": 0.039716947823762894,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.04516104608774185
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.1343439519405365,
+        "visible_iou": 0.129623144865036,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.048519317060709
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.0977059006690979,
+        "visible_iou": 0.017701944336295128,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.033850014209747314
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.4343346357345581,
+        "visible_iou": 0.49044573307037354,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.02951076626777649
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.0750526413321495,
+        "visible_iou": 0.1104254424571991,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.03652622178196907
+      },
+      {
+        "layer": 8,
+        "alpha_iou": 0.22083798050880432,
+        "visible_iou": 0.006564362905919552,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.03402525186538696
+      },
+      {
+        "layer": 9,
+        "alpha_iou": 0.13787923753261566,
+        "visible_iou": 0.005633799824863672,
+        "hidden_alpha_iou": 0.026329193264245987,
+        "hidden_rgb_mae": 0.22439318895339966,
+        "hidden_target_fraction": 0.08778397738933563,
+        "visible_rgb_mae": 0.04928199574351311
+      },
+      {
+        "layer": 10,
+        "alpha_iou": 0.9954740405082703,
+        "visible_iou": 0.716332197189331,
+        "hidden_alpha_iou": 0.5725286602973938,
+        "hidden_rgb_mae": 0.23207783699035645,
+        "hidden_target_fraction": 0.2970390021800995,
+        "visible_rgb_mae": 0.05305546894669533
+      }
+    ],
+    "prism-000001288": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.05005562677979469,
+        "visible_iou": 0.05005562677979469,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.2210821807384491
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.07698416709899902,
+        "visible_iou": 0.03064456209540367,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.1470770537853241
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.04086281731724739,
+        "visible_iou": 0.02808760665357113,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.10022687911987305
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.07851913571357727,
+        "visible_iou": 0.0930304229259491,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.09515813738107681
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.0612131729722023,
+        "visible_iou": 0.00327874138019979,
+        "hidden_alpha_iou": 0.026234524324536324,
+        "hidden_rgb_mae": 0.7589560747146606,
+        "hidden_target_fraction": 0.0045621357858181,
+        "visible_rgb_mae": 0.06040326878428459
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.09460186958312988,
+        "visible_iou": 0.007032834459096193,
+        "hidden_alpha_iou": 0.0061219679191708565,
+        "hidden_rgb_mae": 0.6695663928985596,
+        "hidden_target_fraction": 0.0016633433988317847,
+        "visible_rgb_mae": 0.043104108422994614
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.4406392574310303,
+        "visible_iou": 0.13046428561210632,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.039334893226623535
+      },
+      {
+        "layer": 8,
+        "alpha_iou": 0.02199094183743,
+        "visible_iou": 0.029316211119294167,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.1330363005399704
+      },
+      {
+        "layer": 9,
+        "alpha_iou": 0.09664548188447952,
+        "visible_iou": 0.02528848685324192,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.08449070155620575
+      },
+      {
+        "layer": 10,
+        "alpha_iou": 0.9963080286979675,
+        "visible_iou": 0.32505956292152405,
+        "hidden_alpha_iou": 0.4545987844467163,
+        "hidden_rgb_mae": 0.2991447150707245,
+        "hidden_target_fraction": 0.3710033595561981,
+        "visible_rgb_mae": 0.060738347470760345
+      }
+    ],
+    "prism-000001303": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.16342641413211823,
+        "visible_iou": 0.16342641413211823,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.05105157941579819
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.25517985224723816,
+        "visible_iou": 0.09900315850973129,
+        "hidden_alpha_iou": 0.1573006808757782,
+        "hidden_rgb_mae": 0.34800395369529724,
+        "hidden_target_fraction": 0.015298978425562382,
+        "visible_rgb_mae": 0.030297022312879562
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.11148841679096222,
+        "visible_iou": 0.025392532348632812,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.04768110811710358
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.5472299456596375,
+        "visible_iou": 0.5920903086662292,
+        "hidden_alpha_iou": 0.00813544262200594,
+        "hidden_rgb_mae": 0.50761479139328,
+        "hidden_target_fraction": 0.0013297304976731539,
+        "visible_rgb_mae": 0.03903466835618019
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.21970412135124207,
+        "visible_iou": 0.03432273119688034,
+        "hidden_alpha_iou": 0.08146937936544418,
+        "hidden_rgb_mae": 0.3564947247505188,
+        "hidden_target_fraction": 0.01287442073225975,
+        "visible_rgb_mae": 0.0481233112514019
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.1182415783405304,
+        "visible_iou": 0.09459500759840012,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.03296709060668945
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.4573354721069336,
+        "visible_iou": 0.19830577075481415,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.07163724303245544
+      },
+      {
+        "layer": 8,
+        "alpha_iou": 0.1537112444639206,
+        "visible_iou": 0.033049583435058594,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.025896819308400154
+      },
+      {
+        "layer": 9,
+        "alpha_iou": 0.9978715181350708,
+        "visible_iou": 0.8264874219894409,
+        "hidden_alpha_iou": 0.6796082854270935,
+        "hidden_rgb_mae": 0.24041956663131714,
+        "hidden_target_fraction": 0.27873387932777405,
+        "visible_rgb_mae": 0.037604693323373795
+      }
+    ],
+    "prism-000001308": [
+      {
+        "layer": 1,
+        "alpha_iou": 0.08547482639551163,
+        "visible_iou": 0.08547482639551163,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.06361760199069977
+      },
+      {
+        "layer": 2,
+        "alpha_iou": 0.23266373574733734,
+        "visible_iou": 0.03900648280978203,
+        "hidden_alpha_iou": 0.00021533688413910568,
+        "hidden_rgb_mae": 0.09012344479560852,
+        "hidden_target_fraction": 4.60415321867913e-06,
+        "visible_rgb_mae": 0.05526701360940933
+      },
+      {
+        "layer": 3,
+        "alpha_iou": 0.07027726620435715,
+        "visible_iou": 0.07028166204690933,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.12076742947101593
+      },
+      {
+        "layer": 4,
+        "alpha_iou": 0.2315617799758911,
+        "visible_iou": 0.1391204297542572,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.06924161314964294
+      },
+      {
+        "layer": 5,
+        "alpha_iou": 0.24283605813980103,
+        "visible_iou": 0.29277530312538147,
+        "hidden_alpha_iou": null,
+        "hidden_rgb_mae": null,
+        "hidden_target_fraction": 0.0,
+        "visible_rgb_mae": 0.041420262306928635
+      },
+      {
+        "layer": 6,
+        "alpha_iou": 0.13112880289554596,
+        "visible_iou": 0.09170307964086533,
+        "hidden_alpha_iou": 0.01775769144296646,
+        "hidden_rgb_mae": 0.4176318645477295,
+        "hidden_target_fraction": 0.0066025881096720695,
+        "visible_rgb_mae": 0.052654627710580826
+      },
+      {
+        "layer": 7,
+        "alpha_iou": 0.13890212774276733,
+        "visible_iou": 0.033883970230817795,
+        "hidden_alpha_iou": 0.04500008001923561,
+        "hidden_rgb_mae": 0.5353438258171082,
+        "hidden_target_fraction": 0.022791242226958275,
+        "visible_rgb_mae": 0.04453536495566368
+      },
+      {
+        "layer": 8,
+        "alpha_iou": 0.9998226761817932,
+        "visible_iou": 0.557818591594696,
+        "hidden_alpha_iou": 0.5190320014953613,
+        "hidden_rgb_mae": 0.2569359838962555,
+        "hidden_target_fraction": 0.3621106743812561,
+        "visible_rgb_mae": 0.036498840898275375
+      }
+    ]
+  }
+}
