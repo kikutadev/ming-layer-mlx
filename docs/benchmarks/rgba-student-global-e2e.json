@@ -1,0 +1,34 @@
+{
+  "scope": "Experimental RGBA student; fresh condition and image features, no precomputed target. Not a validated release.",
+  "input_sha256": "85938084d38e9b2ae18d5494ad87288562ecf66806b7c72d941352f3567c3261",
+  "student_sha256": "8d8ff52a7cf001e6406349c694d1c76fff9ba995fdfbfcf5f5f9807484b48db8",
+  "bucket": [
+    1248,
+    832
+  ],
+  "layers": 6,
+  "vision_s": 1.5852128327824175,
+  "vision_peak_gib": 1.5475201718509197,
+  "llm_streaming": true,
+  "llm_s": 3.473653541877866,
+  "llm_peak_gib": 1.0993687706068158,
+  "connector_streaming": true,
+  "connector_s": 1.7922612503170967,
+  "connector_peak_gib": 0.3599381763488054,
+  "feature_s": 3.780872041825205,
+  "load_s": 0.013896457850933075,
+  "predict_s": 0.47222554171457887,
+  "predict_peak_gib": 1.773894077166915,
+  "write_s": 0.715891582891345,
+  "total_s": 12.160470542032272,
+  "stage": "experimental_unvalidated_output",
+  "visual_review": "FAIL: global context and independent hidden-color head create white blurred holes and color artifacts; body parts still mixed. Compared with the smaller combined-data model, foreground IoU declines on Ming development cases and hidden background RGB error worsens. Do not adopt.",
+  "cached_feature_exact_png": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}
