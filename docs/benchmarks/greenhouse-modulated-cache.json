@@ -1,0 +1,1365 @@
+{
+  "scope": "Exact adjacent steps 1/2, three native joint blocks, both CFG branches; same selected rows, no propagated quality claim",
+  "capture_s": 73.98450516723096,
+  "source_sha256": "fb819e6bc4ec9d4fd4b9e67a505e3f42a4451380cd99fe1e2fa85de9795169da",
+  "conditions_sha256": "531567f9ee8ec6e75ac5784a9a06a9fd138f1b40c019c093d24e85b43c4ef277",
+  "rows": [
+    {
+      "block": 0,
+      "branch": 0,
+      "policies": [
+        {
+          "fraction": 0.5,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.0073222610341895766,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.0002545446283501379,
+            "worst_frame_output_rmse": 0.00030111239613357237,
+            "selected_residual_rmse": 0.09219003362628972
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.006676074141242834,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00019104296554248412,
+            "worst_frame_output_rmse": 0.00027453933587571214,
+            "selected_residual_rmse": 0.06919123586140362
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.07071204193950935,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0027368259390244377,
+            "worst_frame_output_rmse": 0.0029584661598357595,
+            "selected_residual_rmse": 0.09414501692788675
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.058528764461606056,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.002269889804470614,
+            "worst_frame_output_rmse": 0.002448739483223878,
+            "selected_residual_rmse": 0.07808272021219517
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.07071204193950935,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0027368259390244377,
+            "worst_frame_output_rmse": 0.0029584661598357595,
+            "selected_residual_rmse": 0.09414501692788675
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.058528764461606056,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.002269889804470614,
+            "worst_frame_output_rmse": 0.002448739483223878,
+            "selected_residual_rmse": 0.07808272021219517
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.0073222610341895766,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.0002545446283501379,
+            "worst_frame_output_rmse": 0.00030111239613357237,
+            "selected_residual_rmse": 0.09219003362628972
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.006676074141242834,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00019104296554248412,
+            "worst_frame_output_rmse": 0.00027453933587571214,
+            "selected_residual_rmse": 0.06919123586140362
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.08621650044651646,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0033059059582793275,
+            "worst_frame_output_rmse": 0.003607145148045395,
+            "selected_residual_rmse": 0.09286294474853556
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.07210400617699705,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0027554236378248788,
+            "worst_frame_output_rmse": 0.0030167034696256785,
+            "selected_residual_rmse": 0.07739988864393481
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.08621650044651646,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0033059059582793275,
+            "worst_frame_output_rmse": 0.003607145148045395,
+            "selected_residual_rmse": 0.09286294474853556
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.07210400617699705,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0027554236378248788,
+            "worst_frame_output_rmse": 0.0030167034696256785,
+            "selected_residual_rmse": 0.07739988864393481
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.0073222610341895766,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.0002545446283501379,
+            "worst_frame_output_rmse": 0.00030111239613357237,
+            "selected_residual_rmse": 0.09219003362628972
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.006676074141242834,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00019104296554248412,
+            "worst_frame_output_rmse": 0.00027453933587571214,
+            "selected_residual_rmse": 0.06919123586140362
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.09403917893620636,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.0036169817974256798,
+            "worst_frame_output_rmse": 0.003934432112984414,
+            "selected_residual_rmse": 0.09276565502320082
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.07855722299617372,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.003008898222617873,
+            "worst_frame_output_rmse": 0.0032866945921836872,
+            "selected_residual_rmse": 0.0771699804289731
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.09403917893620636,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.0036169817974256798,
+            "worst_frame_output_rmse": 0.003934432112984414,
+            "selected_residual_rmse": 0.09276565502320082
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.07855722299617372,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.003008898222617873,
+            "worst_frame_output_rmse": 0.0032866945921836872,
+            "selected_residual_rmse": 0.0771699804289731
+          }
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "policies": [
+        {
+          "fraction": 0.5,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.006213351865784047,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00019612753429062437,
+            "worst_frame_output_rmse": 0.00025184529955582367,
+            "selected_residual_rmse": 0.0714177334796219
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.005436353244649541,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00017207126979054953,
+            "worst_frame_output_rmse": 0.00022035127592396085,
+            "selected_residual_rmse": 0.06265790333748686
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.06400103545388386,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0023697224576729663,
+            "worst_frame_output_rmse": 0.00254270201803796,
+            "selected_residual_rmse": 0.08325536122545249
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.05380707367569632,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.001995880229176183,
+            "worst_frame_output_rmse": 0.0021377053331971944,
+            "selected_residual_rmse": 0.07012117765300514
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.06400103545388386,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0023697224576729663,
+            "worst_frame_output_rmse": 0.00254270201803796,
+            "selected_residual_rmse": 0.08325536122545249
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.05380707367569632,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.001995880229176183,
+            "worst_frame_output_rmse": 0.0021377053331971944,
+            "selected_residual_rmse": 0.07012117765300514
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.006213351865784047,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00019612753429062437,
+            "worst_frame_output_rmse": 0.00025184529955582367,
+            "selected_residual_rmse": 0.0714177334796219
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.005436353244649541,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00017207126979054953,
+            "worst_frame_output_rmse": 0.00022035127592396085,
+            "selected_residual_rmse": 0.06265790333748686
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.07695053058016078,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0029149146055707956,
+            "worst_frame_output_rmse": 0.003057173497392111,
+            "selected_residual_rmse": 0.08365486308553371
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.06499821497046329,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0024447969762252013,
+            "worst_frame_output_rmse": 0.0025823190390934967,
+            "selected_residual_rmse": 0.07016300097683217
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.07695053058016078,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0029149146055707956,
+            "worst_frame_output_rmse": 0.003057173497392111,
+            "selected_residual_rmse": 0.08365486308553371
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.06499821497046329,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.0024447969762252013,
+            "worst_frame_output_rmse": 0.0025823190390934967,
+            "selected_residual_rmse": 0.07016300097683217
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.006213351865784047,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00019612753429062437,
+            "worst_frame_output_rmse": 0.00025184529955582367,
+            "selected_residual_rmse": 0.0714177334796219
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.005436353244649541,
+            "reused": 18,
+            "total": 6016,
+            "reuse_fraction": 0.0029920212765957447,
+            "generated_output_rmse": 0.00017207126979054953,
+            "worst_frame_output_rmse": 0.00022035127592396085,
+            "selected_residual_rmse": 0.06265790333748686
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.08374023602342336,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.003208845459820336,
+            "worst_frame_output_rmse": 0.0033269222227062007,
+            "selected_residual_rmse": 0.08412608062401321
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.07071442853039886,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.002685285788105486,
+            "worst_frame_output_rmse": 0.0028094189235142275,
+            "selected_residual_rmse": 0.07039995273606206
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.08374023602342336,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.003208845459820336,
+            "worst_frame_output_rmse": 0.0033269222227062007,
+            "selected_residual_rmse": 0.08412608062401321
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.07071442853039886,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.002685285788105486,
+            "worst_frame_output_rmse": 0.0028094189235142275,
+            "selected_residual_rmse": 0.07039995273606206
+          }
+        }
+      ]
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "policies": [
+        {
+          "fraction": 0.5,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.0940533173174477,
+            "reused": 1529,
+            "total": 6016,
+            "reuse_fraction": 0.254155585106383,
+            "generated_output_rmse": 0.003309586054085994,
+            "worst_frame_output_rmse": 0.004013552961360736,
+            "selected_residual_rmse": 0.11782826011764366
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.0946355179256364,
+            "reused": 1529,
+            "total": 6016,
+            "reuse_fraction": 0.254155585106383,
+            "generated_output_rmse": 0.003317141956416023,
+            "worst_frame_output_rmse": 0.004019737058521069,
+            "selected_residual_rmse": 0.11809726621406079
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.09877051295817,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0036708422670938576,
+            "worst_frame_output_rmse": 0.004013552961360736,
+            "selected_residual_rmse": 0.11273775261664344
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.0993217390736328,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0036760617684473075,
+            "worst_frame_output_rmse": 0.004019737058521069,
+            "selected_residual_rmse": 0.11289805229980943
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.09877051295817,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0036708422670938576,
+            "worst_frame_output_rmse": 0.004013552961360736,
+            "selected_residual_rmse": 0.11273775261664344
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.0993217390736328,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0036760617684473075,
+            "worst_frame_output_rmse": 0.004019737058521069,
+            "selected_residual_rmse": 0.11289805229980943
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.0940533173174477,
+            "reused": 1543,
+            "total": 6016,
+            "reuse_fraction": 0.25648271276595747,
+            "generated_output_rmse": 0.003333194429114808,
+            "worst_frame_output_rmse": 0.004090166017561725,
+            "selected_residual_rmse": 0.11808796641511561
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.0946355179256364,
+            "reused": 1543,
+            "total": 6016,
+            "reuse_fraction": 0.25648271276595747,
+            "generated_output_rmse": 0.003338455267307739,
+            "worst_frame_output_rmse": 0.004088992878934259,
+            "selected_residual_rmse": 0.11827434668697008
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.12160106292108153,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.004473888570663751,
+            "worst_frame_output_rmse": 0.004881725680048446,
+            "selected_residual_rmse": 0.11227757532300671
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.12203214639757236,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.004474128895151997,
+            "worst_frame_output_rmse": 0.00486822094442804,
+            "selected_residual_rmse": 0.11228360655297696
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.12160106292108153,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.004473888570663751,
+            "worst_frame_output_rmse": 0.004881725680048446,
+            "selected_residual_rmse": 0.11227757532300671
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.12203214639757236,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.004474128895151997,
+            "worst_frame_output_rmse": 0.00486822094442804,
+            "selected_residual_rmse": 0.11228360655297696
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.0940533173174477,
+            "reused": 1543,
+            "total": 6016,
+            "reuse_fraction": 0.25648271276595747,
+            "generated_output_rmse": 0.003333194429114808,
+            "worst_frame_output_rmse": 0.004090166017561725,
+            "selected_residual_rmse": 0.11808796641511561
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.0946355179256364,
+            "reused": 1543,
+            "total": 6016,
+            "reuse_fraction": 0.25648271276595747,
+            "generated_output_rmse": 0.003338455267307739,
+            "worst_frame_output_rmse": 0.004088992878934259,
+            "selected_residual_rmse": 0.11827434668697008
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.1331395059086324,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.004874049761526176,
+            "worst_frame_output_rmse": 0.005333139851350787,
+            "selected_residual_rmse": 0.11192684540814318
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.13412228552431518,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.004883841375588003,
+            "worst_frame_output_rmse": 0.005342330790567367,
+            "selected_residual_rmse": 0.11215169835938821
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.1331395059086324,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.004874049761526176,
+            "worst_frame_output_rmse": 0.005333139851350787,
+            "selected_residual_rmse": 0.11192684540814318
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.13412228552431518,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.004883841375588003,
+            "worst_frame_output_rmse": 0.005342330790567367,
+            "selected_residual_rmse": 0.11215169835938821
+          }
+        }
+      ]
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "policies": [
+        {
+          "fraction": 0.5,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.11272155106206691,
+            "reused": 1769,
+            "total": 6016,
+            "reuse_fraction": 0.29404920212765956,
+            "generated_output_rmse": 0.00402702010986449,
+            "worst_frame_output_rmse": 0.004697068080272454,
+            "selected_residual_rmse": 0.12660657625531635
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.11398125325834922,
+            "reused": 1769,
+            "total": 6016,
+            "reuse_fraction": 0.29404920212765956,
+            "generated_output_rmse": 0.004035040384179726,
+            "worst_frame_output_rmse": 0.004749559435484101,
+            "selected_residual_rmse": 0.12685872783240762
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.11272155106206691,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.004175431906971832,
+            "worst_frame_output_rmse": 0.004697068080272454,
+            "selected_residual_rmse": 0.1234975025680143
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.11398125325834922,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.004181170751511336,
+            "worst_frame_output_rmse": 0.004749559435484101,
+            "selected_residual_rmse": 0.12366724140798231
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.11272155106206691,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.004175431906971832,
+            "worst_frame_output_rmse": 0.004697068080272454,
+            "selected_residual_rmse": 0.1234975025680143
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.11398125325834922,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.004181170751511336,
+            "worst_frame_output_rmse": 0.004749559435484101,
+            "selected_residual_rmse": 0.12366724140798231
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.11527904386577603,
+            "reused": 1937,
+            "total": 6016,
+            "reuse_fraction": 0.32197473404255317,
+            "generated_output_rmse": 0.0042065371845757165,
+            "worst_frame_output_rmse": 0.005000219101841316,
+            "selected_residual_rmse": 0.1262862963052981
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.1165098387895699,
+            "reused": 1937,
+            "total": 6016,
+            "reuse_fraction": 0.32197473404255317,
+            "generated_output_rmse": 0.004213250723594997,
+            "worst_frame_output_rmse": 0.004996153456043915,
+            "selected_residual_rmse": 0.1264878464023601
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.13568168620522708,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005005433473438566,
+            "worst_frame_output_rmse": 0.005653808977497133,
+            "selected_residual_rmse": 0.12120609302774832
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.13715653761400226,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005018012747525968,
+            "worst_frame_output_rmse": 0.005715265526045586,
+            "selected_residual_rmse": 0.12151069894716565
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.13568168620522708,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005005433473438566,
+            "worst_frame_output_rmse": 0.005653808977497133,
+            "selected_residual_rmse": 0.12120609302774832
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.13715653761400226,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005018012747525968,
+            "worst_frame_output_rmse": 0.005715265526045586,
+            "selected_residual_rmse": 0.12151069894716565
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.11527904386577603,
+            "reused": 1937,
+            "total": 6016,
+            "reuse_fraction": 0.32197473404255317,
+            "generated_output_rmse": 0.0042065371845757165,
+            "worst_frame_output_rmse": 0.005000219101841316,
+            "selected_residual_rmse": 0.1262862963052981
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.1165098387895699,
+            "reused": 1937,
+            "total": 6016,
+            "reuse_fraction": 0.32197473404255317,
+            "generated_output_rmse": 0.004213250723594997,
+            "worst_frame_output_rmse": 0.004996153456043915,
+            "selected_residual_rmse": 0.1264878464023601
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.14744194852210143,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.005424457755595929,
+            "worst_frame_output_rmse": 0.006143855044320734,
+            "selected_residual_rmse": 0.11966455864252387
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.1487875813476007,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.0054390692188594075,
+            "worst_frame_output_rmse": 0.00619992709915734,
+            "selected_residual_rmse": 0.11998689027110773
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.14744194852210143,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.005424457755595929,
+            "worst_frame_output_rmse": 0.006143855044320734,
+            "selected_residual_rmse": 0.11966455864252387
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.1487875813476007,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.0054390692188594075,
+            "worst_frame_output_rmse": 0.00619992709915734,
+            "selected_residual_rmse": 0.11998689027110773
+          }
+        }
+      ]
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "policies": [
+        {
+          "fraction": 0.5,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.05455508317990076,
+            "reused": 1470,
+            "total": 6016,
+            "reuse_fraction": 0.24434840425531915,
+            "generated_output_rmse": 0.0030596102794314063,
+            "worst_frame_output_rmse": 0.0035827339872051174,
+            "selected_residual_rmse": 0.07267844733996107
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.05383465853627114,
+            "reused": 1470,
+            "total": 6016,
+            "reuse_fraction": 0.24434840425531915,
+            "generated_output_rmse": 0.003029510256825944,
+            "worst_frame_output_rmse": 0.003545450398673089,
+            "selected_residual_rmse": 0.07196344683072325
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.06416658413840017,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0038676802259862077,
+            "worst_frame_output_rmse": 0.004924900869879366,
+            "selected_residual_rmse": 0.07859661708117475
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.06351547192866938,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.00383668522306135,
+            "worst_frame_output_rmse": 0.004906898147237843,
+            "selected_residual_rmse": 0.07796675570847202
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.06416658413840017,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0038676802259862077,
+            "worst_frame_output_rmse": 0.004924900869879366,
+            "selected_residual_rmse": 0.07859661708117475
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.06351547192866938,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.00383668522306135,
+            "worst_frame_output_rmse": 0.004906898147237843,
+            "selected_residual_rmse": 0.07796675570847202
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.05455508317990076,
+            "reused": 1717,
+            "total": 6016,
+            "reuse_fraction": 0.285405585106383,
+            "generated_output_rmse": 0.0033276356534125296,
+            "worst_frame_output_rmse": 0.004567682208356856,
+            "selected_residual_rmse": 0.07044436348014677
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.05383465853627114,
+            "reused": 1717,
+            "total": 6016,
+            "reuse_fraction": 0.285405585106383,
+            "generated_output_rmse": 0.0032923189800775957,
+            "worst_frame_output_rmse": 0.0045123267187759525,
+            "selected_residual_rmse": 0.06969672737077753
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.09799873683030262,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005204691993184077,
+            "worst_frame_output_rmse": 0.00619442164859557,
+            "selected_residual_rmse": 0.08408906980019092
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.09726749400201791,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005161049587941948,
+            "worst_frame_output_rmse": 0.00615761701366022,
+            "selected_residual_rmse": 0.08338396577761677
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.09799873683030262,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005204691993184077,
+            "worst_frame_output_rmse": 0.00619442164859557,
+            "selected_residual_rmse": 0.08408906980019092
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.09726749400201791,
+            "reused": 2964,
+            "total": 6016,
+            "reuse_fraction": 0.49268617021276595,
+            "generated_output_rmse": 0.005161049587941948,
+            "worst_frame_output_rmse": 0.00615761701366022,
+            "selected_residual_rmse": 0.08338396577761677
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.05455508317990076,
+            "reused": 1865,
+            "total": 6016,
+            "reuse_fraction": 0.3100066489361702,
+            "generated_output_rmse": 0.0034742340922828924,
+            "worst_frame_output_rmse": 0.005053669809478965,
+            "selected_residual_rmse": 0.06939326395730093
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.05383465853627114,
+            "reused": 1865,
+            "total": 6016,
+            "reuse_fraction": 0.3100066489361702,
+            "generated_output_rmse": 0.0034349571220057126,
+            "worst_frame_output_rmse": 0.004986054616805045,
+            "selected_residual_rmse": 0.0686087580508217
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.10795638778944928,
+            "reused": 3471,
+            "total": 6016,
+            "reuse_fraction": 0.5769614361702128,
+            "generated_output_rmse": 0.005888405312263842,
+            "worst_frame_output_rmse": 0.007206311894912897,
+            "selected_residual_rmse": 0.08700326547401473
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.10725316672935388,
+            "reused": 3471,
+            "total": 6016,
+            "reuse_fraction": 0.5769614361702128,
+            "generated_output_rmse": 0.005839993566626659,
+            "worst_frame_output_rmse": 0.007161839067793108,
+            "selected_residual_rmse": 0.08628796485621248
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.11957765300678186,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.006070295576958451,
+            "worst_frame_output_rmse": 0.007206311894912897,
+            "selected_residual_rmse": 0.08900888052818662
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.11884930572699157,
+            "reused": 3556,
+            "total": 6016,
+            "reuse_fraction": 0.5910904255319149,
+            "generated_output_rmse": 0.006021821763323901,
+            "worst_frame_output_rmse": 0.007161839067793108,
+            "selected_residual_rmse": 0.0882981079089882
+          }
+        }
+      ]
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "policies": [
+        {
+          "fraction": 0.5,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.03802434627575859,
+            "reused": 621,
+            "total": 6016,
+            "reuse_fraction": 0.1032247340425532,
+            "generated_output_rmse": 0.001944152393609449,
+            "worst_frame_output_rmse": 0.003538038919394915,
+            "selected_residual_rmse": 0.06036110505647445
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.0371624113240105,
+            "reused": 621,
+            "total": 6016,
+            "reuse_fraction": 0.1032247340425532,
+            "generated_output_rmse": 0.0019125459865588213,
+            "worst_frame_output_rmse": 0.0034578387396691245,
+            "selected_residual_rmse": 0.05937980458707108
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.0877232745766464,
+            "reused": 1567,
+            "total": 6016,
+            "reuse_fraction": 0.2604720744680851,
+            "generated_output_rmse": 0.0051553939910921835,
+            "worst_frame_output_rmse": 0.007156348469863119,
+            "selected_residual_rmse": 0.1137134832253462
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.08755174716428431,
+            "reused": 1567,
+            "total": 6016,
+            "reuse_fraction": 0.2604720744680851,
+            "generated_output_rmse": 0.005139248663055639,
+            "worst_frame_output_rmse": 0.0071423554909083205,
+            "selected_residual_rmse": 0.11335736272475526
+          }
+        },
+        {
+          "fraction": 0.5,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.10973284971107966,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.0064083031042437575,
+            "worst_frame_output_rmse": 0.008951860437419908,
+            "selected_residual_rmse": 0.1265097290474789
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.10940613861593143,
+            "reused": 1976,
+            "total": 6016,
+            "reuse_fraction": 0.32845744680851063,
+            "generated_output_rmse": 0.00638741616159737,
+            "worst_frame_output_rmse": 0.008925207779306827,
+            "selected_residual_rmse": 0.12609738877395552
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.048644267841761825,
+            "reused": 868,
+            "total": 6016,
+            "reuse_fraction": 0.14428191489361702,
+            "generated_output_rmse": 0.00234377140115404,
+            "worst_frame_output_rmse": 0.0045261872901506,
+            "selected_residual_rmse": 0.06046173424126431
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.047630935674089395,
+            "reused": 868,
+            "total": 6016,
+            "reuse_fraction": 0.14428191489361702,
+            "generated_output_rmse": 0.0023044288480867105,
+            "worst_frame_output_rmse": 0.004431900103159944,
+            "selected_residual_rmse": 0.05944682340705989
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.0877232745766464,
+            "reused": 1814,
+            "total": 6016,
+            "reuse_fraction": 0.3015292553191489,
+            "generated_output_rmse": 0.005318987032760994,
+            "worst_frame_output_rmse": 0.007156348469863119,
+            "selected_residual_rmse": 0.10594191932457935
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.08755174716428431,
+            "reused": 1814,
+            "total": 6016,
+            "reuse_fraction": 0.3015292553191489,
+            "generated_output_rmse": 0.005297587845983411,
+            "worst_frame_output_rmse": 0.0071423554909083205,
+            "selected_residual_rmse": 0.10551569701848254
+          }
+        },
+        {
+          "fraction": 0.75,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.2564605219697297,
+            "reused": 2962,
+            "total": 6016,
+            "reuse_fraction": 0.4923537234042553,
+            "generated_output_rmse": 0.011065306389234602,
+            "worst_frame_output_rmse": 0.014438464261100055,
+            "selected_residual_rmse": 0.1739511204447349
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.25571951635102624,
+            "reused": 2962,
+            "total": 6016,
+            "reuse_fraction": 0.4923537234042553,
+            "generated_output_rmse": 0.01103152289696861,
+            "worst_frame_output_rmse": 0.014396746405031012,
+            "selected_residual_rmse": 0.17342003019513075
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.025,
+          "static": {
+            "worst_frame_update_rmse": 0.054813880806959335,
+            "reused": 1016,
+            "total": 6016,
+            "reuse_fraction": 0.16888297872340424,
+            "generated_output_rmse": 0.002584875689561255,
+            "worst_frame_output_rmse": 0.005100249251141848,
+            "selected_residual_rmse": 0.06127915251219882
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.053715682074555245,
+            "reused": 1016,
+            "total": 6016,
+            "reuse_fraction": 0.16888297872340424,
+            "generated_output_rmse": 0.0025413470617800878,
+            "worst_frame_output_rmse": 0.004998065512641842,
+            "selected_residual_rmse": 0.060247227676810844
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.05,
+          "static": {
+            "worst_frame_update_rmse": 0.0877232745766464,
+            "reused": 1962,
+            "total": 6016,
+            "reuse_fraction": 0.32613031914893614,
+            "generated_output_rmse": 0.005429543351359929,
+            "worst_frame_output_rmse": 0.007156348469863119,
+            "selected_residual_rmse": 0.1026575842281774
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.08755174716428431,
+            "reused": 1962,
+            "total": 6016,
+            "reuse_fraction": 0.32613031914893614,
+            "generated_output_rmse": 0.005404857959135948,
+            "worst_frame_output_rmse": 0.0071423554909083205,
+            "selected_residual_rmse": 0.10219085202485052
+          }
+        },
+        {
+          "fraction": 0.9,
+          "threshold": 0.1,
+          "static": {
+            "worst_frame_update_rmse": 0.28056219371050917,
+            "reused": 3297,
+            "total": 6016,
+            "reuse_fraction": 0.5480385638297872,
+            "generated_output_rmse": 0.011940697701637621,
+            "worst_frame_output_rmse": 0.015795363652044456,
+            "selected_residual_rmse": 0.1765778631158265
+          },
+          "gated": {
+            "worst_frame_update_rmse": 0.2799296329684421,
+            "reused": 3297,
+            "total": 6016,
+            "reuse_fraction": 0.5480385638297872,
+            "generated_output_rmse": 0.011908759031746702,
+            "worst_frame_output_rmse": 0.01575975113126674,
+            "selected_residual_rmse": 0.17610555720699111
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "fraction": 0.5,
+      "threshold": 0.025,
+      "static": {
+        "reuse_fraction": 0.15029366134751773,
+        "worst_frame_update_rmse": 0.11272155106206691,
+        "worst_frame_output_rmse": 0.004697068080272454
+      },
+      "gated": {
+        "reuse_fraction": 0.15029366134751773,
+        "worst_frame_update_rmse": 0.11398125325834922,
+        "worst_frame_output_rmse": 0.004749559435484101
+      }
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.05,
+      "static": {
+        "reuse_fraction": 0.3171265514184397,
+        "worst_frame_update_rmse": 0.11272155106206691,
+        "worst_frame_output_rmse": 0.007156348469863119
+      },
+      "gated": {
+        "reuse_fraction": 0.3171265514184397,
+        "worst_frame_update_rmse": 0.11398125325834922,
+        "worst_frame_output_rmse": 0.0071423554909083205
+      }
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.1,
+      "static": {
+        "reuse_fraction": 0.32845744680851063,
+        "worst_frame_update_rmse": 0.11272155106206691,
+        "worst_frame_output_rmse": 0.008951860437419908
+      },
+      "gated": {
+        "reuse_fraction": 0.32845744680851063,
+        "worst_frame_update_rmse": 0.11398125325834922,
+        "worst_frame_output_rmse": 0.008925207779306827
+      }
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.025,
+      "static": {
+        "reuse_fraction": 0.16902149822695037,
+        "worst_frame_update_rmse": 0.11527904386577603,
+        "worst_frame_output_rmse": 0.005000219101841316
+      },
+      "gated": {
+        "reuse_fraction": 0.16902149822695037,
+        "worst_frame_update_rmse": 0.1165098387895699,
+        "worst_frame_output_rmse": 0.004996153456043915
+      }
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.05,
+      "static": {
+        "reuse_fraction": 0.4608266843971631,
+        "worst_frame_update_rmse": 0.13568168620522708,
+        "worst_frame_output_rmse": 0.007156348469863119
+      },
+      "gated": {
+        "reuse_fraction": 0.4608266843971631,
+        "worst_frame_update_rmse": 0.13715653761400226,
+        "worst_frame_output_rmse": 0.0071423554909083205
+      }
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.1,
+      "static": {
+        "reuse_fraction": 0.4926307624113475,
+        "worst_frame_update_rmse": 0.2564605219697297,
+        "worst_frame_output_rmse": 0.014438464261100055
+      },
+      "gated": {
+        "reuse_fraction": 0.4926307624113475,
+        "worst_frame_update_rmse": 0.25571951635102624,
+        "worst_frame_output_rmse": 0.014396746405031012
+      }
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.025,
+      "static": {
+        "reuse_fraction": 0.17722185283687944,
+        "worst_frame_update_rmse": 0.11527904386577603,
+        "worst_frame_output_rmse": 0.005100249251141848
+      },
+      "gated": {
+        "reuse_fraction": 0.17722185283687944,
+        "worst_frame_update_rmse": 0.1165098387895699,
+        "worst_frame_output_rmse": 0.004998065512641842
+      }
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.05,
+      "static": {
+        "reuse_fraction": 0.5445755762411347,
+        "worst_frame_update_rmse": 0.14744194852210143,
+        "worst_frame_output_rmse": 0.007206311894912897
+      },
+      "gated": {
+        "reuse_fraction": 0.5445755762411347,
+        "worst_frame_update_rmse": 0.1487875813476007,
+        "worst_frame_output_rmse": 0.007161839067793108
+      }
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.1,
+      "static": {
+        "reuse_fraction": 0.5839151152482269,
+        "worst_frame_update_rmse": 0.28056219371050917,
+        "worst_frame_output_rmse": 0.015795363652044456
+      },
+      "gated": {
+        "reuse_fraction": 0.5839151152482269,
+        "worst_frame_update_rmse": 0.2799296329684421,
+        "worst_frame_output_rmse": 0.01575975113126674
+      }
+    }
+  ],
+  "trace_mode": "resident_fused_bf16_ffn_chunk2048",
+  "component_cache_bytes_per_row": 15360,
+  "ordinary_residual_bytes_per_row": 7680,
+  "decision": "Reject whole-block gate-adjusted cache: modest improvement on block 0, worse middle-block error, worst-frame aggregate error essentially unchanged, and double cache component storage. Keep diagnostic only.",
+  "first_attempt": "Metal command-buffer execution failed (Impacting Interactivity); resident retry with CPU snapshots completed."
+}
