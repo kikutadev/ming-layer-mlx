@@ -1,0 +1,141 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 210.1677969158627,
+    "denoise_s": 206.26668512262404,
+    "peak_gib": 14.385484924539924,
+    "load_peak_gib": 11.47147572785616,
+    "resident_gib": 11.47147572785616
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9852244335314896,
+      "soft_alpha_iou": 0.9733490347862244,
+      "alpha_mae": 0.6488170623779297,
+      "fractional_edge_alpha_mae": 0.6994935870170593,
+      "premult_rgb_mae": 0.3784344494342804,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.29391103982925415,
+        "light": 0.5361947417259216
+      },
+      "alpha_coverage_delta": 0.00036769357287448623,
+      "overlap_rgb_mae": 2.1389241218566895,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9733490452662173,
+        "visible_premult_rgb_error": 3.9638870230607695,
+        "occluded_soft_alpha_iou": null,
+        "occluded_premult_rgb_error": null,
+        "reference_visible_alpha_fraction": 1.0
+      }
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.994321742836371,
+      "soft_alpha_iou": 0.9926292896270752,
+      "alpha_mae": 0.5975969433784485,
+      "fractional_edge_alpha_mae": 0.8144506216049194,
+      "premult_rgb_mae": 0.6207189559936523,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.5623563528060913,
+        "light": 0.6323749423027039
+      },
+      "alpha_coverage_delta": -0.0008974886133603088,
+      "overlap_rgb_mae": 1.1918857097625732,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9930554572557226,
+        "visible_premult_rgb_error": 1.927337039627864,
+        "occluded_soft_alpha_iou": 0.9827471553094699,
+        "occluded_premult_rgb_error": 2.529786591868245,
+        "reference_visible_alpha_fraction": 0.9588499301061825
+      }
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9996698498725891,
+      "alpha_mae": 0.0841069370508194,
+      "fractional_edge_alpha_mae": 0.26094797253608704,
+      "premult_rgb_mae": 3.5357284545898438,
+      "composite_over_background_rgb_mae": {
+        "dark": 3.53124737739563,
+        "light": 3.5273396968841553
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 3.5309653282165527,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9997203988783552,
+        "visible_premult_rgb_error": 1.3940135898188597,
+        "occluded_soft_alpha_iou": 0.9995934338055471,
+        "occluded_premult_rgb_error": 6.781798618903415,
+        "reference_visible_alpha_fraction": 0.6018612410336952
+      }
+    }
+  ],
+  "composite_rgb_mae": 1.5306675434112549,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.594315528869629,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.038754310602842956,
+    "max_abs": 2.6202157735824585,
+    "relative_rmse": 0.11379238380630313
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998290538787842,
+    "alpha_mae": 0.043589480221271515,
+    "fractional_edge_alpha_mae": 0.23135033249855042,
+    "premult_rgb_mae": 1.5335655212402344,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.530936360359192,
+      "light": 1.538054347038269
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993022680282593,
+    "alpha_mae": 0.17791229486465454,
+    "fractional_edge_alpha_mae": 1.0501517057418823,
+    "premult_rgb_mae": 9.58814525604248,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.593764305114746,
+      "light": 9.630261421203613
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_review": "Person and flowers remain independently separated. Occluded background changes substantially: white flowers on the bench disappear, foliage is more smeared. Not equal quality. Separate timing periods and resident/fused execution confound isolated cache speedup."
+}
