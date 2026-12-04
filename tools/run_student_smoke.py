@@ -17,7 +17,7 @@ def main():
     mx.set_cache_limit(512<<20)
     t=time.perf_counter()
     im=Image.open(a.image);prompt=a.prompt_file.read_text().strip();size=bucket(im.height,im.width,a.resolution)
-    report=dict(scope='Experimental student with one training example. Fresh condition encoding, source VAE encoding, all native RGBA decoding and PNG write. No quality claim.',input_sha256=hashlib.sha256(a.image.read_bytes()).hexdigest(),prompt=prompt,bucket=list(size),num_layers=a.layers,student_weights_sha256=hashlib.sha256(a.weights.read_bytes()).hexdigest())
+    report=dict(scope='Experimental student weights. Fresh condition encoding, source VAE encoding, all native RGBA decoding and PNG write. No quality claim.',input_sha256=hashlib.sha256(a.image.read_bytes()).hexdigest(),prompt=prompt,bucket=list(size),num_layers=a.layers,student_weights_sha256=hashlib.sha256(a.weights.read_bytes()).hexdigest())
     cond,cond2=encode_image(im,prompt,report=report)
     del cond;release()
     t0=time.perf_counter();ref=reference_latent(im,size).astype(mx.float32);mx.eval(ref)
