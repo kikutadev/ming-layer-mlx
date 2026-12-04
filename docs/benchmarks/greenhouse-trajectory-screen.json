@@ -1,0 +1,1699 @@
+{
+  "scope": "Dense native trajectory, teacher-forced local errors; no propagation",
+  "trace_mode": "resident_fused_bf16_full_cfg",
+  "fixture_capture_s": 348.20198620762676,
+  "provisional_worst_frame_rmse_limit": 0.02,
+  "provisional_worst_frame_update_rmse_limit": 0.15,
+  "screen_s": 1.2291064583696425,
+  "policies": [
+    {
+      "fraction": 0.75,
+      "threshold": 0.05,
+      "max_age": 2,
+      "reuse_fraction": 0.24898754835589942,
+      "worst_frame_output_rmse": 0.008311312854282165,
+      "worst_frame_update_rmse": 0.13975229953261709,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.05,
+      "max_age": 1,
+      "reuse_fraction": 0.21517619680851063,
+      "worst_frame_output_rmse": 0.006982992694186241,
+      "worst_frame_update_rmse": 0.13561724531606276,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.1,
+      "max_age": 2,
+      "reuse_fraction": 0.2090183752417795,
+      "worst_frame_output_rmse": 0.00567805019274386,
+      "worst_frame_update_rmse": 0.114079157024716,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.2,
+      "max_age": 2,
+      "reuse_fraction": 0.2090183752417795,
+      "worst_frame_output_rmse": 0.00567805019274386,
+      "worst_frame_update_rmse": 0.114079157024716,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.25,
+      "max_age": 2,
+      "reuse_fraction": 0.2090183752417795,
+      "worst_frame_output_rmse": 0.00567805019274386,
+      "worst_frame_update_rmse": 0.114079157024716,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.1,
+      "max_age": 3,
+      "reuse_fraction": 0.2090183752417795,
+      "worst_frame_output_rmse": 0.00567805019274386,
+      "worst_frame_update_rmse": 0.11610058715345802,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.2,
+      "max_age": 3,
+      "reuse_fraction": 0.2090183752417795,
+      "worst_frame_output_rmse": 0.00567805019274386,
+      "worst_frame_update_rmse": 0.11610058715345802,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.25,
+      "max_age": 3,
+      "reuse_fraction": 0.2090183752417795,
+      "worst_frame_output_rmse": 0.00567805019274386,
+      "worst_frame_update_rmse": 0.11610058715345802,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.1,
+      "max_age": 1,
+      "reuse_fraction": 0.2087841513539652,
+      "worst_frame_output_rmse": 0.006828127213766476,
+      "worst_frame_update_rmse": 0.10374488703584099,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.05,
+      "max_age": 1,
+      "reuse_fraction": 0.20831822211476467,
+      "worst_frame_output_rmse": 0.006666366663217023,
+      "worst_frame_update_rmse": 0.1233435905086722,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.05,
+      "max_age": 2,
+      "reuse_fraction": 0.19946304803352677,
+      "worst_frame_output_rmse": 0.005538959042105882,
+      "worst_frame_update_rmse": 0.114079157024716,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.05,
+      "max_age": 3,
+      "reuse_fraction": 0.19940764023210833,
+      "worst_frame_output_rmse": 0.00544676851918803,
+      "worst_frame_update_rmse": 0.11610058715345802,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.05,
+      "max_age": 1,
+      "reuse_fraction": 0.19647858236621535,
+      "worst_frame_output_rmse": 0.0057996933218630725,
+      "worst_frame_update_rmse": 0.09884194859981628,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.1,
+      "max_age": 1,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003527929868536826,
+      "worst_frame_update_rmse": 0.07372369358845318,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.2,
+      "max_age": 1,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003527929868536826,
+      "worst_frame_update_rmse": 0.07372369358845318,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.25,
+      "max_age": 1,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003527929868536826,
+      "worst_frame_update_rmse": 0.07372369358845318,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.1,
+      "max_age": 2,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.2,
+      "max_age": 2,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.25,
+      "max_age": 2,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.1,
+      "max_age": 3,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.2,
+      "max_age": 3,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.25,
+      "max_age": 3,
+      "reuse_fraction": 0.10450918762088975,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.05,
+      "max_age": 1,
+      "reuse_fraction": 0.10289228723404255,
+      "worst_frame_output_rmse": 0.003527929868536826,
+      "worst_frame_update_rmse": 0.07372369358845318,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.05,
+      "max_age": 2,
+      "reuse_fraction": 0.10278650870406189,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.05,
+      "max_age": 3,
+      "reuse_fraction": 0.10278650870406189,
+      "worst_frame_output_rmse": 0.003552927934566749,
+      "worst_frame_update_rmse": 0.07372986359213297,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.2,
+      "max_age": 3,
+      "reuse_fraction": 0.3397631568343005,
+      "worst_frame_output_rmse": 0.015082764847188065,
+      "worst_frame_update_rmse": 0.2650519942979171,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.25,
+      "max_age": 3,
+      "reuse_fraction": 0.3397631568343005,
+      "worst_frame_output_rmse": 0.015082764847188065,
+      "worst_frame_update_rmse": 0.2650519942979171,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.1,
+      "max_age": 3,
+      "reuse_fraction": 0.325422610412637,
+      "worst_frame_output_rmse": 0.012642141058970192,
+      "worst_frame_update_rmse": 0.23321663309891272,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.2,
+      "max_age": 3,
+      "reuse_fraction": 0.3109586557059961,
+      "worst_frame_output_rmse": 0.010874378920734193,
+      "worst_frame_update_rmse": 0.19868813667026194,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.25,
+      "max_age": 3,
+      "reuse_fraction": 0.3109586557059961,
+      "worst_frame_output_rmse": 0.010874378920734193,
+      "worst_frame_update_rmse": 0.19868813667026194,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.1,
+      "max_age": 3,
+      "reuse_fraction": 0.30432734929078015,
+      "worst_frame_output_rmse": 0.010462975239357847,
+      "worst_frame_update_rmse": 0.1828030008420191,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.2,
+      "max_age": 2,
+      "reuse_fraction": 0.2922685968729852,
+      "worst_frame_output_rmse": 0.014744764286025417,
+      "worst_frame_update_rmse": 0.2650519942979171,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.25,
+      "max_age": 2,
+      "reuse_fraction": 0.2922685968729852,
+      "worst_frame_output_rmse": 0.014744764286025417,
+      "worst_frame_update_rmse": 0.2650519942979171,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.1,
+      "max_age": 2,
+      "reuse_fraction": 0.29020087846550613,
+      "worst_frame_output_rmse": 0.010165833081968998,
+      "worst_frame_update_rmse": 0.18052756415134516,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.2,
+      "max_age": 2,
+      "reuse_fraction": 0.28233045212765956,
+      "worst_frame_output_rmse": 0.010874378920734193,
+      "worst_frame_update_rmse": 0.19868813667026194,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.25,
+      "max_age": 2,
+      "reuse_fraction": 0.28233045212765956,
+      "worst_frame_output_rmse": 0.010874378920734193,
+      "worst_frame_update_rmse": 0.19868813667026194,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.1,
+      "max_age": 2,
+      "reuse_fraction": 0.27906391038039974,
+      "worst_frame_output_rmse": 0.009729436343992603,
+      "worst_frame_update_rmse": 0.1777686424328958,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.05,
+      "max_age": 3,
+      "reuse_fraction": 0.27196919326241137,
+      "worst_frame_output_rmse": 0.010883961908900949,
+      "worst_frame_update_rmse": 0.2008812710474908,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.05,
+      "max_age": 3,
+      "reuse_fraction": 0.2615802304964539,
+      "worst_frame_output_rmse": 0.009773904527802413,
+      "worst_frame_update_rmse": 0.17124921311477573,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.05,
+      "max_age": 2,
+      "reuse_fraction": 0.25796361218568664,
+      "worst_frame_output_rmse": 0.00978769404418383,
+      "worst_frame_update_rmse": 0.16285966516902303,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.2,
+      "max_age": 1,
+      "reuse_fraction": 0.2328915820438427,
+      "worst_frame_output_rmse": 0.01368961408447302,
+      "worst_frame_update_rmse": 0.2501259091673511,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.25,
+      "max_age": 1,
+      "reuse_fraction": 0.2328915820438427,
+      "worst_frame_output_rmse": 0.01368961408447302,
+      "worst_frame_update_rmse": 0.2501259091673511,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.1,
+      "max_age": 1,
+      "reuse_fraction": 0.2323123186653772,
+      "worst_frame_output_rmse": 0.009729436343992603,
+      "worst_frame_update_rmse": 0.1777686424328958,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.2,
+      "max_age": 1,
+      "reuse_fraction": 0.2239255923597679,
+      "worst_frame_output_rmse": 0.010874378920734193,
+      "worst_frame_update_rmse": 0.19868813667026194,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.25,
+      "max_age": 1,
+      "reuse_fraction": 0.2239255923597679,
+      "worst_frame_output_rmse": 0.010874378920734193,
+      "worst_frame_update_rmse": 0.19868813667026194,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.1,
+      "max_age": 1,
+      "reuse_fraction": 0.2237442577369439,
+      "worst_frame_output_rmse": 0.009729436343992603,
+      "worst_frame_update_rmse": 0.1777686424328958,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.25,
+      "max_age": 1,
+      "reuse_fraction": 0.2089528932946486,
+      "worst_frame_output_rmse": 0.013562578204397085,
+      "worst_frame_update_rmse": 0.1903089206258303,
+      "screen_pass": false
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.2,
+      "max_age": 1,
+      "reuse_fraction": 0.20891007817537072,
+      "worst_frame_output_rmse": 0.011561281075367635,
+      "worst_frame_update_rmse": 0.15083882121035924,
+      "screen_pass": false
+    }
+  ],
+  "oracle_ceiling": {
+    "scope": "Optimistic sampled-block ceiling: true errors known, arbitrary last refresh age, no fraction cap, no propagation, forced first/last two updates",
+    "max_age": 3,
+    "reuse_fraction": 0.4169512612830432
+  },
+  "best_policy_step_metrics": [
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 1,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 2,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 3,
+      "max_reused_age": 1,
+      "worst_frame_update_rmse": 0.08504239247335324,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.0034515095495110323,
+      "worst_frame_output_rmse": 0.003609425451182656,
+      "selected_residual_rmse": 0.09269919745637606
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 4,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.12011511924312274,
+      "reused": 2955,
+      "total": 6016,
+      "reuse_fraction": 0.4911901595744681,
+      "generated_output_rmse": 0.004966137419947684,
+      "worst_frame_output_rmse": 0.005242353407242084,
+      "selected_residual_rmse": 0.12891419547447472
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 5,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.0479409658305269,
+      "reused": 1080,
+      "total": 6016,
+      "reuse_fraction": 0.17952127659574468,
+      "generated_output_rmse": 0.0019122574838057007,
+      "worst_frame_output_rmse": 0.0021975059642945324,
+      "selected_residual_rmse": 0.0803622479882265
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 6,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07701039368257621,
+      "reused": 2894,
+      "total": 6016,
+      "reuse_fraction": 0.4810505319148936,
+      "generated_output_rmse": 0.0032305081506765324,
+      "worst_frame_output_rmse": 0.0036427457416799273,
+      "selected_residual_rmse": 0.08090859491424686
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 7,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07375789495245631,
+      "reused": 1372,
+      "total": 6016,
+      "reuse_fraction": 0.22805851063829788,
+      "generated_output_rmse": 0.0027323943419933624,
+      "worst_frame_output_rmse": 0.003562222127314101,
+      "selected_residual_rmse": 0.09682500106655983
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 8,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.06641420900176685,
+      "reused": 1906,
+      "total": 6016,
+      "reuse_fraction": 0.3168218085106383,
+      "generated_output_rmse": 0.002920517127726394,
+      "worst_frame_output_rmse": 0.003261045330617384,
+      "selected_residual_rmse": 0.08596960506702066
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 9,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.056726360222673904,
+      "reused": 581,
+      "total": 6016,
+      "reuse_fraction": 0.09657579787234043,
+      "generated_output_rmse": 0.0019457651720230496,
+      "worst_frame_output_rmse": 0.002868879469450875,
+      "selected_residual_rmse": 0.10062315446033024
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 10,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 0,
+      "step": 11,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 1,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 2,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 3,
+      "max_reused_age": 1,
+      "worst_frame_update_rmse": 0.0966642439046817,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.003561863711387316,
+      "worst_frame_output_rmse": 0.003961689402719379,
+      "selected_residual_rmse": 0.09789439324677349
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 4,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.1283989115114035,
+      "reused": 2955,
+      "total": 6016,
+      "reuse_fraction": 0.4911901595744681,
+      "generated_output_rmse": 0.0051575916467799235,
+      "worst_frame_output_rmse": 0.005558715217257801,
+      "selected_residual_rmse": 0.13726142680129744
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 5,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.04749590525087936,
+      "reused": 1080,
+      "total": 6016,
+      "reuse_fraction": 0.17952127659574468,
+      "generated_output_rmse": 0.0018946260952697875,
+      "worst_frame_output_rmse": 0.0021056188740548685,
+      "selected_residual_rmse": 0.08138886628061033
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 6,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07855827018927135,
+      "reused": 2894,
+      "total": 6016,
+      "reuse_fraction": 0.4810505319148936,
+      "generated_output_rmse": 0.003125050888650859,
+      "worst_frame_output_rmse": 0.0036154214936120967,
+      "selected_residual_rmse": 0.07991912660409912
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 7,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07261465867258829,
+      "reused": 1372,
+      "total": 6016,
+      "reuse_fraction": 0.22805851063829788,
+      "generated_output_rmse": 0.0027394757815387715,
+      "worst_frame_output_rmse": 0.0034389204276815233,
+      "selected_residual_rmse": 0.09844478811779285
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 8,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.06363072720443246,
+      "reused": 1906,
+      "total": 6016,
+      "reuse_fraction": 0.3168218085106383,
+      "generated_output_rmse": 0.002908608013793298,
+      "worst_frame_output_rmse": 0.0030927021429793,
+      "selected_residual_rmse": 0.08673006950260759
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 9,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.05465477205422766,
+      "reused": 581,
+      "total": 6016,
+      "reuse_fraction": 0.09657579787234043,
+      "generated_output_rmse": 0.0019504118300275946,
+      "worst_frame_output_rmse": 0.002759146628220538,
+      "selected_residual_rmse": 0.101583470645596
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 10,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 0,
+      "branch": 1,
+      "step": 11,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 1,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 2,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 3,
+      "max_reused_age": 1,
+      "worst_frame_update_rmse": 0.08167984620225861,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.0034254655312623353,
+      "worst_frame_output_rmse": 0.003976516172504617,
+      "selected_residual_rmse": 0.08306774265268192
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 4,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.12119264653378031,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.005017459151039573,
+      "worst_frame_output_rmse": 0.0060215046675037055,
+      "selected_residual_rmse": 0.11749605407258586
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 5,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.10519760904474279,
+      "reused": 1967,
+      "total": 6016,
+      "reuse_fraction": 0.3269614361702128,
+      "generated_output_rmse": 0.004342359071978704,
+      "worst_frame_output_rmse": 0.0053390754691148,
+      "selected_residual_rmse": 0.12132522393707897
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 6,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.11318892157261126,
+      "reused": 2961,
+      "total": 6016,
+      "reuse_fraction": 0.4921875,
+      "generated_output_rmse": 0.00511473820350454,
+      "worst_frame_output_rmse": 0.006598229256184524,
+      "selected_residual_rmse": 0.11311018872585905
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 7,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.12861697040518005,
+      "reused": 2932,
+      "total": 6016,
+      "reuse_fraction": 0.48736702127659576,
+      "generated_output_rmse": 0.00600474001719809,
+      "worst_frame_output_rmse": 0.00760557733202668,
+      "selected_residual_rmse": 0.1302098731751742
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 8,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.10005072734078575,
+      "reused": 1827,
+      "total": 6016,
+      "reuse_fraction": 0.3036901595744681,
+      "generated_output_rmse": 0.004616478868571569,
+      "worst_frame_output_rmse": 0.00519805623597067,
+      "selected_residual_rmse": 0.12438692930581474
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 9,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.13967610568538,
+      "reused": 2641,
+      "total": 6016,
+      "reuse_fraction": 0.43899601063829785,
+      "generated_output_rmse": 0.005533582604168298,
+      "worst_frame_output_rmse": 0.006604518995608712,
+      "selected_residual_rmse": 0.1269845218500541
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 10,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 0,
+      "step": 11,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 1,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 2,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 3,
+      "max_reused_age": 1,
+      "worst_frame_update_rmse": 0.08669842196821341,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.0037455142048828257,
+      "worst_frame_output_rmse": 0.004592187969105813,
+      "selected_residual_rmse": 0.08779333584007883
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 4,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.13543582488057765,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.005736676246136976,
+      "worst_frame_output_rmse": 0.00768737218784406,
+      "selected_residual_rmse": 0.12964018897498936
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 5,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.10955257319682854,
+      "reused": 1967,
+      "total": 6016,
+      "reuse_fraction": 0.3269614361702128,
+      "generated_output_rmse": 0.005028768930568155,
+      "worst_frame_output_rmse": 0.006667675269435386,
+      "selected_residual_rmse": 0.13459984225078767
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 6,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.12785349981232083,
+      "reused": 2954,
+      "total": 6016,
+      "reuse_fraction": 0.4910239361702128,
+      "generated_output_rmse": 0.00591460855997937,
+      "worst_frame_output_rmse": 0.007566059680653376,
+      "selected_residual_rmse": 0.12547014909005552
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 7,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.13975229953261709,
+      "reused": 2893,
+      "total": 6016,
+      "reuse_fraction": 0.4808843085106383,
+      "generated_output_rmse": 0.006665588498292714,
+      "worst_frame_output_rmse": 0.008311312854282165,
+      "selected_residual_rmse": 0.13960600962594294
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 8,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.10123683310031861,
+      "reused": 1831,
+      "total": 6016,
+      "reuse_fraction": 0.30435505319148937,
+      "generated_output_rmse": 0.004683319867629802,
+      "worst_frame_output_rmse": 0.0050565865899528835,
+      "selected_residual_rmse": 0.12239647013803111
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 9,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.13937967647641836,
+      "reused": 2593,
+      "total": 6016,
+      "reuse_fraction": 0.43101728723404253,
+      "generated_output_rmse": 0.005912949755611496,
+      "worst_frame_output_rmse": 0.006669792298431055,
+      "selected_residual_rmse": 0.1307451462086331
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 10,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 15,
+      "branch": 1,
+      "step": 11,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 1,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 2,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 3,
+      "max_reused_age": 1,
+      "worst_frame_update_rmse": 0.07603071541222359,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.004006023836969311,
+      "worst_frame_output_rmse": 0.004587281192209368,
+      "selected_residual_rmse": 0.0642621215119416
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 4,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.09170804470871011,
+      "reused": 2964,
+      "total": 6016,
+      "reuse_fraction": 0.49268617021276595,
+      "generated_output_rmse": 0.005029131457202435,
+      "worst_frame_output_rmse": 0.006276517467109526,
+      "selected_residual_rmse": 0.08120008107283988
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 5,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.06559551135911916,
+      "reused": 1535,
+      "total": 6016,
+      "reuse_fraction": 0.2551529255319149,
+      "generated_output_rmse": 0.003628519694984689,
+      "worst_frame_output_rmse": 0.00500496035099547,
+      "selected_residual_rmse": 0.08375683587961567
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 6,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07126433348884942,
+      "reused": 2905,
+      "total": 6016,
+      "reuse_fraction": 0.48287898936170215,
+      "generated_output_rmse": 0.003910620539990655,
+      "worst_frame_output_rmse": 0.004585312890559011,
+      "selected_residual_rmse": 0.0633308189368267
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 7,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.08164999518248478,
+      "reused": 2924,
+      "total": 6016,
+      "reuse_fraction": 0.48603723404255317,
+      "generated_output_rmse": 0.004466512849962904,
+      "worst_frame_output_rmse": 0.00545511859520093,
+      "selected_residual_rmse": 0.07163988938538542
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 8,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07231348290598663,
+      "reused": 1632,
+      "total": 6016,
+      "reuse_fraction": 0.2712765957446808,
+      "generated_output_rmse": 0.004054297918016352,
+      "worst_frame_output_rmse": 0.005732168526634634,
+      "selected_residual_rmse": 0.08999947537454916
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 9,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07953323637182055,
+      "reused": 2723,
+      "total": 6016,
+      "reuse_fraction": 0.45262632978723405,
+      "generated_output_rmse": 0.004581657369274388,
+      "worst_frame_output_rmse": 0.005047261450834037,
+      "selected_residual_rmse": 0.07170544632218968
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 10,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 0,
+      "step": 11,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 1,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 2,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 3,
+      "max_reused_age": 1,
+      "worst_frame_update_rmse": 0.10795389778350963,
+      "reused": 2555,
+      "total": 6016,
+      "reuse_fraction": 0.42470079787234044,
+      "generated_output_rmse": 0.005039993942896963,
+      "worst_frame_output_rmse": 0.006666366663217023,
+      "selected_residual_rmse": 0.08406028712763991
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 4,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.12188943035951312,
+      "reused": 2860,
+      "total": 6016,
+      "reuse_fraction": 0.4753989361702128,
+      "generated_output_rmse": 0.006202978050442259,
+      "worst_frame_output_rmse": 0.007531517055525535,
+      "selected_residual_rmse": 0.10176254205120111
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 5,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.09408392137033264,
+      "reused": 1785,
+      "total": 6016,
+      "reuse_fraction": 0.2967087765957447,
+      "generated_output_rmse": 0.0047496728124964025,
+      "worst_frame_output_rmse": 0.005566138643000126,
+      "selected_residual_rmse": 0.10224897646099489
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 6,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07801689576718053,
+      "reused": 2795,
+      "total": 6016,
+      "reuse_fraction": 0.464594414893617,
+      "generated_output_rmse": 0.0042699784644013,
+      "worst_frame_output_rmse": 0.00511801265941287,
+      "selected_residual_rmse": 0.06993033280344009
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 7,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.08273704374176132,
+      "reused": 2860,
+      "total": 6016,
+      "reuse_fraction": 0.4753989361702128,
+      "generated_output_rmse": 0.004731851903895242,
+      "worst_frame_output_rmse": 0.006425045729323162,
+      "selected_residual_rmse": 0.07715929829341293
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 8,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.07493100956820206,
+      "reused": 1819,
+      "total": 6016,
+      "reuse_fraction": 0.3023603723404255,
+      "generated_output_rmse": 0.004410395162679759,
+      "worst_frame_output_rmse": 0.00593548906190912,
+      "selected_residual_rmse": 0.09139124959693304
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 9,
+      "max_reused_age": 2,
+      "worst_frame_update_rmse": 0.0829763069933039,
+      "reused": 2615,
+      "total": 6016,
+      "reuse_fraction": 0.43467420212765956,
+      "generated_output_rmse": 0.004815986477902237,
+      "worst_frame_output_rmse": 0.0056184703025818775,
+      "selected_residual_rmse": 0.07639616345031822
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 10,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    },
+    {
+      "block": 29,
+      "branch": 1,
+      "step": 11,
+      "reused": 0,
+      "total": 6016,
+      "worst_frame_output_rmse": 0.0,
+      "worst_frame_update_rmse": 0.0,
+      "max_reused_age": 0
+    }
+  ],
+  "oracle_step_metrics": [
+    {
+      "step": 1,
+      "block": 0,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 1,
+      "block": 0,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 1,
+      "block": 15,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 1,
+      "block": 15,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 1,
+      "block": 29,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 1,
+      "block": 29,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 2,
+      "block": 0,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 2,
+      "block": 0,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 2,
+      "block": 15,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 2,
+      "block": 15,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 2,
+      "block": 29,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 2,
+      "block": 29,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 3,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 3,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 3,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 3,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 3,
+      "block": 29,
+      "branch": 0,
+      "reused": 3922,
+      "total": 6016
+    },
+    {
+      "step": 3,
+      "block": 29,
+      "branch": 1,
+      "reused": 3665,
+      "total": 6016
+    },
+    {
+      "step": 4,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 4,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 4,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 4,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 4,
+      "block": 29,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 4,
+      "block": 29,
+      "branch": 1,
+      "reused": 3838,
+      "total": 6016
+    },
+    {
+      "step": 5,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 5,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 5,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 5,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 5,
+      "block": 29,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 5,
+      "block": 29,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 6,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 6,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 6,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 6,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 6,
+      "block": 29,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 6,
+      "block": 29,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 7,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 7,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 7,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 7,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 7,
+      "block": 29,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 7,
+      "block": 29,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 8,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 8,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 8,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 8,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 8,
+      "block": 29,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 8,
+      "block": 29,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 9,
+      "block": 0,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 9,
+      "block": 0,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 9,
+      "block": 15,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 9,
+      "block": 15,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 9,
+      "block": 29,
+      "branch": 0,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 9,
+      "block": 29,
+      "branch": 1,
+      "reused": 3952,
+      "total": 6016
+    },
+    {
+      "step": 10,
+      "block": 0,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 10,
+      "block": 0,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 10,
+      "block": 15,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 10,
+      "block": 15,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 10,
+      "block": 29,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 10,
+      "block": 29,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 11,
+      "block": 0,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 11,
+      "block": 0,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 11,
+      "block": 15,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 11,
+      "block": 15,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 11,
+      "block": 29,
+      "branch": 0,
+      "reused": 0,
+      "total": 6016
+    },
+    {
+      "step": 11,
+      "block": 29,
+      "branch": 1,
+      "reused": 0,
+      "total": 6016
+    }
+  ]
+}
