@@ -1,0 +1,166 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "85938084d38e9b2ae18d5494ad87288562ecf66806b7c72d941352f3567c3261",
+  "prompt": "Decompose this exact illustration into 6 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.\nLayer 1: Wooden bow, bowstring and its decoration, excluding hands.\nLayer 2: Green hair and floral hair ornaments, including concealed strands.\nLayer 3: Embroidered dark green skirt and waist sash, including overlapping folds.\nLayer 4: Remaining clothed elf: face, ears, ivory blouse, arms, hands, boots and visible legs.\nLayer 5: Forest foreground plants and flowers that overlap the character or path.\nLayer 6: Forest background including waterfall, stone arch and path. Complete areas hidden by the elf.",
+  "num_layers": 6,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 1024,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 10,
+    "solver": "euler"
+  },
+  "bucket": [
+    1248,
+    832
+  ],
+  "vision_s": 0.9146468341350555,
+  "vision_peak_gib": 1.5475201718509197,
+  "llm_streaming": true,
+  "llm_s": 3.011284834239632,
+  "llm_peak_gib": 1.0993687706068158,
+  "connector_streaming": true,
+  "connector_s": 1.2305355840362608,
+  "connector_peak_gib": 0.3599381763488054,
+  "dit_load_s": 0.008968625217676163,
+  "dit_load_peak_gib": 0.029355181381106377,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.029355181381106377,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "solver": "euler",
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    284.6323649166152,
+    283.6418023328297,
+    283.4149687499739,
+    283.40480783302337,
+    283.8805293748155,
+    283.61243891576305,
+    285.0259048328735,
+    283.7537063746713,
+    283.4680276247673,
+    283.4778317497112,
+    283.33858129102737,
+    0.0020381249487400055
+  ],
+  "dit_peak_gib": 2.446962971240282,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.010546682384122288
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.06655649038461539
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.2796541774531558
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.07120045919625247
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.46514134153106507
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 9.188894541934133,
+  "decode_peak_gib": 2.8555493373423815,
+  "total_s": 3137.1412935410626
+}
