@@ -51,8 +51,11 @@ def run(source,baseline,out):
     mx.set_cache_limit(256<<20)
     start=time.perf_counter()
     ref=reference_latent(Image.open(source),tuple(r['bucket']))
-    d=load_dit(stream_dit=True,stream_refiners=True,ffn_chunk=o['ffn_chunk'])
-    orig=d._stream_joint;blocks={0,d._stream_joint_count//2,d._stream_joint_count-1}
+    d=load_dit(fused=True,packed_qkv=True,ffn_chunk=2048)
+    d._stream_joint_count=len(d.layers)
+    def orig():
+        yield from d.layers
+    blocks={0,d._stream_joint_count//2,d._stream_joint_count-1}
     frame=(ref.shape[-2]//d.patch)*(ref.shape[-1]//d.patch);n=(r['num_layers']+1)*frame
     history={};rows=[];step=1
     class Observe:
@@ -63,9 +66,10 @@ def run(source,baseline,out):
             k=(self.i,self.branch);self.branch+=1
             xx,yy,aa,ff=[mx.contiguous(z[:,:n]) for z in (x,y,a,f)]
             if step==1:
-                mx.eval(xx,yy,aa,ff);history[k]=(xx,yy,aa,ff)
+                mx.eval(xx,yy,aa,ff)
+                history[k]=tuple(np.array(z.view(mx.uint16),copy=True) for z in (xx,yy,aa,ff))
             else:
-                old=history.pop(k)
+                old=tuple(mx.array(z).view(mx.bfloat16) for z in history.pop(k))
                 res=compare(*old,xx,yy,ga,gf,frame,x.shape[1])
                 rows.append(dict(block=k[0],branch=k[1],policies=res))
                 print(k,[(v['fraction'],v['threshold'],round(v['static']['worst_frame_update_rmse'],4),round(v['gated']['worst_frame_update_rmse'],4)) for v in res],flush=True)
@@ -91,7 +95,7 @@ def run(source,baseline,out):
             rr=[x['policies'][j][name] for x in rows]
             record[name]=dict(reuse_fraction=sum(x['reused'] for x in rr)/sum(x['total'] for x in rr),worst_frame_update_rmse=max(x['worst_frame_update_rmse'] for x in rr),worst_frame_output_rmse=max(x['worst_frame_output_rmse'] for x in rr))
         summary.append(record)
-    result=dict(scope='Exact adjacent steps 1/2, three native joint blocks, both CFG branches; same selected rows, no propagated quality claim',capture_s=time.perf_counter()-start,source_sha256=r['input_sha256'],conditions_sha256=sha(baseline/'conditions.safetensors'),rows=rows,summary=summary,component_cache_bytes_per_row=2*3840*2,ordinary_residual_bytes_per_row=3840*2)
+    result=dict(scope='Exact adjacent steps 1/2, three native joint blocks, both CFG branches; same selected rows, no propagated quality claim',capture_s=time.perf_counter()-start,source_sha256=r['input_sha256'],conditions_sha256=sha(baseline/'conditions.safetensors'),rows=rows,summary=summary,trace_mode='resident_fused_bf16_ffn_chunk2048',component_cache_bytes_per_row=2*3840*2,ordinary_residual_bytes_per_row=3840*2)
     out.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(summary,flush=True)
 
