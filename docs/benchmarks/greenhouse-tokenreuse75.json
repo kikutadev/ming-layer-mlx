@@ -1,0 +1,142 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 346.33954508276656,
+    "denoise_s": 344.67705653980374,
+    "peak_gib": 2.8338085785508156,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9940985029290519,
+      "soft_alpha_iou": 0.9829891920089722,
+      "alpha_mae": 0.4110260605812073,
+      "fractional_edge_alpha_mae": 0.4430088400840759,
+      "premult_rgb_mae": 0.2516799569129944,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.1830415576696396,
+        "light": 0.3575707972049713
+      },
+      "alpha_coverage_delta": -0.00015024038461539102,
+      "overlap_rgb_mae": 1.520363211631775,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9829891733517121,
+        "visible_premult_rgb_error": 2.6561030785843682,
+        "occluded_soft_alpha_iou": null,
+        "occluded_premult_rgb_error": null,
+        "reference_visible_alpha_fraction": 1.0
+      }
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9977051565008026,
+      "soft_alpha_iou": 0.9960490465164185,
+      "alpha_mae": 0.32017016410827637,
+      "fractional_edge_alpha_mae": 0.4371885657310486,
+      "premult_rgb_mae": 0.4287143051624298,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.3885255753993988,
+        "light": 0.4690333604812622
+      },
+      "alpha_coverage_delta": -9.884235829960009e-05,
+      "overlap_rgb_mae": 1.0089155435562134,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9962654974293204,
+        "visible_premult_rgb_error": 1.3348355004365722,
+        "occluded_soft_alpha_iou": 0.9910248885698458,
+        "occluded_premult_rgb_error": 1.679171405194473,
+        "reference_visible_alpha_fraction": 0.9588499301061825
+      }
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9997318983078003,
+      "alpha_mae": 0.06830797344446182,
+      "fractional_edge_alpha_mae": 0.21949081122875214,
+      "premult_rgb_mae": 1.8473137617111206,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.8432966470718384,
+        "light": 1.8528132438659668
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 1.8429421186447144,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.999736904112803,
+        "visible_premult_rgb_error": 1.1920962733226512,
+        "occluded_soft_alpha_iou": 0.9997242339115332,
+        "occluded_premult_rgb_error": 2.842398696400358,
+        "reference_visible_alpha_fraction": 0.6018612410336952
+      }
+    }
+  ],
+  "composite_rgb_mae": 1.218910813331604,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.576647758483887,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.023238010735130883,
+    "max_abs": 0.8171911388635635,
+    "relative_rmse": 0.054187118111869575
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998394250869751,
+    "alpha_mae": 0.04092864319682121,
+    "fractional_edge_alpha_mae": 0.22073906660079956,
+    "premult_rgb_mae": 1.2219849824905396,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.2192732095718384,
+      "light": 1.2282862663269043
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993156790733337,
+    "alpha_mae": 0.1745002567768097,
+    "fractional_edge_alpha_mae": 1.050331950187683,
+    "premult_rgb_mae": 9.56993579864502,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.575876235961914,
+      "light": 9.61461067199707
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_review": "No obvious new semantic mixing; small differences in flowers and background details. One case, separate timing periods.",
+  "timing_note": "Archived baseline included conditioning; token candidate reused it. Older whole-block invalidation policy; not the new per-token age policy."
+}

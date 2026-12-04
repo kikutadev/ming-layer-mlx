@@ -1,0 +1,70 @@
+{
+  "scope": "Initial positive first joint block, real BF16 weights and inputs, warm resident block; all current K/V kept. Selection uses deterministic random rows for kernel comparison, not a measured stability policy. Excludes selection and residual merge overhead.",
+  "tokens": 6016,
+  "generated_tokens": 3952,
+  "fused": true,
+  "rows": [
+    {
+      "requested_generated_reuse": 0.0,
+      "active_rows": 6016,
+      "active_fraction": 1.0,
+      "median_s": 0.37144658295437694,
+      "seconds": [
+        0.3708725827746093,
+        0.3721917923539877,
+        0.37144658295437694
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 1.472439780831337
+    },
+    {
+      "requested_generated_reuse": 0.75,
+      "active_rows": 3052,
+      "active_fraction": 0.507313829787234,
+      "median_s": 0.21394224977120757,
+      "seconds": [
+        0.21394224977120757,
+        0.21477245818823576,
+        0.21346037508919835
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 1.2208490036427975,
+      "same_input_cache_relative_rmse": 1.3277413927426096e-05,
+      "cache_hit_median_s": 0.22674175025895238,
+      "cache_hit_seconds": [
+        0.2270037503913045,
+        0.22674175025895238,
+        0.22631458286195993
+      ],
+      "cache_hit_reused": 2964,
+      "cache_hit_peak_gib": 1.490844113752246
+    },
+    {
+      "requested_generated_reuse": 0.9,
+      "active_rows": 2460,
+      "active_fraction": 0.4089095744680851,
+      "median_s": 0.182413165923208,
+      "seconds": [
+        0.182841292116791,
+        0.182413165923208,
+        0.18228070810437202
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 1.1528863571584225,
+      "same_input_cache_relative_rmse": 1.4431766430789139e-05,
+      "cache_hit_median_s": 0.1959797078743577,
+      "cache_hit_seconds": [
+        0.1959797078743577,
+        0.19702983275055885,
+        0.19587333360686898
+      ],
+      "cache_hit_reused": 3556,
+      "cache_hit_peak_gib": 1.5603936780244112
+    }
+  ],
+  "cache_scope": "Same-input exact residual replay includes signature, CPU selection, active query/FFN and residual reconstruction; not temporal reuse quality.",
+  "complete": true
+}

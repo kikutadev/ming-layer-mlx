@@ -1,0 +1,1114 @@
+{
+  "scope": "Two exact native updates; steps 1 to 2, isolated teacher-forced block screening only",
+  "fixture_capture_s": 56.61348649999127,
+  "screen_s": 0.045322541147470474,
+  "reused_compact_stats": true,
+  "provisional_worst_frame_rmse_limit": 0.02,
+  "policies": [
+    {
+      "fraction": 0.9,
+      "threshold": 0.2,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.003616980938783991,
+          "worst_frame_output_rmse": 0.003934431148831525,
+          "selected_residual_rmse": 0.09276567234471161
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0032088447660668226,
+          "worst_frame_output_rmse": 0.0033269215206871393,
+          "selected_residual_rmse": 0.08412609764652038
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0048740524474034045,
+          "worst_frame_output_rmse": 0.005333143538081737,
+          "selected_residual_rmse": 0.11192673694989376
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.005424459844462154,
+          "worst_frame_output_rmse": 0.006143858890976132,
+          "selected_residual_rmse": 0.11966444796792684
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.006070294468598786,
+          "worst_frame_output_rmse": 0.007206311006562936,
+          "selected_residual_rmse": 0.08900888547305012
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.014116270770567206,
+          "worst_frame_output_rmse": 0.01943765319152736,
+          "selected_residual_rmse": 0.2015738898228913
+        }
+      ],
+      "reuse_fraction": 0.5910904255319149,
+      "worst_frame_output_rmse": 0.01943765319152736,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.25,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.003616980938783991,
+          "worst_frame_output_rmse": 0.003934431148831525,
+          "selected_residual_rmse": 0.09276567234471161
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0032088447660668226,
+          "worst_frame_output_rmse": 0.0033269215206871393,
+          "selected_residual_rmse": 0.08412609764652038
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0048740524474034045,
+          "worst_frame_output_rmse": 0.005333143538081737,
+          "selected_residual_rmse": 0.11192673694989376
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.005424459844462154,
+          "worst_frame_output_rmse": 0.006143858890976132,
+          "selected_residual_rmse": 0.11966444796792684
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.006070294468598786,
+          "worst_frame_output_rmse": 0.007206311006562936,
+          "selected_residual_rmse": 0.08900888547305012
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.014116270770567206,
+          "worst_frame_output_rmse": 0.01943765319152736,
+          "selected_residual_rmse": 0.2015738898228913
+        }
+      ],
+      "reuse_fraction": 0.5910904255319149,
+      "worst_frame_output_rmse": 0.01943765319152736,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.1,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.003616980938783991,
+          "worst_frame_output_rmse": 0.003934431148831525,
+          "selected_residual_rmse": 0.09276567234471161
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0032088447660668226,
+          "worst_frame_output_rmse": 0.0033269215206871393,
+          "selected_residual_rmse": 0.08412609764652038
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0048740524474034045,
+          "worst_frame_output_rmse": 0.005333143538081737,
+          "selected_residual_rmse": 0.11192673694989376
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.005424459844462154,
+          "worst_frame_output_rmse": 0.006143858890976132,
+          "selected_residual_rmse": 0.11966444796792684
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.006070294468598786,
+          "worst_frame_output_rmse": 0.007206311006562936,
+          "selected_residual_rmse": 0.08900888547305012
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 3297,
+          "total": 6016,
+          "reuse_fraction": 0.5480385638297872,
+          "generated_output_rmse": 0.011940695935572551,
+          "worst_frame_output_rmse": 0.015795361909993394,
+          "selected_residual_rmse": 0.1765778789491658
+        }
+      ],
+      "reuse_fraction": 0.5839151152482269,
+      "worst_frame_output_rmse": 0.015795361909993394,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.9,
+      "threshold": 0.05,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.003616980938783991,
+          "worst_frame_output_rmse": 0.003934431148831525,
+          "selected_residual_rmse": 0.09276567234471161
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0032088447660668226,
+          "worst_frame_output_rmse": 0.0033269215206871393,
+          "selected_residual_rmse": 0.08412609764652038
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.0048740524474034045,
+          "worst_frame_output_rmse": 0.005333143538081737,
+          "selected_residual_rmse": 0.11192673694989376
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 3556,
+          "total": 6016,
+          "reuse_fraction": 0.5910904255319149,
+          "generated_output_rmse": 0.005424459844462154,
+          "worst_frame_output_rmse": 0.006143858890976132,
+          "selected_residual_rmse": 0.11966444796792684
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 3471,
+          "total": 6016,
+          "reuse_fraction": 0.5769614361702128,
+          "generated_output_rmse": 0.0058884042311965895,
+          "worst_frame_output_rmse": 0.007206311006562936,
+          "selected_residual_rmse": 0.08700327018374407
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 1962,
+          "total": 6016,
+          "reuse_fraction": 0.32613031914893614,
+          "generated_output_rmse": 0.005429542232141967,
+          "worst_frame_output_rmse": 0.007156347532903211,
+          "selected_residual_rmse": 0.10265758688824815
+        }
+      ],
+      "reuse_fraction": 0.5445755762411347,
+      "worst_frame_output_rmse": 0.007206311006562936,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.2,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.003305905182414438,
+          "worst_frame_output_rmse": 0.0036071442715200027,
+          "selected_residual_rmse": 0.09286296220657966
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.002914913988827707,
+          "worst_frame_output_rmse": 0.003057172857610224,
+          "selected_residual_rmse": 0.08365488023562007
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.00447389101261038,
+          "worst_frame_output_rmse": 0.004881729000491348,
+          "selected_residual_rmse": 0.11227746625303088
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005005435388733511,
+          "worst_frame_output_rmse": 0.005653812520469205,
+          "selected_residual_rmse": 0.12120598072838504
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005204691016335293,
+          "worst_frame_output_rmse": 0.006194420890803371,
+          "selected_residual_rmse": 0.08408907415486806
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.011080512130716855,
+          "worst_frame_output_rmse": 0.014438462610224296,
+          "selected_residual_rmse": 0.17412868454232477
+        }
+      ],
+      "reuse_fraction": 0.49268617021276595,
+      "worst_frame_output_rmse": 0.014438462610224296,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.25,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.003305905182414438,
+          "worst_frame_output_rmse": 0.0036071442715200027,
+          "selected_residual_rmse": 0.09286296220657966
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.002914913988827707,
+          "worst_frame_output_rmse": 0.003057172857610224,
+          "selected_residual_rmse": 0.08365488023562007
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.00447389101261038,
+          "worst_frame_output_rmse": 0.004881729000491348,
+          "selected_residual_rmse": 0.11227746625303088
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005005435388733511,
+          "worst_frame_output_rmse": 0.005653812520469205,
+          "selected_residual_rmse": 0.12120598072838504
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005204691016335293,
+          "worst_frame_output_rmse": 0.006194420890803371,
+          "selected_residual_rmse": 0.08408907415486806
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.011080512130716855,
+          "worst_frame_output_rmse": 0.014438462610224296,
+          "selected_residual_rmse": 0.17412868454232477
+        }
+      ],
+      "reuse_fraction": 0.49268617021276595,
+      "worst_frame_output_rmse": 0.014438462610224296,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.1,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.003305905182414438,
+          "worst_frame_output_rmse": 0.0036071442715200027,
+          "selected_residual_rmse": 0.09286296220657966
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.002914913988827707,
+          "worst_frame_output_rmse": 0.003057172857610224,
+          "selected_residual_rmse": 0.08365488023562007
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.00447389101261038,
+          "worst_frame_output_rmse": 0.004881729000491348,
+          "selected_residual_rmse": 0.11227746625303088
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005005435388733511,
+          "worst_frame_output_rmse": 0.005653812520469205,
+          "selected_residual_rmse": 0.12120598072838504
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005204691016335293,
+          "worst_frame_output_rmse": 0.006194420890803371,
+          "selected_residual_rmse": 0.08408907415486806
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 2962,
+          "total": 6016,
+          "reuse_fraction": 0.4923537234042553,
+          "generated_output_rmse": 0.011065304719790019,
+          "worst_frame_output_rmse": 0.014438462610224296,
+          "selected_residual_rmse": 0.17395113582577873
+        }
+      ],
+      "reuse_fraction": 0.4926307624113475,
+      "worst_frame_output_rmse": 0.014438462610224296,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.75,
+      "threshold": 0.05,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.003305905182414438,
+          "worst_frame_output_rmse": 0.0036071442715200027,
+          "selected_residual_rmse": 0.09286296220657966
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.002914913988827707,
+          "worst_frame_output_rmse": 0.003057172857610224,
+          "selected_residual_rmse": 0.08365488023562007
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.00447389101261038,
+          "worst_frame_output_rmse": 0.004881729000491348,
+          "selected_residual_rmse": 0.11227746625303088
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005005435388733511,
+          "worst_frame_output_rmse": 0.005653812520469205,
+          "selected_residual_rmse": 0.12120598072838504
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 2964,
+          "total": 6016,
+          "reuse_fraction": 0.49268617021276595,
+          "generated_output_rmse": 0.005204691016335293,
+          "worst_frame_output_rmse": 0.006194420890803371,
+          "selected_residual_rmse": 0.08408907415486806
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 1814,
+          "total": 6016,
+          "reuse_fraction": 0.3015292553191489,
+          "generated_output_rmse": 0.005318985957974228,
+          "worst_frame_output_rmse": 0.007156347532903211,
+          "selected_residual_rmse": 0.1059419227293309
+        }
+      ],
+      "reuse_fraction": 0.4608266843971631,
+      "worst_frame_output_rmse": 0.007156347532903211,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.1,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0027368252952393018,
+          "worst_frame_output_rmse": 0.002958465439026255,
+          "selected_residual_rmse": 0.09414503426252223
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0023697219636606703,
+          "worst_frame_output_rmse": 0.0025427014742985038,
+          "selected_residual_rmse": 0.08325537830883722
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0036708443006714634,
+          "worst_frame_output_rmse": 0.004013555761378709,
+          "selected_residual_rmse": 0.11273764406528118
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0041754334746017,
+          "worst_frame_output_rmse": 0.004697070946952468,
+          "selected_residual_rmse": 0.12349738667002205
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.003867679442706361,
+          "worst_frame_output_rmse": 0.0049249001967723634,
+          "selected_residual_rmse": 0.0785966203234328
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0064083018811988135,
+          "worst_frame_output_rmse": 0.008951859276955786,
+          "selected_residual_rmse": 0.1265097351451984
+        }
+      ],
+      "reuse_fraction": 0.32845744680851063,
+      "worst_frame_output_rmse": 0.008951859276955786,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.2,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0027368252952393018,
+          "worst_frame_output_rmse": 0.002958465439026255,
+          "selected_residual_rmse": 0.09414503426252223
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0023697219636606703,
+          "worst_frame_output_rmse": 0.0025427014742985038,
+          "selected_residual_rmse": 0.08325537830883722
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0036708443006714634,
+          "worst_frame_output_rmse": 0.004013555761378709,
+          "selected_residual_rmse": 0.11273764406528118
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0041754334746017,
+          "worst_frame_output_rmse": 0.004697070946952468,
+          "selected_residual_rmse": 0.12349738667002205
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.003867679442706361,
+          "worst_frame_output_rmse": 0.0049249001967723634,
+          "selected_residual_rmse": 0.0785966203234328
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0064083018811988135,
+          "worst_frame_output_rmse": 0.008951859276955786,
+          "selected_residual_rmse": 0.1265097351451984
+        }
+      ],
+      "reuse_fraction": 0.32845744680851063,
+      "worst_frame_output_rmse": 0.008951859276955786,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.25,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0027368252952393018,
+          "worst_frame_output_rmse": 0.002958465439026255,
+          "selected_residual_rmse": 0.09414503426252223
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0023697219636606703,
+          "worst_frame_output_rmse": 0.0025427014742985038,
+          "selected_residual_rmse": 0.08325537830883722
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0036708443006714634,
+          "worst_frame_output_rmse": 0.004013555761378709,
+          "selected_residual_rmse": 0.11273764406528118
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0041754334746017,
+          "worst_frame_output_rmse": 0.004697070946952468,
+          "selected_residual_rmse": 0.12349738667002205
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.003867679442706361,
+          "worst_frame_output_rmse": 0.0049249001967723634,
+          "selected_residual_rmse": 0.0785966203234328
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0064083018811988135,
+          "worst_frame_output_rmse": 0.008951859276955786,
+          "selected_residual_rmse": 0.1265097351451984
+        }
+      ],
+      "reuse_fraction": 0.32845744680851063,
+      "worst_frame_output_rmse": 0.008951859276955786,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.5,
+      "threshold": 0.05,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0027368252952393018,
+          "worst_frame_output_rmse": 0.002958465439026255,
+          "selected_residual_rmse": 0.09414503426252223
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0023697219636606703,
+          "worst_frame_output_rmse": 0.0025427014742985038,
+          "selected_residual_rmse": 0.08325537830883722
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0036708443006714634,
+          "worst_frame_output_rmse": 0.004013555761378709,
+          "selected_residual_rmse": 0.11273764406528118
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.0041754334746017,
+          "worst_frame_output_rmse": 0.004697070946952468,
+          "selected_residual_rmse": 0.12349738667002205
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 1976,
+          "total": 6016,
+          "reuse_fraction": 0.32845744680851063,
+          "generated_output_rmse": 0.003867679442706361,
+          "worst_frame_output_rmse": 0.0049249001967723634,
+          "selected_residual_rmse": 0.0785966203234328
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 1567,
+          "total": 6016,
+          "reuse_fraction": 0.2604720744680851,
+          "generated_output_rmse": 0.005155392975212941,
+          "worst_frame_output_rmse": 0.007156347532903211,
+          "selected_residual_rmse": 0.11371348780517392
+        }
+      ],
+      "reuse_fraction": 0.3171265514184397,
+      "worst_frame_output_rmse": 0.007156347532903211,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.05,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0019585345095160115,
+          "worst_frame_output_rmse": 0.0021021355974397255,
+          "selected_residual_rmse": 0.09554527809423904
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0016534941165581808,
+          "worst_frame_output_rmse": 0.0017104483259207067,
+          "selected_residual_rmse": 0.08217661495842603
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0026330893919213993,
+          "worst_frame_output_rmse": 0.002881076513725243,
+          "selected_residual_rmse": 0.11553825341731103
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0030059795811873567,
+          "worst_frame_output_rmse": 0.0033967806446170423,
+          "selected_residual_rmse": 0.12626292066742548
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0025221847205921877,
+          "worst_frame_output_rmse": 0.0034017436958393484,
+          "selected_residual_rmse": 0.07557795631631227
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.00412322183082868,
+          "worst_frame_output_rmse": 0.006465216224425076,
+          "selected_residual_rmse": 0.11648339655120163
+        }
+      ],
+      "reuse_fraction": 0.16422872340425532,
+      "worst_frame_output_rmse": 0.006465216224425076,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.1,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0019585345095160115,
+          "worst_frame_output_rmse": 0.0021021355974397255,
+          "selected_residual_rmse": 0.09554527809423904
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0016534941165581808,
+          "worst_frame_output_rmse": 0.0017104483259207067,
+          "selected_residual_rmse": 0.08217661495842603
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0026330893919213993,
+          "worst_frame_output_rmse": 0.002881076513725243,
+          "selected_residual_rmse": 0.11553825341731103
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0030059795811873567,
+          "worst_frame_output_rmse": 0.0033967806446170423,
+          "selected_residual_rmse": 0.12626292066742548
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0025221847205921877,
+          "worst_frame_output_rmse": 0.0034017436958393484,
+          "selected_residual_rmse": 0.07557795631631227
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.00412322183082868,
+          "worst_frame_output_rmse": 0.006465216224425076,
+          "selected_residual_rmse": 0.11648339655120163
+        }
+      ],
+      "reuse_fraction": 0.16422872340425532,
+      "worst_frame_output_rmse": 0.006465216224425076,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.2,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0019585345095160115,
+          "worst_frame_output_rmse": 0.0021021355974397255,
+          "selected_residual_rmse": 0.09554527809423904
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0016534941165581808,
+          "worst_frame_output_rmse": 0.0017104483259207067,
+          "selected_residual_rmse": 0.08217661495842603
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0026330893919213993,
+          "worst_frame_output_rmse": 0.002881076513725243,
+          "selected_residual_rmse": 0.11553825341731103
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0030059795811873567,
+          "worst_frame_output_rmse": 0.0033967806446170423,
+          "selected_residual_rmse": 0.12626292066742548
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0025221847205921877,
+          "worst_frame_output_rmse": 0.0034017436958393484,
+          "selected_residual_rmse": 0.07557795631631227
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.00412322183082868,
+          "worst_frame_output_rmse": 0.006465216224425076,
+          "selected_residual_rmse": 0.11648339655120163
+        }
+      ],
+      "reuse_fraction": 0.16422872340425532,
+      "worst_frame_output_rmse": 0.006465216224425076,
+      "screen_pass": true
+    },
+    {
+      "fraction": 0.25,
+      "threshold": 0.25,
+      "blocks": [
+        {
+          "block": 0,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0019585345095160115,
+          "worst_frame_output_rmse": 0.0021021355974397255,
+          "selected_residual_rmse": 0.09554527809423904
+        },
+        {
+          "block": 0,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0016534941165581808,
+          "worst_frame_output_rmse": 0.0017104483259207067,
+          "selected_residual_rmse": 0.08217661495842603
+        },
+        {
+          "block": 15,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0026330893919213993,
+          "worst_frame_output_rmse": 0.002881076513725243,
+          "selected_residual_rmse": 0.11553825341731103
+        },
+        {
+          "block": 15,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0030059795811873567,
+          "worst_frame_output_rmse": 0.0033967806446170423,
+          "selected_residual_rmse": 0.12626292066742548
+        },
+        {
+          "block": 29,
+          "branch": 0,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.0025221847205921877,
+          "worst_frame_output_rmse": 0.0034017436958393484,
+          "selected_residual_rmse": 0.07557795631631227
+        },
+        {
+          "block": 29,
+          "branch": 1,
+          "reused": 988,
+          "total": 6016,
+          "reuse_fraction": 0.16422872340425532,
+          "generated_output_rmse": 0.00412322183082868,
+          "worst_frame_output_rmse": 0.006465216224425076,
+          "selected_residual_rmse": 0.11648339655120163
+        }
+      ],
+      "reuse_fraction": 0.16422872340425532,
+      "worst_frame_output_rmse": 0.006465216224425076,
+      "screen_pass": true
+    }
+  ],
+  "first_screen_s": 3.356584583874792
+}
