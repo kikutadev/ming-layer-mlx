@@ -1,0 +1,32 @@
+import mlx.core as mx
+import mlx.nn as nn
+from ming_layer.rgba_student import RGBAStudent,loss_rgba,rgba_from_logits,composite,resize_grid
+
+def test_student_rgba_shape_and_gradient():
+    m=RGBAStudent(width=24,heads=4,vision_dim=12,cond_dim=16,depth=1)
+    rgb=mx.random.uniform(shape=(1,24,40,3));ref=mx.random.normal((1,16,3,5))
+    v=mx.random.normal((1,2,3,12));c=mx.random.normal((1,7,16))
+    target=mx.random.uniform(shape=(1,3,24,40,4))
+    pred=m(rgb,ref,v,c,3)
+    assert pred.shape==target.shape
+    assert bool(mx.array_equal(pred[...,:3],mx.broadcast_to(rgb[:,None],pred[...,:3].shape)).item())
+    loss,grads=nn.value_and_grad(m,lambda model:loss_rgba(model(rgb,ref,v,c,3),target))(m)
+    from mlx.utils import tree_flatten
+    assert float(loss.item())>0
+    assert all(bool(mx.all(mx.isfinite(g)).item()) for _,g in tree_flatten(grads))
+    assert float(mx.sum(mx.abs(grads['head']['weight'])).item())>0
+
+def test_loss_penalizes_transparency_collapse():
+    target=mx.zeros((1,2,8,8,4))
+    target=target.at[:,0,2:4,2:4,:].add(1)
+    target=target.at[:,1,...,3].add(1)
+    alpha=target[...,3:]
+    correct=mx.concatenate([target[...,:3],(alpha*2-1)*10],axis=-1)
+    blank=mx.concatenate([target[...,:3],mx.full(alpha.shape,-10.)],axis=-1)
+    assert loss_rgba(correct,target).item()<loss_rgba(blank,target).item()
+    assert composite(rgba_from_logits(correct)).shape==(1,8,8,4)
+
+def test_resize_exact_grid():
+    a=mx.ones((1,2,3,4))
+    assert resize_grid(a,7,5).shape==(1,7,5,4)
+    assert mx.all(resize_grid(a,7,5)==1).item()
