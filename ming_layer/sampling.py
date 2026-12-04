@@ -40,7 +40,13 @@ def guidance_forecast(last, older, sigma, last_sigma, older_sigma, threshold):
     return last+correction,score
 
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler", grouped_cache_threshold=0., grouped_cache_size=6, cfg_extrapolate_threshold=0.):
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler", grouped_cache_threshold=0., grouped_cache_size=6, cfg_extrapolate_threshold=0.,token_reuse_fraction=0.,token_reuse_threshold=.25,token_cache_gib=8.):
+    if not math.isfinite(token_reuse_fraction) or not 0<=token_reuse_fraction<1:
+        raise ValueError("invalid token reuse fraction")
+    if token_reuse_fraction and (not cache_context or not cache_image or cfg_batch or cfg<=1 or cfg_reuse!=1
+            or grouped_cache_threshold or block_cache_threshold or resume_latents is not None or initial_clean is not None
+            or start_step or solver!="euler" or not skip_zero or getattr(dit,"_stream_joint",None) is None or dit.trim_last_block):
+        raise ValueError("token reuse requires fresh streamed full-CFG Euler and no other cache")
     if not math.isfinite(cfg_extrapolate_threshold) or cfg_extrapolate_threshold<0:
         raise ValueError("CFG extrapolation threshold must be finite and >= 0")
     if cfg_extrapolate_threshold and (cfg_reuse<=1 or block_cache_threshold or grouped_cache_threshold or solver!="euler" or resume_latents is not None or initial_clean is not None):
@@ -123,6 +129,11 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         grouped=[GroupedResidualCache(grouped_cache_threshold,grouped_cache_size,dit._stream_joint_count) for _ in range(2)]
         if stats is not None:
             stats["grouped_cache"]={name:dict(groups=c.log,calls=c.calls) for name,c in zip(("positive","negative"),grouped)}
+    token_caches=None
+    if token_reuse_fraction:
+        from .token_cache import TokenResidualCache
+        token_caches=[TokenResidualCache(token_reuse_fraction,token_reuse_threshold,int(token_cache_gib*2**30/2),dit._stream_joint_count) for _ in range(2)]
+        if stats is not None:stats["token_cache"]={name:c.log for name,c in zip(("positive","negative"),token_caches)}
     def cache_args(name,i):
         if not caches:return {}
         return dict(residual_cache=caches[name],cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1)
@@ -162,7 +173,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
             ctx_pos is not None and ctx_neg is not None and getattr(dit,"_stream_joint",None) is not None):
             positive,negative=dit.denoise_streamed_pair(prepared,ctx_pos,ctx_neg,
                 residual_caches=(caches["positive"],caches["negative"]) if caches else None,
-                cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1,grouped_caches=grouped)
+                cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1,grouped_caches=grouped,token_caches=token_caches)
             previous_delta=positive-negative;refresh_index=i
             velocity=positive+cfg*previous_delta
             if stats is not None:stats["streamed_cfg_pair"].append(i+1)

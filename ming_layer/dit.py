@@ -503,7 +503,7 @@ class DiT(nn.Module):
         u = u.reshape(B, C, F, H, W)
         return u[:, :, 0] if single else u
 
-    def denoise_streamed_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None,grouped_caches=None):
+    def denoise_streamed_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None,grouped_caches=None,token_caches=None):
         """Independent CFG streams sharing one loaded block at a time.
 
         Optional branch-local residual caches can skip either or both tails.
@@ -523,6 +523,17 @@ class DiT(nn.Module):
             if residual_caches is not None or self.trim_last_block:
                 raise ValueError("grouped cache requires full sequence and no tail cache")
             return self._denoise_grouped_pair(prepared,branches,grouped_caches,cache_force,cache_step)
+        if token_caches is not None:
+            if grouped_caches is not None or residual_caches is not None or self.trim_last_block:
+                raise ValueError("token cache requires full sequence and no other cache")
+            joint=self._stream_joint()
+            try:
+                for i,layer in enumerate(joint):
+                    for j,c in enumerate(token_caches):
+                        branches[j]=c.run(i,layer,branches[j],mu,*lay["uni"],adaln,n_out,n_frame,cache_force,cache_step)
+                    del layer
+            finally:joint.close()
+            return tuple(self._finish_joint(u,prepared) for u in branches)
         hits=[False,False]
         first=[None,None]
         after_first=[None,None]
