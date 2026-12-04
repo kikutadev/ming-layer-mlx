@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: paused at user request. No jobs are scheduled or running.
+Status: native inference optimization resumed; independent student and low-resolution directions remain discontinued.
 
 Goal: native Apple Silicon inference for Ming-Image-0.2-Design-Layer, preserving design decomposition, character parts and bounding-box conditioning. The desired end-to-end latency is about 30 seconds on M1 Max / 32 GB; it is not achieved at validated quality. Use the available memory for speed where measurements justify it. Do not substitute a newly trained student or low-resolution scaffold/refinement workflow for Ming inference.
 
@@ -21,3 +21,6 @@ Goal: native Apple Silicon inference for Ming-Image-0.2-Design-Layer, preserving
 ## Conditions for any future native optimization
 
 Only resume on user instruction. Keep the original weights and default native inference; compare the same source, prompt, seed, conditions, resolution, layers and schedule. Measure cold/warm end-to-end latency and memory pressure, plus per-layer RGBA, visible/occluded regions, removal ablations and source fidelity across multiple images. No image-specific repair, no unsupported speed or quality claims. 8/16 GB hardware validation and direct upstream CUDA equivalence remain open.
+
+## Token-level native inference experiment
+Keep all original weights, output grid, layer count and 12-step CFG schedule. First implement selected-query joint blocks: refresh all K/V from current states, compute Q, output projection and FFN only for selected rows, retain the previous full block residual for stable rows. Reference, text and alignment rows always refresh. Rank stability separately in each generated frame using compressed input signatures; cap reuse per frame and reject large changes. Refresh initial/final steps and at least every other step. Bound cache allocation using a fixed byte budget and evenly spaced eligible blocks. This is approximate; compare full RGBA and hidden regions, not just composite. First run 512 greenhouse on original seed and conditions to measure real wall time and memory; compare with baseline. Full-resolution sparse K/V or Metal fusion is a later step, contingent on this evidence. Do not run another student or reduced-resolution model.
