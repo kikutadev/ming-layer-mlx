@@ -264,18 +264,26 @@ class TransformerBlock(nn.Module):
         y=norm(x)*mod
         return y if residual is None else residual+y
 
-    def __call__(self, x, mask, cos, sin, adaln=None, *, query_tokens=None, query_rows=None):
+    def modulation_parameters(self, adaln):
+        sm,gm,sf,gf=mx.split(self.adaLN_modulation[0](adaln)[:,None,:],4,axis=-1)
+        return 1.0+sm,mx.tanh(gm),1.0+sf,mx.tanh(gf)
+
+    def __call__(self, x, mask, cos, sin, adaln=None, *, query_tokens=None, query_rows=None, capture_components=False):
         residual=x[:,query_rows] if query_rows is not None else x if query_tokens is None else x[:,:query_tokens]
         if self.modulation:
-            mod = self.adaLN_modulation[0](adaln)[:, None, :]
-            scale_msa, gate_msa, scale_mlp, gate_mlp = mx.split(mod, 4, axis=-1)
-            gate_msa, gate_mlp = mx.tanh(gate_msa), mx.tanh(gate_mlp)
-            scale_msa, scale_mlp = 1.0 + scale_msa, 1.0 + scale_mlp
+            scale_msa,gate_msa,scale_mlp,gate_mlp=self.modulation_parameters(adaln)
+            if capture_components and self.fused_mod_norm:
+                raise ValueError("component capture requires unfused modulation normalization")
             a = self.attention(self._mod_norm(self.attention_norm1,x,scale_msa), mask, cos, sin, query_tokens=query_tokens,query_rows=query_rows)
             x = self._mod_norm(self.attention_norm2,a,gate_msa,residual)
             ff=self.feed_forward(self._mod_norm(self.ffn_norm1,x,scale_mlp))
+            if capture_components:
+                attn=self.attention_norm2(a)
+                mlp=self.ffn_norm2(ff)
+                return x+mlp*gate_mlp,(attn,mlp,gate_msa,gate_mlp)
             x = self._mod_norm(self.ffn_norm2,ff,gate_mlp,x)
         else:
+            if capture_components:raise ValueError("component capture requires modulation")
             a = self.attention(self.attention_norm1(x), mask, cos, sin, query_tokens=query_tokens,query_rows=query_rows)
             x = residual + self.attention_norm2(a)
             x = x + self.ffn_norm2(self.feed_forward(self.ffn_norm1(x)))
