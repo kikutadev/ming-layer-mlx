@@ -2,6 +2,8 @@
 
 Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flattened image into editable RGBA layers — including plausible content behind overlapping objects — without PyTorch or CUDA at inference time.
 
+![Ming Layer MLX: BF16 DiT memory before and after block streaming](docs/assets/benchmark-overview.png)
+
 [Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/) · [Roadmap](docs/ROADMAP.md)
 
 ![Star witch original, recomposite and native character layers](docs/assets/star-witch-layers.webp)
