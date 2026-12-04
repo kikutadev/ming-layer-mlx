@@ -26,8 +26,9 @@ def test_per_frame_budget_and_refresh():
     assert c.log[-1]['reused']==8
     np.testing.assert_allclose(np.asarray(ref),np.asarray(y),atol=1e-5,rtol=1e-5)
     z=c.run(0,b,x,None,cos,sin,ad,16,4,False,3)
-    assert c.log[-1]['reused']==0
-    assert mx.array_equal(ref,z).item()
+    assert c.log[-1]['reused']==8
+    assert c.log[-1]['age_limited']==8
+    np.testing.assert_allclose(np.asarray(ref),np.asarray(z),atol=1e-5,rtol=1e-5)
 
 def test_streamed_sampling_token_cache():
     import json
@@ -46,7 +47,7 @@ def test_streamed_sampling_token_cache():
         assert [r['step'] for r in log]==stats['model_steps']
         assert all(r['reused']==0 for r in log[:2]+log[-2:])
         assert any(r['reused'] for r in log[2:-2])
-        assert not any(a['reused'] and b['reused'] for a,b in zip(log,log[1:]))
+        assert all(r['max_reused_age']<=1 for r in log)
         assert not log[0]['stored'] and not log[-1]['stored']
 
 def test_selected_rows_with_fused_weights_and_head_chunks():
@@ -89,3 +90,19 @@ def test_resident_and_streamed_pair_token_cache_match():
     d._stream_joint=lambda:iter_generator(blocks);d._stream_joint_count=len(blocks)
     b=sample(d,sc,ref,cap,None,**options)
     assert mx.array_equal(a,b).item()
+
+def test_per_token_age_tracks_actual_refreshes():
+    b=TransformerBlock(32,2,1e-5,True)
+    x=mx.random.normal((1,19,32));ad=mx.random.normal((1,32))
+    cos=mx.ones((19,8));sin=mx.zeros((19,8))
+    c=TokenResidualCache(.75,.25,1<<20,1,max_age=2)
+    ref=c.run(0,b,x,None,cos,sin,ad,16,4,True,1)
+    saved=c.entries[0]
+    for i in (2,3,4,5):
+        y=c.run(0,b,x,None,cos,sin,ad,16,4,False,i)
+        np.testing.assert_allclose(np.asarray(ref),np.asarray(y),atol=1e-5,rtol=1e-5)
+        state=c.entries[0]
+        assert state.age.max()<=2
+        assert np.all(state.age[saved.age==2]==0)
+        saved=state
+    assert [r['reused'] for r in c.log]==[0,12,12,4,12]

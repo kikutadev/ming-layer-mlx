@@ -40,9 +40,11 @@ def guidance_forecast(last, older, sigma, last_sigma, older_sigma, threshold):
     return last+correction,score
 
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler", grouped_cache_threshold=0., grouped_cache_size=6, cfg_extrapolate_threshold=0.,token_reuse_fraction=0.,token_reuse_threshold=.25,token_cache_gib=8.):
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler", grouped_cache_threshold=0., grouped_cache_size=6, cfg_extrapolate_threshold=0.,token_reuse_fraction=0.,token_reuse_threshold=.25,token_cache_gib=8.,token_max_age=1):
     if not math.isfinite(token_reuse_fraction) or not 0<=token_reuse_fraction<1:
         raise ValueError("invalid token reuse fraction")
+    if token_reuse_fraction and (not math.isfinite(token_cache_gib) or token_cache_gib<=0):
+        raise ValueError("invalid token cache budget")
     if token_reuse_fraction and (not cache_context or not cache_image or cfg_batch or cfg<=1 or cfg_reuse!=1
             or grouped_cache_threshold or block_cache_threshold or resume_latents is not None or initial_clean is not None
             or start_step or solver!="euler" or not skip_zero or dit.trim_last_block):
@@ -132,7 +134,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     token_caches=None
     if token_reuse_fraction:
         from .token_cache import TokenResidualCache
-        token_caches=[TokenResidualCache(token_reuse_fraction,token_reuse_threshold,int(token_cache_gib*2**30/2),getattr(dit,"_stream_joint_count",len(dit.layers))) for _ in range(2)]
+        token_caches=[TokenResidualCache(token_reuse_fraction,token_reuse_threshold,int(token_cache_gib*2**30/2),getattr(dit,"_stream_joint_count",len(dit.layers)),max_age=token_max_age) for _ in range(2)]
         if stats is not None:stats["token_cache"]={name:c.log for name,c in zip(("positive","negative"),token_caches)}
     def cache_args(name,i):
         if not caches:return {}

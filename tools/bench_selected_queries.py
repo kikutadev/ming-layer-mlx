@@ -6,7 +6,7 @@ import mlx.core as mx
 import numpy as np
 from ming_layer.dit import TransformerBlock
 from ming_layer.pipeline import config
-from ming_layer.token_cache import TokenResidualCache,signature
+from ming_layer.token_cache import TokenResidualCache,TokenState,signature
 from ming_layer.optimization import fuse_block
 from tools.bench_interactive_budget import capture
 
@@ -48,7 +48,7 @@ def main():
             prior=(ref[:,:generated].astype(mx.float32)-x[:,:generated].astype(mx.float32)).astype(x.dtype)
             sig=signature(x,int(generated));mx.eval(prior,sig)
             def hit():
-                cache.entries[0]=(sig,prior)
+                cache.entries[0]=TokenState(sig,prior,np.zeros(generated,dtype=np.uint8))
                 return cache.run(0,b,x,mask,cos,sin,ad,int(generated),int(frame),False,2)
             y=hit();mx.eval(y)
             rr=y.astype(mx.float32)-ref.astype(mx.float32)

@@ -5,6 +5,7 @@ projection and FFN. No changes to original weights or output resolution.
 """
 import math
 import time
+from typing import NamedTuple
 import numpy as np
 import mlx.core as mx
 
@@ -28,69 +29,67 @@ def select_reuse(scores,frame_tokens,fraction,threshold):
     return np.asarray(sorted(out),dtype=np.int32)
 
 
+class TokenState(NamedTuple):
+    signature: mx.array
+    residual: mx.array
+    age: np.ndarray
+
+
 class TokenResidualCache:
-    def __init__(self,fraction,threshold,budget_bytes,block_count):
-        if not 0<fraction<1 or not math.isfinite(threshold) or threshold<=0 or budget_bytes<=0:
+    """Refresh each row independently; bound the age of every residual."""
+    def __init__(self,fraction,threshold,budget_bytes,block_count,max_age=1):
+        if not 0<fraction<1 or not math.isfinite(threshold) or threshold<=0 or budget_bytes<=0 or type(max_age) is not int or not 1<=max_age<=127:
             raise ValueError('invalid token cache configuration')
         self.fraction=fraction;self.threshold=threshold;self.budget_bytes=budget_bytes
-        self.block_count=block_count;self.entries={};self.log=[];self.eligible=None
+        self.block_count=block_count;self.max_age=max_age
+        self.entries={};self.log=[];self.eligible=None
 
     def configure(self,x,n):
-        # Each branch has its own budget. Residuals in model dtype, signature FP32.
-        bytes_per=n*(x.shape[-1]*(2 if x.dtype==mx.bfloat16 or x.dtype==mx.float16 else 4)+2*math.gcd(x.shape[-1],32)*4)
+        # Per branch: model-dtype residual, FP32 signature, uint8 age.
+        bytes_per=n*(x.shape[-1]*x.itemsize+2*math.gcd(x.shape[-1],32)*4+1)
         count=min(self.block_count,self.budget_bytes//bytes_per)
         self.eligible=set(np.linspace(0,self.block_count-1,count,dtype=int).tolist()) if count else set()
 
-    def run(self,i,block,x,mask,cos,sin,ad,n,frame_tokens,force,step,*,store=True,diagnose=False):
+    def run(self,i,block,x,mask,cos,sin,ad,n,frame_tokens,force,step,*,store=True):
         if self.eligible is None:self.configure(x,n)
-        if i not in self.eligible:
-            y=block(x,mask,cos,sin,ad);mx.eval(y)
-            self.log.append(dict(step=step,block=i,total=x.shape[1],reused=0,eligible=False))
-            return y
         t=time.perf_counter()
+        eligible=i in self.eligible
         old=self.entries.pop(i,None)
-        if force and not store and not diagnose:
-            y=block(x,mask,cos,sin,ad);mx.eval(y)
-            self.log.append(dict(step=step,block=i,total=x.shape[1],reused=0,eligible=True,forced=True,
-                                 stored=False,seconds=time.perf_counter()-t))
-            return y
-        sig=signature(x,n);mx.eval(sig)
-        reused=np.empty(0,dtype=np.int32);candidate=reused;diagnostics={}
-        if old is not None and (not force or diagnose):
-            prev,res=old
-            score=mx.mean(mx.abs(sig-prev),axis=-1)/mx.maximum(mx.mean(mx.abs(prev),axis=-1),1e-6)
+        store=store and eligible
+        sig=signature(x,n) if store or (eligible and old is not None and not force) else None
+        reused=np.empty(0,dtype=np.int32)
+        diagnostics={}
+        if eligible and old is not None and not force:
+            score=mx.mean(mx.abs(sig-old.signature),axis=-1)/mx.maximum(mx.mean(mx.abs(old.signature),axis=-1),1e-6)
             scores=np.asarray(score[0])
-            candidate=select_reuse(scores,frame_tokens,self.fraction,self.threshold)
-            diagnostics.update(score_median=float(np.median(scores)),score_p90=float(np.quantile(scores,.9)),
-                               candidate_rows=len(candidate))
-            if not force:reused=candidate
+            reused=select_reuse(np.where(old.age<self.max_age,scores,np.inf),frame_tokens,self.fraction,self.threshold)
+            diagnostics.update(score_median=float(np.median(scores)),age_limited=int(np.sum(old.age>=self.max_age)))
         if len(reused):
             active=np.setdiff1d(np.arange(x.shape[1],dtype=np.int32),reused,assume_unique=True)
             y=block(x,mask,cos,sin,ad,query_rows=mx.array(active))
             r=mx.array(reused)
-            cached=(x[:,r].astype(mx.float32)+res[:,r].astype(mx.float32)).astype(x.dtype)
+            cached=(x[:,r].astype(mx.float32)+old.residual[:,r].astype(mx.float32)).astype(x.dtype)
             order=mx.array(np.argsort(np.concatenate([active,reused])).astype(np.int32))
             y=mx.concatenate([y,cached],axis=1)[:,order]
-            mx.eval(y)
-            # No consecutive reuse: next step for this block must refresh.
         else:
-            y=block(x,mask,cos,sin,ad);mx.eval(y)
-            if store or (diagnose and force and len(candidate)):
-                residual=(y[:,:n].astype(mx.float32)-x[:,:n].astype(mx.float32)).astype(x.dtype)
-                mx.eval(residual)
-                if store:self.entries[i]=(sig,residual)
-            if diagnose and force and len(candidate):
-                # Full refresh gives a genuine counterfactual on the selected
-                # rows; record how far the cached residual would have drifted.
-                r=mx.array(candidate)
-                actual=residual[:,r].astype(mx.float32)
-                prior=res[:,r].astype(mx.float32)
-                diff=actual-prior
-                rms=mx.sqrt(mx.mean(diff*diff))
-                diagnostics["oracle_residual_relative_rmse"]=float((rms/mx.maximum(mx.sqrt(mx.mean(actual*actual)),1e-8)).item())
-                full=y[:,r].astype(mx.float32)
-                predicted=(x[:,r].astype(mx.float32)+prior).astype(x.dtype).astype(mx.float32)
-                diagnostics["oracle_output_relative_rmse"]=float((mx.sqrt(mx.mean((full-predicted)**2))/mx.maximum(mx.sqrt(mx.mean(full*full)),1e-8)).item())
+            y=block(x,mask,cos,sin,ad)
+        age=np.zeros(n,dtype=np.uint8) if store else None
+        if store:
+            residual=(y[:,:n].astype(mx.float32)-x[:,:n].astype(mx.float32)).astype(x.dtype)
+            if len(reused):
+                chosen=np.zeros(n,dtype=bool);chosen[reused]=True
+                choose=mx.array(chosen)[None,:,None]
+                # Preserve the actual last-refresh input and residual; never
+                # promote a reconstructed row to a freshly computed one.
+                residual=mx.where(choose,old.residual,residual)
+                sig=mx.where(choose,old.signature,sig)
+                age[reused]=old.age[reused]+1
+            mx.eval(y,residual,sig)
+            self.entries[i]=TokenState(sig,residual,age)
+        else:
+            mx.eval(y)
         self.log.append(dict(step=step,block=i,total=x.shape[1],reused=len(reused),
-                             eligible=True,forced=force,stored=i in self.entries,seconds=time.perf_counter()-t,**diagnostics))
+                             eligible=eligible,forced=force,stored=store,
+                             max_reused_age=int(old.age[reused].max())+1 if len(reused) else 0,
+                             seconds=time.perf_counter()-t,**diagnostics))
         return y
