@@ -1,0 +1,234 @@
+{
+  "scope": "matched input, prompt, seed, CFG and resolution; different step counts and possibly different solvers or execution profiles; not a speed benchmark",
+  "baseline": {
+    "total_s": 3816.2072375002317,
+    "denoise_s": 3799.8175002085045,
+    "peak_gib": 2.7908808179199696
+  },
+  "candidate": {
+    "total_s": 1953.2152494587936,
+    "denoise_s": 1941.0644374168478,
+    "peak_gib": 2.7012354265898466,
+    "load_peak_gib": 0.02970612794160843,
+    "resident_gib": 0.02970612794160843
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9161730484451026,
+      "soft_alpha_iou": 0.8838586211204529,
+      "alpha_mae": 0.6254016160964966,
+      "fractional_edge_alpha_mae": 0.5775004625320435,
+      "premult_rgb_mae": 0.3302555978298187,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.25520479679107666,
+        "light": 0.3804253339767456
+      },
+      "alpha_coverage_delta": -0.0009447808801775169,
+      "overlap_rgb_mae": 4.993707656860352,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.8838586201364523,
+        "visible_premult_rgb_error": 15.639332592057748,
+        "occluded_soft_alpha_iou": null,
+        "occluded_premult_rgb_error": null,
+        "reference_visible_alpha_fraction": 1.0
+      }
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9666318441590365,
+      "soft_alpha_iou": 0.9303420186042786,
+      "alpha_mae": 0.3490478992462158,
+      "fractional_edge_alpha_mae": 0.3483831584453583,
+      "premult_rgb_mae": 0.2543219029903412,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.1934354603290558,
+        "light": 0.3182479739189148
+      },
+      "alpha_coverage_delta": 0.0004478319156804751,
+      "overlap_rgb_mae": 7.996694087982178,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9306650480470753,
+        "visible_premult_rgb_error": 12.951012533466093,
+        "occluded_soft_alpha_iou": 0.8853245190819852,
+        "occluded_premult_rgb_error": 11.720173441082967,
+        "reference_visible_alpha_fraction": 0.9929865909644684
+      }
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 0.9935801085267368,
+      "soft_alpha_iou": 0.9731395244598389,
+      "alpha_mae": 0.28518611192703247,
+      "fractional_edge_alpha_mae": 0.297179639339447,
+      "premult_rgb_mae": 0.1400979608297348,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.08155837655067444,
+        "light": 0.26617780327796936
+      },
+      "alpha_coverage_delta": 5.778476331361193e-05,
+      "overlap_rgb_mae": 1.8043895959854126,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9737957850302766,
+        "visible_premult_rgb_error": 3.3291867144943805,
+        "occluded_soft_alpha_iou": 0.9117372667892747,
+        "occluded_premult_rgb_error": 6.695639068394639,
+        "reference_visible_alpha_fraction": 0.9897376991226706
+      }
+    },
+    {
+      "layer": 4,
+      "rgba_exact": false,
+      "alpha_iou": 0.7725558456628953,
+      "soft_alpha_iou": 0.7742294669151306,
+      "alpha_mae": 4.218907833099365,
+      "fractional_edge_alpha_mae": 3.9683609008789062,
+      "premult_rgb_mae": 3.135556697845459,
+      "composite_over_background_rgb_mae": {
+        "dark": 2.8447749614715576,
+        "light": 3.1237525939941406
+      },
+      "alpha_coverage_delta": 0.001831776997041415,
+      "overlap_rgb_mae": 22.77355194091797,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.7878324968534677,
+        "visible_premult_rgb_error": 41.8416650228742,
+        "occluded_soft_alpha_iou": 0.6813563013547658,
+        "occluded_premult_rgb_error": 49.24880460111801,
+        "reference_visible_alpha_fraction": 0.8876692972441088
+      }
+    },
+    {
+      "layer": 5,
+      "rgba_exact": false,
+      "alpha_iou": 0.8841954934184645,
+      "soft_alpha_iou": 0.8840014934539795,
+      "alpha_mae": 12.004301071166992,
+      "fractional_edge_alpha_mae": 14.173049926757812,
+      "premult_rgb_mae": 5.7173051834106445,
+      "composite_over_background_rgb_mae": {
+        "dark": 4.955331802368164,
+        "light": 6.8221540451049805
+      },
+      "alpha_coverage_delta": 0.04435558431952663,
+      "overlap_rgb_mae": 1.8334012031555176,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9381418840888681,
+        "visible_premult_rgb_error": 9.729245136988943,
+        "occluded_soft_alpha_iou": 0.36637689857172717,
+        "occluded_premult_rgb_error": 55.76037020529653,
+        "reference_visible_alpha_fraction": 0.9587150655663405
+      }
+    },
+    {
+      "layer": 6,
+      "rgba_exact": false,
+      "alpha_iou": 0.4015994950644951,
+      "soft_alpha_iou": 0.40943875908851624,
+      "alpha_mae": 36.68048095703125,
+      "fractional_edge_alpha_mae": 37.44944763183594,
+      "premult_rgb_mae": 13.165244102478027,
+      "composite_over_background_rgb_mae": {
+        "dark": 10.8673677444458,
+        "light": 24.418289184570312
+      },
+      "alpha_coverage_delta": 0.1386574288091716,
+      "overlap_rgb_mae": 16.2864933013916,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9682680723507342,
+        "visible_premult_rgb_error": 6.82495233421865,
+        "occluded_soft_alpha_iou": 0.29511607453354477,
+        "occluded_premult_rgb_error": 63.71158411062476,
+        "reference_visible_alpha_fraction": 0.39537862166851007
+      }
+    },
+    {
+      "layer": 7,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.999938428401947,
+      "alpha_mae": 0.01576368324458599,
+      "fractional_edge_alpha_mae": 0.29940733313560486,
+      "premult_rgb_mae": 5.062978267669678,
+      "composite_over_background_rgb_mae": {
+        "dark": 5.061497211456299,
+        "light": 5.058505058288574
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 5.061438083648682,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9998878552964763,
+        "visible_premult_rgb_error": 2.59676833375366,
+        "occluded_soft_alpha_iou": 0.9999841233539345,
+        "occluded_premult_rgb_error": 7.316615458218948,
+        "reference_visible_alpha_fraction": 0.477313227451654
+      }
+    }
+  ],
+  "composite_rgb_mae": 3.8945717811584473,
+  "baseline_to_source_mae": 8.639955520629883,
+  "candidate_to_source_mae": 6.998030185699463,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      7,
+      156,
+      104
+    ],
+    "exact": false,
+    "mae": 0.05492838062660122,
+    "max_abs": 5.535322666168213,
+    "relative_rmse": 0.345294102944885
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9999460577964783,
+    "alpha_mae": 0.01379996445029974,
+    "fractional_edge_alpha_mae": 0.27864962816238403,
+    "premult_rgb_mae": 3.895857810974121,
+    "composite_over_background_rgb_mae": {
+      "dark": 3.8946423530578613,
+      "light": 3.893235921859741
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.99983811378479,
+    "alpha_mae": 0.041298769414424896,
+    "fractional_edge_alpha_mae": 1.0170528888702393,
+    "premult_rgb_mae": 8.637164115905762,
+    "composite_over_background_rgb_mae": {
+      "dark": 8.63982105255127,
+      "light": 8.662734985351562
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998210668563843,
+    "alpha_mae": 0.04563936963677406,
+    "fractional_edge_alpha_mae": 1.0158413648605347,
+    "premult_rgb_mae": 6.99669075012207,
+    "composite_over_background_rgb_mae": {
+      "dark": 6.997868537902832,
+      "light": 7.014225959777832
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "step_counts": [
+    12,
+    6
+  ],
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_review": "Rejected as replacement: arm and face contaminate hair, cloak includes blouse and hand, body duplicates skirt. Composite similarity alone does not establish separation quality.",
+  "timing_note": "Reference included conditioning; candidate reused conditions. Different GPU workload periods."
+}
