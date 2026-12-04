@@ -1,0 +1,35 @@
+{
+  "scope": "Experimental student weights. Fresh condition encoding, source VAE encoding, all native RGBA decoding and PNG write. No quality claim.",
+  "input_sha256": "85938084d38e9b2ae18d5494ad87288562ecf66806b7c72d941352f3567c3261",
+  "prompt": "Decompose this exact illustration into 6 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.\nLayer 1: Wooden bow, bowstring and its decoration, excluding hands.\nLayer 2: Green hair and floral hair ornaments, including concealed strands.\nLayer 3: Embroidered dark green skirt and waist sash, including overlapping folds.\nLayer 4: Remaining clothed elf: face, ears, ivory blouse, arms, hands, boots and visible legs.\nLayer 5: Forest foreground plants and flowers that overlap the character or path.\nLayer 6: Forest background including waterfall, stone arch and path. Complete areas hidden by the elf.",
+  "bucket": [
+    1248,
+    832
+  ],
+  "num_layers": 6,
+  "student_weights_sha256": "ab2f6bc477f6920eb0adb432b3715c383227e3e8d4dcb75fd0692700a061d3c2",
+  "vision_s": 0.9180535832419991,
+  "vision_peak_gib": 1.5527539364993572,
+  "llm_streaming": true,
+  "llm_s": 2.5553877502679825,
+  "llm_peak_gib": 1.0993687706068158,
+  "connector_streaming": true,
+  "connector_s": 1.2307274588383734,
+  "connector_peak_gib": 0.3599381763488054,
+  "reference_s": 0.874340666923672,
+  "student_load_s": 0.0029079997912049294,
+  "student_s": 0.014218625146895647,
+  "decode_and_write_s": 8.424197499640286,
+  "decode_peak_gib": 2.854588044807315,
+  "total_s": 14.238625541329384,
+  "stage": "experimental_unvalidated_output",
+  "teacher_relative_alpha_iou": [
+    0.17260052263736725,
+    0.04045029729604721,
+    0.011619546450674534,
+    0.0398450568318367,
+    0.04688509926199913,
+    0.038307901471853256
+  ],
+  "visual_review": "FAIL: nearly transparent featureless layers and no recognizable reconstruction. Latent-only training reduced held-out loss but collapsed to low-alpha output; no usable decomposition. Do not scale this loss unchanged."
+}
