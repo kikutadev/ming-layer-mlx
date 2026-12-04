@@ -6,7 +6,7 @@
 <header><a href="../" class="brand">Ming Layer MLX</a><nav><a href="../">事例ギャラリー</a><strong>性能検証</strong></nav></header>
 <main class="performance">
 <h1>性能検証</h1><p id="host"></p>
-<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#glass-section">透明素材</a><a href="#target-section">固定構図編集</a><a href="#visible-edit-section">編集操作の速度</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a><a href="#comic-shadow-section">落ち影の復元</a></nav>
+<nav class="section-nav" aria-label="性能検証の目次"><a href="#stage-section">工程別</a><a href="#solver-section">ステップ数</a><a href="#full-section">全層比較</a><a href="#glass-section">透明素材</a><a href="#target-section">固定構図編集</a><a href="#visible-edit-section">編集操作の速度</a><a href="#visible-section">遮蔽トークン</a><a href="#resolution-section">高解像度</a><a href="#vae-section">VAE</a><a href="#dit-section">DiT</a><a href="#chunk-section">演算分割</a><a href="#encoder-section">条件生成</a><a href="#quant-section">量子化</a><a href="#comic-control-section">通常画像処理の対照</a></nav>
 <section id="stage-section"><h2>掲載事例の工程別実測</h2><p class="note">実生成の計測区間を条件生成、拡散処理、VAE復号、その他に分ける。条件生成済みの測定は別記。GPU競合や設定は各事例の計測条件を参照。拡散処理の比率は計測区間内の値。</p>
 <div class="scroll"><table><thead><tr><th>事例</th><th>層 / 解像度</th><th>条件生成</th><th>拡散処理</th><th>VAE復号</th><th>重み読込・その他</th><th>合計</th><th>拡散処理比率</th></tr></thead><tbody id="stage-rows"></tbody></table></div>
 <p class="note">条件生成は記録されたvision・LLM・connectorの合計。拡散時間はstep時間の合計（逐次重み読込やcheckpoint等を含む）。残差時間は参照latent生成・初期化・出力等を含む。各工程のピークメモリは加算できない。</p></section>
@@ -48,12 +48,6 @@
 <div class="scroll"><table><thead><tr><th>演算 / トークン</th><th>分割</th><th>時間</th><th>追加ピーク</th><th>無分割との出力</th></tr></thead><tbody id="chunk-rows"></tbody></table></div></section>
 <section id="encoder-section"><h2>条件生成：7入力 × 2方式 × 2回</h2><p class="note">各方式2回の中央値。メモリはmacOSのプロセス生存期間ピークphysical footprint。DiTのMLXピークと直接比較しない。</p><div class="scroll"><table><thead><tr><th>入力</th><th>時間 常駐 → 逐次</th><th>メモリ 常駐 → 逐次</th><th>条件テンソル</th></tr></thead><tbody id="encoder"></tbody></table></div></section>
 <section id="quant-section"><h2>量子化：実重み1ブロック</h2><p class="note">5984トークン、ウォームアップ後4回の中央値。BF16比。全生成ではない。</p><div class="scroll"><table><thead><tr><th>方式</th><th>時間</th><th>BF16に対する速度</th><th>相対RMSE</th></tr></thead><tbody id="quant"></tbody></table></div></section>
-<section id="comic-shadow-section"><h2>漫画の落ち影：原画を使った後処理</h2>
-<p class="note">Mingの4層出力はそのまま保存し、手指定した影の周辺で原画と再合成の輝度比を使って黒い半透明の影を推定。追加推論なし。固定構図向けであり、隠れた影の正解や物体移動への対応を保証しない。</p>
-<div class="compare-controls"><label>表示 <select id="comic-shadow-view"><option value="composite">再合成比較</option><option value="original">原画と補正後</option><option value="shadow">影単体</option></select></label></div>
-<div class="compare"><figure><figcaption id="comic-shadow-left-label">4層の生出力</figcaption><img id="comic-shadow-left" alt="比較元"></figure><figure><figcaption id="comic-shadow-right-label">後処理で影を追加</figcaption><img id="comic-shadow-right" alt="影補正結果"></figure></div>
-<div class="scroll"><table><thead><tr><th>評価領域</th><th>4層の輝度平均絶対誤差</th><th>後処理後</th></tr></thead><tbody id="comic-shadow-rows"></tbody></table></div>
-<p id="comic-shadow-metrics" class="note"></p><p class="note">原画を使って補正するため原画との差は独立した汎化評価ではない。ROIは目視で指定。影の境界や色は近似。<a href="comic-shadow-recovery/shadow.png" download>推定した影RGBA</a> · <a href="comic-shadow-recovery/composite.png" download>再合成PNG</a> · <a href="../#comic-effects">4層の生出力</a>。</p></section>
 <section id="comic-control-section"><h2>通常画像処理の対照：矩形コマ分離</h2><p class="note">公式4コマ漫画の手指定矩形4枚と残りの枠・余白を分離し再合成。Mingの推論ではなく、既知の矩形に対するCPU処理。読込・座標指定・保存を除く7回の中央値。自動コマ検出やコマ内の意味的分離は含まない。</p>
 <div class="scroll"><table><thead><tr><th>解像度</th><th>分離＋再合成</th><th>原画RGBとの一致</th></tr></thead><tbody id="comic-control-rows"></tbody></table></div><p class="note">矩形を切り出す用途では原画画素を保持できる。人物・文字・効果線の分離や遮蔽補完は別の課題。Mingのコマ分離比較は未実施。</p></section>
 <p><a href="data.json">集計データ（JSON）</a></p><p id="error" role="alert"></p>
