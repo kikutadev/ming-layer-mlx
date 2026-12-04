@@ -1,0 +1,62 @@
+[
+  {
+    "id": "greenhouse",
+    "title": "光の温室",
+    "category": "2.5D / 遮蔽補完"
+  },
+  {
+    "id": "cafe-hair",
+    "title": "雨のカフェ",
+    "category": "部分編集 / 毛髪"
+  },
+  {
+    "id": "poster",
+    "title": "冬のグリーティング",
+    "category": "ポスター / 文字・装飾"
+  },
+  {
+    "id": "interior-bbox",
+    "title": "棚の上の小物",
+    "category": "室内 / 座標指定分離"
+  },
+  {
+    "id": "robot-front",
+    "title": "小型ロボット",
+    "category": "ゲーム素材 / 部位分離"
+  },
+  {
+    "id": "snow-village",
+    "title": "雪国の村",
+    "category": "ゲーム背景 / 多層視差"
+  },
+  {
+    "id": "glass-perfume",
+    "title": "香水ボトル",
+    "category": "商品写真 / ラベル・光学効果"
+  },
+  {
+    "id": "comic-effects",
+    "title": "猫と毛糸の漫画",
+    "category": "漫画 / 効果音・キャラクター"
+  },
+  {
+    "id": "character-parts",
+    "title": "全身キャラクターの9層分離",
+    "category": "キャラクター / パーツ分解"
+  },
+  {
+    "id": "star-witch",
+    "title": "星読みの魔女",
+    "category": "ファンタジー / キャラクター"
+  },
+  {
+    "id": "fantasy-character",
+    "title": "銀髪の旅人",
+    "category": "ファンタジー / キャラクター"
+  },
+  {
+    "id": "forest-elf",
+    "title": "森のエルフ",
+    "category": "ファンタジー / キャラクター"
+  }
+]

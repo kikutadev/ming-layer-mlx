@@ -1,0 +1,122 @@
+{
+  "status": "reviewed",
+  "title": "冬のグリーティング",
+  "category": "ポスター / 文字・装飾",
+  "source": "inclusionAI / Ming-Image 公式作例",
+  "source_url": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/christmas_poster_input.png",
+  "layers": [
+    "文字",
+    "リボン・ヒイラギ",
+    "ツリー線画",
+    "吊り飾り",
+    "松の枝",
+    "写真背景"
+  ],
+  "depth": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "operations": [
+    {
+      "label": "文字を除去",
+      "hide": [
+        0
+      ]
+    },
+    {
+      "label": "装飾を除去",
+      "hide": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "label": "ツリーの色変更",
+      "hide": [],
+      "hue": [
+        2,
+        140
+      ]
+    },
+    {
+      "label": "背景写真だけ",
+      "hide": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "purpose": "文字や装飾だけを独立して編集し、写真背景を復元できるか。",
+  "findings": [
+    {
+      "item": "文字・装飾の分離",
+      "result": "確認",
+      "detail": "指定した6層を生成。英語3行の文字は判読可能。"
+    },
+    {
+      "item": "文字の除去",
+      "result": "確認",
+      "detail": "文字を非表示にしても背景に目立つ文字の残留がない。"
+    },
+    {
+      "item": "細線・透明度",
+      "result": "課題あり",
+      "detail": "枝・糸・文字縁にぼけ。前景5層に微弱な透過ノイズが残る。"
+    }
+  ],
+  "timing": "条件生成を含む全工程",
+  "id": "poster",
+  "ora": "layers.ora",
+  "width": 448,
+  "height": 544,
+  "mae": 6.641594886779785,
+  "source_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+  "seconds": 680.9876016671769,
+  "peak": 1.2222386877983809,
+  "num_layers": 6,
+  "seed": 42,
+  "steps": 12,
+  "files": [
+    "layer-01.png",
+    "layer-02.png",
+    "layer-03.png",
+    "layer-04.png",
+    "layer-05.png",
+    "layer-06.png"
+  ],
+  "alpha": [
+    {
+      "nonzero": 0.8588456867121849,
+      "opaque": 0.009412749474789915
+    },
+    {
+      "nonzero": 0.8809373358718487,
+      "opaque": 0.004136029411764706
+    },
+    {
+      "nonzero": 0.8770392922794118,
+      "opaque": 0.0010011817226890755
+    },
+    {
+      "nonzero": 0.8833171940651261,
+      "opaque": 0.025599888392857144
+    },
+    {
+      "nonzero": 0.8946092108718487,
+      "opaque": 8.20640756302521e-06
+    },
+    {
+      "nonzero": 1.0,
+      "opaque": 0.9998728006827731
+    }
+  ]
+}

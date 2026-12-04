@@ -1,0 +1,180 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "5582f09c72baf295d40aabdea4e1902eb390bda633ad41698e57303914de07a4",
+  "prompt": "Decompose this exact full-body character illustration into 8 aligned RGBA layers, front to back. Preserve the pose, face, expression, proportions, colors, linework, gold embroidery and exact placement. Reconstruct occluded portions naturally within each part. Each layer except the background must have transparent pixels outside its designated part. Do not make an exploded view or change the character design.\nLayer 1: All front hair strands and bangs, the braid in front, and the golden hair ornament. No face, clothing or background.\nLayer 2: The teal embroidered cape, collar ribbon and cape clasp and chains. Reconstruct the cape behind the front hair.\nLayer 3: The brown leather belt and waist pouch with buckles. No skirt or blouse.\nLayer 4: The dark navy pleated skirt and its gold hem. Complete the fabric behind the belt and pouch.\nLayer 5: The brown lace-up boots, both left and right. Preserve the exact boot silhouettes.\nLayer 6: The character's face and neck, complete white ruffled blouse and sleeves, hands, and legs in their original positions. Keep the character clothed. Do not include the cape, skirt, belt, boots, or hair. Preserve visible facial features and reconstruct the covered hairline.\nLayer 7: All long rear hair behind the character, including hidden portions behind the shoulders, torso and arms. Transparent outside the hair.\nLayer 8: The plain warm grey background only. Reconstruct the flat background behind the character.",
+  "num_layers": 8,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 1024,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 10,
+    "solver": "euler"
+  },
+  "bucket": [
+    1248,
+    832
+  ],
+  "vision_s": 0.7807223750278354,
+  "vision_peak_gib": 1.5475201718509197,
+  "llm_streaming": true,
+  "llm_s": 3.0975713334046304,
+  "llm_peak_gib": 1.1312758876010776,
+  "connector_streaming": true,
+  "connector_s": 1.2424351661466062,
+  "connector_peak_gib": 0.3613114673644304,
+  "dit_load_s": 0.008806291036307812,
+  "dit_load_peak_gib": 0.030194414779543877,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.030194414779543877,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "solver": "euler",
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    413.29670208413154,
+    414.40811962494627,
+    412.4587018750608,
+    416.0834149159491,
+    413.04078720882535,
+    413.1634694170207,
+    415.30961554218084,
+    417.00300916610286,
+    418.216748167295,
+    413.32356275012717,
+    413.1165687907487,
+    0.002396167255938053
+  ],
+  "dit_peak_gib": 2.8585077710449696,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.013093064287475345
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.024797368096646944
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.006628875431459566
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.07098472941321499
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.08929190551035503
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.07635967548076923
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 0.16379957932692307
+    },
+    {
+      "size": [
+        832,
+        1248
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 12.244717875029892,
+  "decode_peak_gib": 2.857487203553319,
+  "total_s": 4578.0017744158395
+}
