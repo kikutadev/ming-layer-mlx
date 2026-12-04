@@ -1,0 +1,11 @@
+Decompose this image into 8 layers with the following specifications:
+
+Number of layers: 8
+Layer 1: Hands. The two visible peach-colored hands and fingers gripping the staff and the open book, with their original finger contours.
+Layer 2: Staff. The complete slender brown and gold staff with its celestial star ornament and uninterrupted shaft behind the gripping fingers.
+Layer 3: Magic Book. The open brown leather-bound book with gold decoration and ivory pages, with the covers completed behind the fingertips.
+Layer 4: Headwear. The wide dark blue pointed witch hat with gold constellation embroidery and attached decorations.
+Layer 5: Hair. The long purple curls and flowing locks in their original positions around the face and cloak.
+Layer 6: Cloak. The dark navy constellation-embroidered cloak with its attached gold chains and gold-trimmed flowing panels.
+Layer 7: Remaining Character. The face, neck, white ruffled blouse and sleeves, red skirt, legs and brown boots in the original pose.
+Layer 8: Background. The ornate library interior, bookshelves, arched window, furniture, foreground decorations, rug and warm light.
