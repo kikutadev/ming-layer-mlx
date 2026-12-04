@@ -29,3 +29,16 @@ def test_screen_reuses_compact_statistics(tmp_path,monkeypatch):
     first=json.loads(a.read_text());second=json.loads(b.read_text())
     assert not first['reused_compact_stats'] and second['reused_compact_stats']
     assert first['policies']==second['policies']
+
+def test_update_error_cannot_be_hidden_by_large_input():
+    x=mx.full((1,8,32),1000.)
+    data=token_errors(x,x+1,x,x+2)
+    row=policy_metrics(data,4,10,.5,1.)
+    assert row['worst_frame_output_rmse']<.01
+    assert row['worst_frame_update_rmse']>.3
+
+def test_leverage_penalizes_larger_old_residual():
+    x=mx.ones((1,8,32));y=x+1
+    y=y.at[:,4:].add(3)
+    scores,*_=token_errors(x,y,x*1.1,y+.1,'leverage')
+    assert np.all(scores[4:]>scores[:4])
