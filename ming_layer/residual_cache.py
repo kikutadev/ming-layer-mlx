@@ -15,7 +15,7 @@ class BlockResidualCache:
         self.threshold=threshold;self.max_hits=max_hits;self.frame_guard=frame_guard
         self.first=None;self.rest=None;self.hits=0;self.log=[]
 
-    def probe(self,before,after,n_out,*,force=False,step=None,frame_tokens=None):
+    def probe(self,before,after,n_out,*,force=False,step=None,frame_tokens=None,keep_all=False):
         first=after.astype(mx.float32)-before.astype(mx.float32)
         mx.eval(first)
         score=None;group_scores=None
@@ -49,13 +49,31 @@ class BlockResidualCache:
             decision_score=decision if decision is None or math.isfinite(decision) else None,hit=hit,forced=force))
         if hit:
             self.hits+=1
-            result=(after[:,:n_out].astype(mx.float32)+self.rest).astype(after.dtype)
+            result=((after if keep_all else after[:,:n_out]).astype(mx.float32)+self.rest).astype(after.dtype)
             mx.eval(result)
             return result,first
         return None,first
 
-    def update(self,first,after_first,final,n_out):
+    def update(self,first,after_first,final,n_out,*,keep_all=False):
         self.first=first
-        self.rest=final[:,:n_out].astype(mx.float32)-after_first[:,:n_out].astype(mx.float32)
+        self.rest=(final if keep_all else final[:,:n_out]).astype(mx.float32)-(after_first if keep_all else after_first[:,:n_out]).astype(mx.float32)
         mx.eval(self.first,self.rest)
         self.hits=0
+
+
+class GroupedResidualCache:
+    """Independent contiguous groups; all reference/caption states survive each hit."""
+    def __init__(self,threshold,group_size,block_count):
+        if type(group_size) is not int or group_size<2 or block_count<2:
+            raise ValueError("group size and block count must be >= 2")
+        self.group_size=group_size
+        self.block_count=block_count
+        self.groups={i:BlockResidualCache(threshold,max_hits=1,frame_guard=True)
+                     for i in range(0,block_count,group_size) if min(group_size,block_count-i)>1}
+        if not self.groups:raise ValueError("no cacheable groups")
+        self.log={str(i):c.log for i,c in self.groups.items()}
+        self.calls=[]
+
+    def range(self,i):
+        start=i//self.group_size*self.group_size
+        return start,min(start+self.group_size,self.block_count)-1

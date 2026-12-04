@@ -503,7 +503,7 @@ class DiT(nn.Module):
         u = u.reshape(B, C, F, H, W)
         return u[:, :, 0] if single else u
 
-    def denoise_streamed_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None):
+    def denoise_streamed_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None,grouped_caches=None):
         """Independent CFG streams sharing one loaded block at a time.
 
         Optional branch-local residual caches can skip either or both tails.
@@ -519,6 +519,10 @@ class DiT(nn.Module):
         n_frame=(H//self.patch)*(W//self.patch)
         n_out=F*n_frame
         mu=lay.get("mask_uni")
+        if grouped_caches is not None:
+            if residual_caches is not None or self.trim_last_block:
+                raise ValueError("grouped cache requires full sequence and no tail cache")
+            return self._denoise_grouped_pair(prepared,branches,grouped_caches,cache_force,cache_step)
         hits=[False,False]
         first=[None,None]
         after_first=[None,None]
@@ -547,6 +551,51 @@ class DiT(nn.Module):
             if first[j] is not None and not hits[j]:
                 caches[j].update(first[j],after_first[j],branches[j],n_out)
         return tuple(self._finish_joint(u,prepared,hit) for u,hit in zip(branches,hits))
+
+    def _denoise_grouped_pair(self,prepared,branches,caches,force,step):
+        _,adaln,lay,(_,_,F,H,W,_,_,_)=prepared
+        n_frame=(H//self.patch)*(W//self.patch)
+        n_out=F*n_frame
+        mu=lay.get("mask_uni")
+        if len(caches)!=2 or any(c.block_count!=self._stream_joint_count for c in caches):
+            raise ValueError("group cache mismatch")
+        pending=[None,None]
+        hits=[False,False]
+        calls=[0,0]
+        joint=self._stream_joint()
+        try:
+            for i,layer in enumerate(joint):
+                for j,c in enumerate(caches):
+                    start,end=c.range(i)
+                    group=c.groups.get(start)
+                    if i==start:
+                        hits[j]=False
+                        pending[j]=None
+                    if hits[j]:
+                        continue
+                    before=branches[j]
+                    branches[j]=layer(before,mu,*lay["uni"],adaln)
+                    mx.eval(branches[j])
+                    calls[j]+=1
+                    if group is not None and i==start:
+                        reused,first=group.probe(before,branches[j],n_out,force=force,
+                            step=step,frame_tokens=n_frame,keep_all=True)
+                        if reused is not None:
+                            branches[j]=reused
+                            hits[j]=True
+                        else:
+                            pending[j]=(first,branches[j])
+                    if group is not None and i==end:
+                        first,after=pending[j]
+                        group.update(first,after,branches[j],n_out,keep_all=True)
+                        pending[j]=None
+                    del before
+                del layer
+        finally:
+            joint.close()
+        for c,n in zip(caches,calls):
+            c.calls.append(dict(step=step,evaluated=n,skipped=c.block_count-n,forced=force))
+        return tuple(self._finish_joint(u,prepared) for u in branches)
 
     def __call__(self, latents, t, cap_feats, cap_feats_2=None, reference=None, *, prepared_context=None):
         """Noisy latents [B,C,F,H,W]; reference frames are appended, never exported."""

@@ -371,3 +371,60 @@ def test_cache_consecutive_hit_budget():
     c.update(first,after,after,12)
     assert c.probe(before,after,12,force=True,step=4,frame_tokens=4)[0] is None
     assert c.probe(before,after,12,step=5,frame_tokens=4)[0] is not None
+
+
+def test_grouped_cache_full_sequence_and_independent_refresh():
+    from ming_layer.dit import TransformerBlock
+    from ming_layer.residual_cache import GroupedResidualCache
+    d=tiny()
+    for _ in range(4):
+        d.layers.append(TransformerBlock(32,2,1e-5,True))
+    x=mx.random.normal((1,4,3,4,6))
+    ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8))
+    neg=mx.zeros_like(cap)
+    prep=d.prepare_image(x,mx.array([.5]),5,ref)
+    p=d.prepare_context(cap,None,4,6,4)
+    n=d.prepare_context(neg,None,4,6,4)
+    a=d.denoise_prepared(prep,cap,prepared_context=p)
+    b=d.denoise_prepared(prep,neg,prepared_context=n)
+    mx.eval(a,b)
+    blocks=list(d.layers);d.layers=[]
+    d._stream_joint=lambda:iter_generator(blocks)
+    d._stream_joint_count=len(blocks)
+    caches=[GroupedResidualCache(.18,2,len(blocks)) for _ in range(2)]
+    u,v=d.denoise_streamed_pair(prep,p,n,grouped_caches=caches,cache_force=True,cache_step=1)
+    assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
+    assert all(c.calls[-1]['evaluated']==5 for c in caches)
+    u,v=d.denoise_streamed_pair(prep,p,n,grouped_caches=caches,cache_step=2)
+    assert all(c.calls[-1]['evaluated']==3 for c in caches)
+    assert all(c.groups[0].rest.shape[1]==prep[0].shape[1]+p.shape[1] for c in caches)
+    np.testing.assert_allclose(np.asarray(a),np.asarray(u),atol=1e-5)
+    np.testing.assert_allclose(np.asarray(b),np.asarray(v),atol=1e-5)
+    u,v=d.denoise_streamed_pair(prep,p,n,grouped_caches=caches,cache_step=3)
+    assert all(c.calls[-1]['evaluated']==5 for c in caches)
+    assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
+
+
+def test_grouped_cache_sample_forced_steps_and_incompatible_modes():
+    import pytest
+    from ming_layer.dit import TransformerBlock
+    d=tiny()
+    for _ in range(3):
+        d.layers.append(TransformerBlock(32,2,1e-5,True))
+    blocks=list(d.layers);d.layers=[]
+    d._stream_joint=lambda:iter_generator(blocks)
+    d._stream_joint_count=len(blocks)
+    ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8))
+    sc=json.loads((Path(__file__).resolve().parents[1]/'configs/scheduler/scheduler_config.json').read_text())
+    stats={}
+    sample(d,sc,ref,cap,None,num_layers=2,steps=8,grouped_cache_threshold=1e6,grouped_cache_size=2,stats=stats)
+    for branch in stats['grouped_cache'].values():
+        calls=branch['calls']
+        assert [c['step'] for c in calls]==stats['model_steps']
+        assert all(c['skipped']==0 for c in calls[:2]+calls[-2:])
+        assert any(c['skipped']>0 for c in calls[2:-2])
+        assert not any(a['skipped'] and b['skipped'] for a,b in zip(calls,calls[1:]))
+    with pytest.raises(ValueError):
+        sample(d,sc,ref,cap,None,num_layers=2,steps=8,grouped_cache_threshold=.1,cfg_reuse=2)
