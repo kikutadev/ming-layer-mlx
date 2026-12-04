@@ -1,7 +1,0 @@
-Decompose this image into 4 layers with the following specifications:
-
-Number of layers: 4
-Layer 1: Visible foreground white translucent steam rising around the cups and in front of the man. Preserve delicate opacity. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 2: Foreground cups and tea-making vessels, including occluded rims. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 3: The complete man with face, hair, blue shirt, hands and arms. Reconstruct hidden shirt behind steam. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 4: Remaining photographic interior background and work surface, without person or vessels. Preserve exact original coordinates and design. Transparent outside the layer except background.

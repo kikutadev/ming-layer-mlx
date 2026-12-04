@@ -1,9 +1,0 @@
-Decompose this image into 6 layers with the following specifications:
-
-Number of layers: 6
-Layer 1: Header logo, navigation text, search/account/cart icons. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 2: Hero section title, copy and call-to-action buttons. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 3: Hero photograph of amber bottles and foliage, separated from background. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 4: Category tiles including their product photographs and labels. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 5: Product listing thumbnails, product names and pricing. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 6: Remaining page backgrounds, dividers and layout without foreground content. Preserve exact original coordinates and design. Transparent outside the layer except background.

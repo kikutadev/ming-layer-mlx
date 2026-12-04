@@ -1,0 +1,20 @@
+# Roadmap
+
+Goal: a native Apple Silicon implementation of Ming-Image-0.2-Design-Layer, preserving the model's design decomposition, character parts and bounding-box conditioning. Improve generic inference, not individual demo images.
+
+## Next: memory and throughput profiles
+- Keep the validated BF16 streaming path as the low-memory reference. Compare resident BF16, projection fusion, packed QKV, last-block trimming, evaluation interval, CFG batching, and hybrid block residency independently. No residual cache, reduced steps or quantization in the initial exactness comparison.
+- Use the same input, seed, conditions, 12-step scheduler, CFG, and weight revisions. Compare first-step hashes and numerical differences, then complete latent and every RGBA layer. Record wall time (including load and condition generation separately), MLX peak, macOS lifetime physical footprint, warm/cold cache and concurrent workloads. Do not sum stage peaks.
+- Test at least 512/1024, simple 2–3 layers, complex 5–6 layers, and 11-layer rigging. Select a speed profile only if repeat measurements show an advantage within the actual memory budget. Test on 8/16 GB hardware before claiming support.
+- Then evaluate Q8/Q6/Q4 DiT, solver and schedule changes, CFG reuse and residual caches as approximate options. Judge independently across new images, including occluded regions and alpha boundaries. Fixed-position visible-mask editing has different acceptance criteria from complete layer separation.
+- Investigate true token sparsity only after measuring mask acquisition overhead and effects on attention and VAE; no claim of acceleration from postprocessing alone.
+
+## Coverage and acceptance
+- Design: poster, UI, typography, comic lettering/effects, illustrations, product photography and transparency.
+- Character decomposition: face parts, clothing, accessories, limbs, overlapping hair, symmetric/asymmetric poses and many layers.
+- Bounding boxes: overlapping objects, ambiguous objects, precise and imperfect coordinates.
+- For each case retain native RGBA, source, prompt, weight provenance and timing; review individual layers, removal and overlap. No image-specific repairs. Use ego for new input illustrations and Muse only when video is needed.
+- Gallery documents successful and limited uses, with performance on a separate page. Video and editable-file workflows must not be confused with the model's direct output.
+- Upstream CUDA/PyTorch equivalence, reproducible cold-cache timing and additional hardware validation remain open.
+
+The previous investigation is available in Git at revision 13fd115. Published case data and comparisons remain in gallery/. Research-only code and intermediate data are not shipped in the current tree.

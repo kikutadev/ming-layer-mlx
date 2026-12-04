@@ -13,7 +13,7 @@ from .sampling import sample
 from .vae_weights import load_vae
 
 ROOT=Path(__file__).resolve().parents[1]
-CONFIG=ROOT/'research/config'
+CONFIG=ROOT/'configs'
 WEIGHTS=ROOT/'weights'
 SYSTEM="<role>SYSTEM</role>你是一个友好的AI助手。\n\ndetailed thinking off<|role_end|>"
 USER="<role>HUMAN</role>"

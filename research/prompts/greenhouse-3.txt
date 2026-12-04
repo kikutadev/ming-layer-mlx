@@ -1,6 +1,0 @@
-Decompose this image into 3 layers with the following specifications:
-
-Number of layers: 3
-Layer 1: Foreground Flowers. Only the near-camera purple hydrangea clusters and large green leaves in the lower left corner that overlap the woman's blue shawl, and the large white lilies and leaves on the extreme right foreground. Include petals, stems, and leaves. Preserve their exact positions and lighting. Transparent everywhere else.
-Layer 2: Woman. The complete seated silver-haired woman, including all fine hair wisps, face, hands, embroidered ivory dress and blue shawl. Reconstruct the portions of the blue shawl and dress hidden behind the foreground flowers, maintaining the original artwork. No flowers, bench, or background. Transparent outside the woman.
-Layer 3: Background. The complete sunlit greenhouse architecture, path, bench, flowers and plants in the middle distance, with the full bench and area behind the woman and foreground flowers reconstructed naturally. No woman or foreground flowers. Fill the entire canvas.

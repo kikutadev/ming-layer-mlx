@@ -1,8 +1,7 @@
-research/upstream/
 weights/
 outputs/
 .venv/
 __pycache__/
 .pytest_cache/
-research/tmlx/
-research/yebisu-reference/
+.DS_Store
+.wrangler/

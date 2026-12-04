@@ -1,3 +1,0 @@
-Extract exactly one RGBA layer from this image for fixed-position color editing.
-Number of layers: 1
-Layer 1: Only the currently visible blue-green snowy forest and wooded hills behind the village, excluding houses, bridge, stream, road, snow-covered foreground rocks and trees, distant mountains, and sky. Preserve exact positions, brushwork, and visible fine branches. Where the forest is occluded by buildings or foreground objects, leave those pixels transparent rather than reconstructing the hidden forest. Preserve semi-transparent fine boundaries where actually visible. Transparent everywhere else. Do not produce a background or additional layers.

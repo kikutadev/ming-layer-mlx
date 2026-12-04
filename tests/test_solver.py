@@ -27,7 +27,7 @@ def test_ab2_sample_schedule_and_isolation():
     from ming_layer.sampling import sample
     from ming_layer.scheduler import FlowMatchEuler
     d=tiny()
-    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
     stats={}
     z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,solver='ab2',stats=stats)
@@ -47,7 +47,7 @@ def test_six_step_shift3_schedule():
     import numpy as np
     from pathlib import Path
     from ming_layer.scheduler import FlowMatchEuler
-    cfg=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    cfg=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     _,native=FlowMatchEuler(cfg).schedule(6,988)
     ts,trial=FlowMatchEuler(dict(cfg,shift=3.)).schedule(6,988)
     assert cfg["shift"]==6.

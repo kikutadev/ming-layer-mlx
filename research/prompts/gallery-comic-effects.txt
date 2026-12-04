@@ -1,7 +1,0 @@
-Decompose this image into 4 layers with the following specifications:
-
-Number of layers: 4
-Layer 1: The stylized SWAT sound effect and any motion strokes, preserving exact glyph shapes. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 2: Kitten including its entire fur, paws, ears and tail. Reconstruct any hidden fur. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 3: Complete green yarn ball and loose yarn strand. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 4: Remaining room background and floor without kitten, yarn or lettering. Preserve exact original coordinates and design. Transparent outside the layer except background.

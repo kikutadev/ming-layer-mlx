@@ -1,8 +1,0 @@
-Decompose this image into 5 layers with the following specifications:
-
-Number of layers: 5
-Layer 1: Full upper body of the character, including the complete hoodie, both sleeves and hands, neck, face, and front hair. Exclude both legs and the ponytail. Preserve the drawn silhouette. Transparent elsewhere.
-Layer 2: The raised purple stocking leg and its pink cat-ear slipper. Reconstruct its full upper thigh beneath the hoodie hem and the portion behind the other leg. Preserve the bent-knee pose and footwear. Transparent elsewhere.
-Layer 3: The supporting purple stocking leg and its pink cat-ear slipper. Reconstruct its full upper thigh beneath the hoodie and any hidden portion. Preserve the exact standing pose and footwear. Transparent elsewhere.
-Layer 4: The entire purple rear ponytail, including the portions hidden behind the body. Exclude face and clothing. Transparent elsewhere.
-Layer 5: Plain white background only.

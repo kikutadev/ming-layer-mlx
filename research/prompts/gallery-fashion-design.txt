@@ -1,8 +1,0 @@
-Decompose this image into 5 layers with the following specifications:
-
-Number of layers: 5
-Layer 1: All typography and page labels. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 2: Upper large fashion photo of the person in a pale coat and its photo background. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 3: Lower product photos of the handbag, light coat and shoes. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 4: Page dividers and decorative elements. Preserve exact original coordinates and design. Transparent outside the layer except background.
-Layer 5: Remaining light page background. Preserve exact original coordinates and design. Transparent outside the layer except background.

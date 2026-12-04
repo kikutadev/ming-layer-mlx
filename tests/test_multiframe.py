@@ -37,7 +37,7 @@ def test_reference_and_shapes():
 
 def test_sampler():
     d=tiny()
-    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6))
     cap=mx.random.normal((1,5,8))
     result=sample(d,sc,ref,cap,None,num_layers=2,steps=2)
@@ -46,7 +46,7 @@ def test_sampler():
 
 def test_cached_context_exact():
     d=tiny()
-    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6))
     cap=mx.random.normal((1,5,8))
     direct=mx.random.normal((1,3,32))
@@ -66,7 +66,7 @@ def test_fused_and_trimmed():
     assert np.allclose(np.asarray(a),np.asarray(b),atol=1e-5)
 
 def test_batch_cfg():
-    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    d=tiny();sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8));direct=mx.random.normal((1,3,32))
     a=sample(d,sc,ref,cap,direct,num_layers=2,steps=2,cfg_batch=False)
     b=sample(d,sc,ref,cap,direct,num_layers=2,steps=2,cfg_batch=True)
@@ -85,14 +85,14 @@ def test_dequant_linear():
     assert sum(a.nbytes for _,a in __import__('mlx.utils',fromlist=['tree_flatten']).tree_flatten(d.parameters()))<l.weight.nbytes
 
 def test_shared_image_refiner_exact():
-    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    d=tiny();sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8));direct=mx.random.normal((1,3,32))
     a=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_image=False)
     b=sample(d,sc,ref,cap,direct,num_layers=2,steps=3,cache_image=True)
     assert bool(mx.array_equal(a,b).item())
 
 def test_zero_step_elision_exact():
-    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    d=tiny();sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
     a=sample(d,sc,ref,cap,None,num_layers=2,steps=3,skip_zero=False)
     stats={}
@@ -121,7 +121,7 @@ def test_scaled_fp16_attention_large_values():
     assert float((mx.sqrt(mx.mean(z*z))/mx.sqrt(mx.mean(a.astype(mx.float32)**2))).item())<.01
 
 def test_cfg_reuse_schedule():
-    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    d=tiny();sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
     stats={}
     z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,cfg_reuse=2,cfg_batch=True,stats=stats)
@@ -133,7 +133,7 @@ def test_block_residual_cache():
     from ming_layer.dit import TransformerBlock
     d=tiny()
     d.layers.append(TransformerBlock(32,2,1e-5,True))
-    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
     stats={}
     z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,cfg_batch=True,block_cache_threshold=1000,stats=stats)
@@ -158,7 +158,7 @@ def test_scaled_fp16_projection_large_values():
 
 def test_refinement_init_and_schedule():
     from ming_layer.refinement import resize_latents
-    d=tiny();sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    d=tiny();sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
     clean=resize_latents(mx.random.normal((1,4,3,2,3)),4,6)
     stats={}
@@ -190,7 +190,7 @@ def test_packed_qkv_kernel():
 def test_checkpoint_resume_exact(tmp_path):
     from ming_layer.checkpoint import save_checkpoint,load_checkpoint
     d=tiny()
-    sc=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    sc=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
     path=tmp_path/'checkpoint.safetensors'
     def cb(i,z):
@@ -234,7 +234,7 @@ def test_checkpoint_provenance(tmp_path):
     path=tmp_path/'conditions.safetensors'
     mx.save_safetensors(str(path),{'cond':mx.ones((1,2,8)),'cond2':mx.ones((1,2,32))})
     report=dict(model='test',source_revision='test',input_sha256='test',prompt='hair',num_layers=2,steps=6,cfg=2.,seed=42,resolution=512,bucket=[416,608],optimization={})
-    scheduler=json.loads(Path("research/config/scheduler/scheduler_config.json").read_text())
+    scheduler=json.loads(Path("configs/scheduler/scheduler_config.json").read_text())
     a=fingerprint(report,scheduler,path)
     assert a==fingerprint(report,scheduler,path)
     assert a!=fingerprint(dict(report,prompt='face'),scheduler,path)

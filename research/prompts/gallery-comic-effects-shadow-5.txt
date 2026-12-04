@@ -1,7 +1,0 @@
-Decompose this image into exactly 5 aligned RGBA layers.
-Layer 1: The stylized SWAT! lettering, including its black outline and white border. Preserve its exact glyph shapes, coordinates and colors.
-Layer 2: The complete kitten, including fur, paws, ears and tail, without cast shadows on the floor. Preserve exact original coordinates and appearance. Reconstruct occluded fur.
-Layer 3: The green yarn ball, loose yarn strand and green and white motion strokes. Preserve exact coordinates, fine strands and appearance, without cast shadows.
-Layer 4: Only the soft cast shadows of the kitten and yarn ball on the wooden floor. Preserve their exact original locations, softness, shapes and darkness. Semi-transparent dark RGBA; transparent everywhere outside the shadows. No floor texture, no kitten or yarn.
-Layer 5: The remaining room, chair, wall, wooden floor and comic border, with kitten, yarn, sound effect and their cast shadows removed. Reconstruct hidden areas.
-All layers except the background must be transparent outside their specified contents. The recomposite should preserve the original image, including the cast shadows.

@@ -29,7 +29,7 @@ def extract(component,prefixes,out,workers=6):
     out=Path(out);out.parent.mkdir(parents=True,exist_ok=True)
     work=out.parent/(out.stem+"-chunks");work.mkdir(exist_ok=True)
     indexname="diffusion_pytorch_model.safetensors.index.json" if component=="transformer" else "model.safetensors.index.json"
-    index=json.loads((ROOT/"research/config"/component/indexname).read_text())["weight_map"]
+    index=json.loads((ROOT/"configs"/component/indexname).read_text())["weight_map"]
     selected={k:v for k,v in index.items() if any(k.startswith(p) for p in prefixes)}
     if not selected:raise ValueError("no matching tensors")
     metadata={};pieces=[]

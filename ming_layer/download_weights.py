@@ -45,6 +45,6 @@ def fetch(entry):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--groups",default="official,llm,dit");parser.add_argument("--workers",type=int,default=4);args=parser.parse_args()
-    entries=[x for x in json.loads((ROOT/"research/checkpoint-manifest.json").read_text()) if x["group"] in args.groups.split(",")]
+    entries=[x for x in json.loads((ROOT/"configs/checkpoint-manifest.json").read_text()) if x["group"] in args.groups.split(",")]
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         list(pool.map(fetch,entries))
