@@ -1,0 +1,7 @@
+Decompose this exact illustration into 6 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.
+Layer 1: Ice crystal staff including its blue magical ornament, excluding hands.
+Layer 2: Dark blue hair and braid, including hidden hair and hair ornaments.
+Layer 3: White fur-trimmed pale blue coat with gold trim and belt, excluding staff and hair.
+Layer 4: Remaining clothed sorceress: face, hands, navy dress, white boots and visible legs.
+Layer 5: Foreground snow-covered plants and lantern if overlapping the sorceress.
+Layer 6: Snowy street, architecture, warm window light, snow and distant scenery. Complete areas hidden by the character.

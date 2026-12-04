@@ -1,0 +1,62 @@
+[
+  {
+    "id": "star-witch",
+    "input": "inputs/gallery/fantasy/star-witch.png",
+    "prompt": "examples/fantasy/star-witch.txt",
+    "layers": 7,
+    "resolution": 1024,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "input_sha256": "a2e2f9ba4ba3fa3a9c30de1f829f0c329710a1dacfcfe8bbecc974e784d8c5f5",
+    "output": "outputs/showcase-star-witch-7-native1024-s42"
+  },
+  {
+    "id": "forest-elf",
+    "input": "inputs/gallery/fantasy/forest-elf.png",
+    "prompt": "examples/fantasy/forest-elf.txt",
+    "layers": 6,
+    "resolution": 1024,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "input_sha256": "85938084d38e9b2ae18d5494ad87288562ecf66806b7c72d941352f3567c3261",
+    "output": "outputs/showcase-forest-elf-6-native1024-s42"
+  },
+  {
+    "id": "moon-spirit",
+    "input": "inputs/gallery/fantasy/moon-spirit.png",
+    "prompt": "examples/fantasy/moon-spirit.txt",
+    "layers": 5,
+    "resolution": 1024,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "input_sha256": "6b00728ed93a6c5f6d5e15334a16ea82bfa971d3752a60babc71777954ba3dd7",
+    "output": "outputs/showcase-moon-spirit-5-native1024-s42"
+  },
+  {
+    "id": "flower-fairy",
+    "input": "inputs/gallery/fantasy/flower-fairy.png",
+    "prompt": "examples/fantasy/flower-fairy.txt",
+    "layers": 6,
+    "resolution": 1024,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "input_sha256": "5ea847d64e99623d08b8c4a82685bd07de997a51f63e27a02001afa1169ddc9a",
+    "output": "outputs/showcase-flower-fairy-6-native1024-s42"
+  },
+  {
+    "id": "snow-sorceress",
+    "input": "inputs/gallery/fantasy/snow-sorceress.png",
+    "prompt": "examples/fantasy/snow-sorceress.txt",
+    "layers": 6,
+    "resolution": 1024,
+    "steps": 12,
+    "cfg": 2,
+    "seed": 42,
+    "input_sha256": "f84ea5eeea57532ce5d81e3c70ae6e0666942f3c0834a8d95cbdabb6e27de729",
+    "output": "outputs/showcase-snow-sorceress-6-native1024-s42"
+  }
+]

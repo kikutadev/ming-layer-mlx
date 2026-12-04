@@ -1,0 +1,7 @@
+Decompose this exact illustration into 6 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.
+Layer 1: Foreground flowers and petals that overlap the fairy, excluding her dress.
+Layer 2: Pink hair and flower crown, including concealed strands.
+Layer 3: Layered pink petal dress and green ribbons, excluding wings and hair.
+Layer 4: Remaining fairy: face, arms, hands, legs, shoes and visible costume base.
+Layer 5: Both translucent butterfly wings, including occluded sections behind the fairy. Preserve semi-transparent fine details.
+Layer 6: Flower meadow and distant scenery, including non-overlapping flowers, complete the hidden background.

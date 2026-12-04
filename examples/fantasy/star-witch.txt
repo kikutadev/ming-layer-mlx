@@ -1,0 +1,8 @@
+Decompose this exact illustration into 7 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.
+Layer 1: Star staff and its attached gold celestial ornament, excluding the hand and all background sparkles.
+Layer 2: Open magic book, including covers and pages, excluding fingers and background.
+Layer 3: Wide-brimmed pointed witch hat with star embroidery, including decorations.
+Layer 4: Purple hair and loose curls, including hair hidden behind the hat and cloak.
+Layer 5: Navy constellation cloak and attached gold chains, excluding the book, hair, hat and red skirt.
+Layer 6: Remaining clothed character: face, white blouse, arms, hands, red skirt, boots. Preserve visible anatomy and pose.
+Layer 7: Library interior, window, bookshelves, furniture, foreground decorations, light and floor. Complete the scene behind the removed character.

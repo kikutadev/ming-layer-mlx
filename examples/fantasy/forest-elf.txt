@@ -1,0 +1,7 @@
+Decompose this exact illustration into 6 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.
+Layer 1: Wooden bow, bowstring and its decoration, excluding hands.
+Layer 2: Green hair and floral hair ornaments, including concealed strands.
+Layer 3: Embroidered dark green skirt and waist sash, including overlapping folds.
+Layer 4: Remaining clothed elf: face, ears, ivory blouse, arms, hands, boots and visible legs.
+Layer 5: Forest foreground plants and flowers that overlap the character or path.
+Layer 6: Forest background including waterfall, stone arch and path. Complete areas hidden by the elf.

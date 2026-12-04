@@ -1,0 +1,6 @@
+Decompose this exact illustration into 5 aligned RGBA layers in front-to-back order. Preserve the original pose, identity, placement, composition, colors, embroidery, linework and lighting. Complete occluded areas naturally. Every non-background layer must be transparent outside its specified content. No redesign, no exploded view, no duplicated visible objects. The final background is a complete scene without the extracted objects.
+Layer 1: Luminous sphere between her hands, nearby magical light ribbons and star particles that belong to the character.
+Layer 2: Long silver hair including loose strands and hair ornaments.
+Layer 3: Flowing outer translucent veils and ribbons of the costume, excluding hair and sky. Preserve fractional opacity where visibly translucent.
+Layer 4: Remaining clothed spirit: face, hands, opaque dress, feet and ornaments.
+Layer 5: Night landscape with moon, stars, trees, lake, reflections and foreground flowers. Complete the hidden background.
