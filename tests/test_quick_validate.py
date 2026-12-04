@@ -42,3 +42,19 @@ def test_leverage_penalizes_larger_old_residual():
     y=y.at[:,4:].add(3)
     scores,*_=token_errors(x,y,x*1.1,y+.1,'leverage')
     assert np.all(scores[4:]>scores[:4])
+
+def test_trajectory_replay_ages_and_forced_refresh():
+    from tools.quick_validate import replay_age_policy
+    steps=list(range(1,9));n=8
+    m=dict(active_steps=steps,generated_tokens=n,frame_tokens=4,
+           files=[dict(block=0,branch=0,step=s,total=10) for s in steps])
+    compact={}
+    for s in steps:
+        for prev in range(max(1,s-3),s):
+            compact[f'b0-c0-s{s}-p{prev}']=np.stack([np.zeros(n),np.full(n,.01),np.ones(n),np.ones(n)])
+    a=replay_age_policy(compact,m,.75,1.,1)
+    b=replay_age_policy(compact,m,.75,1.,2)
+    assert [r['reused'] for r in a['blocks']]==[0,0,6,2,6,2,0,0]
+    assert [r['reused'] for r in b['blocks']]==[0,0,6,6,2,6,0,0]
+    assert b['reuse_fraction']>a['reuse_fraction']
+    assert max(r['max_reused_age'] for r in b['blocks'])==2

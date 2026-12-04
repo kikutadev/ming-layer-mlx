@@ -1,6 +1,6 @@
 """Capture real adjacent native block states once; screen cache policies without DiT.
 
-Capture intentionally stops after two actual updates of the original schedule.
+Capture two updates, or record a compact dense trajectory once for age-policy replay.
 Screen is an isolated, teacher-forced block error diagnostic, not image QA.
 """
 import argparse, hashlib, inspect, json, math, sys, time
@@ -18,7 +18,7 @@ def sha(path):
     with Path(path).open('rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
 
-def capture(source,run,out):
+def capture(source,run,out,*,trajectory=False,max_age=3):
     from ming_layer.pipeline import load_dit,reference_latent,config
     from ming_layer.sampling import sample
     r=json.loads((run/'result.json').read_text())
@@ -33,10 +33,16 @@ def capture(source,run,out):
     mx.set_cache_limit(256<<20)
     start=time.perf_counter()
     ref=reference_latent(Image.open(source),tuple(r['bucket']))
-    d=load_dit(stream_dit=True,stream_refiners=True,ffn_chunk=r['optimization']['ffn_chunk'],head_chunk=r['optimization'].get('head_chunk',0))
-    original=d._stream_joint
+    if trajectory:
+        d=load_dit(fused=True,packed_qkv=True)
+        d._stream_joint_count=len(d.layers)
+        def original():
+            yield from d.layers
+    else:
+        d=load_dit(stream_dit=True,stream_refiners=True,ffn_chunk=o['ffn_chunk'],head_chunk=o.get('head_chunk',0))
+        original=d._stream_joint
     blocks={0,d._stream_joint_count//2,d._stream_joint_count-1}
-    state={'step':1};files=[]
+    state={'step':1};files=[];history={};compact={}
     frame=(ref.shape[-2]//d.patch)*(ref.shape[-1]//d.patch)
     n=(r['num_layers']+1)*frame
     class Record:
@@ -51,8 +57,19 @@ def capture(source,run,out):
                 # are always fresh; their error is zero in this isolated test.
                 arrays={'x':mx.contiguous(x[:,:n]),'y':mx.contiguous(y[:,:n])}
                 mx.eval(arrays)
-                mx.save_safetensors(str(out/name),arrays)
-                files.append(dict(file=name,step=state['step'],block=self.i,branch=self.branch,total=x.shape[1]))
+                entry=dict(step=state['step'],block=self.i,branch=self.branch,total=x.shape[1])
+                if trajectory:
+                    key=(self.i,self.branch)
+                    prior=history.setdefault(key,[])
+                    for prev,old in prior:
+                        tag=f'b{self.i}-c{self.branch}-s{state["step"]}-p{prev}'
+                        compact[tag]=np.stack(token_errors(old['x'],old['y'],arrays['x'],arrays['y'])).astype(np.float32)
+                    prior.append((state['step'],arrays))
+                    del prior[:-max_age]
+                    files.append(entry)
+                else:
+                    mx.save_safetensors(str(out/name),arrays)
+                    files.append(dict(file=name,**entry))
                 self.branch+=1
             return y
     def stream():
@@ -63,14 +80,21 @@ def capture(source,run,out):
     d._stream_joint=stream
     def callback(i,z):
         print('captured exact update',i,'elapsed',round(time.perf_counter()-start,2),flush=True)
-        if i==2:raise Captured()
+        if i==2 and not trajectory:raise Captured()
         state['step']=i+1
     sc=config('scheduler/scheduler_config.json')
     if 'scheduler_shift' in r['optimization']:sc['shift']=r['optimization']['scheduler_shift']
     try:sample(d,sc,ref,cond['cond'],cond['cond2'],num_layers=r['num_layers'],steps=r['steps'],cfg=r['cfg'],seed=r['seed'],callback=callback)
     except Captured:pass
-    assert len(files)==len(blocks)*4
-    manifest=dict(scope='Two exact native updates; steps 1 to 2, isolated teacher-forced block screening only',source_sha256=r['input_sha256'],conditions_sha256=sha(run/'conditions.safetensors'),model=r['model'],source_revision=r['source_revision'],mlx_version=mx.__version__,runtime_sha256={p.name:sha(p) for p in sorted((Path(__file__).resolve().parents[1]/'ming_layer').glob('*.py'))},bucket=r['bucket'],seed=r['seed'],steps=r['steps'],cfg=r['cfg'],scheduler=sc,optimization=r['optimization'],frame_tokens=frame,generated_tokens=n,files=files,capture_s=time.perf_counter()-start)
+    if trajectory:
+        active=sorted({f['step'] for f in files})
+        assert len(files)==len(blocks)*2*len(active)
+        assert len(active)>=3
+        np.savez(out/'trajectory.npz',**compact)
+    else:assert len(files)==len(blocks)*4
+    manifest=dict(scope='Dense native trajectory, teacher-forced local errors; no propagation' if trajectory else 'Two exact native updates; steps 1 to 2, isolated teacher-forced block screening only',source_sha256=r['input_sha256'],conditions_sha256=sha(run/'conditions.safetensors'),model=r['model'],source_revision=r['source_revision'],mlx_version=mx.__version__,runtime_sha256={p.name:sha(p) for p in sorted((Path(__file__).resolve().parents[1]/'ming_layer').glob('*.py'))},bucket=r['bucket'],seed=r['seed'],steps=r['steps'],cfg=r['cfg'],scheduler=sc,optimization=r['optimization'],frame_tokens=frame,generated_tokens=n,files=files,capture_s=time.perf_counter()-start)
+    if trajectory:
+        manifest.update(active_steps=active,max_age=max_age,trace_mode='resident_fused_bf16_full_cfg',trace_stats_sha256=sha(out/'trajectory.npz'))
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('fixture complete',manifest['capture_s'],flush=True)
 
@@ -95,9 +119,9 @@ def token_errors(x0,y0,x1,y1,score_mode="signature"):
     mx.eval(score,err,power,residual_power)
     return tuple(np.asarray(a[0],dtype=np.float64) for a in (score,err,power,residual_power))
 
-def policy_metrics(data,frame,total,fraction,threshold):
+def policy_metrics(data,frame,total,fraction,threshold,*,indices=None):
     score,err,power,residual_power=data
-    ix=select_reuse(score,frame,fraction,threshold)
+    ix=select_reuse(score,frame,fraction,threshold) if indices is None else indices
     chosen=np.zeros(len(score),bool);chosen[ix]=True
     error=np.where(chosen,err,0.)
     # Generated-row error only; reference/caption always refresh.
@@ -149,16 +173,88 @@ def screen(root,report,fractions,thresholds,limit,update_limit=None,score_mode="
     for p in policies:print(p['fraction'],p['threshold'],round(p['reuse_fraction'],4),round(p['worst_frame_output_rmse'],5),round(p['worst_frame_update_rmse'],5),'pass' if p['screen_pass'] else 'reject')
     print('screen seconds',result['screen_s'],flush=True)
 
+
+def replay_age_policy(compact,manifest,fraction,threshold,max_age):
+    """Teacher-forced replay of last-real-refresh state per token."""
+    steps=manifest['active_steps']
+    n=manifest['generated_tokens'];frame=manifest['frame_tokens']
+    groups={}
+    for row in manifest['files']:
+        groups.setdefault((row['block'],row['branch']),{})[row['step']]=row['total']
+    rows=[]
+    for (block,branch),totals in sorted(groups.items()):
+        last=np.full(n,steps[0],dtype=np.int32)
+        for pos,step in enumerate(steps):
+            forced=pos<2 or pos>=len(steps)-2
+            if forced:
+                last.fill(step)
+                rows.append(dict(block=block,branch=branch,step=step,reused=0,total=totals[step],
+                                 worst_frame_output_rmse=0.,worst_frame_update_rmse=0.,max_reused_age=0))
+                continue
+            data=np.zeros((4,n),dtype=np.float64);data[0]=np.inf
+            # Actual prior full-refresh step for each row. A cached row
+            # retains its original signature and residual, not the last estimate.
+            for prev in np.unique(last):
+                lag=step-int(prev)
+                if lag>max_age:continue
+                tag=f'b{block}-c{branch}-s{step}-p{prev}'
+                mask=last==prev
+                data[:,mask]=compact[tag][:,mask]
+            # Denominator must include every row, including age-expired rows.
+            reference=compact[f'b{block}-c{branch}-s{step}-p{steps[pos-1]}']
+            data[2:]=reference[2:]
+            ix=select_reuse(data[0],frame,fraction,threshold)
+            metrics=policy_metrics(data,frame,totals[step],fraction,threshold,indices=ix)
+            age=int(np.max(step-last[ix])) if len(ix) else 0
+            refresh=np.ones(n,bool);refresh[ix]=False;last[refresh]=step
+            rows.append(dict(block=block,branch=branch,step=step,max_reused_age=age,**metrics))
+    return dict(fraction=fraction,threshold=threshold,max_age=max_age,
+        reuse_fraction=sum(r['reused'] for r in rows)/sum(r['total'] for r in rows),
+        worst_frame_output_rmse=max(r['worst_frame_output_rmse'] for r in rows),
+        worst_frame_update_rmse=max(r['worst_frame_update_rmse'] for r in rows),blocks=rows)
+
+
+def screen_trajectory(root,report,fractions,thresholds,ages,limit,update_limit):
+    start=time.perf_counter()
+    m=json.loads((root/'manifest.json').read_text())
+    if any(not 1<=a<=m['max_age'] for a in ages):raise ValueError('age exceeds captured trace')
+    if sha(root/'trajectory.npz')!=m['trace_stats_sha256']:raise ValueError('trajectory checksum mismatch')
+    with np.load(root/'trajectory.npz',allow_pickle=False) as z:
+        compact={k:z[k] for k in z.files}
+    policies=[]
+    for age in ages:
+        for f in fractions:
+            for t in thresholds:
+                row=replay_age_policy(compact,m,f,t,age)
+                row['screen_pass']=row['reuse_fraction']>0 and row['worst_frame_output_rmse']<=limit and (update_limit is None or row['worst_frame_update_rmse']<=update_limit)
+                policies.append(row)
+    policies.sort(key=lambda x:(not x['screen_pass'],-x['reuse_fraction'],x['worst_frame_update_rmse']))
+    result=dict(scope=m['scope'],trace_mode=m['trace_mode'],fixture_capture_s=m['capture_s'],
+        provisional_worst_frame_rmse_limit=limit,provisional_worst_frame_update_rmse_limit=update_limit,
+        policies=policies,screen_s=time.perf_counter()-start)
+    report.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    for row in policies[:8]:
+        print({k:v for k,v in row.items() if k!='blocks'},flush=True)
+    print('screen seconds',result['screen_s'],flush=True)
+
+
 def main():
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest='mode',required=True)
     c=sub.add_parser('capture');c.add_argument('source',type=Path);c.add_argument('run',type=Path);c.add_argument('out',type=Path)
     s=sub.add_parser('screen');s.add_argument('fixture',type=Path);s.add_argument('--out',type=Path,required=True);s.add_argument('--fractions',type=float,nargs='+',default=[.25,.5,.75,.9]);s.add_argument('--thresholds',type=float,nargs='+',default=[.05,.1,.2,.25]);s.add_argument('--error-limit',type=float,default=.02)
     s.add_argument('--update-error-limit',type=float);s.add_argument('--score-mode',choices=['signature','leverage'],default='signature')
+    c.add_argument('--trajectory',action='store_true');c.add_argument('--max-age',type=int,default=3)
+    s.add_argument('--ages',type=int,nargs='+',default=[1,2,3])
     a=p.parse_args()
-    if a.mode=='capture':capture(a.source,a.run,a.out)
+    if a.mode=='capture':
+        if not 1<=a.max_age<=8:raise ValueError('invalid maximum age')
+        capture(a.source,a.run,a.out,trajectory=a.trajectory,max_age=a.max_age)
     else:
         if not all(0<f<1 for f in a.fractions) or not all(math.isfinite(t) and t>0 for t in a.thresholds) or not math.isfinite(a.error_limit) or a.error_limit<=0:raise ValueError('invalid screen parameters')
         if a.update_error_limit is not None and (not math.isfinite(a.update_error_limit) or a.update_error_limit<=0):raise ValueError('invalid update error limit')
         mx.set_default_device(mx.cpu)
-        screen(a.fixture,a.out,a.fractions,a.thresholds,a.error_limit,a.update_error_limit,a.score_mode)
+        if (a.fixture/'trajectory.npz').exists():
+            if a.score_mode!='signature':raise ValueError('trajectory contains signature scores only')
+            screen_trajectory(a.fixture,a.out,a.fractions,a.thresholds,a.ages,a.error_limit,a.update_error_limit)
+        else:screen(a.fixture,a.out,a.fractions,a.thresholds,a.error_limit,a.update_error_limit,a.score_mode)
 if __name__=='__main__':main()
