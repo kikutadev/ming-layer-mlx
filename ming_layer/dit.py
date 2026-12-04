@@ -117,7 +117,7 @@ class Attention(nn.Module):
             self.norm_q = RMSNorm(self.head_dim, eps)
             self.norm_k = RMSNorm(self.head_dim, eps)
 
-    def _head_chunked(self,x,mask,cos,sin,Q):
+    def _head_chunked(self,x,mask,cos,sin,Q,query):
         """Exact attention topology, bounded Q/K/V activation footprint.
         All keys remain visible; only independent heads are partitioned.
         GEMM kernel selection can differ, so numerical parity is measured.
@@ -139,20 +139,20 @@ class Attention(nn.Module):
             end=min(self.n_heads,start+self.head_chunk)
             n=end-start
             sl=slice(start*D,end*D)
-            q=(x[:,:Q]@qw[sl].T).reshape(B,Q,n,D)
+            q=(x[:,query]@qw[sl].T).reshape(B,Q,n,D)
             k=(x@kw[sl].T).reshape(B,L,n,D)
             v=(x@vw[sl].T).reshape(B,L,n,D)
             if FUSED and "norm_q" in self and kernels.supported(q,self.norm_q.weight):
-                q=kernels.qk_norm_rope(q,self.norm_q.weight,cos[:Q],sin[:Q],self.norm_q.eps)
+                q=kernels.qk_norm_rope(q,self.norm_q.weight,cos[query],sin[query],self.norm_q.eps)
                 k=kernels.qk_norm_rope(k,self.norm_k.weight,cos,sin,self.norm_k.eps)
                 v=v.transpose(0,2,1,3)
             else:
                 if "norm_q" in self:q,k=self.norm_q(q),self.norm_k(k)
                 q,k,v=(z.transpose(0,2,1,3) for z in (q,k,v))
-                q,k=apply_rope(q,cos[:Q],sin[:Q]),apply_rope(k,cos,sin)
+                q,k=apply_rope(q,cos[query],sin[query]),apply_rope(k,cos,sin)
             m=mask
             if m is not None:
-                if m.ndim>=2 and m.shape[-2]==L and Q!=L:m=m[...,:Q,:]
+                if m.ndim>=2 and m.shape[-2]==L:m=m[...,query,:]
                 if m.ndim==4 and m.shape[1]==self.n_heads:m=m[:,start:end]
             if self.fp16_attention and q.dtype==mx.bfloat16:
                 o=kernels.scaled_fp16_attention(q,k,v,scale=D**-0.5,mask=m)
@@ -162,15 +162,18 @@ class Attention(nn.Module):
             del q,k,v,o
         return self.to_out[0](mx.concatenate(outputs,axis=-1))
 
-    def __call__(self, x, mask, cos, sin, *, query_tokens=None):
+    def __call__(self, x, mask, cos, sin, *, query_tokens=None, query_rows=None):
         B, L, _ = x.shape
-        Q = L if query_tokens is None else query_tokens
+        if query_rows is not None and (query_tokens is not None or query_rows.ndim!=1 or query_rows.dtype not in (mx.int32,mx.int64)):
+            raise ValueError("expected one integer query-row vector")
+        Q = len(query_rows) if query_rows is not None else L if query_tokens is None else query_tokens
+        query = query_rows if query_rows is not None else slice(0,Q)
         if not 0 < Q <= L:
             raise ValueError("invalid query token count")
         if self.head_chunk and self.head_chunk<self.n_heads:
-            return self._head_chunked(x,mask,cos,sin,Q)
+            return self._head_chunked(x,mask,cos,sin,Q,query)
         packed = (
-            self.packed_qkv and FUSED and Q==L and "qkv" in self
+            self.packed_qkv and FUSED and Q==L and query_rows is None and "qkv" in self
             and "norm_q" in self and self.head_dim==128
             and x.dtype==mx.bfloat16 and self.norm_q.weight.dtype==mx.bfloat16
             and self.norm_k.weight.dtype==mx.bfloat16 and self.norm_q.eps==self.norm_k.eps
@@ -179,14 +182,20 @@ class Attention(nn.Module):
             q,k,v=kernels.packed_qkv_norm_rope(self.qkv(x),self.norm_q.weight,self.norm_k.weight,cos,sin,self.norm_q.eps,self.n_heads)
         else:
             if "qkv" in self:
-                q, k, v = (a.reshape(B, L, self.n_heads, self.head_dim) for a in mx.split(self.qkv(x), 3, axis=-1))
-                q = q[:, :Q]
+                if query_rows is not None and isinstance(self.qkv,nn.Linear):
+                    # Dense fused storage: skip unused Q rows, retain full K/V.
+                    d=self.n_heads*self.head_dim
+                    q=(x[:,query]@self.qkv.weight[:d].T).reshape(B,Q,self.n_heads,self.head_dim)
+                    k,v=(t.reshape(B,L,self.n_heads,self.head_dim) for t in mx.split(x@self.qkv.weight[d:].T,2,axis=-1))
+                else:
+                    q,k,v=(a.reshape(B,L,self.n_heads,self.head_dim) for a in mx.split(self.qkv(x),3,axis=-1))
+                    q=q[:,query]
             else:
-                q = self.to_q(x[:, :Q]).reshape(B, Q, self.n_heads, self.head_dim)
+                q = self.to_q(x[:, query]).reshape(B, Q, self.n_heads, self.head_dim)
                 k = self.to_k(x).reshape(B, L, self.n_heads, self.head_dim)
                 v = self.to_v(x).reshape(B, L, self.n_heads, self.head_dim)
             if FUSED and "norm_q" in self and kernels.supported(q, self.norm_q.weight):
-                q = kernels.qk_norm_rope(q, self.norm_q.weight, cos[:Q], sin[:Q], self.norm_q.eps)
+                q = kernels.qk_norm_rope(q, self.norm_q.weight, cos[query], sin[query], self.norm_q.eps)
                 k = kernels.qk_norm_rope(k, self.norm_k.weight, cos, sin, self.norm_k.eps)
                 v = v.transpose(0, 2, 1, 3)
             else:
@@ -194,10 +203,10 @@ class Attention(nn.Module):
                     q = self.norm_q(q)
                     k = self.norm_k(k)
                 q, k, v = (t.transpose(0, 2, 1, 3) for t in (q, k, v))
-                q = apply_rope(q, cos[:Q], sin[:Q])
+                q = apply_rope(q, cos[query], sin[query])
                 k = apply_rope(k, cos, sin)
-        if mask is not None and mask.ndim>=2 and mask.shape[-2]==L and Q!=L:
-            mask=mask[..., :Q, :]
+        if mask is not None and mask.ndim>=2 and mask.shape[-2]==L and (Q!=L or query_rows is not None):
+            mask=mask[...,query,:]
         if self.fp16_attention and q.dtype == mx.bfloat16:
             o = kernels.scaled_fp16_attention(q,k,v,scale=self.head_dim**-0.5,mask=mask)
         else:
@@ -255,19 +264,20 @@ class TransformerBlock(nn.Module):
         y=norm(x)*mod
         return y if residual is None else residual+y
 
-    def __call__(self, x, mask, cos, sin, adaln=None, *, query_tokens=None):
+    def __call__(self, x, mask, cos, sin, adaln=None, *, query_tokens=None, query_rows=None):
+        residual=x[:,query_rows] if query_rows is not None else x if query_tokens is None else x[:,:query_tokens]
         if self.modulation:
             mod = self.adaLN_modulation[0](adaln)[:, None, :]
             scale_msa, gate_msa, scale_mlp, gate_mlp = mx.split(mod, 4, axis=-1)
             gate_msa, gate_mlp = mx.tanh(gate_msa), mx.tanh(gate_mlp)
             scale_msa, scale_mlp = 1.0 + scale_msa, 1.0 + scale_mlp
-            a = self.attention(self._mod_norm(self.attention_norm1,x,scale_msa), mask, cos, sin, query_tokens=query_tokens)
-            x = self._mod_norm(self.attention_norm2,a,gate_msa,x if query_tokens is None else x[:, :query_tokens])
+            a = self.attention(self._mod_norm(self.attention_norm1,x,scale_msa), mask, cos, sin, query_tokens=query_tokens,query_rows=query_rows)
+            x = self._mod_norm(self.attention_norm2,a,gate_msa,residual)
             ff=self.feed_forward(self._mod_norm(self.ffn_norm1,x,scale_mlp))
             x = self._mod_norm(self.ffn_norm2,ff,gate_mlp,x)
         else:
-            a = self.attention(self.attention_norm1(x), mask, cos, sin, query_tokens=query_tokens)
-            x = (x if query_tokens is None else x[:, :query_tokens]) + self.attention_norm2(a)
+            a = self.attention(self.attention_norm1(x), mask, cos, sin, query_tokens=query_tokens,query_rows=query_rows)
+            x = residual + self.attention_norm2(a)
             x = x + self.ffn_norm2(self.feed_forward(self.ffn_norm1(x)))
         return x
 
@@ -503,15 +513,15 @@ class DiT(nn.Module):
         u = u.reshape(B, C, F, H, W)
         return u[:, :, 0] if single else u
 
-    def denoise_streamed_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None,grouped_caches=None,token_caches=None):
-        """Independent CFG streams sharing one loaded block at a time.
+    def denoise_pair(self,prepared,positive_context,negative_context,*,residual_caches=None,cache_force=False,cache_step=None,grouped_caches=None,token_caches=None,token_store=True):
+        """Independent CFG streams sharing resident or streamed weights.
 
         Optional branch-local residual caches can skip either or both tails.
         The first block is always evaluated, and refreshes share weights.
         """
         x,adaln,lay,(B,C,F,H,W,total,single,cap_len)=prepared
-        if getattr(self,"_stream_joint",None) is None:
-            raise ValueError("streamed pair requires a streamed DiT")
+        source=getattr(self,"_stream_joint",None)
+        joint_count=len(self.layers) if source is None else self._stream_joint_count
         for c in (positive_context,negative_context):
             if c.shape!=(B,cap_len+lay["cap_pad"],x.shape[-1]) or c.dtype!=x.dtype:
                 raise ValueError("prepared context shape/dtype mismatch")
@@ -520,35 +530,36 @@ class DiT(nn.Module):
         n_out=F*n_frame
         mu=lay.get("mask_uni")
         if grouped_caches is not None:
-            if residual_caches is not None or self.trim_last_block:
+            if source is None or token_caches is not None or residual_caches is not None or self.trim_last_block:
                 raise ValueError("grouped cache requires full sequence and no tail cache")
             return self._denoise_grouped_pair(prepared,branches,grouped_caches,cache_force,cache_step)
         if token_caches is not None:
-            if grouped_caches is not None or residual_caches is not None or self.trim_last_block:
+            if len(token_caches)!=2 or any(c.block_count!=joint_count for c in token_caches) or residual_caches is not None or self.trim_last_block:
                 raise ValueError("token cache requires full sequence and no other cache")
-            joint=self._stream_joint()
+            joint=iter(self.layers) if source is None else source()
             try:
                 for i,layer in enumerate(joint):
                     for j,c in enumerate(token_caches):
-                        branches[j]=c.run(i,layer,branches[j],mu,*lay["uni"],adaln,n_out,n_frame,cache_force,cache_step)
+                        branches[j]=c.run(i,layer,branches[j],mu,*lay["uni"],adaln,n_out,n_frame,cache_force,cache_step,store=token_store)
                     del layer
-            finally:joint.close()
+            finally:
+                if source is not None:joint.close()
             return tuple(self._finish_joint(u,prepared) for u in branches)
         hits=[False,False]
         first=[None,None]
         after_first=[None,None]
         caches=residual_caches if residual_caches is not None else (None,None)
         if len(caches)!=2:raise ValueError("expected two CFG caches")
-        joint=self._stream_joint()
+        joint=iter(self.layers) if source is None else source()
         try:
             for i,layer in enumerate(joint):
-                kwargs={"query_tokens":n_out} if self.trim_last_block and i==self._stream_joint_count-1 else {}
+                kwargs={"query_tokens":n_out} if self.trim_last_block and i==joint_count-1 else {}
                 for j in range(2):
                     if hits[j]:continue
                     before=branches[j]
                     branches[j]=layer(before,mu,*lay["uni"],adaln,**kwargs)
                     mx.eval(branches[j])
-                    if i==0 and caches[j] is not None and self._stream_joint_count>1:
+                    if i==0 and caches[j] is not None and joint_count>1:
                         reused,first[j]=caches[j].probe(before,branches[j],n_out,force=cache_force,step=cache_step,frame_tokens=n_frame)
                         if reused is not None:
                             branches[j]=reused;hits[j]=True
@@ -557,7 +568,7 @@ class DiT(nn.Module):
                 del layer
                 if all(hits):break
         finally:
-            joint.close()
+            if source is not None:joint.close()
         for j in range(2):
             if first[j] is not None and not hits[j]:
                 caches[j].update(first[j],after_first[j],branches[j],n_out)

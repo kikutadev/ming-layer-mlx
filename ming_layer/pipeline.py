@@ -254,8 +254,8 @@ def reference_latent(image,size,weights=WEIGHTS,*,tile_rows=0):
     return z
 
 def run(image_path,prompt,out,*,num_layers,steps=12,cfg=2.,seed=42,resolution=512,encode_only=False,from_conditions=None,dit_bits=None,fused_projections=False,cfg_batch=False,eval_interval=1,trim_output=False,quant_execution="packed",trim_last_block=False,fp16_attention=False,cfg_reuse=1,skip_zero=True,block_cache_threshold=0.,block_cache_max_hits=1,fp16_projections=False,refine_from=None,refine_start_step=10,ffn_chunk=0,packed_qkv=False,checkpoint_every=0,resume_from=None,fused_mod_norm=False,stream_llm=True,stream_connector=True,stream_dit=False,vae_tile_rows=0,stream_refiners=False,vae_eval_resnets=False,block_cache_frame_guard=False,head_chunk=0,solver="euler",scheduler_shift=None,grouped_cache_threshold=0.,grouped_cache_size=6,cfg_extrapolate_threshold=0.,token_reuse_fraction=0.,token_reuse_threshold=.25,token_cache_gib=8.):
-    if token_reuse_fraction and (checkpoint_every or resume_from or refine_from or fused_projections or head_chunk or not stream_dit):
-        raise ValueError("token reuse requires streamed unfused QKV, no head chunk and fresh sampling")
+    if token_reuse_fraction and (checkpoint_every or resume_from or refine_from):
+        raise ValueError("token reuse requires fresh sampling")
     if grouped_cache_threshold and (checkpoint_every or resume_from or refine_from):
         raise ValueError("grouped cache does not support checkpoint/resume or refinement")
     if scheduler_shift is not None and (not np.isfinite(scheduler_shift) or scheduler_shift<=0):raise ValueError("scheduler_shift must be finite and positive")

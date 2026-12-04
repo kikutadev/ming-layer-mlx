@@ -6,7 +6,6 @@ import mlx.core as mx
 import numpy as np
 from ming_layer.dit import TransformerBlock
 from ming_layer.pipeline import config
-from ming_layer.token_cache import selected_block
 from tools.bench_interactive_budget import capture
 
 def main():
@@ -27,7 +26,7 @@ def main():
         skip=np.concatenate([rng.choice(frame,int(frame*fraction),replace=False)+i*frame for i in range(r['num_layers']+1)])
         rows=np.setdiff1d(np.arange(x.shape[1],dtype=np.int32),skip).astype(np.int32)
         ix=mx.array(rows)
-        fn=(lambda:b(x,mask,cos,sin,ad)) if fraction==0 else (lambda:selected_block(b,x,mask,cos,sin,ad,ix))
+        fn=(lambda:b(x,mask,cos,sin,ad)) if fraction==0 else (lambda:b(x,mask,cos,sin,ad,query_rows=ix))
         y=fn();mx.eval(y)
         target=ref[:,ix].astype(mx.float32);err=y.astype(mx.float32)-target
         rmse=float((mx.sqrt(mx.mean(err*err))/mx.maximum(mx.sqrt(mx.mean(target*target)),1e-12)).item())

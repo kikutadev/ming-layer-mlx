@@ -45,8 +45,8 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         raise ValueError("invalid token reuse fraction")
     if token_reuse_fraction and (not cache_context or not cache_image or cfg_batch or cfg<=1 or cfg_reuse!=1
             or grouped_cache_threshold or block_cache_threshold or resume_latents is not None or initial_clean is not None
-            or start_step or solver!="euler" or not skip_zero or getattr(dit,"_stream_joint",None) is None or dit.trim_last_block):
-        raise ValueError("token reuse requires fresh streamed full-CFG Euler and no other cache")
+            or start_step or solver!="euler" or not skip_zero or dit.trim_last_block):
+        raise ValueError("token reuse requires fresh full-CFG Euler and no other cache")
     if not math.isfinite(cfg_extrapolate_threshold) or cfg_extrapolate_threshold<0:
         raise ValueError("CFG extrapolation threshold must be finite and >= 0")
     if cfg_extrapolate_threshold and (cfg_reuse<=1 or block_cache_threshold or grouped_cache_threshold or solver!="euler" or resume_latents is not None or initial_clean is not None):
@@ -132,7 +132,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     token_caches=None
     if token_reuse_fraction:
         from .token_cache import TokenResidualCache
-        token_caches=[TokenResidualCache(token_reuse_fraction,token_reuse_threshold,int(token_cache_gib*2**30/2),dit._stream_joint_count) for _ in range(2)]
+        token_caches=[TokenResidualCache(token_reuse_fraction,token_reuse_threshold,int(token_cache_gib*2**30/2),getattr(dit,"_stream_joint_count",len(dit.layers))) for _ in range(2)]
         if stats is not None:stats["token_cache"]={name:c.log for name,c in zip(("positive","negative"),token_caches)}
     def cache_args(name,i):
         if not caches:return {}
@@ -170,13 +170,14 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         noisy = latents.astype(dtype)
         prepared = dit.prepare_image(noisy,tt,cap_len,ref) if cache_image else None
         if (refresh and not cfg_batch and prepared is not None and
-            ctx_pos is not None and ctx_neg is not None and getattr(dit,"_stream_joint",None) is not None):
-            positive,negative=dit.denoise_streamed_pair(prepared,ctx_pos,ctx_neg,
+            ctx_pos is not None and ctx_neg is not None and (token_caches is not None or getattr(dit,"_stream_joint",None) is not None)):
+            positive,negative=dit.denoise_pair(prepared,ctx_pos,ctx_neg,
                 residual_caches=(caches["positive"],caches["negative"]) if caches else None,
-                cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1,grouped_caches=grouped,token_caches=token_caches)
+                cache_force=i<start_step+2 or i>=last_active-1,cache_step=i+1,grouped_caches=grouped,token_caches=token_caches,
+                token_store=(i+1>=start_step+2 and i+1<last_active-1))
             previous_delta=positive-negative;refresh_index=i
             velocity=positive+cfg*previous_delta
-            if stats is not None:stats["streamed_cfg_pair"].append(i+1)
+            if stats is not None and "streamed_cfg_pair" in stats:stats["streamed_cfg_pair"].append(i+1)
         elif cfg_batch and refresh:
             if prepared is not None:
                 out = dit.denoise_prepared(dit.repeat_prepared_image(prepared),bp,bp2,prepared_context=bc,**cache_args("batch",i))

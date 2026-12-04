@@ -273,7 +273,7 @@ def test_streamed_cfg_pair_exact():
         for i,block in enumerate(blocks):
             calls.append(i);yield block
     d._stream_joint=source;d._stream_joint_count=len(blocks)
-    u,v=d.denoise_streamed_pair(prep,p,n)
+    u,v=d.denoise_pair(prep,p,n)
     assert calls==[0,1]
     assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
 
@@ -331,10 +331,10 @@ def test_streamed_pair_cache_independent_branches():
         for i,block in enumerate(blocks):calls.append(i);yield block
     d._stream_joint=source;d._stream_joint_count=len(blocks)
     caches=[BlockResidualCache(.18,frame_guard=True),BlockResidualCache(.18,frame_guard=True)]
-    u,v=d.denoise_streamed_pair(prep,p,n,residual_caches=caches,cache_force=True,cache_step=1)
+    u,v=d.denoise_pair(prep,p,n,residual_caches=caches,cache_force=True,cache_step=1)
     assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
     calls.clear()
-    u,v=d.denoise_streamed_pair(prep,p,n,residual_caches=caches,cache_step=2)
+    u,v=d.denoise_pair(prep,p,n,residual_caches=caches,cache_step=2)
     assert calls==[0] and all(c.log[-1]['hit'] for c in caches)
     assert np.allclose(np.asarray(a),np.asarray(u),atol=1e-5)
     assert np.allclose(np.asarray(b),np.asarray(v),atol=1e-5)
@@ -342,7 +342,7 @@ def test_streamed_pair_cache_independent_branches():
     caches[1].first=caches[1].first*100
     caches[0].hits=caches[1].hits=0
     calls.clear()
-    u,v=d.denoise_streamed_pair(prep,p,n,residual_caches=caches,cache_step=3)
+    u,v=d.denoise_pair(prep,p,n,residual_caches=caches,cache_step=3)
     assert calls==[0,1] and caches[0].log[-1]['hit'] and not caches[1].log[-1]['hit']
     assert bool(mx.array_equal(b,v).item())
 
@@ -393,15 +393,15 @@ def test_grouped_cache_full_sequence_and_independent_refresh():
     d._stream_joint=lambda:iter_generator(blocks)
     d._stream_joint_count=len(blocks)
     caches=[GroupedResidualCache(.18,2,len(blocks)) for _ in range(2)]
-    u,v=d.denoise_streamed_pair(prep,p,n,grouped_caches=caches,cache_force=True,cache_step=1)
+    u,v=d.denoise_pair(prep,p,n,grouped_caches=caches,cache_force=True,cache_step=1)
     assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
     assert all(c.calls[-1]['evaluated']==5 for c in caches)
-    u,v=d.denoise_streamed_pair(prep,p,n,grouped_caches=caches,cache_step=2)
+    u,v=d.denoise_pair(prep,p,n,grouped_caches=caches,cache_step=2)
     assert all(c.calls[-1]['evaluated']==3 for c in caches)
     assert all(c.groups[0].rest.shape[1]==prep[0].shape[1]+p.shape[1] for c in caches)
     np.testing.assert_allclose(np.asarray(a),np.asarray(u),atol=1e-5)
     np.testing.assert_allclose(np.asarray(b),np.asarray(v),atol=1e-5)
-    u,v=d.denoise_streamed_pair(prep,p,n,grouped_caches=caches,cache_step=3)
+    u,v=d.denoise_pair(prep,p,n,grouped_caches=caches,cache_step=3)
     assert all(c.calls[-1]['evaluated']==5 for c in caches)
     assert bool(mx.array_equal(a,u).item()) and bool(mx.array_equal(b,v).item())
 

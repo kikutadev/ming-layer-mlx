@@ -1,7 +1,7 @@
 import mlx.core as mx
 import numpy as np
 from ming_layer.dit import TransformerBlock
-from ming_layer.token_cache import selected_block,select_reuse,TokenResidualCache
+from ming_layer.token_cache import select_reuse,TokenResidualCache
 
 def test_arbitrary_queries():
     mx.random.seed(42)
@@ -11,7 +11,7 @@ def test_arbitrary_queries():
     rows=mx.array([0,4,7,15,18])
     mask=mx.array(np.arange(19)%3!=0)[None,None,None,:]
     ref=b(x,mask,cos,sin,ad)
-    y=selected_block(b,x,mask,cos,sin,ad,rows)
+    y=b(x,mask,cos,sin,ad,query_rows=rows)
     np.testing.assert_allclose(np.asarray(ref[:,rows]),np.asarray(y),atol=1e-5,rtol=1e-5)
 
 def test_per_frame_budget_and_refresh():
@@ -47,4 +47,45 @@ def test_streamed_sampling_token_cache():
         assert all(r['reused']==0 for r in log[:2]+log[-2:])
         assert any(r['reused'] for r in log[2:-2])
         assert not any(a['reused'] and b['reused'] for a,b in zip(log,log[1:]))
-        assert 'oracle_residual_relative_rmse' in log[1]
+        assert not log[0]['stored'] and not log[-1]['stored']
+
+def test_selected_rows_with_fused_weights_and_head_chunks():
+    from ming_layer.optimization import fuse_block
+    b=TransformerBlock(384,3,1e-5,True);b.set_dtype(mx.bfloat16)
+    x=mx.random.normal((1,39,384),dtype=mx.bfloat16)
+    ad=mx.random.normal((1,256),dtype=mx.bfloat16)
+    angle=mx.random.normal((39,64))
+    mask=mx.broadcast_to(mx.arange(39)[None,None,None,:]<37,(1,3,39,39))
+    args=(x,mask,mx.cos(angle),mx.sin(angle),ad)
+    rows=mx.array([0,2,11,21,37])
+    expected=b(*args)[:,rows];mx.eval(expected)
+    for fused in (False,True):
+        if fused:fuse_block(b)
+        for chunk in (0,2):
+            b.attention.head_chunk=chunk
+            actual=b(*args,query_rows=rows);mx.eval(actual)
+            assert mx.array_equal(expected,actual).item()
+
+def test_terminal_refresh_drops_cache():
+    b=TransformerBlock(32,2,1e-5,True)
+    x=mx.random.normal((1,19,32));ad=mx.random.normal((1,32))
+    cos=mx.ones((19,8));sin=mx.zeros((19,8))
+    c=TokenResidualCache(.5,.2,1<<20,1)
+    ref=c.run(0,b,x,None,cos,sin,ad,16,4,True,1)
+    assert c.entries
+    y=c.run(0,b,x,None,cos,sin,ad,16,4,True,2,store=False)
+    assert not c.entries and mx.array_equal(ref,y).item()
+
+def test_resident_and_streamed_pair_token_cache_match():
+    import json
+    from pathlib import Path
+    from test_multiframe import tiny,iter_generator
+    from ming_layer.sampling import sample
+    d=tiny();ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    sc=json.loads(Path('configs/scheduler/scheduler_config.json').read_text())
+    options=dict(num_layers=2,steps=8,token_reuse_fraction=.75,token_reuse_threshold=1e6,token_cache_gib=.01)
+    a=sample(d,sc,ref,cap,None,**options)
+    blocks=list(d.layers);d.layers=[]
+    d._stream_joint=lambda:iter_generator(blocks);d._stream_joint_count=len(blocks)
+    b=sample(d,sc,ref,cap,None,**options)
+    assert mx.array_equal(a,b).item()
