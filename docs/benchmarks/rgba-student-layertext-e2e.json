@@ -1,0 +1,42 @@
+{
+  "scope": "Experimental RGBA student; fresh condition and image features, no precomputed target. Not a validated release.",
+  "input_sha256": "85938084d38e9b2ae18d5494ad87288562ecf66806b7c72d941352f3567c3261",
+  "student_sha256": "6a0fe5f5d806e4f00141a999c40b72eda75541b14900636cca33bcb55d14927c",
+  "bucket": [
+    1248,
+    832
+  ],
+  "layers": 6,
+  "vision_s": 0.8016058746725321,
+  "vision_peak_gib": 1.5475201718509197,
+  "llm_streaming": true,
+  "llm_s": 2.998687125276774,
+  "llm_peak_gib": 1.0993687706068158,
+  "connector_streaming": true,
+  "connector_s": 1.2482742499560118,
+  "connector_peak_gib": 0.3599381763488054,
+  "feature_s": 2.0091213332489133,
+  "load_s": 0.0050422921776771545,
+  "predict_s": 0.3278877083212137,
+  "predict_peak_gib": 1.504257233813405,
+  "write_s": 0.6756452089175582,
+  "total_s": 8.305940499994904,
+  "stage": "experimental_unvalidated_output",
+  "teacher_relative_soft_alpha_iou": [
+    0.04517010599374771,
+    0.20015943050384521,
+    0.369061142206192,
+    0.1607661098241806,
+    0.36255693435668945,
+    0.9325659871101379
+  ],
+  "visual_review": "FAIL: same characteristic part duplication and unreconstructed background as cached-feature development evaluation.",
+  "cached_feature_exact_png": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ]
+}
