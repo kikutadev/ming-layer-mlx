@@ -129,3 +129,120 @@ def loss_rgba(pred,target,*,calibrated=False):
         dice=1-(2*intersection+1)/(union+1)
         loss=loss+mx.mean(dice)+2*mx.mean(mx.abs(pa-a))
     return loss
+
+
+class GlobalSpatialBlock(nn.Module):
+    """Global spatial attention at the compact vision grid, per layer."""
+    def __init__(self,width,heads):
+        super().__init__()
+        self.heads=heads
+        self.norm=nn.LayerNorm(width)
+        self.qkv=nn.Linear(width,width*3,bias=False)
+        self.proj=nn.Linear(width,width,bias=False)
+        self.ffn=nn.Sequential(nn.LayerNorm(width),nn.Linear(width,width*4),nn.GELU(),nn.Linear(width*4,width))
+        self.layers=LayerMixer(width,heads)
+
+    def __call__(self,x):
+        b,h,w,n,d=x.shape
+        z=self.norm(x).transpose(0,3,1,2,4).reshape(b*n,h*w,d)
+        q,k,v=[a.reshape(b*n,h*w,self.heads,d//self.heads).transpose(0,2,1,3)
+               for a in mx.split(self.qkv(z),3,axis=-1)]
+        y=mx.fast.scaled_dot_product_attention(q,k,v,scale=(d//self.heads)**-.5)
+        y=y.transpose(0,2,1,3).reshape(b,n,h,w,d).transpose(0,2,3,1,4)
+        x=x+self.proj(y)
+        x=self.layers(x)
+        return x+self.ffn(x)
+
+
+def transmittance(alpha):
+    """Incoming transmittance for each layer, front to back."""
+    t=mx.ones_like(alpha[:,0]);rows=[]
+    for i in range(alpha.shape[1]):
+        rows.append(t)
+        t=t*(1-alpha[:,i])
+    return mx.stack(rows,axis=1)
+
+
+def subpixel(x,b,n,h,w,c):
+    return x.reshape(b,n,h,w,8,8,c).transpose(0,1,2,4,3,5,6).reshape(b,n,h*8,w*8,c)
+
+
+class GlobalRGBAStudent(nn.Module):
+    """Global/coarse semantic reasoning and fine amodal color/alpha prediction.
+
+    The hidden-color head cannot copy the source behind a fully opaque
+    predicted foreground. Visible and hidden content are learned jointly.
+    """
+    def __init__(self,width=384,heads=6,fine=96,depth=4,max_layers=16,vision_dim=2048,cond_dim=3840):
+        super().__init__()
+        if width%heads:raise ValueError("width must divide into heads")
+        self.width=width;self.heads=heads;self.fine=fine;self.max_layers=max_layers
+        self.vision=nn.Linear(vision_dim,width)
+        self.image_context=nn.Linear(cond_dim,width)
+        self.text=nn.Linear(cond_dim,width)
+        self.position=nn.Linear(2,width)
+        self.layer=nn.Embedding(max_layers,width)
+        self.count=nn.Embedding(max_layers+1,width)
+        self.q=nn.Linear(width,width,bias=False)
+        self.k=nn.Linear(width,width,bias=False)
+        self.v=nn.Linear(width,width,bias=False)
+        self.textout=nn.Linear(width,width)
+        self.global_blocks=[GlobalSpatialBlock(width,heads) for _ in range(depth)]
+        self.to_fine=nn.Linear(width,fine)
+        self.source=nn.Conv2d(16,fine,3,padding=1)
+        self.local_blocks=[SpatialBlock(fine) for _ in range(3)]
+        self.head=nn.Linear(fine,8*8*7)
+        self.hidden_base=nn.Linear(width,3)
+        self.head.weight=mx.zeros_like(self.head.weight)
+        self.head.bias=mx.zeros_like(self.head.bias)
+
+    def __call__(self,rgb,ref,vision,cond,n,layer_context):
+        lc,ic=layer_context
+        b,c,h,w=ref.shape;d=self.width
+        gh,gw=vision.shape[1:3]
+        if (c!=16 or rgb.shape!=(b,8*h,8*w,3) or lc.shape!=(b,n,cond.shape[-1])
+            or ic.shape!=(b,gh,gw,cond.shape[-1]) or not 1<=n<=self.max_layers):
+            raise ValueError("inconsistent global student input")
+        def norm(x):return x*mx.rsqrt(mx.mean(x*x,axis=-1,keepdims=True)+1e-6)
+        yy,xx=mx.meshgrid(mx.linspace(-1,1,gh),mx.linspace(-1,1,gw),indexing='ij')
+        pos=self.position(mx.stack([yy,xx],axis=-1))
+        z=self.vision(vision)+self.image_context(norm(ic))+pos
+        layer=self.text(norm(lc))+self.layer(mx.arange(n))[None]+self.count(mx.array([n]))
+        z=z[:,:,:,None]+layer[:,None,None]
+        ctx=self.text(norm(cond))
+        q=self.q(z).reshape(b,gh*gw*n,self.heads,d//self.heads).transpose(0,2,1,3)
+        k,v=[f(ctx).reshape(b,-1,self.heads,d//self.heads).transpose(0,2,1,3) for f in (self.k,self.v)]
+        y=mx.fast.scaled_dot_product_attention(q,k,v,scale=(d//self.heads)**-.5)
+        z=z+self.textout(y.transpose(0,2,1,3).reshape(b,gh,gw,n,d))
+        for block in self.global_blocks:z=block(z)
+        z=z.transpose(0,3,1,2,4).reshape(b*n,gh,gw,d)
+        hidden=resize_grid(self.hidden_base(z),h,w)
+        local=resize_grid(self.to_fine(z),h,w)+mx.broadcast_to(self.source(ref.transpose(0,2,3,1))[:,None],(b,n,h,w,self.fine)).reshape(b*n,h,w,self.fine)
+        for block in self.local_blocks:local=block(local)
+        out=subpixel(self.head(local),b,n,h,w,7)
+        logits=out[...,6:]
+        # Stop the color blend from artificially changing the alpha just to
+        # reveal source colors. Alpha still receives its own and composite loss.
+        t=mx.stop_gradient(transmittance(mx.sigmoid(logits)))
+        hidden=mx.broadcast_to(hidden.reshape(b,n,h,w,1,1,3),(b,n,h,w,8,8,3)).transpose(0,1,2,4,3,5,6).reshape(b,n,h*8,w*8,3)
+        generated=mx.sigmoid(hidden+out[...,3:6])
+        visible=mx.clip(rgb[:,None]+out[...,:3],0,1)
+        color=visible*t+generated*(1-t)
+        return mx.concatenate([color,logits],axis=-1)
+
+
+def global_loss_rgba(pred,target):
+    base=loss_rgba(pred,target,calibrated=True)
+    rgba=rgba_from_logits(pred)
+    a=target[...,3:];pa=rgba[...,3:]
+    t=transmittance(a);pt=transmittance(pa)
+    va=a*t;pv=pa*pt
+    # Compare visible and hidden alpha separately, normalized by actual
+    # occupied area, with a floor to avoid exploding on tiny/empty regions.
+    def region_l1(x,y):
+        den=mx.maximum(mx.sum(y,axis=(2,3,4)),.01*y.shape[2]*y.shape[3])
+        return mx.mean(mx.sum(mx.abs(x-y),axis=(2,3,4))/den)
+    hidden=a*(1-t)
+    err=mx.mean(mx.abs(rgba[...,:3]-target[...,:3]),axis=-1,keepdims=True)
+    hidden_rgb=mx.mean(mx.sum(err*hidden,axis=(2,3,4))/mx.maximum(mx.sum(hidden,axis=(2,3,4)),1.))
+    return base+.25*region_l1(pv,va)+.25*region_l1(pa*(1-pt),hidden)+hidden_rgb

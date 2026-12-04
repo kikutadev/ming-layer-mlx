@@ -11,7 +11,7 @@ import mlx.optimizers as optim
 from mlx.utils import tree_flatten
 import numpy as np
 from PIL import Image
-from ming_layer.rgba_student import RGBAStudent,rgba_from_logits,loss_rgba,composite
+from ming_layer.rgba_student import RGBAStudent,GlobalRGBAStudent,rgba_from_logits,loss_rgba,global_loss_rgba,composite
 from ming_layer.pipeline import config,reference_latent,WEIGHTS,release,encode_image
 from ming_layer.vision import VisionEncoder,preprocess
 
@@ -30,7 +30,7 @@ def features(image,size,vision):
     return rgb,ref,v
 
 
-def layer_context(image,prompt,cond,n):
+def layer_context(image,prompt,cond,n,spatial=False):
     import re
     from tokenizers import Tokenizer
     from ming_layer.pipeline import SYSTEM,USER,EOS,ASSISTANT,build_inputs
@@ -52,10 +52,16 @@ def layer_context(image,prompt,cond,n):
         rows=[j for j,(a,b) in enumerate(enc.offsets) if b>a and b>start and a<end]
         if not rows:raise ValueError("empty layer description")
         vectors.append(mx.mean(cond[:,mx.array(rows)],axis=1))
-    return mx.stack(vectors,axis=1)
+    lc=mx.stack(vectors,axis=1)
+    if not spatial:return lc
+    rows=np.flatnonzero(np.asarray(enc.ids)==mm['llm_config']['image_patch_token'])
+    assert len(rows)==count
+    s=mm['llm_config']['spatial_merge_size']
+    ic=cond[:,mx.array(rows)].reshape(1,grid[1]//s,grid[2]//s,-1)
+    return lc,ic
 
 
-def load(entry,root,vision,layer_specific=False):
+def load(entry,root,vision,layer_specific=False,global_context=False):
     source=root/entry['source'];run=root/entry['run']
     assert hashlib.sha256(source.read_bytes()).hexdigest()==entry['source_sha256']
     if entry.get('source_dataset') and not (run/'conditions.safetensors').is_file():
@@ -76,20 +82,20 @@ def load(entry,root,vision,layer_specific=False):
     c=cond['cond2'].astype(mx.float32)
     mx.eval(target,c)
     if layer_specific:
-        lc=layer_context(Image.open(source),entry['prompt'],c,entry['layers'])
+        lc=layer_context(Image.open(source),entry['prompt'],c,entry['layers'],spatial=global_context)
         mx.eval(lc)
         return rgb,ref,v,c,entry['layers'],lc,target
     return rgb,ref,v,c,entry['layers'],target
 
 
-def assess(model,sample,save=None,calibrated=False):
+def assess(model,sample,save=None,calibrated=False,global_context=False):
     *inputs,target=sample
     target=target.astype(mx.float32)/255
     pred=model(*inputs)
     rgba=rgba_from_logits(pred);mx.eval(rgba)
     a,b=rgba[...,3],target[...,3]
     iou=mx.sum(mx.minimum(a,b),axis=(0,2,3))/mx.maximum(mx.sum(mx.maximum(a,b),axis=(0,2,3)),1e-8)
-    info=dict(loss=float(loss_rgba(pred,target,calibrated=calibrated).item()),soft_alpha_iou=np.asarray(iou).tolist(),
+    info=dict(loss=float((global_loss_rgba(pred,target) if global_context else loss_rgba(pred,target,calibrated=calibrated)).item()),soft_alpha_iou=np.asarray(iou).tolist(),
               composite_mae=float(mx.mean(mx.abs(composite(rgba)-composite(target))).item()),
               alpha_mean=np.asarray(mx.mean(a,axis=(0,2,3))).tolist())
     if save:
@@ -105,8 +111,9 @@ def assess(model,sample,save=None,calibrated=False):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--index',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--epochs',type=int,default=8);p.add_argument('--width',type=int,default=192);p.add_argument('--layer-specific',action='store_true');p.add_argument('--resume',type=Path)
+    p.add_argument('--epochs',type=int,default=8);p.add_argument('--width',type=int,default=192);p.add_argument('--layer-specific',action='store_true');p.add_argument('--resume',type=Path);p.add_argument('--global-context',action='store_true')
     a=p.parse_args();root=Path(__file__).resolve().parents[1]
+    if a.global_context and not a.layer_specific:raise ValueError('global context needs layer-specific text')
     a.out.mkdir(parents=True,exist_ok=False)
     entries=json.loads(a.index.read_text())['entries'];train=[e for e in entries if e['fold']=='train'];hold=[e for e in entries if e['fold']=='heldout']
     assert train and hold and not ({x['source_sha256'] for x in train}&{x['source_sha256'] for x in hold})
@@ -114,17 +121,18 @@ def main():
     vision=VisionEncoder.load(WEIGHTS/'vision.safetensors',config('mllm/config.json'))
     samples={}
     for e in entries:
-        samples[e['case']]=load(e,root,vision,a.layer_specific)
+        samples[e['case']]=load(e,root,vision,a.layer_specific,a.global_context)
         print('features',e['case'],flush=True)
     del vision;release()
-    model=RGBAStudent(width=a.width);opt=optim.AdamW(learning_rate=2e-4)
+    model=(GlobalRGBAStudent(width=a.width) if a.global_context else RGBAStudent(width=a.width));opt=optim.AdamW(learning_rate=2e-4)
     if a.resume:
         model.load_weights(str(a.resume));mx.eval(model.parameters())
     def loss(m,*sample):
         *inputs,y=sample
-        return loss_rgba(m(*inputs),y.astype(mx.float32)/255,calibrated=a.layer_specific)
+        pred=m(*inputs);target=y.astype(mx.float32)/255
+        return global_loss_rgba(pred,target) if a.global_context else loss_rgba(pred,target,calibrated=a.layer_specific)
     grad=nn.value_and_grad(model,loss)
-    def evaluate(es):return {e['case']:assess(model,samples[e['case']],calibrated=a.layer_specific) for e in es}
+    def evaluate(es):return {e['case']:assess(model,samples[e['case']],calibrated=a.layer_specific,global_context=a.global_context) for e in es}
     before=evaluate(hold)
     history=[];t=time.perf_counter();mx.reset_peak_memory()
     for epoch in range(a.epochs):
@@ -137,8 +145,8 @@ def main():
         model.save_weights(str(a.out/'student.safetensors'))
         print('epoch',epoch+1,history[-1],'peak',mx.get_peak_memory()/2**30,flush=True)
     peak=mx.get_peak_memory()/2**30
-    after={e['case']:assess(model,samples[e['case']],a.out/e['case'],calibrated=a.layer_specific) for e in hold}
-    report=dict(scope='Fixed development split; actual full RGBA loss, frozen native Ming vision/encoder. Tiny corpus, not generalization evidence.',width=a.width,layer_specific=a.layer_specific,parameters=sum(x.size for _,x in tree_flatten(model.parameters())),train=[e['case'] for e in train],heldout=[e['case'] for e in hold],epochs=a.epochs,updates=len(train)*a.epochs,before=before,after=after,history=history,train_eval_s=time.perf_counter()-t,training_mlx_peak_gib=peak)
+    after={e['case']:assess(model,samples[e['case']],a.out/e['case'],calibrated=a.layer_specific,global_context=a.global_context) for e in hold}
+    report=dict(scope='Fixed development split; actual full RGBA loss, frozen native Ming vision/encoder. Tiny corpus, not generalization evidence.',width=a.width,layer_specific=a.layer_specific,global_context=a.global_context,parameters=sum(x.size for _,x in tree_flatten(model.parameters())),train=[e['case'] for e in train],heldout=[e['case'] for e in hold],epochs=a.epochs,updates=len(train)*a.epochs,before=before,after=after,history=history,train_eval_s=time.perf_counter()-t,training_mlx_peak_gib=peak)
     (a.out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     print(report,flush=True)
 

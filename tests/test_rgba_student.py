@@ -42,3 +42,19 @@ def test_layer_specific_context_and_calibration():
     assert not mx.array_equal(y,m(rgb,ref,v,c,2,lc[:,::-1])).item()
     t=mx.zeros_like(y)
     assert mx.isfinite(loss_rgba(y,t,calibrated=True)).item()
+
+def test_global_model_and_visibility_loss():
+    from ming_layer.rgba_student import GlobalRGBAStudent,global_loss_rgba,transmittance
+    m=GlobalRGBAStudent(width=24,heads=4,fine=16,depth=2,vision_dim=12,cond_dim=16)
+    rgb=mx.random.uniform(shape=(1,24,40,3));ref=mx.random.normal((1,16,3,5))
+    v=mx.random.normal((1,2,3,12));c=mx.random.normal((1,7,16))
+    lc=mx.random.normal((1,3,16));ic=mx.random.normal((1,2,3,16))
+    pred=m(rgb,ref,v,c,3,(lc,ic))
+    assert pred.shape==(1,3,24,40,4)
+    t=mx.array([[[[[1.]]],[[[.5]]],[[[.9]]]]])
+    assert mx.array_equal(transmittance(t).reshape(-1),mx.array([1.,0.,0.])).item()
+    target=mx.random.uniform(shape=pred.shape)
+    l,g=nn.value_and_grad(m,lambda model:global_loss_rgba(model(rgb,ref,v,c,3,(lc,ic)),target))(m)
+    from mlx.utils import tree_flatten
+    assert mx.isfinite(l).item()
+    assert all(mx.all(mx.isfinite(x)).item() for _,x in tree_flatten(g))
