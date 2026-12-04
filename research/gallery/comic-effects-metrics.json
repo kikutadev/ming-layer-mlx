@@ -114,5 +114,43 @@
   "total_s": 367.93340095784515,
   "denoise_s": 359.8895673304796,
   "peak_gib": 1.0599156897515059,
-  "visual_review": "All four layers and removal operations inspected. SWAT glyphs, kitten, yarn and background separated. Motion strokes included in yarn rather than effect layer. Most cast shadows lost; partial editing case, not faithful reconstruction."
+  "visual_review": "All four layers and removal operations inspected. SWAT glyphs, kitten, yarn and background separated. Motion strokes included in yarn rather than effect layer. Most cast shadows lost; partial editing case, not faithful reconstruction.",
+  "shadow_regions": {
+    "kitten_shadow": {
+      "source_box": [
+        150,
+        710,
+        340,
+        770
+      ],
+      "source_luma": 63.62167298245613,
+      "composite_luma": 191.59602905263156,
+      "signed_luma_error": 127.97435607017545,
+      "luma_mae": 127.97435607017545
+    },
+    "yarn_shadow": {
+      "source_box": [
+        735,
+        870,
+        860,
+        920
+      ],
+      "source_luma": 148.64876567741936,
+      "composite_luma": 199.06661264516129,
+      "signed_luma_error": 50.41784696774194,
+      "luma_mae": 50.41784696774194
+    },
+    "unshadowed_floor": {
+      "source_box": [
+        400,
+        950,
+        580,
+        990
+      ],
+      "source_luma": 190.88625699999997,
+      "composite_luma": 178.76411788888888,
+      "signed_luma_error": -12.122139111111112,
+      "luma_mae": 12.122139111111112
+    }
+  }
 }
