@@ -1,0 +1,52 @@
+[
+  {
+    "id": "forest-elf",
+    "description": "森のエルフ。成人女性、長いエメラルド色の髪と尖った耳、アイボリーのブラウス、深緑の刺繍入りロングスカート、植物の髪飾り、木製の弓を片手に持つ。森の木漏れ日、シダと小さな白い花、奥に古い石の門。優雅な斜め向きの全身。",
+    "sha256": "85938084d38e9b2ae18d5494ad87288562ecf66806b7c72d941352f3567c3261",
+    "size": [
+      1024,
+      1536
+    ],
+    "status": "original_generated_not_decomposed"
+  },
+  {
+    "id": "moon-spirit",
+    "description": "月の精霊。成人女性、長い白銀の髪、青紫の瞳、淡い水色と白の重なる長いドレス、半透明の薄布と星の装飾、両手の間に小さな光の球。夜の湖、月明かり、星の粒、神秘的な静かな浮遊姿勢、足元まで。",
+    "sha256": "6b00728ed93a6c5f6d5e15334a16ea82bfa971d3752a60babc71777954ba3dd7",
+    "size": [
+      1024,
+      1536
+    ],
+    "status": "original_generated_not_decomposed"
+  },
+  {
+    "id": "star-witch",
+    "description": "星読みの魔法使い。成人女性、深い紫のウェーブ髪、つば広の三角帽子、紺と金の星座刺繍のマント、白いシャツ、ワイン色のスカート、革のショートブーツ。片手に古い魔導書、もう片手に星の杖。古い魔法図書館と窓からの夕光、全身。",
+    "sha256": "a2e2f9ba4ba3fa3a9c30de1f829f0c329710a1dacfcfe8bbecc974e784d8c5f5",
+    "size": [
+      1024,
+      1536
+    ],
+    "status": "original_generated_not_decomposed"
+  },
+  {
+    "id": "flower-fairy",
+    "description": "花の妖精。成人女性、淡い桃色の髪と花冠、花弁を重ねた上品な膝丈ドレス、翡翠色の細いリボン、薄く透ける蝶の翅。花畑に軽やかに舞い降りる姿、左右の腕を自然に広げる。朝露、柔らかな逆光、野花の前景と遠景。",
+    "sha256": "5ea847d64e99623d08b8c4a82685bd07de997a51f63e27a02001afa1169ddc9a",
+    "size": [
+      1024,
+      1536
+    ],
+    "status": "original_generated_not_decomposed"
+  },
+  {
+    "id": "snow-sorceress",
+    "description": "雪国の魔術師。成人女性、青みのある黒髪の長い編み込み、白い毛皮の縁の淡い青のロングコート、細い金の装飾、紺のドレス、白いブーツ、氷晶の杖。雪の降る古い街並みとランタン、暖かい窓光と冷たい青い空気、全身。",
+    "sha256": "f84ea5eeea57532ce5d81e3c70ae6e0666942f3c0834a8d95cbdabb6e27de729",
+    "size": [
+      1024,
+      1536
+    ],
+    "status": "original_generated_not_decomposed"
+  }
+]
