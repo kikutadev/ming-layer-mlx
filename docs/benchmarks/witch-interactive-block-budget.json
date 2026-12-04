@@ -1,0 +1,71 @@
+{
+  "scope": "Actual first positive joint block, same initial activation, weights and resolution. Resident single block, excludes weights load, conditioning and rest of model; not end-to-end speed.",
+  "shape": [
+    1,
+    37600,
+    3840
+  ],
+  "modes": {
+    "stream_style_bf16": {
+      "finite": true,
+      "exact": true,
+      "relative_rmse": 0.0,
+      "seconds": [
+        5.603730250149965,
+        5.580315375234932,
+        5.593934040982276
+      ],
+      "median_s": 5.593934040982276,
+      "peak_gib": 2.237523565068841
+    },
+    "wide_bf16": {
+      "finite": true,
+      "exact": true,
+      "relative_rmse": 0.0,
+      "seconds": [
+        5.6207463326863945,
+        5.620638958178461,
+        5.43081224989146
+      ],
+      "median_s": 5.620638958178461,
+      "peak_gib": 3.9407787416130304
+    },
+    "wide_fused_bf16": {
+      "finite": true,
+      "exact": true,
+      "relative_rmse": 0.0,
+      "seconds": [
+        5.392717124894261,
+        5.3716140408068895,
+        5.390675500035286
+      ],
+      "median_s": 5.390675500035286,
+      "peak_gib": 5.962568296119571
+    },
+    "wide_fused_fp16_attention": {
+      "finite": true,
+      "exact": false,
+      "relative_rmse": 0.00017836045299191028,
+      "seconds": [
+        4.623983458150178,
+        4.60449174977839,
+        4.62208683276549
+      ],
+      "median_s": 4.62208683276549,
+      "peak_gib": 5.693617956712842
+    },
+    "wide_fused_fp16_projections_attention": {
+      "finite": true,
+      "exact": false,
+      "relative_rmse": 0.00038243320886977017,
+      "seconds": [
+        4.623327333945781,
+        4.639598375186324,
+        4.633518832735717
+      ],
+      "median_s": 4.633518832735717,
+      "peak_gib": 10.008114837110043
+    }
+  },
+  "complete": true
+}
