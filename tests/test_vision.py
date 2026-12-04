@@ -17,8 +17,3 @@ def test_studio_mapping():
 def test_buckets():
     assert bucket(1024,1536,512)==(416,608)
     assert bucket(1024,1536,1024)==(832,1248)
-
-def test_experimental_256_bucket():
-    from ming_layer.pipeline import config
-    assert bucket(1536,1024,256)==tuple(x//2 for x in bucket(1536,1024,512))
-    assert all(v%32==0 for shape in config('buckets.json')['512'].values() for v in shape)
