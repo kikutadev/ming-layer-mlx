@@ -2,7 +2,7 @@
 
 Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flattened image into editable RGBA layers — including plausible content behind overlapping objects — without PyTorch or CUDA at inference time.
 
-[Interactive gallery](https://ming-case-gallery.living-illustration.pages.dev/) · [Performance](https://ming-case-gallery.living-illustration.pages.dev/performance/) · [Roadmap](docs/ROADMAP.md)
+[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://ming-case-gallery.living-illustration.pages.dev/) · [Performance](https://ming-case-gallery.living-illustration.pages.dev/performance/) · [Roadmap](docs/ROADMAP.md)
 
 ![Snow village input and five native RGBA layers](docs/assets/layers.webp)
 
@@ -29,14 +29,13 @@ git clone https://github.com/kikutadev/ming-layer-mlx.git
 cd ming-layer-mlx
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt huggingface_hub
 ```
 
-Download the pinned weights (approximately 37.6 GB on disk):
+Download the complete, pinned checkpoint set from Hugging Face (approximately 37.6 GB on disk):
 
 ```sh
-python -m ming_layer.download_weights
-python -m ming_layer.fetch_subset mllm weights/vision.safetensors vision. linear_proj.
+hf download kikuta/Ming-Image-0.2-Design-Layer-MLX --revision e54f4fdd2577c4ad52affe1e2e87e5bb7d405d2d --include 'weights/*' --local-dir .
 shasum -a 256 -c configs/weights.sha256
 ```
 
