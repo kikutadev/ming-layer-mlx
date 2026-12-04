@@ -1,0 +1,141 @@
+{
+  "scope": "same image/prompt/seed/resolution/steps; prior baseline run versus current combined optimization; timings from separate runs, not a controlled speed comparison",
+  "baseline": {
+    "total_s": 366.0517716249451,
+    "denoise_s": 364.49723270814866,
+    "peak_gib": 0.9508997425436974
+  },
+  "candidate": {
+    "total_s": 251.00982916727662,
+    "denoise_s": 249.04016849957407,
+    "peak_gib": 2.9732996448874474,
+    "load_peak_gib": 0.02908051759004593,
+    "resident_gib": 0.02908051759004593
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "rgba_exact": false,
+      "alpha_iou": 0.9924600251332496,
+      "soft_alpha_iou": 0.9820365905761719,
+      "alpha_mae": 0.4343726336956024,
+      "fractional_edge_alpha_mae": 0.46844154596328735,
+      "premult_rgb_mae": 0.2563464343547821,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.18525561690330505,
+        "light": 0.3690839409828186
+      },
+      "alpha_coverage_delta": -4.744433198380915e-05,
+      "overlap_rgb_mae": 1.5313860177993774,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9820366174066838,
+        "visible_premult_rgb_error": 2.703293720094751,
+        "occluded_soft_alpha_iou": null,
+        "occluded_premult_rgb_error": null,
+        "reference_visible_alpha_fraction": 1.0
+      }
+    },
+    {
+      "layer": 2,
+      "rgba_exact": false,
+      "alpha_iou": 0.9975297495893365,
+      "soft_alpha_iou": 0.9958621263504028,
+      "alpha_mae": 0.3353365361690521,
+      "fractional_edge_alpha_mae": 0.4577176570892334,
+      "premult_rgb_mae": 0.43783730268478394,
+      "composite_over_background_rgb_mae": {
+        "dark": 0.3942624032497406,
+        "light": 0.48001670837402344
+      },
+      "alpha_coverage_delta": -0.00011465713562752722,
+      "overlap_rgb_mae": 1.01888906955719,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.9960754310235037,
+        "visible_premult_rgb_error": 1.3619321968006617,
+        "occluded_soft_alpha_iou": 0.9909136517857142,
+        "occluded_premult_rgb_error": 1.7423753218274571,
+        "reference_visible_alpha_fraction": 0.9588499301061825
+      }
+    },
+    {
+      "layer": 3,
+      "rgba_exact": false,
+      "alpha_iou": 1.0,
+      "soft_alpha_iou": 0.9997327327728271,
+      "alpha_mae": 0.06804703176021576,
+      "fractional_edge_alpha_mae": 0.22004449367523193,
+      "premult_rgb_mae": 1.8188751935958862,
+      "composite_over_background_rgb_mae": {
+        "dark": 1.814367413520813,
+        "light": 1.8227638006210327
+      },
+      "alpha_coverage_delta": 0.0,
+      "overlap_rgb_mae": 1.8141183853149414,
+      "occlusion": {
+        "visible_soft_alpha_iou": 0.999738080495379,
+        "visible_premult_rgb_error": 1.1929394557489077,
+        "occluded_soft_alpha_iou": 0.9997250328645723,
+        "occluded_premult_rgb_error": 2.7695723708937825,
+        "reference_visible_alpha_fraction": 0.6018612410336952
+      }
+    }
+  ],
+  "composite_rgb_mae": 1.2241218090057373,
+  "baseline_to_source_mae": 9.601787567138672,
+  "candidate_to_source_mae": 9.56544017791748,
+  "latent_comparison": {
+    "shape": [
+      1,
+      16,
+      3,
+      52,
+      76
+    ],
+    "exact": false,
+    "mae": 0.02367602394104523,
+    "max_abs": 0.7345565557479858,
+    "relative_rmse": 0.054837658775118966
+  },
+  "composite_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9998400807380676,
+    "alpha_mae": 0.040758635848760605,
+    "fractional_edge_alpha_mae": 0.21953660249710083,
+    "premult_rgb_mae": 1.2273623943328857,
+    "composite_over_background_rgb_mae": {
+      "dark": 1.2243998050689697,
+      "light": 1.233042597770691
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "baseline_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993119835853577,
+    "alpha_mae": 0.17544913291931152,
+    "fractional_edge_alpha_mae": 1.0527864694595337,
+    "premult_rgb_mae": 9.59578800201416,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.601347923278809,
+      "light": 9.63813304901123
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "candidate_vs_source_visible": {
+    "rgba_exact": false,
+    "alpha_iou": 1.0,
+    "soft_alpha_iou": 0.9993123412132263,
+    "alpha_mae": 0.17530284821987152,
+    "fractional_edge_alpha_mae": 1.0526827573776245,
+    "premult_rgb_mae": 9.559165000915527,
+    "composite_over_background_rgb_mae": {
+      "dark": 9.564859390258789,
+      "light": 9.602200508117676
+    },
+    "alpha_coverage_delta": 0.0
+  },
+  "source_mode": "RGB",
+  "quality_scope": "Numerical agreement with reference pipeline, not segmentation or hidden-region ground truth. Inspect independent layers for semantic errors.",
+  "visual_review": "No obvious new semantic mixing in the three-layer greenhouse comparison; small differences in reconstructed background and foreground. One case only."
+}
