@@ -43,5 +43,15 @@
     "id": "character-parts",
     "title": "全身キャラクターの9層分離",
     "category": "キャラクター / パーツ分解"
+  },
+  {
+    "id": "star-witch",
+    "title": "星読みの魔女",
+    "category": "ファンタジー / キャラクター"
+  },
+  {
+    "id": "fantasy-character",
+    "title": "銀髪の旅人",
+    "category": "ファンタジー / キャラクター"
   }
 ]

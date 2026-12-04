@@ -22,9 +22,11 @@ An independently packaged, reproducible checkpoint set for the native [Ming Laye
 
 This is **not a newly trained model**. The runtime streams the original BF16 diffusion transformer and uses a compatible Q8 MLLM. The checkpoint set uses a repacked BF16 DiT, Q8 language weights, and official vision/connector/MLP/VAE weights. Some files retain their upstream layout and are converted at load time.
 
-![Full-body character layer example](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/character-layers.webp)
+![Star witch original and native layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/star-witch-layers.webp)
 
-[Native nine-layer example](https://ming-case-gallery.living-illustration.pages.dev/#character-parts) (416×640 output, not a completed animation rig).
+![Silver-haired adventurer original and native layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/fantasy-character-layers.webp)
+
+[Explore the witch's seven layers](https://ming-case-gallery.living-illustration.pages.dev/#star-witch) · [Explore the adventurer's eight layers](https://ming-case-gallery.living-illustration.pages.dev/#fantasy-character). Both use the 832×1248 native BF16 12-step profile. Some parts remain grouped and hidden background detail is approximate.
 
 ![Identical BF16 full-generation output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/exact-quality.webp)
 

@@ -4,9 +4,11 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 [Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://ming-case-gallery.living-illustration.pages.dev/) · [Performance](https://ming-case-gallery.living-illustration.pages.dev/performance/) · [Roadmap](docs/ROADMAP.md)
 
-![Full-body character original, recomposite and eight independent foreground parts](docs/assets/character-layers.webp)
+![Star witch original, recomposite and native character layers](docs/assets/star-witch-layers.webp)
 
-[Explore all nine native RGBA layers](https://ming-case-gallery.living-illustration.pages.dev/#character-parts). This is a previously generated 512-bucket example (416 × 640), not a completed animation rig. The face layer retains some hair; small part previews are cropped for display, while the gallery retains the full native RGBA.
+[Explore all seven layers](https://ming-case-gallery.living-illustration.pages.dev/#star-witch) · [Silver-haired adventurer, eight layers](https://ming-case-gallery.living-illustration.pages.dev/#fantasy-character). Both are newly generated source illustrations decomposed by the BF16 MLX runtime at 832 × 1248, 12 steps. The witch's cloak and skirt share a layer, and reconstructed library detail is blurred; this is not a completed animation rig.
+
+![Silver-haired adventurer original, recomposite and native layers](docs/assets/fantasy-character-layers.webp)
 
 <details><summary>Landscape decomposition example</summary>
 
