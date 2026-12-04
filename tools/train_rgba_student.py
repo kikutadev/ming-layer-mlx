@@ -58,6 +58,12 @@ def layer_context(image,prompt,cond,n):
 def load(entry,root,vision,layer_specific=False):
     source=root/entry['source'];run=root/entry['run']
     assert hashlib.sha256(source.read_bytes()).hexdigest()==entry['source_sha256']
+    if entry.get('source_dataset') and not (run/'conditions.safetensors').is_file():
+        # New dataset inputs need real Ming condition encoding, not synthetic tokens.
+        c1,c2=encode_image(Image.open(source),entry['prompt'])
+        mx.save_safetensors(str(run/'conditions.safetensors'),{'cond':c1,'cond2':c2},
+            metadata={'input_sha256':entry['source_sha256'],'prompt':entry['prompt']})
+        del c1,c2;release()
     cond,meta=mx.load(str(run/'conditions.safetensors'),return_metadata=True)
     assert meta['input_sha256']==entry['source_sha256'] and meta['prompt']==entry['prompt']
     rgb,ref,v=features(Image.open(source),entry['bucket'],vision)
