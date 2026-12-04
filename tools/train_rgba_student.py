@@ -30,7 +30,32 @@ def features(image,size,vision):
     return rgb,ref,v
 
 
-def load(entry,root,vision):
+def layer_context(image,prompt,cond,n):
+    import re
+    from tokenizers import Tokenizer
+    from ming_layer.pipeline import SYSTEM,USER,EOS,ASSISTANT,build_inputs
+    _,grid=preprocess(image,config('mllm/preprocessor_config.json'))
+    mm=config('mllm/config.json');lc=mm['llm_config']
+    count=grid[1]*grid[2]//lc['spatial_merge_size']**2
+    prefix=SYSTEM+USER+'<image>'+'<imagePatch>'*count+'</image>\n'
+    tok=Tokenizer.from_file(str(WEIGHTS/'official/tokenizer.json'))
+    enc=tok.encode(prefix+prompt+EOS+ASSISTANT,add_special_tokens=False)
+    ids,*_=build_inputs(tok,prompt,grid,lc,config('mlp/config.json')['img_gen_scales'])
+    assert len(enc.ids)==cond.shape[1] and enc.ids==ids[:len(enc.ids)].tolist()
+    matches=list(re.finditer(r'(?im)^\s*Layer\s+(\d+)\s*:',prompt))
+    if [int(m[1]) for m in matches]!=list(range(1,n+1)):
+        raise ValueError("expected ordered numbered layer descriptions")
+    vectors=[]
+    for i,m in enumerate(matches):
+        start=len(prefix)+m.end()
+        end=len(prefix)+(matches[i+1].start() if i+1<len(matches) else len(prompt))
+        rows=[j for j,(a,b) in enumerate(enc.offsets) if b>a and b>start and a<end]
+        if not rows:raise ValueError("empty layer description")
+        vectors.append(mx.mean(cond[:,mx.array(rows)],axis=1))
+    return mx.stack(vectors,axis=1)
+
+
+def load(entry,root,vision,layer_specific=False):
     source=root/entry['source'];run=root/entry['run']
     assert hashlib.sha256(source.read_bytes()).hexdigest()==entry['source_sha256']
     cond,meta=mx.load(str(run/'conditions.safetensors'),return_metadata=True)
@@ -44,17 +69,21 @@ def load(entry,root,vision):
     target=mx.array(data)[None] # uint8 storage; cast per update
     c=cond['cond2'].astype(mx.float32)
     mx.eval(target,c)
+    if layer_specific:
+        lc=layer_context(Image.open(source),entry['prompt'],c,entry['layers'])
+        mx.eval(lc)
+        return rgb,ref,v,c,entry['layers'],lc,target
     return rgb,ref,v,c,entry['layers'],target
 
 
-def assess(model,sample,save=None):
+def assess(model,sample,save=None,calibrated=False):
     *inputs,target=sample
     target=target.astype(mx.float32)/255
     pred=model(*inputs)
     rgba=rgba_from_logits(pred);mx.eval(rgba)
     a,b=rgba[...,3],target[...,3]
     iou=mx.sum(mx.minimum(a,b),axis=(0,2,3))/mx.maximum(mx.sum(mx.maximum(a,b),axis=(0,2,3)),1e-8)
-    info=dict(loss=float(loss_rgba(pred,target).item()),soft_alpha_iou=np.asarray(iou).tolist(),
+    info=dict(loss=float(loss_rgba(pred,target,calibrated=calibrated).item()),soft_alpha_iou=np.asarray(iou).tolist(),
               composite_mae=float(mx.mean(mx.abs(composite(rgba)-composite(target))).item()),
               alpha_mean=np.asarray(mx.mean(a,axis=(0,2,3))).tolist())
     if save:
@@ -70,7 +99,7 @@ def assess(model,sample,save=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--index',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--epochs',type=int,default=8);p.add_argument('--width',type=int,default=192)
+    p.add_argument('--epochs',type=int,default=8);p.add_argument('--width',type=int,default=192);p.add_argument('--layer-specific',action='store_true');p.add_argument('--resume',type=Path)
     a=p.parse_args();root=Path(__file__).resolve().parents[1]
     a.out.mkdir(parents=True,exist_ok=False)
     entries=json.loads(a.index.read_text())['entries'];train=[e for e in entries if e['fold']=='train'];hold=[e for e in entries if e['fold']=='heldout']
@@ -79,13 +108,17 @@ def main():
     vision=VisionEncoder.load(WEIGHTS/'vision.safetensors',config('mllm/config.json'))
     samples={}
     for e in entries:
-        samples[e['case']]=load(e,root,vision)
+        samples[e['case']]=load(e,root,vision,a.layer_specific)
         print('features',e['case'],flush=True)
     del vision;release()
     model=RGBAStudent(width=a.width);opt=optim.AdamW(learning_rate=2e-4)
-    def loss(m,rgb,ref,v,c,n,y):return loss_rgba(m(rgb,ref,v,c,n),y.astype(mx.float32)/255)
+    if a.resume:
+        model.load_weights(str(a.resume));mx.eval(model.parameters())
+    def loss(m,*sample):
+        *inputs,y=sample
+        return loss_rgba(m(*inputs),y.astype(mx.float32)/255,calibrated=a.layer_specific)
     grad=nn.value_and_grad(model,loss)
-    def evaluate(es):return {e['case']:assess(model,samples[e['case']]) for e in es}
+    def evaluate(es):return {e['case']:assess(model,samples[e['case']],calibrated=a.layer_specific) for e in es}
     before=evaluate(hold)
     history=[];t=time.perf_counter();mx.reset_peak_memory()
     for epoch in range(a.epochs):
@@ -98,8 +131,8 @@ def main():
         model.save_weights(str(a.out/'student.safetensors'))
         print('epoch',epoch+1,history[-1],'peak',mx.get_peak_memory()/2**30,flush=True)
     peak=mx.get_peak_memory()/2**30
-    after={e['case']:assess(model,samples[e['case']],a.out/e['case']) for e in hold}
-    report=dict(scope='Fixed development split; actual full RGBA loss, frozen native Ming vision/encoder. Tiny corpus, not generalization evidence.',width=a.width,parameters=sum(x.size for _,x in tree_flatten(model.parameters())),train=[e['case'] for e in train],heldout=[e['case'] for e in hold],epochs=a.epochs,updates=len(train)*a.epochs,before=before,after=after,history=history,train_eval_s=time.perf_counter()-t,training_mlx_peak_gib=peak)
+    after={e['case']:assess(model,samples[e['case']],a.out/e['case'],calibrated=a.layer_specific) for e in hold}
+    report=dict(scope='Fixed development split; actual full RGBA loss, frozen native Ming vision/encoder. Tiny corpus, not generalization evidence.',width=a.width,layer_specific=a.layer_specific,parameters=sum(x.size for _,x in tree_flatten(model.parameters())),train=[e['case'] for e in train],heldout=[e['case'] for e in hold],epochs=a.epochs,updates=len(train)*a.epochs,before=before,after=after,history=history,train_eval_s=time.perf_counter()-t,training_mlx_peak_gib=peak)
     (a.out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     print(report,flush=True)
 

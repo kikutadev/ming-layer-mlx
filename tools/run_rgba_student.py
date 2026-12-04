@@ -8,14 +8,14 @@ from PIL import Image
 from ming_layer.pipeline import encode_image,bucket,config,WEIGHTS,release
 from ming_layer.vision import VisionEncoder
 from ming_layer.rgba_student import RGBAStudent,rgba_from_logits
-from tools.train_rgba_student import features
+from tools.train_rgba_student import features,layer_context
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--image',type=Path,required=True);p.add_argument('--prompt-file',type=Path,required=True)
     p.add_argument('--weights',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--layers',type=int,required=True);p.add_argument('--resolution',type=int,choices=[512,1024],default=1024)
-    p.add_argument('--width',type=int,default=192);a=p.parse_args()
+    p.add_argument('--width',type=int,default=192);p.add_argument('--layer-specific',action='store_true');a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=False)
     mx.set_cache_limit(512<<20);start=time.perf_counter()
     im=Image.open(a.image);prompt=a.prompt_file.read_text().strip()
@@ -31,7 +31,9 @@ def main():
     model.load_weights(str(a.weights));mx.eval(model.parameters())
     report['load_s']=time.perf_counter()-t
     mx.reset_peak_memory();t=time.perf_counter()
-    rgba=rgba_from_logits(model(rgb,ref,vis,cond.astype(mx.float32),a.layers))
+    c=cond.astype(mx.float32)
+    lc=layer_context(im,prompt,c,a.layers) if a.layer_specific else None
+    rgba=rgba_from_logits(model(rgb,ref,vis,c,a.layers,lc))
     mx.eval(rgba);assert bool(mx.all(mx.isfinite(rgba)).item())
     report['predict_s']=time.perf_counter()-t
     report['predict_peak_gib']=mx.get_peak_memory()/2**30

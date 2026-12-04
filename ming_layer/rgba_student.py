@@ -55,7 +55,7 @@ class RGBAStudent(nn.Module):
         self.head.weight=mx.zeros_like(self.head.weight)
         self.head.bias=mx.zeros_like(self.head.bias)
 
-    def __call__(self,rgb,ref,vision,cond,n):
+    def __call__(self,rgb,ref,vision,cond,n,layer_context=None):
         b,c,h,w=ref.shape;d=self.width
         if c!=16 or rgb.shape!=(b,8*h,8*w,3) or vision.shape[0]!=b or cond.shape[0]!=b or not 1<=n<=self.max_layers:
             raise ValueError("inconsistent source/feature shape")
@@ -63,6 +63,13 @@ class RGBAStudent(nn.Module):
         coarse=self.vis(vision)
         gh,gw=coarse.shape[1:3]
         queries=coarse[:,:,:,None,:]+(self.layer(mx.arange(n))+self.count(mx.array([n])))[None,None,None,:,:]
+        if layer_context is not None:
+            if layer_context.shape!=(b,n,cond.shape[-1]):
+                raise ValueError("layer context shape mismatch")
+            # Reuse the text projection for the exact layer-description tokens.
+            # Per-token RMS normalizes the scale independently of prompt length.
+            lc=layer_context/mx.sqrt(mx.mean(layer_context**2,axis=-1,keepdims=True)+1e-6)
+            queries=queries+self.text(lc)[:,None,None]
         ctx=self.text(cond)
         q=self.q(queries).reshape(b,gh*gw*n,self.heads,d//self.heads).transpose(0,2,1,3)
         k,v=[f(ctx).reshape(b,-1,self.heads,d//self.heads).transpose(0,2,1,3) for f in (self.k,self.v)]
@@ -90,7 +97,7 @@ def composite(rgba):
     return mx.concatenate([rgb,a],axis=-1)
 
 
-def loss_rgba(pred,target):
+def loss_rgba(pred,target,*,calibrated=False):
     """Balance every layer's occupied/unoccupied area; retain hidden supervision."""
     if pred.shape!=target.shape:raise ValueError("target shape mismatch")
     a=target[...,3:];logit=pred[...,3:]
@@ -113,4 +120,12 @@ def loss_rgba(pred,target):
     rgb=mx.abs(rgba[...,:3]-target[...,:3]).mean(axis=-1,keepdims=True)
     color=mx.mean(normalized(rgb,mx.stack(weights,axis=1)))
     comp=mx.mean(mx.abs(composite(rgba)-composite(target)))
-    return alpha_loss+2*pm+color+comp
+    loss=alpha_loss+2*pm+color+comp
+    if calibrated:
+        # Balanced BCE alone rewards uncertain 0.5 masks on ambiguous pixels.
+        # Dice and unweighted alpha MAE discourage duplicated source layers.
+        intersection=mx.sum(pa*a,axis=(2,3,4))
+        union=mx.sum(pa+a,axis=(2,3,4))
+        dice=1-(2*intersection+1)/(union+1)
+        loss=loss+mx.mean(dice)+2*mx.mean(mx.abs(pa-a))
+    return loss

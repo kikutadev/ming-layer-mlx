@@ -30,3 +30,15 @@ def test_resize_exact_grid():
     a=mx.ones((1,2,3,4))
     assert resize_grid(a,7,5).shape==(1,7,5,4)
     assert mx.all(resize_grid(a,7,5)==1).item()
+
+def test_layer_specific_context_and_calibration():
+    m=RGBAStudent(width=24,heads=4,vision_dim=12,cond_dim=16,depth=1)
+    rgb=mx.random.uniform(shape=(1,16,24,3));ref=mx.random.normal((1,16,2,3))
+    v=mx.random.normal((1,2,2,12));c=mx.random.normal((1,7,16))
+    lc=mx.random.normal((1,2,16))
+    # Neutral initialization intentionally masks dependence until trained.
+    m.head.weight=mx.random.normal(m.head.weight.shape)*.01
+    y=m(rgb,ref,v,c,2,lc)
+    assert not mx.array_equal(y,m(rgb,ref,v,c,2,lc[:,::-1])).item()
+    t=mx.zeros_like(y)
+    assert mx.isfinite(loss_rgba(y,t,calibrated=True)).item()
