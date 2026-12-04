@@ -28,3 +28,23 @@ def test_per_frame_budget_and_refresh():
     z=c.run(0,b,x,None,cos,sin,ad,16,4,False,3)
     assert c.log[-1]['reused']==0
     assert mx.array_equal(ref,z).item()
+
+def test_streamed_sampling_token_cache():
+    import json
+    from pathlib import Path
+    from test_multiframe import tiny,iter_generator
+    from ming_layer.sampling import sample
+    d=tiny();blocks=list(d.layers);d.layers=[]
+    d._stream_joint=lambda:iter_generator(blocks)
+    d._stream_joint_count=len(blocks)
+    ref=mx.random.normal((1,4,4,6));cap=mx.random.normal((1,5,8))
+    sc=json.loads(Path('configs/scheduler/scheduler_config.json').read_text())
+    stats={}
+    z=sample(d,sc,ref,cap,None,num_layers=2,steps=8,token_reuse_fraction=.5,token_reuse_threshold=1e6,token_cache_gib=.01,stats=stats)
+    assert mx.all(mx.isfinite(z)).item()
+    for log in stats['token_cache'].values():
+        assert [r['step'] for r in log]==stats['model_steps']
+        assert all(r['reused']==0 for r in log[:2]+log[-2:])
+        assert any(r['reused'] for r in log[2:-2])
+        assert not any(a['reused'] and b['reused'] for a,b in zip(log,log[1:]))
+        assert 'oracle_residual_relative_rmse' in log[1]

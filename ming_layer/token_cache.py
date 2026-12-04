@@ -83,11 +83,15 @@ class TokenResidualCache:
         t=time.perf_counter()
         sig=signature(x,n);mx.eval(sig)
         old=self.entries.pop(i,None)
-        reused=np.empty(0,dtype=np.int32)
-        if old is not None and not force:
+        reused=np.empty(0,dtype=np.int32);candidate=reused;diagnostics={}
+        if old is not None:
             prev,res=old
             score=mx.mean(mx.abs(sig-prev),axis=-1)/mx.maximum(mx.mean(mx.abs(prev),axis=-1),1e-6)
-            reused=select_reuse(np.asarray(score[0]),frame_tokens,self.fraction,self.threshold)
+            scores=np.asarray(score[0])
+            candidate=select_reuse(scores,frame_tokens,self.fraction,self.threshold)
+            diagnostics.update(score_median=float(np.median(scores)),score_p90=float(np.quantile(scores,.9)),
+                               candidate_rows=len(candidate))
+            if not force:reused=candidate
         if len(reused):
             active=np.setdiff1d(np.arange(x.shape[1],dtype=np.int32),reused,assume_unique=True)
             y=selected_block(block,x,mask,cos,sin,ad,mx.array(active))
@@ -101,6 +105,18 @@ class TokenResidualCache:
             y=block(x,mask,cos,sin,ad);mx.eval(y)
             residual=(y[:,:n].astype(mx.float32)-x[:,:n].astype(mx.float32)).astype(x.dtype)
             mx.eval(residual);self.entries[i]=(sig,residual)
+            if force and len(candidate):
+                # Full refresh gives a genuine counterfactual on the selected
+                # rows; record how far the cached residual would have drifted.
+                r=mx.array(candidate)
+                actual=residual[:,r].astype(mx.float32)
+                prior=res[:,r].astype(mx.float32)
+                diff=actual-prior
+                rms=mx.sqrt(mx.mean(diff*diff))
+                diagnostics["oracle_residual_relative_rmse"]=float((rms/mx.maximum(mx.sqrt(mx.mean(actual*actual)),1e-8)).item())
+                full=y[:,r].astype(mx.float32)
+                predicted=(x[:,r].astype(mx.float32)+prior).astype(x.dtype).astype(mx.float32)
+                diagnostics["oracle_output_relative_rmse"]=float((mx.sqrt(mx.mean((full-predicted)**2))/mx.maximum(mx.sqrt(mx.mean(full*full)),1e-8)).item())
         self.log.append(dict(step=step,block=i,total=x.shape[1],reused=len(reused),
-                             eligible=True,forced=force,seconds=time.perf_counter()-t))
+                             eligible=True,forced=force,seconds=time.perf_counter()-t,**diagnostics))
         return y
