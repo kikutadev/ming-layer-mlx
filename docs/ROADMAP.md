@@ -18,3 +18,8 @@ Goal: a native Apple Silicon implementation of Ming-Image-0.2-Design-Layer, pres
 - Upstream CUDA/PyTorch equivalence, reproducible cold-cache timing and additional hardware validation remain open.
 
 The previous investigation is available in Git at revision 13fd115. Published case data and comparisons remain in gallery/. Research-only code and intermediate data are not shipped in the current tree.
+
+## Showcase refresh
+- Generate a new original full-body fantasy character via ego; use native 1024 BF16 / 12 Euler / CFG2, without approximate cache or DiT quantization. Inspect every native RGBA and recompose before publishing.
+- Use a character input / individual layers / recomposite visual in README and the interactive gallery. Do not retouch model outputs or claim rigging completeness.
+- Publish image-led performance comparisons: exact BF16 streaming vs resident and the optional faster six-step greenhouse example, with actual wall-time scope and quality caveats.
