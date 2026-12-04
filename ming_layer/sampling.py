@@ -20,7 +20,31 @@ def ab2_velocity(velocity, previous_velocity, step_size, previous_step_size, *, 
         return velocity, False
     return velocity+(.5*ratio)*(velocity-previous_velocity), True
 
-def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler", grouped_cache_threshold=0., grouped_cache_size=6):
+def guidance_forecast(last, older, sigma, last_sigma, older_sigma, threshold):
+    """Predict CFG delta from two actual refreshes, not from prior predictions.
+
+    Reject extrapolation if its correction exceeds the per-frame relative
+    L1 bound or its interval is too large. This is a stability heuristic,
+    not a bound on the unknown true guidance error.
+    """
+    if older is None or last is None or not older_sigma>last_sigma>sigma:
+        return None,None
+    ratio=(last_sigma-sigma)/(older_sigma-last_sigma)
+    if not math.isfinite(ratio) or ratio>1.5:
+        return None,None
+    correction=(last-older)*ratio
+    score=float(mx.max(mx.mean(mx.abs(correction),axis=(1,3,4))/
+                        mx.maximum(mx.mean(mx.abs(last),axis=(1,3,4)),1e-8)).item())
+    if not math.isfinite(score) or score>threshold:
+        return None,score if math.isfinite(score) else None
+    return last+correction,score
+
+
+def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=12, seed=42, cfg=2.0, callback=None, cache_context=True, cfg_batch=False, cache_image=True, skip_zero=True, cfg_reuse=1, stats=None, block_cache_threshold=0., block_cache_max_hits=1, initial_clean=None, start_step=0, return_full=False, resume_latents=None,block_cache_frame_guard=False, solver="euler", grouped_cache_threshold=0., grouped_cache_size=6, cfg_extrapolate_threshold=0.):
+    if not math.isfinite(cfg_extrapolate_threshold) or cfg_extrapolate_threshold<0:
+        raise ValueError("CFG extrapolation threshold must be finite and >= 0")
+    if cfg_extrapolate_threshold and (cfg_reuse<=1 or block_cache_threshold or grouped_cache_threshold or solver!="euler" or resume_latents is not None or initial_clean is not None):
+        raise ValueError("CFG extrapolation requires cfg_reuse > 1 and no other cache or warm start")
     if not math.isfinite(grouped_cache_threshold) or grouped_cache_threshold<0:
         raise ValueError("grouped cache threshold must be finite and >= 0")
     if grouped_cache_threshold and (not cache_context or not cache_image or cfg_batch or cfg<=1 or cfg_reuse!=1
@@ -87,6 +111,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     active=[i for i in range(start_step,len(ts)) if sigmas[i+1]!=sigmas[i]]
     last_active=active[-1] if active else -1
     previous_delta=None;refresh_index=-1
+    older_delta=None;older_sigma=None;last_sigma=None
     previous_velocity=None;previous_step_size=None
     caches={}
     if block_cache_threshold>0:
@@ -104,6 +129,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
     if stats is not None:
         stats.update(model_steps=[],cfg_refresh=[],skipped_zero=[],start_step=start_step+1,start_sigma=float(sigmas[start_step]))
         stats["solver"]=solver
+        if cfg_extrapolate_threshold:stats["cfg_forecast"]=[]
         if solver=="ab2":stats["ab2_steps"]=[];stats["ab2_euler_steps"]=[]
         if caches:stats["block_cache"]={k:v.log for k,v in caches.items()}
         if getattr(dit,"_stream_joint",None) is not None:stats["streamed_cfg_pair"]=[]
@@ -117,6 +143,15 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
         # guidance residual is approximate and opt-in; never reuse noise
         # prediction itself. All positive branches still run.
         refresh=cfg>1 and (cfg_reuse==1 or previous_delta is None or i<start_step+2 or i>=last_active-1 or i-refresh_index>=cfg_reuse)
+        forecast=None
+        if cfg_extrapolate_threshold and not refresh:
+            forecast,score=guidance_forecast(previous_delta,older_delta,float(sigmas[i]),last_sigma,older_sigma,cfg_extrapolate_threshold)
+            refresh=forecast is None
+            if stats is not None:
+                stats["cfg_forecast"].append(dict(step=i+1,accepted=not refresh,score=score))
+        if cfg_extrapolate_threshold and refresh:
+            older_delta,older_sigma=previous_delta,last_sigma
+            last_sigma=float(sigmas[i])
         if stats is not None:
             stats["model_steps"].append(i+1)
             if refresh:stats["cfg_refresh"].append(i+1)
@@ -145,7 +180,7 @@ def sample(dit, scheduler_config, reference, cond, cond2, *, num_layers, steps=1
             if refresh:
                 negative = dit.denoise_prepared(prepared,neg,neg2,prepared_context=ctx_neg,**cache_args("negative",i)) if prepared is not None else dit(noisy,tt,neg,neg2,ref,prepared_context=ctx_neg)
                 previous_delta=positive-negative;refresh_index=i
-            velocity = positive + cfg*previous_delta if cfg>1 else positive
+            velocity = positive + cfg*(forecast if forecast is not None else previous_delta) if cfg>1 else positive
         if solver=="ab2":
             step_size=float(sigmas[i]-sigmas[i+1])
             effective,used=ab2_velocity(velocity,previous_velocity,step_size,previous_step_size)

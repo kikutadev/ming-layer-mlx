@@ -64,3 +64,35 @@ def test_pipeline_rejects_invalid_schedule_shift(tmp_path,shift):
     with pytest.raises(ValueError,match="scheduler_shift"):
         run(tmp_path/"unused.png","test",output,num_layers=1,scheduler_shift=shift)
     assert not output.exists()
+
+
+def test_guidance_forecast_linear_and_per_frame_guard():
+    from ming_layer.sampling import guidance_forecast
+    older=mx.ones((1,2,3,2,2))
+    last=older*1.1
+    y,score=guidance_forecast(last,older,.6,.7,.9,.2)
+    assert y is not None and abs(float(y.mean().item())-1.15)<1e-6
+    assert score<.1
+    last=last.at[:,:,1].add(1.)
+    y,score=guidance_forecast(last,older,.6,.7,.9,.2)
+    assert y is None and score>.2
+    assert guidance_forecast(last,older,.1,.7,.9,1.)[0] is None
+
+
+def test_guidance_forecast_refresh_schedule():
+    import json
+    from pathlib import Path
+    from test_multiframe import tiny
+    from ming_layer.sampling import sample
+    d=tiny()
+    sc=json.loads(Path('configs/scheduler/scheduler_config.json').read_text())
+    ref=mx.random.normal((1,4,4,6))
+    cap=mx.random.normal((1,5,8))
+    stats={}
+    z=sample(d,sc,ref,cap,None,num_layers=2,steps=12,cfg_reuse=2,cfg_extrapolate_threshold=1e6,stats=stats)
+    assert bool(mx.all(mx.isfinite(z)).item())
+    assert stats['cfg_refresh'][:2]==[1,2] and stats['cfg_refresh'][-2:]==[10,11]
+    assert any(x['accepted'] for x in stats['cfg_forecast'])
+    assert all((x['step'] in stats['cfg_refresh'])!=x['accepted'] for x in stats['cfg_forecast'])
+    with pytest.raises(ValueError):
+        sample(d,sc,ref,cap,None,num_layers=2,steps=12,cfg_extrapolate_threshold=.2)
