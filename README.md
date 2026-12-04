@@ -18,6 +18,14 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 **92.6% lower DiT peak memory** in the matched 512 / 2-layer first-update test (11.99 → 0.89 GiB; 21.94 → 21.96 s). All four chart comparisons produced bit-identical first-update latents. A separate 3-layer greenhouse run also matched the final latent and every RGBA layer exactly. These are M1 Max measurements, not a comparison to CUDA or the minimum system RAM. See the [performance page](https://ming-case-gallery.living-illustration.pages.dev/performance/) for timing scope, full-image comparisons and limitations.
 
+### Quality and speed in actual outputs
+
+![Identical full-generation outputs from resident and streamed BF16 DiT](docs/assets/exact-quality.webp)
+
+![12-step reference vs optional 6-step greenhouse candidate with isolated RGBA layers](docs/assets/speed-quality.webp)
+
+The 6-step example uses shift 3 and is an optional approximate profile, not the quality-preserving default. Timing is from separate runs with reused conditions. The same settings can damage hidden regions in other images; see the [full-layer comparisons](https://ming-case-gallery.living-illustration.pages.dev/performance/#full-section).
+
 ![Native staged inference pipeline](docs/assets/pipeline.svg)
 
 ## Quick start

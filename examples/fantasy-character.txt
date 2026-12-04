@@ -1,0 +1,9 @@
+Decompose this exact full-body character illustration into 8 aligned RGBA layers, front to back. Preserve the pose, face, expression, proportions, colors, linework, gold embroidery and exact placement. Reconstruct occluded portions naturally within each part. Each layer except the background must have transparent pixels outside its designated part. Do not make an exploded view or change the character design.
+Layer 1: All front hair strands and bangs, the braid in front, and the golden hair ornament. No face, clothing or background.
+Layer 2: The teal embroidered cape, collar ribbon and cape clasp and chains. Reconstruct the cape behind the front hair.
+Layer 3: The brown leather belt and waist pouch with buckles. No skirt or blouse.
+Layer 4: The dark navy pleated skirt and its gold hem. Complete the fabric behind the belt and pouch.
+Layer 5: The brown lace-up boots, both left and right. Preserve the exact boot silhouettes.
+Layer 6: The character's face and neck, complete white ruffled blouse and sleeves, hands, and legs in their original positions. Keep the character clothed. Do not include the cape, skirt, belt, boots, or hair. Preserve visible facial features and reconstruct the covered hairline.
+Layer 7: All long rear hair behind the character, including hidden portions behind the shoulders, torso and arms. Transparent outside the hair.
+Layer 8: The plain warm grey background only. Reconstruct the flat background behind the character.
