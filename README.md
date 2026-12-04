@@ -2,11 +2,11 @@
 
 Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flattened image into editable RGBA layers — including plausible content behind overlapping objects — without PyTorch or CUDA at inference time.
 
-[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://ming-case-gallery.living-illustration.pages.dev/) · [Performance](https://ming-case-gallery.living-illustration.pages.dev/performance/) · [Roadmap](docs/ROADMAP.md)
+[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/) · [Roadmap](docs/ROADMAP.md)
 
 ![Star witch original, recomposite and native character layers](docs/assets/star-witch-layers.webp)
 
-[Explore all seven layers](https://ming-case-gallery.living-illustration.pages.dev/#star-witch) · [Silver-haired adventurer, eight layers](https://ming-case-gallery.living-illustration.pages.dev/#fantasy-character). Both are newly generated source illustrations decomposed by the BF16 MLX runtime at 832 × 1248, 12 steps. The witch's cloak and skirt share a layer, and reconstructed library detail is blurred; this is not a completed animation rig.
+[Explore all seven layers](https://kikutadev.github.io/ming-layer-mlx/#star-witch) · [Silver-haired adventurer, eight layers](https://kikutadev.github.io/ming-layer-mlx/#fantasy-character). Both are newly generated source illustrations decomposed by the BF16 MLX runtime at 832 × 1248, 12 steps. The witch's cloak and skirt share a layer, and reconstructed library detail is blurred; this is not a completed animation rig.
 
 ![Silver-haired adventurer original, recomposite and native layers](docs/assets/fantasy-character-layers.webp)
 
@@ -26,7 +26,7 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 ![Resident vs streamed BF16 DiT peak memory](docs/assets/memory.svg)
 
-**92.6% lower DiT peak memory** in the matched 512 / 2-layer first-update test (11.99 → 0.89 GiB; 21.94 → 21.96 s). All four chart comparisons produced bit-identical first-update latents. A separate 3-layer greenhouse run also matched the final latent and every RGBA layer exactly. These are M1 Max measurements, not a comparison to CUDA or the minimum system RAM. See the [performance page](https://ming-case-gallery.living-illustration.pages.dev/performance/) for timing scope, full-image comparisons and limitations.
+**92.6% lower DiT peak memory** in the matched 512 / 2-layer first-update test (11.99 → 0.89 GiB; 21.94 → 21.96 s). All four chart comparisons produced bit-identical first-update latents. A separate 3-layer greenhouse run also matched the final latent and every RGBA layer exactly. These are M1 Max measurements, not a comparison to CUDA or the minimum system RAM. See the [performance page](https://kikutadev.github.io/ming-layer-mlx/performance/) for timing scope, full-image comparisons and limitations.
 
 ### Quality and speed in actual outputs
 
@@ -34,7 +34,7 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 ![12-step reference vs optional 6-step greenhouse candidate with isolated RGBA layers](docs/assets/speed-quality.webp)
 
-The 6-step example uses shift 3 and is an optional approximate profile, not the quality-preserving default. Timing is from separate runs with reused conditions. The same settings can damage hidden regions in other images; see the [full-layer comparisons](https://ming-case-gallery.living-illustration.pages.dev/performance/#full-section).
+The 6-step example uses shift 3 and is an optional approximate profile, not the quality-preserving default. Timing is from separate runs with reused conditions. The same settings can damage hidden regions in other images; see the [full-layer comparisons](https://kikutadev.github.io/ming-layer-mlx/performance/#full-section).
 
 ![Native staged inference pipeline](docs/assets/pipeline.svg)
 

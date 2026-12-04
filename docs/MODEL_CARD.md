@@ -18,7 +18,7 @@ inference: false
 
 An independently packaged, reproducible checkpoint set for the native [Ming Layer MLX](https://github.com/kikutadev/ming-layer-mlx) runtime on Apple Silicon.
 
-[Interactive gallery](https://ming-case-gallery.living-illustration.pages.dev/) · [Performance comparisons](https://ming-case-gallery.living-illustration.pages.dev/performance/)
+[Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Performance comparisons](https://kikutadev.github.io/ming-layer-mlx/performance/)
 
 This is **not a newly trained model**. The runtime streams the original BF16 diffusion transformer and uses a compatible Q8 MLLM. The checkpoint set uses a repacked BF16 DiT, Q8 language weights, and official vision/connector/MLP/VAE weights. Some files retain their upstream layout and are converted at load time.
 
@@ -26,7 +26,7 @@ This is **not a newly trained model**. The runtime streams the original BF16 dif
 
 ![Silver-haired adventurer original and native layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/fantasy-character-layers.webp)
 
-[Explore the witch's seven layers](https://ming-case-gallery.living-illustration.pages.dev/#star-witch) · [Explore the adventurer's eight layers](https://ming-case-gallery.living-illustration.pages.dev/#fantasy-character). Both use the 832×1248 native BF16 12-step profile. Some parts remain grouped and hidden background detail is approximate.
+[Explore the witch's seven layers](https://kikutadev.github.io/ming-layer-mlx/#star-witch) · [Explore the adventurer's eight layers](https://kikutadev.github.io/ming-layer-mlx/#fantasy-character). Both use the 832×1248 native BF16 12-step profile. Some parts remain grouped and hidden background detail is approximate.
 
 ![Identical BF16 full-generation output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/exact-quality.webp)
 
