@@ -1,0 +1,457 @@
+{
+  "upstream_revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+  "scope": "Source-level upstream bucket function, independent reference pixel normalization and reconstructed official chat template; not actual upstream model tensor or output parity. Vision weights/MLLM/connector/DiT/VAE not compared.",
+  "cases": [
+    {
+      "case": "greenhouse",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            416,
+            608
+          ],
+          "official": [
+            416,
+            608
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            832,
+            1248
+          ],
+          "official": [
+            832,
+            1248
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "forest-elf",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            640,
+            416
+          ],
+          "official": [
+            640,
+            416
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1248,
+            832
+          ],
+          "official": [
+            1248,
+            832
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "comic-effects",
+      "source_size": [
+        1024,
+        1024
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            512,
+            512
+          ],
+          "official": [
+            512,
+            512
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1024,
+            1024
+          ],
+          "official": [
+            1024,
+            1024
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "robot-front",
+      "source_size": [
+        618,
+        796
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            576,
+            448
+          ],
+          "official": [
+            576,
+            448
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1152,
+            896
+          ],
+          "official": [
+            1152,
+            896
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "cafe-hair",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            416,
+            608
+          ],
+          "official": [
+            416,
+            608
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            832,
+            1248
+          ],
+          "official": [
+            832,
+            1248
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "snow-village",
+      "source_size": [
+        1672,
+        941
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            384,
+            672
+          ],
+          "official": [
+            384,
+            672
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            720,
+            1280
+          ],
+          "official": [
+            720,
+            1280
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "star-witch",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            640,
+            416
+          ],
+          "official": [
+            640,
+            416
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1248,
+            832
+          ],
+          "official": [
+            1248,
+            832
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      },
+      "prompt_token_ids_exact": true,
+      "text_tokens": 826
+    },
+    {
+      "case": "character-parts",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            640,
+            416
+          ],
+          "official": [
+            640,
+            416
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1248,
+            832
+          ],
+          "official": [
+            1248,
+            832
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "fantasy-character",
+      "source_size": [
+        1024,
+        1536
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            640,
+            416
+          ],
+          "official": [
+            640,
+            416
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1248,
+            832
+          ],
+          "official": [
+            1248,
+            832
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "poster",
+      "source_size": [
+        896,
+        1088
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            544,
+            448
+          ],
+          "official": [
+            544,
+            448
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1088,
+            896
+          ],
+          "official": [
+            1088,
+            896
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "interior-bbox",
+      "source_size": [
+        1200,
+        896
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            416,
+            576
+          ],
+          "official": [
+            416,
+            576
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            896,
+            1200
+          ],
+          "official": [
+            896,
+            1200
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "glass-perfume",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            512,
+            512
+          ],
+          "official": [
+            512,
+            512
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1024,
+            1024
+          ],
+          "official": [
+            1024,
+            1024
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      }
+    },
+    {
+      "case": "quality-official-rigging",
+      "source_size": [
+        896,
+        1200
+      ],
+      "buckets": {
+        "512": {
+          "mlx": [
+            576,
+            416
+          ],
+          "official": [
+            576,
+            416
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        },
+        "1024": {
+          "mlx": [
+            1200,
+            896
+          ],
+          "official": [
+            1200,
+            896
+          ],
+          "equal": true,
+          "reference_pixel_bf16_exact": true
+        }
+      },
+      "prompt_token_ids_exact": true,
+      "text_tokens": 900
+    }
+  ],
+  "official_fixture": {
+    "source": "inclusionAI/Ming-Image",
+    "revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "files": {
+      "rigging_input.png": {
+        "sha256": "0e4bf42e07a91509a5c658ba1e1d28819654e167f2ae292d211a35c802e094ad",
+        "bytes": 834636
+      },
+      "rigging_prompt.txt": {
+        "sha256": "93304ca5f6bd664511d8b84a50a94e3cb374fdc94fa5ec4a342ece4757b45c58",
+        "bytes": 1282
+      },
+      "rigging_decomposition.webp": {
+        "sha256": "b35b01761df5cd6016b792e699437363ad3585186a04563e9e7f4a93fa40f4df",
+        "bytes": 189272
+      }
+    }
+  }
+}

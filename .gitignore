@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 .wrangler/
 .cache/huggingface/
+
+# Downloaded upstream reference assets (revision and hashes in quality benchmark).
+inputs/quality-official-rigging/
