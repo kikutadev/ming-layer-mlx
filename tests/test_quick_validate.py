@@ -12,3 +12,20 @@ def test_exact_residual_prediction_and_per_frame_gate():
     y1=y1.at[:,4:,:].add(1.)
     row=policy_metrics(token_errors(x,y,x1,y1),4,10,.5,1.)
     assert row['worst_frame_output_rmse']>row['generated_output_rmse']>0
+
+def test_screen_reuses_compact_statistics(tmp_path,monkeypatch):
+    import json
+    from tools.quick_validate import screen
+    x=mx.ones((1,8,32),dtype=mx.bfloat16)
+    for i in (1,2):
+        mx.save_safetensors(str(tmp_path/f'{i}.safetensors'),dict(x=x*i,y=x*i+1))
+    m=dict(scope='test',capture_s=0,frame_tokens=4,files=[dict(file=f'{i}.safetensors',step=i,block=0,branch=0,total=10) for i in (1,2)])
+    (tmp_path/'manifest.json').write_text(json.dumps(m))
+    a=tmp_path/'first.json';b=tmp_path/'second.json'
+    screen(tmp_path,a,[.25,.5],[1.,2.],.02)
+    def fail(*args,**kwargs):raise AssertionError('must not reload activations')
+    monkeypatch.setattr(mx,'load',fail)
+    screen(tmp_path,b,[.25,.5],[1.,2.],.02)
+    first=json.loads(a.read_text());second=json.loads(b.read_text())
+    assert not first['reused_compact_stats'] and second['reused_compact_stats']
+    assert first['policies']==second['policies']

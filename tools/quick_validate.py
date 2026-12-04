@@ -3,7 +3,7 @@
 Capture intentionally stops after two actual updates of the original schedule.
 Screen is an isolated, teacher-forced block error diagnostic, not image QA.
 """
-import argparse, hashlib, json, math, sys, time
+import argparse, hashlib, inspect, json, math, sys, time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import mlx.core as mx
@@ -15,7 +15,8 @@ class Captured(Exception):
     pass
 
 def sha(path):
-    return hashlib.file_digest(Path(path).open('rb'),'sha256').hexdigest()
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
 
 def capture(source,run,out):
     from ming_layer.pipeline import load_dit,reference_latent,config
@@ -25,7 +26,9 @@ def capture(source,run,out):
     assert sha(source)==r['input_sha256']
     cond,meta=mx.load(str(run/'conditions.safetensors'),return_metadata=True)
     assert meta['input_sha256']==r['input_sha256'] and meta['prompt']==r['prompt']
-    assert r['steps']>=3 and r['cfg']>1 and r['optimization']['dit_bits'] is None
+    o=r['optimization']
+    if r['steps']<3 or r['cfg']<=1 or any(o.get(k) for k in ('dit_bits','fp16_attention','fp16_projections','block_cache_threshold','grouped_cache_threshold','token_reuse_fraction','cfg_extrapolate_threshold','fused_projections','trim_last_block','cfg_batch')) or o.get('cfg_reuse',1)!=1 or o.get('solver','euler')!='euler' or not o.get('skip_zero',True):
+        raise ValueError('fixture requires exact, untrimmed BF16 Euler reference with full CFG')
     out.mkdir(parents=True,exist_ok=False)
     mx.set_cache_limit(256<<20)
     start=time.perf_counter()
@@ -102,20 +105,36 @@ def screen(root,report,fractions,thresholds,limit):
     policies=[dict(fraction=f,threshold=t,blocks=[]) for f in fractions for t in thresholds]
     pairs={}
     for f in m['files']:pairs.setdefault((f['block'],f['branch']),{})[f['step']]=f
+    # Reuse compact per-token statistics across policy sweeps. Invalidate
+    # when the numerical scoring implementation or fixture manifest changes.
+    key=hashlib.sha256((sha(root/'manifest.json')+inspect.getsource(token_errors)+inspect.getsource(signature)+mx.__version__).encode()).hexdigest()
+    cache=root/'token-stats.npz'
+    compact={}
+    if cache.exists():
+        with np.load(cache,allow_pickle=False) as z:
+            if str(z['key'])==key:compact={k:z[k] for k in z.files if k!='key'}
+    reused_stats=bool(compact)
     for (block,branch),pair in sorted(pairs.items()):
-        a,b=(mx.load(str(root/pair[i]['file'])) for i in (1,2))
-        data=token_errors(a['x'],a['y'],b['x'],b['y'])
-        del a,b
+        name=f'b{block}-c{branch}'
+        if name not in compact:
+            a,b=(mx.load(str(root/pair[i]['file'])) for i in (1,2))
+            compact[name]=np.stack(token_errors(a['x'],a['y'],b['x'],b['y']))
+            del a,b
+        data=compact[name]
         for p in policies:
             row=policy_metrics(data,m['frame_tokens'],pair[2]['total'],p['fraction'],p['threshold'])
             p['blocks'].append(dict(block=block,branch=branch,**row))
+    if not reused_stats:
+        tmp=root/'token-stats.new.npz'
+        np.savez(tmp,key=key,**compact)
+        tmp.replace(cache)
     for p in policies:
         rows=p['blocks']
         p['reuse_fraction']=sum(x['reused'] for x in rows)/sum(x['total'] for x in rows)
         p['worst_frame_output_rmse']=max(x['worst_frame_output_rmse'] for x in rows)
         p['screen_pass']=p['worst_frame_output_rmse']<=limit and p['reuse_fraction']>0
     policies.sort(key=lambda x:(not x['screen_pass'],-x['reuse_fraction'],x['worst_frame_output_rmse']))
-    result=dict(scope=m['scope'],fixture_capture_s=m['capture_s'],screen_s=time.perf_counter()-start,provisional_worst_frame_rmse_limit=limit,policies=policies)
+    result=dict(scope=m['scope'],fixture_capture_s=m['capture_s'],screen_s=time.perf_counter()-start,reused_compact_stats=reused_stats,provisional_worst_frame_rmse_limit=limit,policies=policies)
     report.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     for p in policies:print(p['fraction'],p['threshold'],round(p['reuse_fraction'],4),round(p['worst_frame_output_rmse'],5),'pass' if p['screen_pass'] else 'reject')
     print('screen seconds',result['screen_s'],flush=True)
