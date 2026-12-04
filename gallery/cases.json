@@ -38,5 +38,10 @@
     "id": "comic-effects",
     "title": "猫と毛糸の漫画",
     "category": "漫画 / 効果音・キャラクター"
+  },
+  {
+    "id": "character-parts",
+    "title": "全身キャラクターの9層分離",
+    "category": "キャラクター / パーツ分解"
   }
 ]

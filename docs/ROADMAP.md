@@ -25,3 +25,5 @@ The previous investigation is available in Git at revision 13fd115. Published ca
 - Publish image-led performance comparisons: exact BF16 streaming vs resident and the optional faster six-step greenhouse example, with actual wall-time scope and quality caveats.
 
 Showcase input: `inputs/gallery/fantasy-character.png` (ego-generated 1024×1536 original), prompt `examples/fantasy-character.txt`, SHA-256 `5582f09c72baf295d40aabdea4e1902eb390bda633ad41698e57303914de07a4`. Native run: `outputs/showcase-fantasy-character-8-native1024-s42`, 8 layers, 1024 bucket, BF16, 12 Euler, CFG2, seed42, stream all, FFN 2048, attention 10 heads, VAE ResNet evaluation, per-step checkpoint. Run started; awaiting completed native layers and visual QA before replacing the README hero. Existing speed-quality and exact-quality graphics use the published greenhouse outputs.
+
+Interim character showcase: previously generated ego A-pose (user reference), original SHA-256 936c9a13de205d0a5b981837b75009bfa7afc530de38e3fb121eac677730fa8c, native 9-layer BF16 416×640. Source and unmodified RGBA in gallery/cases/character-parts. New fantasy-character 1024 run is a separate pending result.

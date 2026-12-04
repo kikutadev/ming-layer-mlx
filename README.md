@@ -4,7 +4,15 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 [Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://ming-case-gallery.living-illustration.pages.dev/) · [Performance](https://ming-case-gallery.living-illustration.pages.dev/performance/) · [Roadmap](docs/ROADMAP.md)
 
+![Full-body character original, recomposite and eight independent foreground parts](docs/assets/character-layers.webp)
+
+[Explore all nine native RGBA layers](https://ming-case-gallery.living-illustration.pages.dev/#character-parts). This is a previously generated 512-bucket example (416 × 640), not a completed animation rig. The face layer retains some hair; small part previews are cropped for display, while the gallery retains the full native RGBA.
+
+<details><summary>Landscape decomposition example</summary>
+
 ![Snow village input and five native RGBA layers](docs/assets/layers.webp)
+
+</details>
 
 ## Why MLX?
 

@@ -22,6 +22,16 @@ An independently packaged, reproducible checkpoint set for the native [Ming Laye
 
 This is **not a newly trained model**. The runtime streams the original BF16 diffusion transformer and uses a compatible Q8 MLLM. The checkpoint set uses a repacked BF16 DiT, Q8 language weights, and official vision/connector/MLP/VAE weights. Some files retain their upstream layout and are converted at load time.
 
+![Full-body character layer example](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/character-layers.webp)
+
+[Native nine-layer example](https://ming-case-gallery.living-illustration.pages.dev/#character-parts) (416×640 output, not a completed animation rig).
+
+![Identical BF16 full-generation output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/exact-quality.webp)
+
+![Optional fast profile with actual RGBA layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/speed-quality.webp)
+
+The six-step example is a case-specific approximate profile, with reused conditions and measurements from separate runs. It is not a universal speed or quality claim.
+
 ## Installation
 
 On an Apple Silicon Mac:
