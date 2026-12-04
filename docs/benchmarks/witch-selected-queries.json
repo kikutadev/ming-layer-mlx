@@ -1,0 +1,78 @@
+{
+  "scope": "Initial positive first joint block, real BF16 weights and inputs, warm resident block; all current K/V kept. Selection uses deterministic random rows for kernel comparison, not a measured stability policy. Excludes selection and residual merge overhead.",
+  "tokens": 37600,
+  "generated_tokens": 32448,
+  "rows": [
+    {
+      "requested_generated_reuse": 0.0,
+      "active_rows": 37600,
+      "active_fraction": 1.0,
+      "median_s": 5.555052374955267,
+      "seconds": [
+        8.313425166998059,
+        5.548267291858792,
+        5.555052374955267
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 4.209867490455508
+    },
+    {
+      "requested_generated_reuse": 0.25,
+      "active_rows": 29488,
+      "active_fraction": 0.7842553191489362,
+      "median_s": 4.3612353331409395,
+      "seconds": [
+        4.3612353331409395,
+        4.341052874922752,
+        5.348914749920368
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 3.835538888350129
+    },
+    {
+      "requested_generated_reuse": 0.5,
+      "active_rows": 21376,
+      "active_fraction": 0.5685106382978723,
+      "median_s": 3.333619167096913,
+      "seconds": [
+        3.333619167096913,
+        3.3126316252164543,
+        3.3393125836737454
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 3.173948312178254
+    },
+    {
+      "requested_generated_reuse": 0.75,
+      "active_rows": 13264,
+      "active_fraction": 0.3527659574468085,
+      "median_s": 2.182879665866494,
+      "seconds": [
+        2.182879665866494,
+        2.194468416739255,
+        2.1812625001184642
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 3.1452312748879194
+    },
+    {
+      "requested_generated_reuse": 0.9,
+      "active_rows": 8400,
+      "active_fraction": 0.22340425531914893,
+      "median_s": 1.5081006670370698,
+      "seconds": [
+        1.5081006670370698,
+        1.4876077501103282,
+        1.8573977500200272
+      ],
+      "relative_rmse": 0.0,
+      "exact": true,
+      "peak_gib": 2.713789014145732
+    }
+  ],
+  "complete": true
+}
