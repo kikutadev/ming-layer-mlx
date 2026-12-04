@@ -214,6 +214,31 @@ def replay_age_policy(compact,manifest,fraction,threshold,max_age):
         worst_frame_update_rmse=max(r['worst_frame_update_rmse'] for r in rows),blocks=rows)
 
 
+def oracle_ceiling(compact,manifest,limit,update_limit,max_age):
+    """Optimistic local ceiling, NOT a realizable policy.
+
+    Choose the lowest true error for each row from every possible previous
+    age, even if that row would not have been refreshed in a real rollout.
+    Error budgets are per frame. Forced refreshes remain mandatory.
+    """
+    steps=manifest['active_steps'];frame=manifest['frame_tokens']
+    n=manifest['generated_tokens'];rows=[]
+    for row in manifest['files']:
+        step,block,branch,total=(row[k] for k in ('step','block','branch','total'))
+        pos=steps.index(step);count=0
+        if 2<=pos<len(steps)-2:
+            pairs=[compact[f'b{block}-c{branch}-s{step}-p{prev}'] for prev in steps[:pos] if step-prev<=max_age]
+            err=np.minimum.reduce([a[1] for a in pairs]).astype(np.float64)
+            power,update=pairs[-1][2:].astype(np.float64)
+            for start in range(0,n,frame):
+                sl=slice(start,start+frame)
+                budget=limit**2*power[sl].sum()
+                if update_limit is not None:budget=min(budget,update_limit**2*update[sl].sum())
+                count+=int(np.searchsorted(np.cumsum(np.sort(err[sl])),budget,side='right'))
+        rows.append(dict(step=step,block=block,branch=branch,reused=count,total=total))
+    return dict(scope='Optimistic sampled-block ceiling: true errors known, arbitrary last refresh age, no fraction cap, no propagation, forced first/last two updates',max_age=max_age,reuse_fraction=sum(r['reused'] for r in rows)/sum(r['total'] for r in rows),blocks=rows)
+
+
 def screen_trajectory(root,report,fractions,thresholds,ages,limit,update_limit):
     start=time.perf_counter()
     m=json.loads((root/'manifest.json').read_text())
@@ -231,7 +256,7 @@ def screen_trajectory(root,report,fractions,thresholds,ages,limit,update_limit):
     policies.sort(key=lambda x:(not x['screen_pass'],-x['reuse_fraction'],x['worst_frame_update_rmse']))
     result=dict(scope=m['scope'],trace_mode=m['trace_mode'],fixture_capture_s=m['capture_s'],
         provisional_worst_frame_rmse_limit=limit,provisional_worst_frame_update_rmse_limit=update_limit,
-        policies=policies,screen_s=time.perf_counter()-start)
+        policies=policies,oracle_ceiling=oracle_ceiling(compact,m,limit,update_limit,max(ages)),screen_s=time.perf_counter()-start)
     report.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     for row in policies[:8]:
         print({k:v for k,v in row.items() if k!='blocks'},flush=True)

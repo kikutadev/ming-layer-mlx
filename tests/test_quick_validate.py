@@ -58,3 +58,16 @@ def test_trajectory_replay_ages_and_forced_refresh():
     assert [r['reused'] for r in b['blocks']]==[0,0,6,6,2,6,0,0]
     assert b['reuse_fraction']>a['reuse_fraction']
     assert max(r['max_reused_age'] for r in b['blocks'])==2
+
+def test_oracle_ceiling_respects_per_frame_budget():
+    from tools.quick_validate import oracle_ceiling
+    steps=list(range(1,7));n=8
+    m=dict(active_steps=steps,generated_tokens=n,frame_tokens=4,
+           files=[dict(block=0,branch=0,step=s,total=10) for s in steps])
+    compact={}
+    for s in steps:
+        for p in range(max(1,s-2),s):
+            compact[f'b0-c0-s{s}-p{p}']=np.stack([np.zeros(n),np.full(n,.01),np.ones(n),np.ones(n)])
+    row=oracle_ceiling(compact,m,1.,.075,2)
+    assert [r['reused'] for r in row['blocks']]==[0,0,4,4,0,0]
+    assert abs(row['reuse_fraction']-8/60)<1e-10
