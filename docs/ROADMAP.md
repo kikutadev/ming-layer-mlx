@@ -6,6 +6,9 @@ Goal: native Apple Silicon inference for Ming-Image-0.2-Design-Layer, preserving
 
 ## Rust native runtime migration
 
+Acceptance: compare native and reference/competitor full image-to-RGBA runs at matched resolution, layers, prompt, seed, and precision. Assess semantic separation, hidden-region synthesis, fine details and alpha visually, plus latent/pixel differences, wall time including load/export, MLX peak and OS physical footprint, checkpoint/disk size and runtime dependencies. No speed-only promotion; distinguish shared-input parity from independently generated quality. Prefer representative native-resolution outputs and keep all quality regressions explicit. Small-memory hardware qualification remains out of scope.
+
+
 Goal: replace Python inference with Rust + MLX/Metal, using existing weights and full native-resolution quality; outperform competitor runtimes on the same M1 Max without changing the learned model. Python is the numerical reference during migration, not a production dependency of the Rust executable. Start with actual BF16 DiT joint blocks (Q/K normalization, interleaved 3-axis RoPE, dense attention, AdaLN, SwiGLU), then the full refiner/joint/final projection graph and CFG/scheduler, followed by VAE and Q8 MoE/vision/connector. Match intermediate tensors and full RGBA outputs before changing the public default; compare synchronized speed and memory on native images. Keep resident and streamed modes where justified by measurements. Reuse the published checkpoint, avoid another weight download. Rust bindings may select a different MLX core version; report both versions rather than attributing every difference to language. No Python subprocess in the native runtime.
 
 ### Initial Rust implementation
