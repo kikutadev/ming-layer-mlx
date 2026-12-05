@@ -2,19 +2,27 @@
 
 Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flattened image into editable RGBA layers — including plausible content behind overlapping objects — without PyTorch or CUDA at inference time.
 
-![Ming Layer MLX: memory and speed optimizations (Japanese)](docs/assets/benchmark-overview.ja.png)
+[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Official output comparison](https://kikutadev.github.io/ming-layer-mlx/comparison/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/)
 
-[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/) · [Official output comparison](https://kikutadev.github.io/ming-layer-mlx/comparison/) · [Roadmap](docs/ROADMAP.md)
+## Reproducing the original model's layer decomposition
 
-![Star witch original, recomposite and native character layers](docs/assets/star-witch-layers.webp)
+**Character rigging — 11 native RGBA layers.** Front and back hair, eyes, eyebrows, mouth, face base, clothing, arms, legs and background are individually editable.
 
-[Explore all seven layers](https://kikutadev.github.io/ming-layer-mlx/#star-witch) · [Silver-haired adventurer, eight layers](https://kikutadev.github.io/ming-layer-mlx/#fantasy-character). Both are newly generated source illustrations decomposed by the BF16 MLX runtime at 832 × 1248, 12 steps. The witch's cloak and skirt share a layer, and reconstructed library detail is blurred; this is not a completed animation rig.
+| Official published result | Native MLX result |
+| --- | --- |
+| ![Official 11-layer character example](gallery/comparison/rigging/official/published.webp) | ![Actual MLX 11-layer output](gallery/comparison/rigging/mlx-comparison.webp) |
+| ![Official design poster](gallery/comparison/poster/official/published.webp) | ![Actual MLX design poster](gallery/comparison/poster/mlx-comparison.webp) |
+| ![Official bounding-box example](gallery/comparison/interior-bbox/official/published.webp) | ![Actual MLX bounding-box output](gallery/comparison/interior-bbox/mlx-comparison.webp) |
 
-![Silver-haired adventurer original, recomposite and native layers](docs/assets/fantasy-character-layers.webp)
+The three examples use matching source pixels and layer instructions. The left images are unchanged upstream previews; the right images are montages of actual MLX RGBA outputs. They show comparable qualitative separation, not a claim of pixel-exact CUDA parity. Official previews, individual layers and source links are available in the [comparison gallery](https://kikutadev.github.io/ming-layer-mlx/comparison/).
 
-<details><summary>Landscape decomposition example</summary>
+<details><summary>More challenging high-resolution illustrations</summary>
 
-![Snow village input and five native RGBA layers](docs/assets/layers.webp)
+![Star witch native layers](docs/assets/star-witch-layers.webp)
+
+![Silver-haired adventurer native layers](docs/assets/fantasy-character-layers.webp)
+
+These 832 × 1248 examples use BF16 DiT and 12 steps. Complex overlaps can leave hands on held objects, merge garments or blur synthesized background details. They are raw results, not finished animation rigs.
 
 </details>
 
@@ -25,6 +33,8 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 - **Numerically verified optimizations.** Layer-wise loading, FFN token chunking, attention head chunking, and incremental VAE evaluation. Cache and fusion alternatives are opt-in.
 - **Prompt-controlled decomposition.** Design layers, character parts and bounding-box-guided object layers, with configurable layer count and 512/1024 resolution buckets.
 - **Editable results.** Native RGBA PNGs and a recomposite. The interactive gallery also offers OpenRaster examples.
+
+![Ming Layer MLX: memory and speed optimizations](docs/assets/benchmark-overview.png)
 
 ![Resident vs streamed BF16 DiT peak memory](docs/assets/memory.svg)
 
@@ -70,12 +80,12 @@ python -m ming_layer.pipeline \
   --out outputs/snow-village
 ```
 
-Write your own layer instructions in a text file, in front-to-back order. Use `--help` for other options. Output includes individual RGBA layers, a recomposite, condition tensors and timing metadata. Smaller memory footprints do not imply that 8 GB or 16 GB Macs have been validated.
+Write your own layer instructions in a text file, in front-to-back order. Use `--help` for other options. Output includes individual RGBA layers, a recomposite, condition tensors and timing metadata. Benchmarks use an M1 Max with 32 GB unified memory; the reported DiT peak is not total process or system RAM.
 
 ## Limits and credits
 
-Occluded regions are generated, not recovered ground truth. Fine text, transparent materials, shadows and independent body parts can be imperfect; inspect each layer before use. The default 12-step schedule is retained; faster approximate profiles are not guaranteed to preserve every layer.
+High-resolution multi-layer inference can take tens of minutes on M1 Max. Occluded regions are generated, not recovered ground truth. Fine text, transparent materials, shadows and independent body parts can be imperfect; inspect each layer before use. The default 12-step schedule is retained; faster approximate profiles are not guaranteed to preserve every layer.
 
 Based on [inclusionAI/Ming-Image](https://github.com/inclusionAI/Ming-Image) and [Ming-Image-0.2-Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer). Weight provenance: [amarck](https://huggingface.co/amarck/Ming-Image-0.2-Design-MLX) (Q8 MLLM), [StudioYebisu](https://huggingface.co/StudioYebisu-ship-it/Ming-Image-0.2-Design-Layer-FineQuant-ComfyUI) (BF16 DiT); official connector, MLP, tokenizer, vision subset and VAE. See [notices](docs/NOTICES.md) and the pinned [manifest](configs/checkpoint-manifest.json).
 
-MIT license. This is an independent MLX port, not a new trained checkpoint or an official inclusionAI release.
+[Development roadmap](docs/ROADMAP.md). MIT license. This is an independent MLX port, not a new trained checkpoint or an official inclusionAI release.

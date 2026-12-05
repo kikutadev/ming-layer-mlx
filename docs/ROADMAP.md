@@ -1,8 +1,12 @@
 # Roadmap
 
-Status: semantic layer quality takes priority over latency optimization; independent student and low-resolution scaffold directions remain discontinued.
+Status: prepare the first public release with representative official comparisons, clean installation validation, and exact native speed improvements. Independent student and low-resolution scaffold directions remain discontinued.
 
 Goal: native Apple Silicon inference for Ming-Image-0.2-Design-Layer, preserving design decomposition, character parts and bounding-box conditioning. The desired end-to-end latency is about 30 seconds on M1 Max / 32 GB; it is not achieved at validated quality. Use the available memory for speed where measurements justify it. Do not substitute a newly trained student or low-resolution scaffold/refinement workflow for Ming inference.
+
+## First release acceptance (2026-12-05)
+
+Release as an independent developer-oriented MLX port, not a new trained model or a rig-ready automatic asset generator. Lead README and the model card with the three official same-input comparisons; keep complex fantasy cases as explicitly qualified examples. Validate a fresh checkout and isolated dependency installation against the pinned public checkpoint hashes; reuse verified weight bytes to avoid another 37.6 GB download. Exercise actual inference without cached conditions. Record timing of attention and FFN separately on the existing native 832×1248 witch block, prioritizing exact acceleration and using available memory. Do not promote approximate candidates without full-image visual and numerical evidence. Tag the initial release once installation and inference are verified. Small-memory Mac qualification is explicitly out of scope.
 
 ## Quality-first acceptance and plan (2026-12-05)
 
@@ -51,7 +55,7 @@ The dedicated [comparison page](https://kikutadev.github.io/ming-layer-mlx/compa
 
 ## Conditions for any future native optimization
 
-Only resume on user instruction. Keep the original weights and default native inference; compare the same source, prompt, seed, conditions, resolution, layers and schedule. Measure cold/warm end-to-end latency and memory pressure, plus per-layer RGBA, visible/occluded regions, removal ablations and source fidelity across multiple images. No image-specific repair, no unsupported speed or quality claims. 8/16 GB hardware validation and direct upstream CUDA equivalence remain open.
+Only resume on user instruction. Keep the original weights and default native inference; compare the same source, prompt, seed, conditions, resolution, layers and schedule. Measure cold/warm end-to-end latency and memory pressure, plus per-layer RGBA, visible/occluded regions, removal ablations and source fidelity across multiple images. No image-specific repair, no unsupported speed or quality claims. Small-memory hardware qualification is out of scope. Direct upstream CUDA equivalence is not a release requirement; published visual comparisons are the evidence for qualitative parity.
 
 ## Token-level native inference experiment
 Keep all original weights, output grid, layer count and 12-step CFG schedule. First implement selected-query joint blocks: refresh all K/V from current states, compute Q, output projection and FFN only for selected rows, retain the previous full block residual for stable rows. Reference, text and alignment rows always refresh. Rank stability separately in each generated frame using compressed input signatures; cap reuse per frame and reject large changes. Refresh initial/final steps and at least every other step. Bound cache allocation using a fixed byte budget and evenly spaced eligible blocks. This is approximate; compare full RGBA and hidden regions, not just composite. First run 512 greenhouse on original seed and conditions to measure real wall time and memory; compare with baseline. Full-resolution sparse K/V or Metal fusion is a later step, contingent on this evidence. Do not run another student or reduced-resolution model.

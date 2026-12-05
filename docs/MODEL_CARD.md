@@ -22,11 +22,15 @@ An independently packaged, reproducible checkpoint set for the native [Ming Laye
 
 This is **not a newly trained model**. The runtime streams the original BF16 diffusion transformer and uses a compatible Q8 MLLM. The checkpoint set uses a repacked BF16 DiT, Q8 language weights, and official vision/connector/MLP/VAE weights. Some files retain their upstream layout and are converted at load time.
 
-![Star witch original and native layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/star-witch-layers.webp)
+## Quality comparison
 
-![Silver-haired adventurer original and native layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/fantasy-character-layers.webp)
+| Official published result | Native MLX result |
+| --- | --- |
+| ![Official character](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/rigging/official/published.webp) | ![MLX character](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/rigging/mlx-comparison.webp) |
+| ![Official poster](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/poster/official/published.webp) | ![MLX poster](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/poster/mlx-comparison.webp) |
+| ![Official bounding-box example](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/interior-bbox/official/published.webp) | ![MLX bounding-box output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/interior-bbox/mlx-comparison.webp) |
 
-[Explore the witch's seven layers](https://kikutadev.github.io/ming-layer-mlx/#star-witch) · [Explore the adventurer's eight layers](https://kikutadev.github.io/ming-layer-mlx/#fantasy-character). Both use the 832×1248 native BF16 12-step profile. Some parts remain grouped and hidden background detail is approximate.
+Matching input pixels and prompts; official images are published previews rather than raw RGBA. MLX results are actual generated RGBA layers arranged for display. See the [official comparison and source links](https://kikutadev.github.io/ming-layer-mlx/comparison/). Complex overlaps can still mix parts or produce inaccurate hidden regions. High-resolution, multi-layer generation can take tens of minutes on M1 Max.
 
 ![Identical BF16 full-generation output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/exact-quality.webp)
 
@@ -54,7 +58,7 @@ python -m ming_layer.pipeline \
   --out outputs/snow-village
 ```
 
-The package is approximately 37.6 GB on disk. DiT memory usage is not total system RAM; 8/16 GB machines have not been validated. Standard 12-step generation is the reference. Hidden content is synthesized and may be inaccurate; inspect all RGBA layers.
+The package is approximately 37.6 GB on disk. Benchmarks use M1 Max with 32 GB unified memory; DiT memory usage is not total system RAM. Standard 12-step generation is the reference. Hidden content is synthesized and may be inaccurate; inspect all RGBA layers.
 
 ## Weight provenance and license
 
