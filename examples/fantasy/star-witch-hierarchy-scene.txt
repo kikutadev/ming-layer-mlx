@@ -1,0 +1,5 @@
+Decompose this image into 2 layers with the following specifications:
+
+Number of layers: 2
+Layer 1: Character and held objects. The complete purple-haired witch, pointed navy hat, embroidered cloak, red skirt, white blouse, brown boots, both arms and hands, celestial staff and open magic book, all in their original positions.
+Layer 2: Background. The ornate library with bookshelves, arched window, furniture, telescope, flowers, crystal ball, carpet and warm light, with the library architecture continuing behind the witch.

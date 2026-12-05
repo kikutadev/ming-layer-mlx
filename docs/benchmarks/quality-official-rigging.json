@@ -1,0 +1,124 @@
+{
+  "scope": "Qualitative comparison with official published montage, not exact RGBA reference or paired CUDA run. No motion rig validation.",
+  "official_fixture": {
+    "source": "inclusionAI/Ming-Image",
+    "revision": "041945f5c36d20cbf0fc6debc0a810a747e19644",
+    "files": {
+      "rigging_input.png": {
+        "sha256": "0e4bf42e07a91509a5c658ba1e1d28819654e167f2ae292d211a35c802e094ad",
+        "bytes": 834636
+      },
+      "rigging_prompt.txt": {
+        "sha256": "93304ca5f6bd664511d8b84a50a94e3cb374fdc94fa5ec4a342ece4757b45c58",
+        "bytes": 1282
+      },
+      "rigging_decomposition.webp": {
+        "sha256": "b35b01761df5cd6016b792e699437363ad3585186a04563e9e7f4a93fa40f4df",
+        "bytes": 189272
+      }
+    }
+  },
+  "run": "quality-official-rigging-11-bf16-512-s42",
+  "input_sha256": "0e4bf42e07a91509a5c658ba1e1d28819654e167f2ae292d211a35c802e094ad",
+  "prompt": "Decompose this image into 11 layers with the following specifications:\n\nNumber of layers: 11\nLayer 1: Front Hair. Brown front bangs and top hair covering the forehead and framing the upper face.\nLayer 2: Eyes. Large brown eyes with distinct irises, pupils, highlights, sclera, and simple upper eyelids.\nLayer 3: Eyebrows. Two short, gently curved dark brown eyebrows positioned above the respective eyes.\nLayer 4: Mouth. A small, simple curved dark line indicating a subtle smile centered on the lower face.\nLayer 5: Head (Source Base). Light peach skin base forming the face, ears, and neck, outlined in dark brown.\nLayer 6: Topwear. Light orange hoodie featuring a hood, dangling drawstrings, and a ribbed hem at the waist.\nLayer 7: Arms, Sleeves and Hands. Outstretched bare hands attached to outstretched light orange sleeves and cuffs.\nLayer 8: Bottomwear. Dark blue, short pleated skirt covering the waist and upper thigh area.\nLayer 9: Legs and Footwear (Both). Two unoccluded legs wearing white knee-high socks and reddish-brown flat shoes.\nLayer 10: Back Hair. Two rounded brown hair buns secured with dark hair ties positioned at the sides of the head.\nLayer 11: Background. Plain, solid light off-white backdrop with no visible gradients, shadows, or background symbols.",
+  "seed": 42,
+  "steps": 12,
+  "cfg": 2.0,
+  "size": [
+    416,
+    576
+  ],
+  "total_s": 1087.7086112080142,
+  "dit_peak_gib": 1.2716242261230946,
+  "source_rgb_mae": 6.759145259857178,
+  "visual_review": [
+    {
+      "layer": 1,
+      "part": "Front hair",
+      "status": "pass_visual",
+      "detail": "Recognizable bangs and side strands, no obvious face",
+      "alpha_coverage": 0.029906183226495728,
+      "sha256": "894ff17c007c11b1b6a201b0eb0f6857d9cdde0b792c603ef91f551c12bc7d32"
+    },
+    {
+      "layer": 2,
+      "part": "Eyes",
+      "status": "pass_visual",
+      "detail": "Two eyes isolated",
+      "alpha_coverage": 0.004615718482905983,
+      "sha256": "97321aaf7654c6adec845dfc8d31c4ce7616ff385bd6cb3b453400d1475140ec"
+    },
+    {
+      "layer": 3,
+      "part": "Eyebrows",
+      "status": "pass_visual",
+      "detail": "Two eyebrows isolated",
+      "alpha_coverage": 0.0006134815705128205,
+      "sha256": "4e9bb6790d87ff8ce19494a37d96b2716ab26114b1d36406f41b2284dc692b8c"
+    },
+    {
+      "layer": 4,
+      "part": "Mouth",
+      "status": "pass_visual",
+      "detail": "Mouth isolated",
+      "alpha_coverage": 0.0001252003205128205,
+      "sha256": "854cecdcc6486411b8a5360523a862a28eb03e329e96a0c2f4fd2b57198da7a5"
+    },
+    {
+      "layer": 5,
+      "part": "Head base",
+      "status": "pass_visual",
+      "detail": "Face base without eyes eyebrows mouth or hair; forehead shading differs",
+      "alpha_coverage": 0.043235844017094016,
+      "sha256": "274880f003dd784d45e63b07800ffad855f2fc001395ef2aa24546327e63a3c7"
+    },
+    {
+      "layer": 6,
+      "part": "Topwear",
+      "status": "pass_visual",
+      "detail": "Hoodie torso isolated",
+      "alpha_coverage": 0.058410122863247864,
+      "sha256": "74a5f0f0c936fd441fcded0bd0751c3c05d7c8a41a4588808b9d34cca47d3fc5"
+    },
+    {
+      "layer": 7,
+      "part": "Arms sleeves hands",
+      "status": "pass_visual",
+      "detail": "Both sleeve and hand units separated",
+      "alpha_coverage": 0.045915130876068376,
+      "sha256": "b1b5365dd5c37e78ffd1bc0c2e2774c048f5f52ab4aff29a39dd220ce3de987a"
+    },
+    {
+      "layer": 8,
+      "part": "Skirt",
+      "status": "pass_visual",
+      "detail": "Skirt isolated",
+      "alpha_coverage": 0.03429654113247863,
+      "sha256": "4e155a1fce28ed93d3a4e60ecb17c4d5bd6a046d1ae19d3925ddd2c1d0228d80"
+    },
+    {
+      "layer": 9,
+      "part": "Legs footwear",
+      "status": "pass_visual",
+      "detail": "Both legs with socks and shoes, plausible upper completion",
+      "alpha_coverage": 0.060755542200854704,
+      "sha256": "b768b12ae627eb5539df85e0c08f784512c5decbe07aa45a8b004d35e17e9747"
+    },
+    {
+      "layer": 10,
+      "part": "Back hair",
+      "status": "pass_visual",
+      "detail": "Hair buns and back head hair isolated",
+      "alpha_coverage": 0.07199018429487179,
+      "sha256": "1085795712504640ea600abb1542532baa53154e58b43b3bb482d6548576b27a"
+    },
+    {
+      "layer": 11,
+      "part": "Background",
+      "status": "pass_visual",
+      "detail": "Plain pale background, no obvious character remnant",
+      "alpha_coverage": 1.0,
+      "sha256": "c7f59bbf9d4c9092371d37f739442f25f605a092257d34e0534fb0f17999f23c"
+    }
+  ]
+}

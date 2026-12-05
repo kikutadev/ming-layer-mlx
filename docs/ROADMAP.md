@@ -25,6 +25,12 @@ Audit the actual converted DiT against the pinned official checkpoint, without d
 
 Next: matched 512 original witch prompt as a control, then hierarchical native Ming experiment: first isolate the complete clothed figure plus held objects and the library background in two layers; feed the isolated figure composited over a neutral uniform background into a second Ming run. Retain the first-pass library, discard the second-pass neutral background, preserve canvas coordinates, and compare the merged result and each held object/face/clothing layer against the single-pass results. Do not manually repair or clip generated layers; score leakage beyond the first-pass silhouette and inspect background reconstruction separately. Only run the second pass if the first-pass figure is visually sound. No default changes.
 
+### Official sample reproduction and hierarchy screen
+
+The official 11-layer rigging sample completed at 416×576, 12 steps, CFG 2, seed 42 in 1087.709 s (DiT peak 1.272 GiB). All eleven requested semantic parts were recognizable and independent in visual review, including eyes, eyebrows, mouth and face base; forehead shading differs. Composite RGB MAE against the resized input was 6.759/255. This is a qualitative reproduction of the official montage, not paired CUDA equality or rig-motion certification. See `docs/benchmarks/quality-official-rigging.json`.
+
+Next run the matched original 7-layer witch control and a 2-layer scene/character split at the same official 512 bucket, seed 42, 12 steps and CFG 2, sequentially to avoid GPU contention. The scene split uses `examples/fantasy/star-witch-hierarchy-scene.txt`. Review the complete foreground and library before passing the isolated figure to `star-witch-hierarchy-character.txt`. The second prompt assigns sleeves with hands, separates front/rear hair, and separates cloak front panels from the lining behind the skirt, addressing the observed ownership and depth errors. This combined experiment does not isolate the effect of each prompt change. No image-specific repairs or default changes; retain raw layers and the first-pass background. Use the same working canvas, without cropping or resizing between stages. Validate at 1024 only after the screening result passes.
+
 ## Current release
 
 - Official 512/1024 buckets, BF16 DiT and Q8 MLLM. The validated streamed profile and resident alternatives remain available. The public checkpoint bundle, provenance, README and gallery are unchanged.

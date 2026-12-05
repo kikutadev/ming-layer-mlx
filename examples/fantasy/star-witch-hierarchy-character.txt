@@ -1,0 +1,14 @@
+Decompose this image into 11 layers with the following specifications:
+
+Number of layers: 11
+Layer 1: Arms, Sleeves and Hands. The two white ruffled sleeves and bare hands, with their gripping fingers in the original pose.
+Layer 2: Staff. The complete slender brown and gold staff with its celestial star ornament and continuous shaft.
+Layer 3: Magic Book. The open brown leather-bound book with gold decoration and ivory pages.
+Layer 4: Headwear. The wide dark blue pointed witch hat with gold embroidery and attached decorations.
+Layer 5: Front Hair. The purple bangs and curls falling in front of the face and shoulders.
+Layer 6: Front Cloak. The navy embroidered front panels of the open cloak, gold-trimmed collar and attached gold chains.
+Layer 7: Head and Neck. The witch's complete face, facial features and neck skin in their original proportions.
+Layer 8: Clothing and Footwear. The white ruffled blouse torso, red skirt, belt, legs and brown boots.
+Layer 9: Back Hair. The long purple locks flowing behind the shoulders and arms.
+Layer 10: Back Cloak. The rear hanging panels and lining of the navy cloak behind the red skirt and torso.
+Layer 11: Background. The uniform neutral gray backdrop.
