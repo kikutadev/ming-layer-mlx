@@ -4,8 +4,10 @@ use mlx_rs::{Array, Dtype, fast, nn, ops, ops::indexing::TryIndexOp};
 use std::{collections::HashMap, path::Path};
 mod dit;
 mod kernels;
+mod vae;
 pub use dit::{Denoiser, schedule_sigmas};
 pub use kernels::Kernels;
+pub use vae::Vae;
 
 const DIM: i32 = 3840;
 const HEADS: i32 = 30;

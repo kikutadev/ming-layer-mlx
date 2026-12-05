@@ -1,0 +1,108 @@
+{
+  "scope": "832x1248 seven-layer real witch, native single-frame RGBA VAE using existing BF16 checkpoint. Encoder input is the Python-reference bilinear bucket PNG; native pixel normalization, encoder and latent mode are tested. Decoder receives the same saved final latent tensor, not a fresh Rust denoising run. Timings are separate; no speed superiority claim.",
+  "run": "showcase-star-witch-7-native1024-s42",
+  "input_sha256": "a2e2f9ba4ba3fa3a9c30de1f829f0c329710a1dacfcfe8bbecc974e784d8c5f5",
+  "source_latents_sha256": "2c67275754fc35f7b4902120ce1d5bfa9a6789151aec9ba0b389f79cf093cd2c",
+  "native_encode": {
+    "load_s": 0.043501375,
+    "mode": "encode-png",
+    "peak_bytes": 2883719680,
+    "seconds": 1.608542125,
+    "shape": [
+      1,
+      16,
+      156,
+      104
+    ]
+  },
+  "python_encode": {
+    "seconds": 0.830415915697813,
+    "peak_bytes": 2883719672,
+    "shape": [
+      1,
+      16,
+      156,
+      104
+    ]
+  },
+  "encode_comparison": {
+    "exact": true,
+    "max_abs": 0.0,
+    "relative_rmse": 0.0,
+    "shape": [
+      1,
+      16,
+      156,
+      104
+    ]
+  },
+  "native_decode": {
+    "height": 1248,
+    "layer_s": [
+      3.245188125,
+      1.483655291,
+      1.4977955,
+      1.449447625,
+      1.413064416,
+      1.447484375,
+      1.353243333
+    ],
+    "layers": 7,
+    "load_s": 0.072033916,
+    "mode": "decode",
+    "peak_bytes": 2883736064,
+    "seconds": 11.974935583,
+    "width": 832
+  },
+  "historical_python_decode_s": 10.067281584255397,
+  "rgba_comparison": {
+    "composite.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-01.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-02.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-03.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-04.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-05.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-06.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    },
+    "layer-07.png": {
+      "exact": true,
+      "mae": 0.0,
+      "max_abs": 0,
+      "changed_pixels": 0
+    }
+  }
+}

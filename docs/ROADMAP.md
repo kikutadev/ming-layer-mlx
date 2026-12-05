@@ -20,6 +20,10 @@ Matched first-update parity is now achieved for the official 544×448 six-layer 
 
 Next: qualify complete 11-update latent parity and native RGBA decoding, migrate VAE and conditioning/RNG, then profile synchronized Attention/FFN and optimize scheduling and weight ownership. Do not treat the single-update result as full-generation quality or speed parity. Public defaults unchanged.
 
+### Native VAE parity
+
+Rust now loads the original BF16 RGBA VAE directly, selects the last causal temporal tap, and executes the single-frame spatial encoder, decoder, PNG serialization and fixed-point alpha composition. On the actual 832×1248 seven-layer witch, the resized source PNG encodes to exactly the Python BCHW latent; all seven decoded RGBA layers and their composite are pixel-identical when given the same saved final latent. Native decode/export 11.97 s (2.69 GiB MLX peak) versus historical Python 10.07 s; not a matched repeated timing or speed gain. Native encode-png accepts a pre-resized bucket PNG; automatic bucket resizing is not implemented in Rust yet. See `docs/benchmarks/rust-vae-parity.json`. Remaining: full native denoising parity, initial noise, image/text conditioning (vision, Q8 MoE, connector, tokenizer and preprocessing), and exact performance optimization. Public defaults unchanged.
+
 ## Competitor comparison
 
 Compare independent MLX runtimes on the same M1 Max using identical image, prompt, resolution, noise and sampling schedule. Start with vanch007 (Python) and xocialize/mlx-community (Swift). Separate shared-BF16 DiT benchmarks from native end-to-end comparisons, which also include each runtime's own conditioning, quantization and VAE. Use real 1024-bucket activations for block timing; compare at least one full native-resolution generation before claiming quality/speed superiority. Record MLX peaks and process footprint separately. Reuse the existing BF16 checkpoint via reversible key mapping for isolated DiT tests; avoid copying weights. Download only one competitor snapshot at a time if necessary, then remove disposable copies. Initial free disk: 132 GiB. No default or release claims change until matched results exist.

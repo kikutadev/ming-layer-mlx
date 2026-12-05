@@ -1,6 +1,6 @@
 # Ming native runtime (development)
 
-Native Rust/MLX DiT implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. Conditioning, seeded initial noise, and the RGBA VAE are still provided by the Python reference for parity checks.
+Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. Conditioning and seeded initial noise are still provided by the Python reference for parity checks. The VAE encoder and decoder run natively.
 
 ## Build and test
 
@@ -55,3 +55,22 @@ See [the initial benchmark report](../docs/benchmarks/rust-native-initial.json) 
 The canonical rotary coefficients are embedded in the binary (2,818,048 bytes; fixed model position ranges). They are deterministic reference constants, not model weights. The regeneration tool is `tools/generate_rust_rope_tables.py`; the checked-in SHA-256 in the parity report is authoritative because NumPy trigonometric rounding can vary across platforms. The normal native executable does not require NumPy or Python.
 
 For diagnostic stage comparisons, append a new trace directory to the `ming-dit` command, then run `python tools/compare_rust_dit_stages.py INPUT TRACE_DIRECTORY NATIVE_LATENT --out REPORT`. Trace mode is not a performance benchmark.
+
+## Native RGBA VAE
+
+Decode a previously saved complete set of layer latents (or a full native DiT tensor, dropping frame zero):
+
+```sh
+rust/target/release/ming-vae decode weights/vae.safetensors \
+  outputs/showcase-star-witch-7-native1024-s42/latents.safetensors \
+  outputs/rust-vae-witch
+```
+
+Encode a PNG already resized to the model's bucket using reference bilinear resampling:
+
+```sh
+rust/target/release/ming-vae encode-png weights/vae.safetensors \
+  BUCKET.png reference.safetensors
+```
+
+The tensor-input `encode` mode accepts BF16 NHWC RGBA in [-1,1], with key `rgba`. The encoder writes a BCHW tensor under `reference`. The decoder exports original-size RGBA layers and their composite without Python. See [native VAE parity](../docs/benchmarks/rust-vae-parity.json) for the pixel-exact seven-layer result. Input resizing and full-pipeline integration are not yet native.
