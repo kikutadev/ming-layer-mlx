@@ -1,0 +1,110 @@
+{
+  "scope": "Initial Rust migration, real BF16 inputs. Block samples warmed, two samples per mode. Full DiT timings are single first updates, not complete image inference; native uses the existing checkpoint and externally prepared conditions, reference latent and noise. Both use MLX core 0.32.2; Rust bindings mlx-rs 0.34.0. Separate runs, not a controlled repeated speed comparison.",
+  "host": "Apple M1 Max 32 GiB",
+  "witch_native_block": {
+    "python": {
+      "scope": "Actual first positive joint block, prepared inputs; not end-to-end.",
+      "source_run": "showcase-star-witch-7-native1024-s42",
+      "shape": [
+        1,
+        37600,
+        3840
+      ],
+      "mlx": "0.32.2",
+      "samples_s": [
+        5.5782233332283795,
+        5.680336958728731
+      ],
+      "median_s": 5.629280145978555,
+      "peak_bytes": 2402522634
+    },
+    "python_repeat": {
+      "samples_s": [
+        6.8505476247519255,
+        6.955229499842972
+      ],
+      "median_s": 6.9028885622974485,
+      "peak_bytes": 2113754634
+    },
+    "rust_unfused": {
+      "samples_s": [
+        10.534204875,
+        10.761919584
+      ],
+      "median_s": 10.6480622295,
+      "peak_bytes": 3365059586,
+      "comparison": {
+        "shape": [
+          1,
+          37600,
+          3840
+        ],
+        "exact": false,
+        "finite": true,
+        "relative_rmse": 8.606139454059303e-05,
+        "max_abs": 4.0,
+        "mae": 2.003121437610389e-07
+      }
+    },
+    "rust_fused": {
+      "samples_s": [
+        10.342224959,
+        10.449982541
+      ],
+      "median_s": 10.39610375,
+      "peak_bytes": 2402514946,
+      "comparison": {
+        "shape": [
+          1,
+          37600,
+          3840
+        ],
+        "exact": true,
+        "finite": true,
+        "relative_rmse": 0.0,
+        "max_abs": 0.0,
+        "mae": 0.0
+      }
+    }
+  },
+  "poster_first_update": {
+    "python": {
+      "source_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+      "run": "gallery-poster-6-bf16-512-s42",
+      "bucket": [
+        544,
+        448
+      ],
+      "layers": 6,
+      "steps": 12,
+      "seed": 42,
+      "cfg": 2.0,
+      "mlx_version": "0.32.2",
+      "first_update_s": 37.926236249972135,
+      "peak_bytes": 15148066450
+    },
+    "rust": {
+      "batch_cfg": true,
+      "schedule_steps": 12,
+      "updates": 1,
+      "elapsed_s": 52.889618792,
+      "load_s": 1.857664584,
+      "peak_bytes": 14757979782,
+      "process_peak_footprint_bytes": 15298258376
+    },
+    "comparison": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": false,
+      "finite": true,
+      "relative_rmse": 0.0005444542039185762,
+      "max_abs": 0.011900089681148529,
+      "mae": 0.0003768379392568022
+    }
+  }
+}

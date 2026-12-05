@@ -9,3 +9,6 @@ __pycache__/
 
 # Downloaded upstream reference assets (revision and hashes in quality benchmark).
 inputs/quality-official-rigging/
+
+# Native Rust build outputs
+rust/target/
