@@ -6,12 +6,18 @@ mod connector;
 mod dit;
 mod kernels;
 mod llm;
+mod preprocess;
+mod rgba;
+mod rng;
 mod vae;
 mod vision;
 pub use connector::Conditioner;
 pub use dit::{Denoiser, schedule_sigmas};
 pub use kernels::Kernels;
 pub use llm::{Llm, build_inputs};
+pub use preprocess::{bucket, reference_image, vision_image};
+pub use rgba::{composite, rgba};
+pub use rng::initial_noise;
 pub use vae::Vae;
 pub use vision::{Vision, pack_patches};
 

@@ -266,6 +266,7 @@ impl Denoiser {
         cond: &Array,
         cond2: &Array,
         steps: usize,
+        start_update: usize,
         updates: usize,
         cfg: f32,
         s: Schedule,
@@ -298,8 +299,8 @@ impl Denoiser {
         ensure!(cfg.is_finite() && cfg > 1., "expected full CFG");
         let sigmas = schedule_sigmas(steps)?;
         ensure!(
-            updates > 0 && updates < steps,
-            "updates must be in 1..steps"
+            start_update < updates && updates < steps,
+            "invalid update range"
         );
         let layout = Layout::new(h, w, f + 1, cond.shape()[1] + cond2.shape()[1])?;
         trace("joint_cos", &layout.joint_cos)?;
@@ -314,7 +315,7 @@ impl Denoiser {
         trace("ctx_pos", &pos)?;
         trace("ctx_neg", &neg)?;
         let mut z = noise.clone();
-        for i in 0..updates {
+        for i in start_update..updates {
             let timestep = sigmas[i] * 1000.;
             let ad = self.time(((1000.0f64 - f64::from(timestep)) / 1000.0) as f32)?;
             let img = self.image(&z, reference, &ad, &layout, s)?;

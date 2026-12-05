@@ -1,6 +1,6 @@
 # Ming native runtime (development)
 
-Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. The VAE, vision encoder, Q8 MoE, tokenizer and connector run natively. Source image resizing and seeded initial noise still use reference inputs during parity checks.
+Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. The VAE, vision encoder, Q8 MoE, tokenizer and connector run natively. Native image resizing and seeded noise generation are implemented, with a unified experimental command. FP32 noise is not yet bit-exact to the Python reference.
 
 ## Build and test
 
@@ -100,3 +100,15 @@ python tools/check_rust_conditioning.py gallery/cases/cafe-hair/original.png \
 ```
 
 See [measured conditioning parity](../docs/benchmarks/rust-conditioning-parity.json). The input resize remains reference-prepared. The native LLM rotary table can be regenerated with `tools/generate_rust_rope_tables.py --llm` and NumPy 2.2.6.
+
+## Native image-to-layers command
+
+```sh
+rust/target/release/ming-generate weights INPUT.png PROMPT.txt OUT 2 512 12 42
+```
+
+Arguments after OUT are layer count, resolution bucket (512 or 1024), schedule steps, and seed. The optional final `prepare` flag exports diagnostic inputs and resized PNGs instead of denoising. Normal mode uses resident BF16 weights with batched CFG and exports RGBA layers, composite, latents, and stage timings/MLX peaks. No Python runtime is required.
+
+For a long diagnostic run, the existing `ming-dit` command supports resuming a range: append `- START_UPDATE RESUME_LATENT` after the FFN chunk argument. The updates argument is the exclusive end index in the same schedule; use the identical prepared inputs, checkpoint and CFG. The saved latent is the complete tensor, including frame zero. Decode the final tensor with `ming-vae decode`. This is a diagnostic range interface, not a validated general checkpoint format.
+
+[Full snow-village comparison](../docs/benchmarks/rust-full-snow-comparison.json) · [Visual comparison](../docs/benchmarks/rust-full-snow-comparison.webp). All native stages were exercised through the standard schedule, using separate native commands because the uninterrupted unified run was interrupted. Both Python and Rust missed the requested distant forest. The resident Rust configuration has a much higher memory peak than the historical streamed Python configuration; a matched comparison and native streaming are still required.

@@ -1,0 +1,353 @@
+{
+  "scope": "Full 12-step schedule (11 effective updates), actual snow village PNG, native source resize, native vision/tokenizer/Q8 MoE/connector, native reference VAE, native MT19937/Box-Muller noise, native BF16 DiT and native RGBA decode. Rust computation was segmented into five foreground invocations after the unified CLI run was interrupted by the tool connection. Historical Python reference is streaming/unbatched, Rust resident/batched; not a matched runtime speed comparison. No uninterrupted full CLI run or high-resolution full native generation verified.",
+  "source": {
+    "sha256": "4d650f0def3d0979e78b0038432c4c57f622f6a071956e51f133c8f21afd63d6",
+    "prompt": "Decompose this image into exactly two aligned RGBA layers for fixed-position color editing.\nNumber of layers: 2\nLayer 1: Only the currently visible blue-green snowy forest and wooded hills behind the village. Exclude houses, bridge, stream, road, foreground trees and rocks, distant mountains, and sky. Preserve original positions and visible fine branches. Leave occluded forest and all other pixels transparent. Do not reconstruct the hidden forest.\nLayer 2: Everything else in the image, including the foreground, buildings, bridge, road, distant mountains and sky. Fill the entire canvas as the background.",
+    "bucket": [
+      384,
+      672
+    ],
+    "steps": 12,
+    "seed": 42,
+    "cfg": 2.0,
+    "layers": 2
+  },
+  "native_prepare": {
+    "bucket": [
+      384,
+      672
+    ],
+    "cfg": 2.0,
+    "connector": {
+      "mlx_peak_bytes": 2777623552,
+      "seconds": 3.837823833
+    },
+    "layers": 2,
+    "llm": {
+      "mlx_peak_bytes": 1165074809,
+      "seconds": 3.930708917
+    },
+    "mode": "prepare",
+    "reference": {
+      "mlx_peak_bytes": 1102959868,
+      "seconds": 1.365971834
+    },
+    "seed": 42,
+    "source_geometry": [
+      941,
+      1672
+    ],
+    "steps": 12,
+    "total_s": 11.420460375,
+    "vision": {
+      "mlx_peak_bytes": 1664295036,
+      "seconds": 2.166385625
+    }
+  },
+  "preparation_comparison": {
+    "vision_resize": {
+      "exact": true,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different": 0
+    },
+    "reference_resize": {
+      "exact": true,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different": 0
+    },
+    "reference": {
+      "exact": true,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different": 0
+    },
+    "noise": {
+      "exact": false,
+      "max_abs": 2.384185791015625e-07,
+      "mae": 7.450437999643577e-09,
+      "different": 25287
+    },
+    "noise_bf16": {
+      "exact": true,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different": 0
+    },
+    "cond": {
+      "exact": true,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different": 0
+    },
+    "cond2": {
+      "exact": true,
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "different": 0
+    }
+  },
+  "native_dit_segments": [
+    {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 82.0446735,
+      "load_peak_bytes": 17665321088,
+      "load_s": 8.4229235,
+      "peak_bytes": 13990452870,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 0,
+      "trace": false,
+      "update_s": [
+        48.394941417,
+        33.649706125
+      ],
+      "updates": 2,
+      "wall_s": 91.06,
+      "os_peak_footprint_bytes": 17679607840
+    },
+    {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 38.192320625,
+      "load_peak_bytes": 17665321088,
+      "load_s": 2.710140333,
+      "peak_bytes": 13990452870,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 2,
+      "trace": false,
+      "update_s": [
+        19.344447625,
+        18.838846791
+      ],
+      "updates": 4,
+      "wall_s": 41.04,
+      "os_peak_footprint_bytes": 17682491472
+    },
+    {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 57.113413041,
+      "load_peak_bytes": 17665321088,
+      "load_s": 3.099547125,
+      "peak_bytes": 13990452870,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 4,
+      "trace": false,
+      "update_s": [
+        19.312451916,
+        18.876013834,
+        18.924466333
+      ],
+      "updates": 7,
+      "wall_s": 60.33,
+      "os_peak_footprint_bytes": 17682130880
+    },
+    {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 70.092607125,
+      "load_peak_bytes": 17665321088,
+      "load_s": 4.301286041,
+      "peak_bytes": 13990452870,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 7,
+      "trace": false,
+      "update_s": [
+        35.8506555,
+        34.241916875
+      ],
+      "updates": 9,
+      "wall_s": 74.57,
+      "os_peak_footprint_bytes": 17680853024
+    },
+    {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 69.00722725,
+      "load_peak_bytes": 17665321088,
+      "load_s": 4.539998417,
+      "peak_bytes": 13990452870,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 9,
+      "trace": false,
+      "update_s": [
+        35.03213275,
+        33.975052875
+      ],
+      "updates": 11,
+      "wall_s": 73.67,
+      "os_peak_footprint_bytes": 17680836592
+    }
+  ],
+  "native_decode": {
+    "height": 384,
+    "layer_s": [
+      2.298837167,
+      0.550622458
+    ],
+    "layers": 2,
+    "load_s": 0.068697583,
+    "mode": "decode",
+    "peak_bytes": 1095160316,
+    "seconds": 2.859570416,
+    "width": 672
+  },
+  "native_stage_total_s": 355.01872837400003,
+  "native_dit_inference_peak_bytes": 13990452870,
+  "native_dit_load_peak_bytes": 17665321088,
+  "native_dit_os_peak_footprint_bytes": 17682491472,
+  "python_historical": {
+    "total_s": 275.6165130827576,
+    "dit_peak_gib": 0.8549524769186974,
+    "decode_s": 1.4405053341761231,
+    "decode_peak_gib": 1.074451919645071,
+    "optimization": {
+      "dit_bits": null,
+      "fused_projections": false,
+      "cfg_batch": false,
+      "eval_interval": 1,
+      "trim_output": false,
+      "quant_execution": "packed",
+      "shared_image_refiner": true,
+      "trim_last_block": false,
+      "fp16_attention": false,
+      "fp16_projections": false,
+      "ffn_chunk": 2048,
+      "cfg_reuse": 1,
+      "skip_zero": true,
+      "block_cache_threshold": 0.0,
+      "block_cache_max_hits": 1,
+      "packed_qkv": false,
+      "fused_mod_norm": false,
+      "stream_dit": true,
+      "vae_tile_rows": 0,
+      "stream_refiners": true,
+      "vae_eval_resnets": true,
+      "block_cache_frame_guard": false,
+      "head_chunk": 0,
+      "solver": "euler"
+    },
+    "step_s": [
+      20.6749795419164,
+      22.39369516586885,
+      22.908599541988224,
+      22.787385208997875,
+      22.39599704183638,
+      20.463901750277728,
+      22.24197716685012,
+      29.68455324973911,
+      29.809202333912253,
+      30.280201375018805,
+      30.168999583926052,
+      0.001379209104925394
+    ]
+  },
+  "shared_checkpoint_bytes": 37627447393,
+  "native_executable_bytes": 35629648,
+  "output_comparison": {
+    "latent": {
+      "exact": false,
+      "mae": 0.01881918765729375,
+      "rmse": 0.02820023309132201,
+      "max_abs": 0.6765829175710678,
+      "relative_rmse": 0.029801175754415557
+    },
+    "images": {
+      "layer-01.png": {
+        "rgba": {
+          "exact": false,
+          "mae": 0.7797163705977183,
+          "rmse": 2.202651564224459,
+          "max_abs": 131.0,
+          "relative_rmse": 0.026489753968748204
+        },
+        "alpha": {
+          "exact": false,
+          "mae": 0.5786714099702381,
+          "rmse": 2.8858000808952173,
+          "max_abs": 131.0,
+          "relative_rmse": 0.02817707080113888
+        },
+        "python_alpha_coverage": 0.17056809920148616,
+        "rust_alpha_coverage": 0.1703146883753502
+      },
+      "layer-02.png": {
+        "rgba": {
+          "exact": false,
+          "mae": 0.9417259579613095,
+          "rmse": 1.620713688355539,
+          "max_abs": 30.0,
+          "relative_rmse": 0.008184554639554536
+        },
+        "alpha": {
+          "exact": false,
+          "mae": 0.007618737599206349,
+          "rmse": 0.09346020023399146,
+          "max_abs": 9.0,
+          "relative_rmse": 0.0003665419621667726
+        },
+        "python_alpha_coverage": 0.9999140910704557,
+        "rust_alpha_coverage": 0.9999120242715142
+      },
+      "composite.png": {
+        "rgba": {
+          "exact": false,
+          "mae": 1.0481296115451388,
+          "rmse": 1.8424387803702469,
+          "max_abs": 39.0,
+          "relative_rmse": 0.009610124048120805
+        },
+        "alpha": {
+          "exact": false,
+          "mae": 0.007169208829365079,
+          "rmse": 0.09081039465709737,
+          "max_abs": 9.0,
+          "relative_rmse": 0.0003561483721347448
+        },
+        "python_alpha_coverage": 0.9999177687568083,
+        "rust_alpha_coverage": 0.9999157627460705,
+        "python_source_rgb_mae": 10.37509429770172,
+        "rust_source_rgb_mae": 10.368882275132275
+      }
+    }
+  },
+  "visual_review": "Both outputs look very similar. Both extract the foreground trees instead of the requested distant forest. The synthesized background and original scene reconstruction look broadly similar; neither is a successful semantic extraction. No evidence of general quality superiority.",
+  "comparison_image": "rust-full-snow-comparison.webp"
+}

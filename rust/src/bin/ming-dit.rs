@@ -8,8 +8,8 @@ use std::{path::Path, time::Instant};
 fn main() -> Result<()> {
     let a = std::env::args().skip(1).collect::<Vec<_>>();
     ensure!(
-        (8..=9).contains(&a.len()),
-        "usage: ming-dit CHECKPOINT INPUT OUTPUT STEPS UPDATES CFG HEAD_CHUNK FFN_CHUNK [TRACE_DIRECTORY]"
+        (8..=11).contains(&a.len()),
+        "usage: ming-dit CHECKPOINT INPUT OUTPUT STEPS UPDATES CFG HEAD_CHUNK FFN_CHUNK [TRACE_DIRECTORY|-] [START_UPDATE RESUME_LATENT]"
     );
     let steps: usize = a[3].parse()?;
     let updates: usize = a[4].parse()?;
@@ -21,7 +21,9 @@ fn main() -> Result<()> {
     schedule.validate()?;
     let out = Path::new(&a[2]);
     ensure!(!out.exists(), "output exists");
-    let trace_dir = a.get(8).map(Path::new);
+    let trace_dir = a.get(8).filter(|v| v.as_str() != "-").map(Path::new);
+    ensure!(a.len() != 10, "resume requires start update and latent");
+    let start_update: usize = a.get(9).map(|v| v.parse()).transpose()?.unwrap_or(0);
     if let Some(p) = trace_dir {
         std::fs::create_dir(p)?;
     }
@@ -37,6 +39,16 @@ fn main() -> Result<()> {
         get("cond")?,
         get("cond2")?,
     );
+    let resume = if let Some(path) = a.get(10) {
+        Some(
+            Array::load_safetensors(path)?
+                .remove("latent")
+                .context("missing resume latent")?,
+        )
+    } else {
+        None
+    };
+    let noise = resume.as_ref().unwrap_or(noise);
     mlx_rs::transforms::eval([noise, reference, cond, cond2])?;
     memory::reset_peak_memory()?;
     let start = Instant::now();
@@ -55,6 +67,7 @@ fn main() -> Result<()> {
         cond,
         cond2,
         steps,
+        start_update,
         updates,
         cfg,
         schedule,
@@ -83,7 +96,7 @@ fn main() -> Result<()> {
     Array::save_safetensors([("latent", &result)], None, out)?;
     println!(
         "{}",
-        json!({"schedule_steps":steps,"updates":updates,"cfg":cfg,"batch_cfg":true,"trace":trace_dir.is_some(),"shape":result.shape(),"load_s":load_s,"load_peak_bytes":load_peak,"update_s":times,"elapsed_s":elapsed,"peak_bytes":peak})
+        json!({"schedule_steps":steps,"start_update":start_update,"updates":updates,"cfg":cfg,"batch_cfg":true,"trace":trace_dir.is_some(),"shape":result.shape(),"load_s":load_s,"load_peak_bytes":load_peak,"update_s":times,"elapsed_s":elapsed,"peak_bytes":peak})
     );
     Ok(())
 }
