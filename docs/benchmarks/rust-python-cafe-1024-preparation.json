@@ -118,10 +118,19 @@
       "--vae-eval-resnets"
     ]
   ],
-  "status": "partial; independent full runs not both completed at this observation",
+  "status": "partial; full matched runs not both completed at this observation",
   "native_completed_update_s": [
-    176.655
+    176.655,
+    175.918,
+    133.388,
+    133.871,
+    132.908,
+    132.934
   ],
   "shared_checkpoint_bytes": 37627447393,
-  "final_rgba_comparison": null
+  "final_rgba_comparison": null,
+  "native_completed_update_count": 6,
+  "native_effective_updates_required": 11,
+  "native_completed_update_total_s": 885.674,
+  "native_completed_update_median_s": 133.6295
 }

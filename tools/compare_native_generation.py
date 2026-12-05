@@ -14,6 +14,7 @@ from importlib.metadata import distribution
 import mlx.core as mx
 import numpy as np
 from PIL import Image, ImageDraw
+from layer_occlusion import layer_occlusion
 
 
 def errors(a, b):
@@ -33,6 +34,32 @@ def pixels(path):
 def over(a, color):
     bg = Image.new("RGBA", (a.shape[1], a.shape[0]), (color,color,color,255))
     return np.asarray(Image.alpha_composite(bg, Image.fromarray(a)).convert("RGB"))
+
+
+def alpha_detail(a, b):
+    """Reference-relative fractional alpha and boundary errors, at native size."""
+    x, y = a[..., 3].astype(np.float32), b[..., 3].astype(np.float32)
+    union = float(np.maximum(x, y).sum(dtype=np.float64))
+    soft_iou = float(np.minimum(x, y).sum(dtype=np.float64) / union) if union else 1.
+    fractional = ((x > 0) & (x < 255)) | ((y > 0) & (y < 255))
+    # Include hard edges as well as fractional alpha; no rescaling of masks.
+    def edges(z):
+        out = np.zeros(z.shape, dtype=bool)
+        dy = z[1:] != z[:-1]
+        dx = z[:, 1:] != z[:, :-1]
+        out[1:] |= dy
+        out[:-1] |= dy
+        out[:, 1:] |= dx
+        out[:, :-1] |= dx
+        return out
+    boundary = edges(x) | edges(y)
+    return {
+        "soft_alpha_iou": soft_iou,
+        "fractional_alpha_pixels": int(fractional.sum()),
+        "fractional_alpha_mae": float(np.abs(x[fractional]-y[fractional]).mean()) if fractional.any() else None,
+        "boundary_pixels": int(boundary.sum()),
+        "boundary_alpha_mae": float(np.abs(x[boundary]-y[boundary]).mean()) if boundary.any() else None,
+    }
 
 
 def os_measure(path):
@@ -97,6 +124,7 @@ def main():
        "quality":{}}
     r["storage"]["python_major_packages_bytes"]=sum(v["bytes"] for v in r["storage"]["python_major_packages"].values())
     r["storage"]["output_png_bytes"]={m:sum(f.stat().st_size for f in (a.run/m).glob("*.png")) for m in ["python","rust"]}
+    mx.set_default_device(mx.cpu)
     x=mx.load(str(a.run/"python/latents.safetensors"))["latents"].astype(mx.float32)
     y=mx.load(str(a.run/"rust/latents.safetensors"))["latents"].astype(mx.float32)
     r["quality"]["latent"]=errors(np.array(x),np.array(y))
@@ -113,7 +141,8 @@ def main():
         ax,ay=x[...,3]>127,y[...,3]>127
         mask=ax|ay
         z={"rgba":errors(x,y),"alpha":errors(x[...,3],y[...,3]),
-           "alpha_iou_at_128":float((ax&ay).sum()/max(1,mask.sum())),
+           "alpha_iou_at_128":float((ax&ay).sum()/mask.sum()) if mask.any() else 1.,
+           **alpha_detail(x,y),
            "alpha_coverage_python":float(ax.mean()),"alpha_coverage_rust":float(ay.mean()),
            "black_background_rgb":errors(over(x,0),over(y,0)),
            "white_background_rgb":errors(over(x,255),over(y,255)),
@@ -125,6 +154,12 @@ def main():
             z["psnr_db_python_vs_rust_white"]=None if z["white_background_rgb"]["rmse"]==0 else float(20*np.log10(255/z["white_background_rgb"]["rmse"]))
         r["quality"][name]=z
         images.append((name,x,y))
+    r["quality_scope"] = ("Agreement with Python, not ground truth segmentation or hidden content. "
+                          "Occlusion regions use upper-layer transmittance from Python.")
+    layers = images[1:-1]
+    for (name, _, _), occlusion in zip(layers, layer_occlusion(
+            [x for _, x, _ in layers], [y for _, _, y in layers])):
+        r["quality"][name]["occlusion"] = occlusion
     # Original once, then one row per paired output. Checkerboard exposes alpha.
     canvas=Image.new("RGB",(2*w,(h+32)*len(images)),(27,30,34))
     draw=ImageDraw.Draw(canvas)
