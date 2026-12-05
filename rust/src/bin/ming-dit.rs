@@ -6,10 +6,20 @@ use serde_json::json;
 use std::{path::Path, time::Instant};
 
 fn main() -> Result<()> {
-    let a = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut a = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut stream = false;
+    let mut split_cfg = false;
+    while let Some(flag) = a.last().map(String::as_str) {
+        match flag {
+            "--stream" => stream = true,
+            "--split-cfg" => split_cfg = true,
+            _ => break,
+        }
+        a.pop();
+    }
     ensure!(
         (8..=11).contains(&a.len()),
-        "usage: ming-dit CHECKPOINT INPUT OUTPUT STEPS UPDATES CFG HEAD_CHUNK FFN_CHUNK [TRACE_DIRECTORY|-] [START_UPDATE RESUME_LATENT]"
+        "usage: ming-dit CHECKPOINT INPUT OUTPUT STEPS UPDATES CFG HEAD_CHUNK FFN_CHUNK [TRACE_DIRECTORY|-] [START_UPDATE RESUME_LATENT] [--stream] [--split-cfg]"
     );
     let steps: usize = a[3].parse()?;
     let updates: usize = a[4].parse()?;
@@ -52,9 +62,11 @@ fn main() -> Result<()> {
     mlx_rs::transforms::eval([noise, reference, cond, cond2])?;
     memory::reset_peak_memory()?;
     let start = Instant::now();
-    let cp = Checkpoint::open(Path::new(&a[0]))?;
-    let model = Denoiser::load(&cp)?;
-    drop(cp);
+    let model = if stream {
+        Denoiser::load_streamed(Path::new(&a[0]))?
+    } else {
+        Denoiser::load(&Checkpoint::open(Path::new(&a[0]))?)?
+    };
     let load_s = start.elapsed().as_secs_f64();
     let load_peak = memory::peak_memory()?;
     memory::reset_peak_memory()?;
@@ -71,7 +83,7 @@ fn main() -> Result<()> {
         updates,
         cfg,
         schedule,
-        true,
+        !split_cfg,
         |i, _| {
             let now = Instant::now();
             let dt = now.duration_since(last).as_secs_f64();
@@ -96,7 +108,7 @@ fn main() -> Result<()> {
     Array::save_safetensors([("latent", &result)], None, out)?;
     println!(
         "{}",
-        json!({"schedule_steps":steps,"start_update":start_update,"updates":updates,"cfg":cfg,"batch_cfg":true,"trace":trace_dir.is_some(),"shape":result.shape(),"load_s":load_s,"load_peak_bytes":load_peak,"update_s":times,"elapsed_s":elapsed,"peak_bytes":peak})
+        json!({"schedule_steps":steps,"start_update":start_update,"updates":updates,"cfg":cfg,"batch_cfg":!split_cfg,"streamed":stream,"trace":trace_dir.is_some(),"shape":result.shape(),"load_s":load_s,"load_peak_bytes":load_peak,"update_s":times,"elapsed_s":elapsed,"peak_bytes":peak})
     );
     Ok(())
 }

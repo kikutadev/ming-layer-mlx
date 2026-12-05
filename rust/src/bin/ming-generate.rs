@@ -18,10 +18,20 @@ fn phase(report: &mut Value, name: &str, start: Instant) -> Result<()> {
     Ok(())
 }
 fn main() -> Result<()> {
-    let a = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut a = std::env::args().skip(1).collect::<Vec<_>>();
+    let mut stream = false;
+    let mut split_cfg = false;
+    while let Some(flag) = a.last().map(String::as_str) {
+        match flag {
+            "--stream" => stream = true,
+            "--split-cfg" => split_cfg = true,
+            _ => break,
+        }
+        a.pop();
+    }
     ensure!(
         (8..=9).contains(&a.len()),
-        "usage: ming-generate WEIGHTS PNG PROMPT_FILE OUT LAYERS RESOLUTION STEPS SEED [prepare]"
+        "usage: ming-generate WEIGHTS PNG PROMPT_FILE OUT LAYERS RESOLUTION STEPS SEED [prepare] [--stream] [--split-cfg]"
     );
     let weights = Path::new(&a[0]);
     let out = Path::new(&a[3]);
@@ -107,10 +117,14 @@ fn main() -> Result<()> {
         )?;
     } else {
         let t = Instant::now();
-        let cp =
-            Checkpoint::open(&weights.join("dit/ming_image_0.2_design_layer_bf16.safetensors"))?;
-        let model = Denoiser::load(&cp)?;
-        drop(cp);
+        let path = weights.join("dit/ming_image_0.2_design_layer_bf16.safetensors");
+        let model = if stream {
+            Denoiser::load_streamed(&path)?
+        } else {
+            Denoiser::load(&Checkpoint::open(&path)?)?
+        };
+        report["streamed"] = json!(stream);
+        report["batch_cfg"] = json!(!split_cfg);
         phase(&mut report, "dit_load", t)?;
         let t = Instant::now();
         let mut last = t;
@@ -125,10 +139,10 @@ fn main() -> Result<()> {
             steps - 1,
             2.,
             Schedule {
-                head_chunk: 0,
-                ffn_chunk: 0,
+                head_chunk: if split_cfg { 10 } else { 0 },
+                ffn_chunk: if split_cfg { 2048 } else { 0 },
             },
-            true,
+            !split_cfg,
             |i, _| {
                 let now = Instant::now();
                 times.push(now.duration_since(last).as_secs_f64());

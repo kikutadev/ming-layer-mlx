@@ -2,6 +2,7 @@
 use crate::{Block, Checkpoint, D, DIM, Kernels, Schedule, norm};
 use anyhow::{Result, ensure};
 use mlx_rs::{Array, Dtype, fast, nn, ops, ops::indexing::TryIndexOp};
+use std::path::{Path, PathBuf};
 
 struct Linear {
     w: Array,
@@ -99,6 +100,68 @@ impl Layout {
         })
     }
 }
+/// Keep resident blocks or load one block at a time from the original lazy checkpoint.
+enum Blocks {
+    Resident(Vec<Block>),
+    Streamed {
+        path: PathBuf,
+        prefix: &'static str,
+        count: usize,
+        modulation: bool,
+    },
+}
+impl Blocks {
+    fn new(
+        cp: &Checkpoint,
+        path: Option<&Path>,
+        prefix: &'static str,
+        count: usize,
+        modulation: bool,
+    ) -> Result<Self> {
+        if let Some(path) = path {
+            return Ok(Self::Streamed {
+                path: path.to_owned(),
+                prefix,
+                count,
+                modulation,
+            });
+        }
+        let mut blocks = Vec::with_capacity(count);
+        for i in 0..count {
+            let mut b = cp.block_prefix(&format!("{prefix}.{i}"), modulation)?;
+            b.fuse_ffn()?;
+            b.materialize()?;
+            blocks.push(b);
+        }
+        Ok(Self::Resident(blocks))
+    }
+    fn each(&self, mut f: impl FnMut(usize, &Block) -> Result<()>) -> Result<()> {
+        match self {
+            Self::Resident(blocks) => {
+                for (i, b) in blocks.iter().enumerate() {
+                    f(i, b)?;
+                }
+            }
+            Self::Streamed {
+                path,
+                prefix,
+                count,
+                modulation,
+            } => {
+                for i in 0..*count {
+                    let cp = Checkpoint::open(path)?;
+                    let mut block = cp.block_prefix(&format!("{prefix}.{i}"), *modulation)?;
+                    drop(cp);
+                    block.fuse_ffn()?;
+                    // Callers evaluate all outputs before releasing this block.
+                    f(i, &block)?;
+                    drop(block);
+                }
+            }
+        }
+        Ok(())
+    }
+}
 pub struct Denoiser {
     image: Linear,
     image_pad: Array,
@@ -109,14 +172,21 @@ pub struct Denoiser {
     time2: Linear,
     final_mod: Linear,
     final_out: Linear,
-    noise: Vec<Block>,
-    context: Vec<Block>,
-    joint: Vec<Block>,
+    noise: Blocks,
+    context: Blocks,
+    joint: Blocks,
     kernels: Kernels,
 }
 impl Denoiser {
     pub fn load(cp: &Checkpoint) -> Result<Self> {
-        let mut m = Self {
+        Self::load_inner(cp, None)
+    }
+    pub fn load_streamed(path: &Path) -> Result<Self> {
+        let cp = Checkpoint::open(path)?;
+        Self::load_inner(&cp, Some(path))
+    }
+    fn load_inner(cp: &Checkpoint, path: Option<&Path>) -> Result<Self> {
+        let m = Self {
             image: Linear::load(cp, "x_embedder", DIM, 64)?,
             image_pad: cp.take("x_pad_token", &[1, DIM])?,
             caption: Linear::load(cp, "cap_embedder.1", DIM, 2560)?,
@@ -126,13 +196,9 @@ impl Denoiser {
             time2: Linear::load(cp, "t_embedder.mlp.2", 256, 1024)?,
             final_mod: Linear::load(cp, "final_layer.adaLN_modulation.1", DIM, 256)?,
             final_out: Linear::load(cp, "final_layer.linear", 64, DIM)?,
-            noise: (0..2)
-                .map(|i| cp.block_prefix(&format!("noise_refiner.{i}"), true))
-                .collect::<Result<_>>()?,
-            context: (0..2)
-                .map(|i| cp.block_prefix(&format!("context_refiner.{i}"), false))
-                .collect::<Result<_>>()?,
-            joint: (0..30).map(|i| cp.block(i)).collect::<Result<_>>()?,
+            noise: Blocks::new(cp, path, "noise_refiner", 2, true)?,
+            context: Blocks::new(cp, path, "context_refiner", 2, false)?,
+            joint: Blocks::new(cp, path, "layers", 30, true)?,
             kernels: Kernels::new()?,
         };
         for layer in [
@@ -146,10 +212,6 @@ impl Denoiser {
             layer.materialize()?;
         }
         mlx_rs::transforms::eval([&m.image_pad, &m.caption_norm, &m.cap_pad])?;
-        for b in m.noise.iter_mut().chain(&mut m.context).chain(&mut m.joint) {
-            b.fuse_ffn()?;
-            b.materialize()?;
-        }
         Ok(m)
     }
     fn time(&self, t: f32) -> Result<Array> {
@@ -177,7 +239,7 @@ impl Denoiser {
             .forward(&norm(&cond.as_dtype(Dtype::Bfloat16)?, &self.caption_norm)?)?;
         let c = ops::concatenate(&[c, cond2.as_dtype(Dtype::Bfloat16)?], 1)?;
         let mut c = Self::append_pad(&c, &self.cap_pad, layout.cap_pad)?;
-        for b in &self.context {
+        self.context.each(|_, b| {
             c = b.forward(
                 &c,
                 None,
@@ -187,7 +249,8 @@ impl Denoiser {
                 Some(&self.kernels),
             )?;
             c.eval()?;
-        }
+            Ok(())
+        })?;
         Ok(c)
     }
     fn image(
@@ -227,7 +290,7 @@ impl Denoiser {
             &self.image_pad,
             layout.image_pad,
         )?;
-        for b in &self.noise {
+        self.noise.each(|_, b| {
             z = b.forward(
                 &z,
                 Some(ad),
@@ -237,7 +300,8 @@ impl Denoiser {
                 Some(&self.kernels),
             )?;
             z.eval()?;
-        }
+            Ok(())
+        })?;
         Ok(z)
     }
     fn finish(&self, u: &Array, ad: &Array, shape: &[i32]) -> Result<Array> {
@@ -330,7 +394,7 @@ impl Denoiser {
             let (p, n) = if batched {
                 let ad2 = ops::concatenate(&[&ad, &ad], 0)?;
                 let mut u = ops::concatenate(&branches, 0)?;
-                for (j, b) in self.joint.iter().enumerate() {
+                self.joint.each(|j, b| {
                     u = b.forward(
                         &u,
                         Some(&ad2),
@@ -343,14 +407,15 @@ impl Denoiser {
                     if i == 0 && (j == 0 || j == 29) {
                         trace(if j == 0 { "joint_first" } else { "joint_last" }, &u)?;
                     }
-                }
+                    Ok(())
+                })?;
                 let out = self.finish(&u, &ad2, &[2, 16, f, h, w])?;
                 (
                     out.try_index((0..1, .., .., .., ..))?,
                     out.try_index((1..2, .., .., .., ..))?,
                 )
             } else {
-                for b in &self.joint {
+                self.joint.each(|_, b| {
                     for u in &mut branches {
                         *u = b.forward(
                             u,
@@ -362,7 +427,8 @@ impl Denoiser {
                         )?;
                         u.eval()?;
                     }
-                }
+                    Ok(())
+                })?;
                 (
                     self.finish(&branches[0], &ad, noise.shape())?,
                     self.finish(&branches[1], &ad, noise.shape())?,

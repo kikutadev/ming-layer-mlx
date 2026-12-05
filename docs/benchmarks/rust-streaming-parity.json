@@ -1,0 +1,336 @@
+{
+  "scope": "Matched native resident vs streamed BF16 first update, same saved actual snow-village inputs, identical packed FFN, full heads and batched CFG. Full streamed 12-step schedule completed in five foreground segments. Historical resident raw outputs were removed after prior QA; all final difference metrics against the same Python reference match exactly, but no direct full resident pixel hash comparison is possible. Split-CFG/head/FFN configuration is a first-update experiment only. No 1024 full generation in this run.",
+  "first_update": {
+    "resident": {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 19.618537708,
+      "load_peak_bytes": 17665321088,
+      "load_s": 3.738497458,
+      "peak_bytes": 13989666438,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 0,
+      "streamed": false,
+      "trace": false,
+      "update_s": [
+        19.618473583
+      ],
+      "updates": 1,
+      "wall_s": 23.93,
+      "os_peak_footprint_bytes": 17682868232
+    },
+    "streamed": {
+      "batch_cfg": true,
+      "cfg": 2.0,
+      "elapsed_s": 20.513368791,
+      "load_peak_bytes": 31405184,
+      "load_s": 0.004994166,
+      "peak_bytes": 2065278086,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 0,
+      "streamed": true,
+      "trace": false,
+      "update_s": [
+        20.51248925
+      ],
+      "updates": 1,
+      "wall_s": 20.54,
+      "os_peak_footprint_bytes": 2520318960
+    },
+    "comparison": {
+      "exact": true,
+      "max_abs": 0.0,
+      "relative_rmse": 0.0
+    },
+    "split_cfg": {
+      "batch_cfg": false,
+      "cfg": 2.0,
+      "elapsed_s": 40.880956875,
+      "load_peak_bytes": 31405184,
+      "load_s": 0.007694292,
+      "peak_bytes": 833433730,
+      "schedule_steps": 12,
+      "shape": [
+        1,
+        16,
+        3,
+        48,
+        84
+      ],
+      "start_update": 0,
+      "streamed": true,
+      "trace": false,
+      "update_s": [
+        40.8792565
+      ],
+      "updates": 1,
+      "wall_s": 41.29,
+      "os_peak_footprint_bytes": 1357071392
+    },
+    "split_comparison": {
+      "exact": false,
+      "max_abs": 0.006147533655166626,
+      "relative_rmse": 0.0005606838967651129
+    }
+  },
+  "streamed_full": {
+    "prepare": {
+      "bucket": [
+        384,
+        672
+      ],
+      "cfg": 2.0,
+      "connector": {
+        "mlx_peak_bytes": 2777623552,
+        "seconds": 1.389327875
+      },
+      "layers": 2,
+      "llm": {
+        "mlx_peak_bytes": 1165075869,
+        "seconds": 5.689398667
+      },
+      "mode": "prepare",
+      "reference": {
+        "mlx_peak_bytes": 1107098876,
+        "seconds": 0.261054625
+      },
+      "seed": 42,
+      "source_geometry": [
+        941,
+        1672
+      ],
+      "steps": 12,
+      "total_s": 8.439235374999999,
+      "vision": {
+        "mlx_peak_bytes": 1664295036,
+        "seconds": 1.017328833
+      }
+    },
+    "segments": [
+      {
+        "batch_cfg": true,
+        "cfg": 2.0,
+        "elapsed_s": 20.513368791,
+        "load_peak_bytes": 31405184,
+        "load_s": 0.004994166,
+        "peak_bytes": 2065278086,
+        "schedule_steps": 12,
+        "shape": [
+          1,
+          16,
+          3,
+          48,
+          84
+        ],
+        "start_update": 0,
+        "streamed": true,
+        "trace": false,
+        "update_s": [
+          20.51248925
+        ],
+        "updates": 1,
+        "wall_s": 20.54,
+        "os_peak_footprint_bytes": 2520318960
+      },
+      {
+        "batch_cfg": true,
+        "cfg": 2.0,
+        "elapsed_s": 59.440761792,
+        "load_peak_bytes": 31405184,
+        "load_s": 0.004618375,
+        "peak_bytes": 2066064518,
+        "schedule_steps": 12,
+        "shape": [
+          1,
+          16,
+          3,
+          48,
+          84
+        ],
+        "start_update": 1,
+        "streamed": true,
+        "trace": false,
+        "update_s": [
+          20.285039458,
+          19.555056625,
+          19.599226042
+        ],
+        "updates": 4,
+        "wall_s": 59.48,
+        "os_peak_footprint_bytes": 2521121656
+      },
+      {
+        "batch_cfg": true,
+        "cfg": 2.0,
+        "elapsed_s": 95.782607208,
+        "load_peak_bytes": 31405184,
+        "load_s": 0.004833208,
+        "peak_bytes": 2066064518,
+        "schedule_steps": 12,
+        "shape": [
+          1,
+          16,
+          3,
+          48,
+          84
+        ],
+        "start_update": 4,
+        "streamed": true,
+        "trace": false,
+        "update_s": [
+          33.596616417,
+          30.686050458,
+          31.496212958
+        ],
+        "updates": 7,
+        "wall_s": 95.82,
+        "os_peak_footprint_bytes": 2520286120
+      },
+      {
+        "batch_cfg": true,
+        "cfg": 2.0,
+        "elapsed_s": 73.420505667,
+        "load_peak_bytes": 31405184,
+        "load_s": 0.007487042,
+        "peak_bytes": 2066064518,
+        "schedule_steps": 12,
+        "shape": [
+          1,
+          16,
+          3,
+          48,
+          84
+        ],
+        "start_update": 7,
+        "streamed": true,
+        "trace": false,
+        "update_s": [
+          36.976986125,
+          36.43682975
+        ],
+        "updates": 9,
+        "wall_s": 73.55,
+        "os_peak_footprint_bytes": 2520040456
+      },
+      {
+        "batch_cfg": true,
+        "cfg": 2.0,
+        "elapsed_s": 76.234476791,
+        "load_peak_bytes": 31405184,
+        "load_s": 0.009037625,
+        "peak_bytes": 2066064518,
+        "schedule_steps": 12,
+        "shape": [
+          1,
+          16,
+          3,
+          48,
+          84
+        ],
+        "start_update": 9,
+        "streamed": true,
+        "trace": false,
+        "update_s": [
+          39.130708416,
+          37.099857167
+        ],
+        "updates": 11,
+        "wall_s": 76.27,
+        "os_peak_footprint_bytes": 2520286240
+      }
+    ],
+    "decode": {
+      "height": 384,
+      "layer_s": [
+        0.533896791,
+        0.540812792
+      ],
+      "layers": 2,
+      "load_s": 0.070992375,
+      "mode": "decode",
+      "peak_bytes": 1095160316,
+      "seconds": 1.08718,
+      "width": 672
+    },
+    "stage_total_s": 335.25740774999997,
+    "max_mlx_bytes": 2066064518,
+    "max_os_footprint_bytes": 2521121656,
+    "comparison": {
+      "latent": {
+        "exact": false,
+        "mae": 0.01881918765729375,
+        "rmse": 0.02820023309132201,
+        "max_abs": 0.6765829175710678,
+        "relative_rmse": 0.029801175754415557
+      },
+      "images": {
+        "layer-01.png": {
+          "rgba": {
+            "exact": false,
+            "mae": 0.7797163705977183,
+            "rmse": 2.202651564224459,
+            "max_abs": 131.0,
+            "relative_rmse": 0.026489753968748204
+          },
+          "alpha": {
+            "exact": false,
+            "mae": 0.5786714099702381,
+            "rmse": 2.8858000808952173,
+            "max_abs": 131.0,
+            "relative_rmse": 0.02817707080113888
+          },
+          "pixel_sha256": "de2c119e8b94dd4ab16725f66204417b51272c612730517097751f6858c63eee"
+        },
+        "layer-02.png": {
+          "rgba": {
+            "exact": false,
+            "mae": 0.9417259579613095,
+            "rmse": 1.620713688355539,
+            "max_abs": 30.0,
+            "relative_rmse": 0.008184554639554536
+          },
+          "alpha": {
+            "exact": false,
+            "mae": 0.007618737599206349,
+            "rmse": 0.09346020023399146,
+            "max_abs": 9.0,
+            "relative_rmse": 0.0003665419621667726
+          },
+          "pixel_sha256": "25d21fcab4c4b80ec469973bff70ea9ae4644efa60ac08aa8e85ce1577e42a35"
+        },
+        "composite.png": {
+          "rgba": {
+            "exact": false,
+            "mae": 1.0481296115451388,
+            "rmse": 1.8424387803702469,
+            "max_abs": 39.0,
+            "relative_rmse": 0.009610124048120805
+          },
+          "alpha": {
+            "exact": false,
+            "mae": 0.007169208829365079,
+            "rmse": 0.09081039465709737,
+            "max_abs": 9.0,
+            "relative_rmse": 0.0003561483721347448
+          },
+          "pixel_sha256": "8dacdac10fc79533c9dfd42b35a0729da540827bb9b43d0096b7f9f09211ad38"
+        }
+      }
+    },
+    "matches_historical_resident_reference_metrics": true
+  }
+}
