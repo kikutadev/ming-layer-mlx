@@ -40,7 +40,7 @@ The six-step example is a case-specific approximate profile, with reused conditi
 
 ## Installation
 
-On an Apple Silicon Mac:
+On an Apple Silicon Mac with macOS 26 or later (MLX 0.32.2), use Python 3.11+:
 
 ```sh
 git clone https://github.com/kikutadev/ming-layer-mlx.git

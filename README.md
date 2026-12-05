@@ -52,7 +52,7 @@ The 6-step example uses shift 3 and is an optional approximate profile, not the 
 
 ## Quick start
 
-On an Apple Silicon Mac, use Python 3.11+ and install the dependencies:
+On an Apple Silicon Mac with macOS 26 or later (MLX 0.32.2), use Python 3.11+ and install the dependencies. The fresh-install smoke test used Python 3.12:
 
 ```sh
 git clone https://github.com/kikutadev/ming-layer-mlx.git

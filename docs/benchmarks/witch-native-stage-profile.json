@@ -1,0 +1,98 @@
+{
+  "scope": "Actual initial positive joint block; warmed resident block; explicit stage synchronization. Not full-generation latency or quality parity.",
+  "shape": [
+    1,
+    37600,
+    3840
+  ],
+  "modes": {
+    "stream_style": {
+      "exact": true,
+      "relative_rmse": 0.0,
+      "wall_median_s": 5.723472416866571,
+      "wall_samples_s": [
+        5.723472416866571
+      ],
+      "stage_median_s": {
+        "modulation": 0.0006389999762177467,
+        "attention_input_norm": 0.018623208161443472,
+        "attention": 4.31906845793128,
+        "attention_residual": 0.024437166284769773,
+        "ffn_input_norm": 0.017773375380784273,
+        "ffn": 1.3352021668106318,
+        "ffn_residual": 0.023328165989369154
+      },
+      "stage_samples_s": [
+        {
+          "modulation": 0.0006389999762177467,
+          "attention_input_norm": 0.018623208161443472,
+          "attention": 4.31906845793128,
+          "attention_residual": 0.024437166284769773,
+          "ffn_input_norm": 0.017773375380784273,
+          "ffn": 1.3352021668106318,
+          "ffn_residual": 0.023328165989369154
+        }
+      ],
+      "peak_gib": 2.628888137638569
+    },
+    "wide_fused": {
+      "exact": true,
+      "relative_rmse": 0.0,
+      "wall_median_s": 5.56289350008592,
+      "wall_samples_s": [
+        5.56289350008592
+      ],
+      "stage_median_s": {
+        "modulation": 0.009505458176136017,
+        "attention_input_norm": 0.010076333303004503,
+        "attention": 4.282045041210949,
+        "attention_residual": 0.024782166816294193,
+        "ffn_input_norm": 0.014967333059757948,
+        "ffn": 1.2643220419995487,
+        "ffn_residual": 0.029846749734133482
+      },
+      "stage_samples_s": [
+        {
+          "modulation": 0.009505458176136017,
+          "attention_input_norm": 0.010076333303004503,
+          "attention": 4.282045041210949,
+          "attention_residual": 0.024782166816294193,
+          "ffn_input_norm": 0.014967333059757948,
+          "ffn": 1.2643220419995487,
+          "ffn_residual": 0.029846749734133482
+        }
+      ],
+      "peak_gib": 6.231504453346133
+    },
+    "wide_fused_mod_norm": {
+      "exact": false,
+      "relative_rmse": 1.0602009751892183e-05,
+      "wall_median_s": 5.41942562488839,
+      "wall_samples_s": [
+        5.41942562488839
+      ],
+      "stage_median_s": {
+        "modulation": 0.01180558418855071,
+        "attention_input_norm": 0.009231791831552982,
+        "attention": 4.248326874803752,
+        "attention_residual": 0.014307749923318624,
+        "ffn_input_norm": 0.016574834007769823,
+        "ffn": 1.223132791928947,
+        "ffn_residual": 0.022810584399849176
+      },
+      "stage_samples_s": [
+        {
+          "modulation": 0.01180558418855071,
+          "attention_input_norm": 0.009231791831552982,
+          "attention": 4.248326874803752,
+          "attention_residual": 0.014307749923318624,
+          "ffn_input_norm": 0.016574834007769823,
+          "ffn": 1.223132791928947,
+          "ffn_residual": 0.022810584399849176
+        }
+      ],
+      "peak_gib": 7.038320088759065
+    }
+  },
+  "complete": true
+}

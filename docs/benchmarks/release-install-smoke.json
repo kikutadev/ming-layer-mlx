@@ -1,0 +1,135 @@
+{
+  "scope": "Fresh Git archive and isolated pip-installed dependencies; real end-to-end GPU smoke (2 steps, not image-quality validation). Reused local checkpoint bytes, all 11 SHA-256 verified; remote file metadata previously matched. No full new download or 12-step clean-environment run.",
+  "code_revision": "df2a9954bab30c64bc5882baf7e4479d1f007e7f",
+  "checkpoint_revision": "e54f4fdd2577c4ad52affe1e2e87e5bb7d405d2d",
+  "host": "Apple M1 Max, macOS 27.2",
+  "python": "3.12.8",
+  "dependencies": [
+    "anyio==4.16.0",
+    "click==8.5.1",
+    "filelock==4.3.3",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.0",
+    "httpcore2==2.18.0",
+    "httpx2==2.18.0",
+    "huggingface_hub==2.6.0",
+    "idna==3.21",
+    "iniconfig==2.3.1",
+    "mlx==0.32.2",
+    "mlx-metal==0.32.2",
+    "numpy==2.5.5",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pluggy==1.7.0",
+    "Pygments==2.21.0",
+    "pytest==9.2.0",
+    "PyYAML==6.0.4",
+    "tokenizers==0.23.3",
+    "tqdm==4.70.1",
+    "truststore==0.10.5",
+    "typing_extensions==4.16.0"
+  ],
+  "tests_passed": 65,
+  "weights_verified": 11,
+  "cli_help_passed": true,
+  "rgba_count": 2,
+  "composite_exact": true,
+  "inference": {
+    "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+    "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+    "llm": "Q8 shared MLLM",
+    "dit": "BF16 converted Layer",
+    "input_sha256": "fb819e6bc4ec9d4fd4b9e67a505e3f42a4451380cd99fe1e2fa85de9795169da",
+    "prompt": "Decompose this image into 2 layers.\nLayer 1: The seated woman.\nLayer 2: The remaining greenhouse background.",
+    "num_layers": 2,
+    "steps": 2,
+    "cfg": 2.0,
+    "seed": 42,
+    "resolution": 512,
+    "stage": "generated_pending_visual_qa",
+    "optimization": {
+      "dit_bits": null,
+      "fused_projections": false,
+      "cfg_batch": false,
+      "eval_interval": 1,
+      "trim_output": false,
+      "quant_execution": "packed",
+      "shared_image_refiner": true,
+      "trim_last_block": false,
+      "fp16_attention": false,
+      "fp16_projections": false,
+      "ffn_chunk": 2048,
+      "cfg_reuse": 1,
+      "skip_zero": true,
+      "block_cache_threshold": 0.0,
+      "block_cache_max_hits": 1,
+      "packed_qkv": false,
+      "fused_mod_norm": false,
+      "stream_dit": true,
+      "vae_tile_rows": 0,
+      "stream_refiners": true,
+      "vae_eval_resnets": true,
+      "block_cache_frame_guard": false,
+      "head_chunk": 0,
+      "solver": "euler"
+    },
+    "bucket": [
+      416,
+      608
+    ],
+    "vision_s": 1.1408308329991996,
+    "vision_peak_gib": 1.5475201718509197,
+    "llm_streaming": true,
+    "llm_s": 3.0886627919971943,
+    "llm_peak_gib": 1.053769376128912,
+    "connector_streaming": true,
+    "connector_s": 1.162613334134221,
+    "connector_peak_gib": 0.3580155689269304,
+    "dit_load_s": 0.008088917005807161,
+    "dit_load_peak_gib": 0.027768267318606377,
+    "fp16_attention_count": 0,
+    "dit_resident_gib": 0.027768267318606377,
+    "sampling_stats": {
+      "model_steps": [
+        1
+      ],
+      "cfg_refresh": [
+        1
+      ],
+      "skipped_zero": [
+        2
+      ],
+      "start_step": 1,
+      "start_sigma": 1.0,
+      "solver": "euler",
+      "streamed_cfg_pair": [
+        1
+      ]
+    },
+    "step_s": [
+      23.066894416231662,
+      0.00043779192492365837
+    ],
+    "dit_peak_gib": 0.8315607588738203,
+    "layers": [
+      {
+        "size": [
+          608,
+          416
+        ],
+        "alpha_coverage": 0.3034895306174089
+      },
+      {
+        "size": [
+          608,
+          416
+        ],
+        "alpha_coverage": 1.0
+      }
+    ],
+    "decode_s": 0.9483712920919061,
+    "decode_peak_gib": 1.051579000428319,
+    "total_s": 30.21026449976489
+  }
+}
