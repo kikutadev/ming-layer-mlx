@@ -1,0 +1,127 @@
+{
+  "scope": "1024 bucket preparation; historical conditions and current Python CPU pixel/seed reference. No final image result yet.",
+  "bucket": [
+    832,
+    1248
+  ],
+  "reference_resize_exact": true,
+  "condition_exact": {
+    "cond": true,
+    "cond2": true
+  },
+  "condition_shapes": {
+    "cond": [
+      1,
+      256,
+      2560
+    ],
+    "cond2": [
+      1,
+      754,
+      3840
+    ]
+  },
+  "noise": {
+    "shape": [
+      1,
+      16,
+      4,
+      104,
+      156
+    ],
+    "max_abs": 2.384185791015625e-07,
+    "mae": 7.399341139802118e-09,
+    "bf16_exact": false,
+    "bf16_unequal": 3
+  },
+  "native_prepare": {
+    "bucket": [
+      832,
+      1248
+    ],
+    "cfg": 2.0,
+    "connector": {
+      "mlx_peak_bytes": 2778115072,
+      "seconds": 1.366985542
+    },
+    "layers": 3,
+    "llm": {
+      "mlx_peak_bytes": 1177200876,
+      "seconds": 3.091518209
+    },
+    "mode": "prepare",
+    "reference": {
+      "mlx_peak_bytes": 2890831104,
+      "seconds": 1.054672917
+    },
+    "seed": 42,
+    "source_geometry": [
+      1024,
+      1536
+    ],
+    "steps": 12,
+    "total_s": 6.605980708,
+    "vision": {
+      "mlx_peak_bytes": 1661624192,
+      "seconds": 0.955876125
+    }
+  },
+  "historical_python": {
+    "total_s": 1879.4727939162403,
+    "scope": "resident, unfused, split CFG, historical full run",
+    "first_update_s": 148.56897008325905,
+    "timing_limitation": "Historical resident split-CFG run reused conditions; not comparable to a fresh streamed batched-CFG wall time."
+  },
+  "revision": "a4c492baa1577e694bbb7bca5b1dee0637004952",
+  "commands": [
+    [
+      "/usr/bin/time",
+      "-l",
+      "rust/target/release/ming-generate",
+      "weights",
+      "gallery/cases/cafe-hair/original.png",
+      "outputs/rust-python-matched-cafe-1024/prompt.txt",
+      "outputs/rust-python-matched-cafe-1024/rust",
+      "3",
+      "1024",
+      "12",
+      "42",
+      "--stream"
+    ],
+    [
+      "/usr/bin/time",
+      "-l",
+      "../.venv/bin/python",
+      "-m",
+      "ming_layer.pipeline",
+      "--image",
+      "gallery/cases/cafe-hair/original.png",
+      "--prompt-file",
+      "outputs/rust-python-matched-cafe-1024/prompt.txt",
+      "--out",
+      "outputs/rust-python-matched-cafe-1024/python",
+      "--layers",
+      "3",
+      "--resolution",
+      "1024",
+      "--steps",
+      "12",
+      "--seed",
+      "42",
+      "--cfg",
+      "2",
+      "--stream-dit",
+      "--stream-refiners",
+      "--fused-projections",
+      "--packed-qkv",
+      "--cfg-batch",
+      "--vae-eval-resnets"
+    ]
+  ],
+  "status": "partial; independent full runs not both completed at this observation",
+  "native_completed_update_s": [
+    176.655
+  ],
+  "shared_checkpoint_bytes": 37627447393,
+  "final_rgba_comparison": null
+}
