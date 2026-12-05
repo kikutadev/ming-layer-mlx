@@ -1,0 +1,120 @@
+{
+  "official_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "local_checkpoint": "ming_image_0.2_design_layer_bf16.safetensors",
+  "official_tensor_count": 521,
+  "local_tensor_count": 453,
+  "header_mapping_exact": true,
+  "sampled_elements": 11392,
+  "equal_elements": 11392,
+  "scope": "All indexed shapes and converted dtypes; sampled central FP32-to-BF16 values, not full tensor or inference parity.",
+  "samples": [
+    {
+      "official": "all_x_embedder.2-1.weight",
+      "local": "x_embedder.weight",
+      "source_dtype": "F32",
+      "element_offset": 122368,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "0dbbf2778a60a7f73c15a7d2fc8bb7c79446140efffd50164f35d9fbada0c283"
+    },
+    {
+      "official": "all_final_layer.2-1.linear.weight",
+      "local": "final_layer.linear.weight",
+      "source_dtype": "F32",
+      "element_offset": 122368,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "768c9cd54c2d0ba5bb4aa9d791ed35234388078f8d6c70ab00d3433591b7c636"
+    },
+    {
+      "official": "context_refiner.0.attention.to_q.weight",
+      "local": "context_refiner.0.attention.qkv.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "db87e89e481906ae60ca42b88bc4d000635cf572bd511edd2b9b62cf8c0b161e"
+    },
+    {
+      "official": "noise_refiner.0.attention.to_k.weight",
+      "local": "noise_refiner.0.attention.qkv.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "f806e1392c41028ab94851fd136d054935f8dee43055261ac349323db59203e1"
+    },
+    {
+      "official": "layers.0.attention.to_q.weight",
+      "local": "layers.0.attention.qkv.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "5b77e18bae1c66480eda1e06d46890e66840526c7beeaf225318610d8d1eecb5"
+    },
+    {
+      "official": "layers.0.attention.to_k.weight",
+      "local": "layers.0.attention.qkv.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "3aa0346856ba696dd6a4891a695fdfa03b212c7422b7060fc45ee29560c8a35a"
+    },
+    {
+      "official": "layers.0.attention.to_v.weight",
+      "local": "layers.0.attention.qkv.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "ccd698375e90dbf0564cf5287298be760faf09b2b306c81e89a95181ed4cdad8"
+    },
+    {
+      "official": "layers.0.attention.norm_q.weight",
+      "local": "layers.0.attention.q_norm.weight",
+      "source_dtype": "F32",
+      "element_offset": 0,
+      "count": 128,
+      "equal_count": 128,
+      "official_range_sha256": "a0ca68e59c96add62417258ac3fdb8cb99fbd59fd52e3fc9f5c2842a1b69b554"
+    },
+    {
+      "official": "layers.0.attention.to_out.0.weight",
+      "local": "layers.0.attention.out.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "a975a1ba2b280c0a892d1013bf4e3bdcd4588dc664e48ed1092edfacdf7c9467"
+    },
+    {
+      "official": "layers.15.feed_forward.w2.weight",
+      "local": "layers.15.feed_forward.w2.weight",
+      "source_dtype": "F32",
+      "element_offset": 19660288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "da11ea62e8db03d6cf133e77dcf8e86d53cb5fbb468420c2662cd6ef0a6db2bb"
+    },
+    {
+      "official": "layers.29.attention.to_v.weight",
+      "local": "layers.29.attention.qkv.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "bc0c0bef651d77890e7c002db328dadbe8da33b6667883afbc775002d8179300"
+    },
+    {
+      "official": "layers.29.attention.to_out.0.weight",
+      "local": "layers.29.attention.out.weight",
+      "source_dtype": "F32",
+      "element_offset": 7372288,
+      "count": 1024,
+      "equal_count": 1024,
+      "official_range_sha256": "f6dcde224eb172b11794f0a6ff34372959c3e7598fffa53107df390a30eaf0c7"
+    }
+  ]
+}

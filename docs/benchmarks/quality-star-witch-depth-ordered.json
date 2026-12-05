@@ -1,0 +1,71 @@
+{
+  "scope": "Visual review of native outputs, different resolution and prompt/layer count. Not a matched ablation or a proof of upstream parity.",
+  "baseline": {
+    "run": "gallery/cases/star-witch",
+    "layers": 7,
+    "size": [
+      832,
+      1248
+    ],
+    "source_rgb_mae": 8.639955520629883
+  },
+  "candidate": {
+    "run": "quality-star-witch-depth-ordered-8-bf16-512-s42",
+    "layers": 8,
+    "source_sha256": "a2e2f9ba4ba3fa3a9c30de1f829f0c329710a1dacfcfe8bbecc974e784d8c5f5",
+    "prompt": "Decompose this image into 8 layers with the following specifications:\n\nNumber of layers: 8\nLayer 1: Hands. The two visible peach-colored hands and fingers gripping the staff and the open book, with their original finger contours.\nLayer 2: Staff. The complete slender brown and gold staff with its celestial star ornament and uninterrupted shaft behind the gripping fingers.\nLayer 3: Magic Book. The open brown leather-bound book with gold decoration and ivory pages, with the covers completed behind the fingertips.\nLayer 4: Headwear. The wide dark blue pointed witch hat with gold constellation embroidery and attached decorations.\nLayer 5: Hair. The long purple curls and flowing locks in their original positions around the face and cloak.\nLayer 6: Cloak. The dark navy constellation-embroidered cloak with its attached gold chains and gold-trimmed flowing panels.\nLayer 7: Remaining Character. The face, neck, white ruffled blouse and sleeves, red skirt, legs and brown boots in the original pose.\nLayer 8: Background. The ornate library interior, bookshelves, arched window, furniture, foreground decorations, rug and warm light.",
+    "seed": 42,
+    "steps": 12,
+    "cfg": 2.0,
+    "total_s": 770.9478612090461,
+    "dit_peak_gib": 1.1441217847168446,
+    "size": [
+      416,
+      640
+    ],
+    "source_rgb_mae": 15.779044151306152,
+    "layer_sha256": {
+      "layer-01.png": "9a46b340908015633f33013ea4fadfe95dce53debc35adb972fe7207ad6f97f7",
+      "layer-02.png": "33c2c1effecea43b36c1694479e3ae240d6bce4956f21e04b7aeaddb7a94b465",
+      "layer-03.png": "9fb61ff391bb13881cdae5676e3c7ae3de92cc1133d698d1eed47c1baf6ade32",
+      "layer-04.png": "cd97a14cbc1413d07e381aaef16b08d490eecc845f26edb38bfd4858aa294860",
+      "layer-05.png": "3c4674ad50ce4b10bf9dbc1f986f394775fea0f997b4ff77a2852217a6346bf9",
+      "layer-06.png": "46c07e852ed4a8032d0a1a4ada3b2de9e79a64e703bd5c91d0390c3082d54365",
+      "layer-07.png": "6ba06aa85be14a2be9caa4ec2672cca8682cb5d9d47deeaa2419a1d81b3c3c16",
+      "layer-08.png": "023566bbd2a95347149a7ab076c6e2743cc66d9d4e24adbb4bef64769d442843"
+    }
+  },
+  "visual_review": [
+    {
+      "part": "staff",
+      "status": "pass_visual",
+      "detail": "Grip fingers no longer visible on isolated staff; shaft continuous."
+    },
+    {
+      "part": "book",
+      "status": "pass_visual",
+      "detail": "Isolated book has no obvious gripping fingers."
+    },
+    {
+      "part": "hands",
+      "status": "partial",
+      "detail": "Separate hands and sleeves; sleeves were assigned to remaining character in the prompt."
+    },
+    {
+      "part": "hat",
+      "status": "fail",
+      "detail": "Face appears on hat layer; remaining character loses face."
+    },
+    {
+      "part": "cloak/skirt",
+      "status": "fail",
+      "detail": "Red skirt is present on remaining character layer but opaque inner cloak covers most of skirt in recomposite."
+    },
+    {
+      "part": "background",
+      "status": "fail",
+      "detail": "Central library remains blurred."
+    }
+  ],
+  "accepted": false
+}
