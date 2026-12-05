@@ -1,0 +1,105 @@
+{
+  "scope": "Matched full DiT first CFG update, shared inputs/weights; not full generation. One measurement per configuration; not repeated controlled speed test.",
+  "ours": {
+    "scope": "Compare a complete first CFG update using shared real BF16 inputs and weights.\n\nThe 12-step schedule is retained, but execution stops after its first update.\nThis isolates the full DiT and sampling implementation, not conditioning, VAE,\nor final image quality. Run each implementation in a separate process.\n",
+    "mode": "ours",
+    "competitor_revision": "e63a350162f6382f91c34170d3c7c0be7912cb25",
+    "source_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+    "source_run": "gallery-poster-6-bf16-512-s42",
+    "bucket": [
+      544,
+      448
+    ],
+    "layers": 6,
+    "steps": 12,
+    "seed": 42,
+    "cfg": 2.0,
+    "sigma_0": 1.0,
+    "sigma_1": 0.9836065769195557,
+    "weight_load_s": 0.007406624965369701,
+    "weight_load_peak_gib": 0.03011811524629593,
+    "resident_gib": 0.03011811524629593,
+    "first_update_s": 87.63141308305785,
+    "first_update_peak_gib": 0.9393335692584515,
+    "latent_shape": [
+      1,
+      16,
+      7,
+      68,
+      56
+    ],
+    "process_peak_footprint_bytes": 1387251104
+  },
+  "vanch007": {
+    "scope": "Compare a complete first CFG update using shared real BF16 inputs and weights.\n\nThe 12-step schedule is retained, but execution stops after its first update.\nThis isolates the full DiT and sampling implementation, not conditioning, VAE,\nor final image quality. Run each implementation in a separate process.\n",
+    "mode": "vanch007",
+    "competitor_revision": "e63a350162f6382f91c34170d3c7c0be7912cb25",
+    "source_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+    "source_run": "gallery-poster-6-bf16-512-s42",
+    "bucket": [
+      544,
+      448
+    ],
+    "layers": 6,
+    "steps": 12,
+    "seed": 42,
+    "cfg": 2.0,
+    "sigma_0": 1.0,
+    "sigma_1": 0.9836065769195557,
+    "weight_load_s": 1.8542252918705344,
+    "weight_load_peak_gib": 11.47251332551241,
+    "resident_gib": 11.47251332551241,
+    "first_update_s": 50.39152529183775,
+    "first_update_peak_gib": 14.021891850978136,
+    "latent_shape": [
+      1,
+      16,
+      7,
+      68,
+      56
+    ],
+    "process_peak_footprint_bytes": 15347721816
+  },
+  "latent_difference": {
+    "max_abs": 0.009517431259155273,
+    "mae": 0.00037262952427922217,
+    "relative_rmse": 0.0005472183093851119,
+    "exact": false
+  },
+  "ours_resident": {
+    "scope": "Compare a complete first CFG update using shared real BF16 inputs and weights.\n\nThe 12-step schedule is retained, but execution stops after its first update.\nThis isolates the full DiT and sampling implementation, not conditioning, VAE,\nor final image quality. Run each implementation in a separate process.\n",
+    "mode": "ours_resident",
+    "competitor_revision": "e63a350162f6382f91c34170d3c7c0be7912cb25",
+    "source_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+    "source_run": "gallery-poster-6-bf16-512-s42",
+    "bucket": [
+      544,
+      448
+    ],
+    "layers": 6,
+    "steps": 12,
+    "seed": 42,
+    "cfg": 2.0,
+    "sigma_0": 1.0,
+    "sigma_1": 0.9836065769195557,
+    "weight_load_s": 2.5573595841415226,
+    "weight_load_peak_gib": 11.47251332551241,
+    "resident_gib": 11.47251332551241,
+    "first_update_s": 57.79078604094684,
+    "first_update_peak_gib": 14.10613407380879,
+    "latent_shape": [
+      1,
+      16,
+      7,
+      68,
+      56
+    ],
+    "process_peak_footprint_bytes": 15436599064
+  },
+  "ours_resident_difference": {
+    "max_abs": 0.007172122597694397,
+    "mae": 0.0003636360694002144,
+    "relative_rmse": 0.0005313599714113366,
+    "exact": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "Matched native-resolution block benchmark against the unmodified vanch007 port.\n\nNo extra checkpoint download. Both blocks receive the same real activation,\nRoPE, timestep modulation and BF16 weights. Not end-to-end parity or speed.\n",
+  "competitor_revision": "e63a350162f6382f91c34170d3c7c0be7912cb25",
+  "mlx_version": "0.32.2",
+  "device": "Apple M1 Max",
+  "shape": [
+    1,
+    37600,
+    3840
+  ],
+  "source_run": "showcase-star-witch-7-native1024-s42",
+  "modes": {
+    "ours_stream_style": {
+      "exact": true,
+      "relative_rmse": 0.0,
+      "seconds": [
+        9.632602833677083,
+        9.795228833798319
+      ],
+      "median_s": 9.713915833737701,
+      "peak_gib": 2.237523565068841
+    },
+    "vanch007_fast": {
+      "exact": false,
+      "relative_rmse": 8.606139454059303e-05,
+      "seconds": [
+        15.81740437541157,
+        15.333363957703114
+      ],
+      "median_s": 15.575384166557342,
+      "peak_gib": 6.353941926732659
+    }
+  },
+  "complete": false,
+  "selected_mode": "vanch007_fast"
+}

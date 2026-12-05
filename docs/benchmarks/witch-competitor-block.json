@@ -1,0 +1,46 @@
+{
+  "scope": "Matched native-resolution block benchmark against the unmodified vanch007 port.\n\nNo extra checkpoint download. Both blocks receive the same real activation,\nRoPE, timestep modulation and BF16 weights. Not end-to-end parity or speed.\n",
+  "competitor_revision": "e63a350162f6382f91c34170d3c7c0be7912cb25",
+  "mlx_version": "0.32.2",
+  "device": "Apple M1 Max",
+  "shape": [
+    1,
+    37600,
+    3840
+  ],
+  "source_run": "showcase-star-witch-7-native1024-s42",
+  "modes": {
+    "ours_stream_style": {
+      "exact": true,
+      "relative_rmse": 0.0,
+      "seconds": [
+        9.328334333375096,
+        9.300046375021338
+      ],
+      "median_s": 9.314190354198217,
+      "peak_gib": 2.237523565068841
+    },
+    "ours_wide_fused": {
+      "exact": true,
+      "relative_rmse": 0.0,
+      "seconds": [
+        8.934606915805489,
+        9.092181167099625
+      ],
+      "median_s": 9.013394041452557,
+      "peak_gib": 5.962568296119571
+    },
+    "vanch007_default": {
+      "exact": false,
+      "relative_rmse": 8.606139454059303e-05,
+      "seconds": [
+        9.504320999607444,
+        10.044945375062525
+      ],
+      "median_s": 9.774633187334985,
+      "peak_gib": 6.002608308568597
+    }
+  },
+  "complete": false,
+  "note": "Initial invocation yielded three completed modes; fast mode was measured separately with a fresh local baseline in witch-competitor-fast-block.json. Compare only within each invocation."
+}
