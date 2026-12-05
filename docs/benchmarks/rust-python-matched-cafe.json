@@ -1,0 +1,470 @@
+{
+  "scope": "Fresh independent source-to-PNG generation, sequential, one run per implementation. Shared BF16 DiT/Q8 MLLM weights and 12-step CFG schedule; both streamed DiT/refiners, batched CFG and packed projections. Python streams connector; Rust keeps connector resident. Python also writes conditions and frame zero. No approximate cache or reduced steps.",
+  "commands": [
+    [
+      "/usr/bin/time",
+      "-l",
+      "../.venv/bin/python",
+      "-m",
+      "ming_layer.pipeline",
+      "--image",
+      "gallery/cases/cafe-hair/original.png",
+      "--prompt-file",
+      "outputs/rust-python-matched-cafe/prompt.txt",
+      "--out",
+      "outputs/rust-python-matched-cafe/python",
+      "--layers",
+      "3",
+      "--resolution",
+      "512",
+      "--steps",
+      "12",
+      "--seed",
+      "42",
+      "--cfg",
+      "2",
+      "--stream-dit",
+      "--stream-refiners",
+      "--fused-projections",
+      "--packed-qkv",
+      "--cfg-batch",
+      "--vae-eval-resnets"
+    ],
+    [
+      "/usr/bin/time",
+      "-l",
+      "rust/target/release/ming-generate",
+      "weights",
+      "gallery/cases/cafe-hair/original.png",
+      "outputs/rust-python-matched-cafe/prompt.txt",
+      "outputs/rust-python-matched-cafe/rust",
+      "3",
+      "512",
+      "12",
+      "42",
+      "--stream"
+    ]
+  ],
+  "host": {
+    "chip": "Apple M1 Max",
+    "ram_bytes": 34359738368,
+    "macos": "27.2"
+  },
+  "revision": "57b14babedbe43c5cc1105b0217addf2251d33fd",
+  "python": {
+    "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+    "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+    "llm": "Q8 shared MLLM",
+    "dit": "BF16 converted Layer",
+    "input_sha256": "d0cfbd280e508571e1e57cab64111d94a844399e857e1b2e1cfeddc3e56faa20",
+    "prompt": "Decompose this image into 3 layers with the following specifications:\n\nNumber of layers: 3\nLayer 1: Front Hair. The chestnut brown bangs and all hair strands overlapping the forehead, cheeks, neck and front of the shoulders. Preserve individual fine wisps and the original warm highlights. Transparent everywhere else.\nLayer 2: Character Base. The complete seated woman including face, both eyes, eyebrows, mouth, ears, neck, clothing, arms, hands and hair behind the face, excluding the front hair. Reconstruct the hidden forehead and facial skin under the bangs naturally and keep the original drawing style. Transparent outside the character.\nLayer 3: Background. The complete rainy cafe interior including the window, wooden furniture, table, porcelain coffee cup and lights. Reconstruct the area occluded by the woman. No character.",
+    "num_layers": 3,
+    "steps": 12,
+    "cfg": 2.0,
+    "seed": 42,
+    "resolution": 512,
+    "stage": "generated_pending_visual_qa",
+    "optimization": {
+      "dit_bits": null,
+      "fused_projections": true,
+      "cfg_batch": true,
+      "eval_interval": 1,
+      "trim_output": false,
+      "quant_execution": "packed",
+      "shared_image_refiner": true,
+      "trim_last_block": false,
+      "fp16_attention": false,
+      "fp16_projections": false,
+      "ffn_chunk": 0,
+      "cfg_reuse": 1,
+      "skip_zero": true,
+      "block_cache_threshold": 0.0,
+      "block_cache_max_hits": 1,
+      "packed_qkv": true,
+      "fused_mod_norm": false,
+      "stream_dit": true,
+      "vae_tile_rows": 0,
+      "stream_refiners": true,
+      "vae_eval_resnets": true,
+      "block_cache_frame_guard": false,
+      "head_chunk": 0,
+      "solver": "euler"
+    },
+    "bucket": [
+      416,
+      608
+    ],
+    "vision_s": 2.1203558747656643,
+    "vision_peak_gib": 1.5475201718509197,
+    "llm_streaming": true,
+    "llm_s": 3.623480083886534,
+    "llm_peak_gib": 1.0927306395024061,
+    "connector_streaming": true,
+    "connector_s": 1.6689135828055441,
+    "connector_peak_gib": 0.3596635181456804,
+    "dit_load_s": 0.009733333252370358,
+    "dit_load_peak_gib": 0.028821123763918877,
+    "fp16_attention_count": 0,
+    "dit_resident_gib": 0.028821123763918877,
+    "sampling_stats": {
+      "model_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cfg_refresh": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "skipped_zero": [
+        12
+      ],
+      "start_step": 1,
+      "start_sigma": 1.0,
+      "solver": "euler",
+      "streamed_cfg_pair": []
+    },
+    "step_s": [
+      56.34697408275679,
+      56.259855249896646,
+      53.7270619161427,
+      42.05320958280936,
+      25.619712583255023,
+      23.978290542028844,
+      24.533190041780472,
+      24.12859108299017,
+      24.044196957722306,
+      24.04708470776677,
+      24.06046283384785,
+      0.00043408293277025223
+    ],
+    "dit_peak_gib": 2.2447139248251915,
+    "layers": [
+      {
+        "size": [
+          608,
+          416
+        ],
+        "alpha_coverage": 0.07378384362348178
+      },
+      {
+        "size": [
+          608,
+          416
+        ],
+        "alpha_coverage": 0.26175037955465585
+      },
+      {
+        "size": [
+          608,
+          416
+        ],
+        "alpha_coverage": 1.0
+      }
+    ],
+    "decode_s": 1.1011462500318885,
+    "decode_peak_gib": 1.0518078822642565,
+    "total_s": 388.21973650017753
+  },
+  "rust": {
+    "batch_cfg": true,
+    "bucket": [
+      416,
+      608
+    ],
+    "cfg": 2.0,
+    "connector": {
+      "mlx_peak_bytes": 2778114048,
+      "seconds": 1.344732917
+    },
+    "decode_export": {
+      "mlx_peak_bytes": 1080676860,
+      "seconds": 1.123263458
+    },
+    "dit": {
+      "mlx_peak_bytes": 2387158150,
+      "seconds": 261.432432917
+    },
+    "dit_load": {
+      "mlx_peak_bytes": 34010240,
+      "seconds": 0.00861325
+    },
+    "layers": 3,
+    "llm": {
+      "mlx_peak_bytes": 1177200876,
+      "seconds": 3.151837125
+    },
+    "mode": "full",
+    "reference": {
+      "mlx_peak_bytes": 1090563324,
+      "seconds": 0.264528667
+    },
+    "seed": 42,
+    "source_geometry": [
+      1024,
+      1536
+    ],
+    "step_s": [
+      25.15563675,
+      23.645649875,
+      23.638914917,
+      23.604601,
+      23.719375916,
+      23.584116917,
+      23.618055125,
+      23.598958083,
+      23.632305542,
+      23.611561917,
+      23.620108083
+    ],
+    "steps": 12,
+    "streamed": true,
+    "total_s": 268.391374709,
+    "vision": {
+      "mlx_peak_bytes": 1661624192,
+      "seconds": 0.954722458
+    }
+  },
+  "python_os": {
+    "wall_s": 388.57,
+    "cpu_user_s": 2.93,
+    "cpu_system_s": 66.79,
+    "peak_footprint_bytes": 2677131136,
+    "max_rss_bytes": 1596620800,
+    "page_faults": 1054,
+    "swaps": 0
+  },
+  "rust_os": {
+    "wall_s": 269.15,
+    "cpu_user_s": 1.42,
+    "cpu_system_s": 61.81,
+    "peak_footprint_bytes": 3108799736,
+    "max_rss_bytes": 1530183680,
+    "page_faults": 309,
+    "swaps": 0
+  },
+  "storage": {
+    "checkpoint_bytes": 37627447393,
+    "python_major_packages": {
+      "mlx": {
+        "version": "0.32.2",
+        "bytes": 2574569
+      },
+      "mlx-metal": {
+        "version": "0.32.2",
+        "bytes": 209282662
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "bytes": 30535597
+      },
+      "Pillow": {
+        "version": "13.0.0",
+        "bytes": 11967486
+      },
+      "tokenizers": {
+        "version": "0.23.2",
+        "bytes": 10045215
+      }
+    },
+    "rust_executable_bytes": 35627232,
+    "python_major_packages_bytes": 264405529,
+    "output_png_bytes": {
+      "python": 1375879,
+      "rust": 1394585
+    }
+  },
+  "quality": {
+    "latent": {
+      "exact": false,
+      "mae": 0.014589874722331524,
+      "rmse": 0.021022637477957625,
+      "max_abs": 0.26568520069122314,
+      "relative_rmse": 0.028389479201999083
+    },
+    "layer-01.png": {
+      "rgba": {
+        "exact": false,
+        "mae": 0.4203399781756073,
+        "rmse": 1.076670893479945,
+        "max_abs": 60.0,
+        "relative_rmse": 0.01621070178294012
+      },
+      "alpha": {
+        "exact": false,
+        "mae": 0.31549294660931176,
+        "rmse": 1.4320424807773728,
+        "max_abs": 60.0,
+        "relative_rmse": 0.02116532388087929
+      },
+      "alpha_iou_at_128": 0.9916271132206282,
+      "alpha_coverage_python": 0.07378384362348178,
+      "alpha_coverage_rust": 0.07386687120445344,
+      "black_background_rgb": {
+        "exact": false,
+        "mae": 0.13723536605937922,
+        "rmse": 0.729172691318855,
+        "max_abs": 29.0,
+        "relative_rmse": 0.029120475272023917
+      },
+      "white_background_rgb": {
+        "exact": false,
+        "mae": 0.30431189903846156,
+        "rmse": 1.0653199707589456,
+        "max_abs": 50.0,
+        "relative_rmse": 0.004336815110684851
+      },
+      "pixel_sha256_python": "f063c76cba143e3a88a3acff183ee8847f8eb00fa4172717a0f7c4b28ad6f742",
+      "pixel_sha256_rust": "ba8847bb714fea52808e6dfd2cadf9f15a3768dc25452acbd0d94681b6dccf15"
+    },
+    "layer-02.png": {
+      "rgba": {
+        "exact": false,
+        "mae": 0.3998064666624494,
+        "rmse": 1.0307414055321737,
+        "max_abs": 68.0,
+        "relative_rmse": 0.010954725405336728
+      },
+      "alpha": {
+        "exact": false,
+        "mae": 0.2033938512145749,
+        "rmse": 1.3560410830901621,
+        "max_abs": 68.0,
+        "relative_rmse": 0.010447741693405531
+      },
+      "alpha_iou_at_128": 0.9986115931968067,
+      "alpha_coverage_python": 0.26175037955465585,
+      "alpha_coverage_rust": 0.26185317560728744,
+      "black_background_rgb": {
+        "exact": false,
+        "mae": 0.22866454748650472,
+        "rmse": 0.782822304469216,
+        "max_abs": 32.0,
+        "relative_rmse": 0.013661869864179714
+      },
+      "white_background_rgb": {
+        "exact": false,
+        "mae": 0.3625629955296896,
+        "rmse": 1.1888914401069801,
+        "max_abs": 55.0,
+        "relative_rmse": 0.005268617479329222
+      },
+      "pixel_sha256_python": "c3938ca28ccef81fdc8b7d10edc65128520b2d1a19d92082a6c447c85988e0f0",
+      "pixel_sha256_rust": "4bf53793ae0e6fb44ceacf5bc3e7d845fcd5ed978dfb24b22fc9fdfe8a15a8e8"
+    },
+    "layer-03.png": {
+      "rgba": {
+        "exact": false,
+        "mae": 0.5950339622343117,
+        "rmse": 1.085681361420062,
+        "max_abs": 22.0,
+        "relative_rmse": 0.007436369588945911
+      },
+      "alpha": {
+        "exact": false,
+        "mae": 0.05713088309716599,
+        "rmse": 0.24007697926219398,
+        "max_abs": 4.0,
+        "relative_rmse": 0.000942503115564456
+      },
+      "alpha_iou_at_128": 1.0,
+      "alpha_coverage_python": 1.0,
+      "alpha_coverage_rust": 1.0,
+      "black_background_rgb": {
+        "exact": false,
+        "mae": 0.7744575531376519,
+        "rmse": 1.2460548404131895,
+        "max_abs": 23.0,
+        "relative_rmse": 0.015121430903820728
+      },
+      "white_background_rgb": {
+        "exact": false,
+        "mae": 0.8014270200742241,
+        "rmse": 1.2656347621705777,
+        "max_abs": 22.0,
+        "relative_rmse": 0.015330897223792621
+      },
+      "pixel_sha256_python": "0a2283696338485688042531b8a5445841ea396b93a685a5ea77f3387fdb0bff",
+      "pixel_sha256_rust": "ca554c25cc405f455254d22a1c453c2356c1031b6cc8ee09ea58bfb49239fc93"
+    },
+    "composite.png": {
+      "rgba": {
+        "exact": false,
+        "mae": 0.651371141194332,
+        "rmse": 1.170151820122341,
+        "max_abs": 22.0,
+        "relative_rmse": 0.007758607271688677
+      },
+      "alpha": {
+        "exact": false,
+        "mae": 0.037133097165991905,
+        "rmse": 0.19400817003540297,
+        "max_abs": 4.0,
+        "relative_rmse": 0.000761508547856483
+      },
+      "alpha_iou_at_128": 1.0,
+      "alpha_coverage_python": 1.0,
+      "alpha_coverage_rust": 1.0,
+      "black_background_rgb": {
+        "exact": false,
+        "mae": 0.8562528993758435,
+        "rmse": 1.3466861340992948,
+        "max_abs": 23.0,
+        "relative_rmse": 0.014444990585882445
+      },
+      "white_background_rgb": {
+        "exact": false,
+        "mae": 0.8703860387145749,
+        "rmse": 1.3578703698111985,
+        "max_abs": 22.0,
+        "relative_rmse": 0.014547492543368578
+      },
+      "pixel_sha256_python": "aaffe7ba864d36f99a1ff7577a5db99153940fe97baa2f6d2c7676891b0ad5c0",
+      "pixel_sha256_rust": "9e57e8dacc7f7d8ceb8a4817f2df1f85c6d74f8c3ae5df459c6f1a4fa66ea3d1",
+      "source_rgb_mae_python": 6.352142375168691,
+      "source_rgb_mae_rust": 6.3401033759278,
+      "psnr_db_python_vs_rust_white": 45.473637375663536
+    }
+  },
+  "phase_seconds": {
+    "python": {
+      "conditioning": 7.4127495414577425,
+      "dit_load": 0.009733333252370358,
+      "effective_updates": 378.79862958099693,
+      "decode_export": 1.1011462500318885,
+      "median_update": 24.533190041780472
+    },
+    "rust": {
+      "conditioning": 5.4512925,
+      "dit_load": 0.00861325,
+      "effective_updates": 261.429284125,
+      "decode_export": 1.123263458,
+      "median_update": 23.620108083
+    }
+  },
+  "visual_review": {
+    "method": "Side-by-side checkerboard comparison of all three layers and the recomposited image, no claim of pixel-identical output.",
+    "front_hair": "Both separate the front hair and retain its shape, color and most visible fine strands; slight boundary differences.",
+    "character": "Both retain pose, face, clothing and hands and plausibly reconstruct the hidden forehead. No material visual regression observed in this case.",
+    "background": "Both remove the character and preserve the cafe furnishings, rain and cup; both synthesize a blurred central occluded region rather than crisp hidden geometry.",
+    "conclusion": "Comparable visual quality on this three-layer case, not proof of general or 1024-bucket parity.",
+    "speed_caveat": "Single sequential run per implementation; Python first four DiT updates are substantially slower than later updates, whose duration is close to Rust. Do not attribute the whole wall-time difference to the language."
+  }
+}
