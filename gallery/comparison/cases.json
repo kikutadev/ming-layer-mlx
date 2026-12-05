@@ -1,0 +1,344 @@
+[
+  {
+    "id": "witch",
+    "title": "星読みの魔女：手・杖・影・背景",
+    "source": "witch/mlx/original.png",
+    "columns": [
+      {
+        "label": "原画",
+        "path": "witch/mlx/original.png"
+      },
+      {
+        "label": "公式CUDA版（未取得）",
+        "kind": "missing"
+      },
+      {
+        "label": "MLX・元の7層（512）",
+        "base": "witch/mlx/",
+        "kind": "mlx"
+      },
+      {
+        "label": "MLX・修正8層（512）",
+        "base": "witch/revised/",
+        "kind": "mlx"
+      }
+    ],
+    "parts": [
+      {
+        "label": "杖",
+        "files": [
+          "layer-01.png",
+          "layer-02.png"
+        ]
+      },
+      {
+        "label": "本",
+        "files": [
+          "layer-02.png",
+          "layer-03.png"
+        ]
+      },
+      {
+        "label": "帽子",
+        "files": [
+          "layer-03.png",
+          "layer-04.png"
+        ]
+      },
+      {
+        "label": "髪",
+        "files": [
+          "layer-04.png",
+          "layer-05.png"
+        ]
+      },
+      {
+        "label": "マント",
+        "files": [
+          "layer-05.png",
+          "layer-06.png"
+        ]
+      },
+      {
+        "label": "手・人体（修正版は手と袖）",
+        "files": [
+          "layer-06.png",
+          "layer-01.png"
+        ]
+      },
+      {
+        "label": "背景",
+        "files": [
+          "layer-07.png",
+          "layer-08.png"
+        ]
+      },
+      {
+        "label": "再合成",
+        "files": [
+          "composite.png",
+          "composite.png"
+        ]
+      }
+    ],
+    "note": "同一原画、512バケット、seed 42、12ステップ、CFG 2。7層と8層は指示が異なる。公式Spaceへの7層の同条件リクエストは無料GPU枠不足（280秒要求 / 107秒残）で拒否され、出力なし。",
+    "reference": "https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer"
+  },
+  {
+    "id": "rigging",
+    "title": "公式キャラクター：11層",
+    "source": "rigging/mlx/original.png",
+    "columns": [
+      {
+        "label": "原画",
+        "path": "rigging/mlx/original.png"
+      },
+      {
+        "label": "公式公開画像（抜粋）",
+        "base": "rigging/official/",
+        "kind": "official"
+      },
+      {
+        "label": "MLX実測（512）",
+        "base": "rigging/mlx/",
+        "kind": "mlx"
+      }
+    ],
+    "parts": [
+      {
+        "label": "再合成",
+        "files": [
+          "composite.png",
+          "composite.png"
+        ]
+      },
+      {
+        "label": "1. 前髪",
+        "files": [
+          "layer-01.png",
+          "layer-01.png"
+        ]
+      },
+      {
+        "label": "2. 目",
+        "files": [
+          "layer-02.png",
+          "layer-02.png"
+        ]
+      },
+      {
+        "label": "3. 眉",
+        "files": [
+          "layer-03.png",
+          "layer-03.png"
+        ]
+      },
+      {
+        "label": "4. 口",
+        "files": [
+          "layer-04.png",
+          "layer-04.png"
+        ]
+      },
+      {
+        "label": "5. 顔の下地",
+        "files": [
+          "layer-05.png",
+          "layer-05.png"
+        ]
+      },
+      {
+        "label": "6. 上衣",
+        "files": [
+          "layer-06.png",
+          "layer-06.png"
+        ]
+      },
+      {
+        "label": "7. 腕・袖・手",
+        "files": [
+          "layer-07.png",
+          "layer-07.png"
+        ]
+      },
+      {
+        "label": "8. スカート",
+        "files": [
+          "layer-08.png",
+          "layer-08.png"
+        ]
+      },
+      {
+        "label": "9. 脚・靴",
+        "files": [
+          "layer-09.png",
+          "layer-09.png"
+        ]
+      },
+      {
+        "label": "10. 後ろ髪",
+        "files": [
+          "layer-10.png",
+          "layer-10.png"
+        ]
+      },
+      {
+        "label": "11. 背景",
+        "files": [
+          "layer-11.png",
+          "layer-11.png"
+        ]
+      }
+    ],
+    "reference": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/rigging_decomposition.webp",
+    "note": "公式と同じ入力画素・プロンプトでMLXを実行。公式側は公開モンタージュから切り出したRGB表示画像（生RGBA、実際のseed・実行時間は未取得）。MLX側は実際のRGBA PNG。"
+  },
+  {
+    "id": "poster",
+    "title": "公式ポスター：6層",
+    "source": "../cases/poster/original.png",
+    "columns": [
+      {
+        "label": "原画",
+        "path": "../cases/poster/original.png"
+      },
+      {
+        "label": "公式公開画像（抜粋）",
+        "base": "poster/official/",
+        "kind": "official"
+      },
+      {
+        "label": "MLX実測（512）",
+        "base": "../cases/poster/",
+        "kind": "mlx"
+      }
+    ],
+    "parts": [
+      {
+        "label": "再合成",
+        "files": [
+          "composite.png",
+          "composite.png"
+        ]
+      },
+      {
+        "label": "1. 文字",
+        "files": [
+          "layer-01.png",
+          "layer-01.png"
+        ]
+      },
+      {
+        "label": "2. ヒイラギとリボン",
+        "files": [
+          "layer-02.png",
+          "layer-02.png"
+        ]
+      },
+      {
+        "label": "3. ツリー",
+        "files": [
+          "layer-03.png",
+          "layer-03.png"
+        ]
+      },
+      {
+        "label": "4. 吊り飾り",
+        "files": [
+          "layer-04.png",
+          "layer-04.png"
+        ]
+      },
+      {
+        "label": "5. 松の枝",
+        "files": [
+          "layer-05.png",
+          "layer-05.png"
+        ]
+      },
+      {
+        "label": "6. 背景",
+        "files": [
+          "layer-06.png",
+          "layer-06.png"
+        ]
+      }
+    ],
+    "reference": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/christmas_poster_decomposition.webp",
+    "note": "公式と同じ入力画素・プロンプトでMLXを実行。公式側は公開モンタージュから切り出したRGB表示画像（生RGBA、実際のseed・実行時間は未取得）。MLX側は実際のRGBA PNG。"
+  },
+  {
+    "id": "interior-bbox",
+    "title": "公式インテリア：6層",
+    "source": "../cases/interior-bbox/original.png",
+    "columns": [
+      {
+        "label": "原画",
+        "path": "../cases/interior-bbox/original.png"
+      },
+      {
+        "label": "公式公開画像（抜粋）",
+        "base": "interior-bbox/official/",
+        "kind": "official"
+      },
+      {
+        "label": "MLX実測（512）",
+        "base": "../cases/interior-bbox/",
+        "kind": "mlx"
+      }
+    ],
+    "parts": [
+      {
+        "label": "再合成",
+        "files": [
+          "composite.png",
+          "composite.png"
+        ]
+      },
+      {
+        "label": "1. 猫の置物",
+        "files": [
+          "layer-01.png",
+          "layer-01.png"
+        ]
+      },
+      {
+        "label": "2. 花瓶",
+        "files": [
+          "layer-02.png",
+          "layer-02.png"
+        ]
+      },
+      {
+        "label": "3. 本",
+        "files": [
+          "layer-03.png",
+          "layer-03.png"
+        ]
+      },
+      {
+        "label": "4. 額縁",
+        "files": [
+          "layer-04.png",
+          "layer-04.png"
+        ]
+      },
+      {
+        "label": "5. ランプ",
+        "files": [
+          "layer-05.png",
+          "layer-05.png"
+        ]
+      },
+      {
+        "label": "6. 背景",
+        "files": [
+          "layer-06.png",
+          "layer-06.png"
+        ]
+      }
+    ],
+    "reference": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/bbox_decomposition.webp",
+    "note": "公式と同じ入力画素・プロンプトでMLXを実行。公式側は公開モンタージュから切り出したRGB表示画像（生RGBA、実際のseed・実行時間は未取得）。MLX側は実際のRGBA PNG。"
+  }
+]

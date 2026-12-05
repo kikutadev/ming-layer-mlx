@@ -4,7 +4,7 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 ![Ming Layer MLX: memory and speed optimizations (Japanese)](docs/assets/benchmark-overview.ja.png)
 
-[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/) · [Roadmap](docs/ROADMAP.md)
+[Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/) · [Official output comparison](https://kikutadev.github.io/ming-layer-mlx/comparison/) · [Roadmap](docs/ROADMAP.md)
 
 ![Star witch original, recomposite and native character layers](docs/assets/star-witch-layers.webp)
 

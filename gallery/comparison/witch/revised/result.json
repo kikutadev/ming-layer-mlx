@@ -1,0 +1,180 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "a2e2f9ba4ba3fa3a9c30de1f829f0c329710a1dacfcfe8bbecc974e784d8c5f5",
+  "prompt": "Decompose this image into 8 layers with the following specifications:\n\nNumber of layers: 8\nLayer 1: Hands. The two visible peach-colored hands and fingers gripping the staff and the open book, with their original finger contours.\nLayer 2: Staff. The complete slender brown and gold staff with its celestial star ornament and uninterrupted shaft behind the gripping fingers.\nLayer 3: Magic Book. The open brown leather-bound book with gold decoration and ivory pages, with the covers completed behind the fingertips.\nLayer 4: Headwear. The wide dark blue pointed witch hat with gold constellation embroidery and attached decorations.\nLayer 5: Hair. The long purple curls and flowing locks in their original positions around the face and cloak.\nLayer 6: Cloak. The dark navy constellation-embroidered cloak with its attached gold chains and gold-trimmed flowing panels.\nLayer 7: Remaining Character. The face, neck, white ruffled blouse and sleeves, red skirt, legs and brown boots in the original pose.\nLayer 8: Background. The ornate library interior, bookshelves, arched window, furniture, foreground decorations, rug and warm light.",
+  "num_layers": 8,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 10,
+    "solver": "euler"
+  },
+  "bucket": [
+    640,
+    416
+  ],
+  "vision_s": 1.3993694577366114,
+  "vision_peak_gib": 1.5475201718509197,
+  "llm_streaming": true,
+  "llm_s": 3.908910166937858,
+  "llm_peak_gib": 1.1119271479547024,
+  "connector_streaming": true,
+  "connector_s": 1.476078915875405,
+  "connector_peak_gib": 0.3604874927550554,
+  "dit_load_s": 0.007772834040224552,
+  "dit_load_peak_gib": 0.029339922592043877,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.029339922592043877,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "solver": "euler",
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    79.27167008258402,
+    66.31968174967915,
+    71.11915887519717,
+    58.88397233327851,
+    63.68977775005624,
+    67.74562108283862,
+    69.45127274980769,
+    56.476358958054334,
+    71.15304599981755,
+    82.05986720928922,
+    73.30694200005382,
+    0.004006583243608475
+  ],
+  "dit_peak_gib": 1.1441217847168446,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.024380258413461538
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.018306790865384615
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.015027794471153846
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.04763746995192308
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.06917818509615385
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.3744365985576923
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 0.2214092548076923
+    },
+    {
+      "size": [
+        416,
+        640
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 3.867348624859005,
+  "decode_peak_gib": 1.0961804408580065,
+  "total_s": 770.9478612090461
+}
