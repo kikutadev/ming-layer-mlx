@@ -49,9 +49,11 @@ impl Checkpoint {
             n2: get("attention_norm2.weight", &[DIM])?,
             n3: get("ffn_norm1.weight", &[DIM])?,
             n4: get("ffn_norm2.weight", &[DIM])?,
-            w1: get("feed_forward.w1.weight", &[FF, DIM])?,
+            gate: GateUp::Split(
+                get("feed_forward.w1.weight", &[FF, DIM])?,
+                get("feed_forward.w3.weight", &[FF, DIM])?,
+            ),
             w2: get("feed_forward.w2.weight", &[DIM, FF])?,
-            w3: get("feed_forward.w3.weight", &[FF, DIM])?,
             modulation: if modulation {
                 Some((
                     get("adaLN_modulation.0.weight", &[4 * DIM, 256])?,
@@ -73,10 +75,14 @@ pub struct Block {
     n2: Array,
     n3: Array,
     n4: Array,
-    w1: Array,
+    gate: GateUp,
     w2: Array,
-    w3: Array,
     modulation: Option<(Array, Array)>,
+}
+
+enum GateUp {
+    Split(Array, Array),
+    Packed(Array),
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -119,11 +125,23 @@ fn rope(x: &Array, cos: &Array, sin: &Array) -> Result<Array> {
 }
 
 impl Block {
+    pub fn fuse_ffn(&mut self) -> Result<()> {
+        if let GateUp::Split(w1, w3) = &self.gate {
+            let packed = ops::concatenate(&[w1, w3], 0)?;
+            packed.eval()?;
+            self.gate = GateUp::Packed(packed);
+        }
+        Ok(())
+    }
     pub fn materialize(&self) -> Result<()> {
         let mut tensors = vec![
             &self.qkv, &self.out, &self.qn, &self.kn, &self.n1, &self.n2, &self.n3, &self.n4,
-            &self.w1, &self.w2, &self.w3,
+            &self.w2,
         ];
+        match &self.gate {
+            GateUp::Split(a, b) => tensors.extend([a, b]),
+            GateUp::Packed(p) => tensors.push(p),
+        }
         if let Some((w, b)) = &self.modulation {
             tensors.extend([w, b]);
         }
@@ -214,8 +232,14 @@ impl Block {
 
     fn ffn(&self, x: &Array, chunk: i32) -> Result<Array> {
         let f = |a: &Array| -> Result<Array> {
-            let gate = nn::silu(linear(a, &self.w1)?)?;
-            linear(&gate.multiply(linear(a, &self.w3)?)?, &self.w2)
+            let (gate, up) = match &self.gate {
+                GateUp::Packed(w) => {
+                    let p = linear(a, w)?;
+                    (p.try_index((.., .., ..FF))?, p.try_index((.., .., FF..))?)
+                }
+                GateUp::Split(w1, w3) => (linear(a, w1)?, linear(a, w3)?),
+            };
+            linear(&nn::silu(gate)?.multiply(up)?, &self.w2)
         };
         let l = x.shape()[1];
         if chunk == 0 || l <= chunk {
@@ -267,7 +291,7 @@ impl Block {
             ad.shape() == [b, 256] && ad.dtype() == Dtype::Bfloat16,
             "invalid timestep modulation"
         );
-        let m = linear(ad, modw)?.add(modb)?.reshape(&[b, 1, 4 * DIM])?;
+        let m = ops::addmm(modb, ad, modw.transpose()?, None, None)?.reshape(&[b, 1, 4 * DIM])?;
         let one = Array::from_f32(1.).as_dtype(Dtype::Bfloat16)?;
         let sm = m.try_index((.., .., ..DIM))?.add(&one)?;
         let gm = ops::tanh(m.try_index((.., .., DIM..2 * DIM))?)?;

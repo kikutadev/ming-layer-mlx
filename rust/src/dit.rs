@@ -1,5 +1,5 @@
 //! Complete native BF16 DiT graph, from conditioned latents to Euler updates.
-use crate::{Block, Checkpoint, D, DIM, Kernels, Schedule, linear, norm};
+use crate::{Block, Checkpoint, D, DIM, Kernels, Schedule, norm};
 use anyhow::{Result, ensure};
 use mlx_rs::{Array, Dtype, fast, nn, ops, ops::indexing::TryIndexOp};
 
@@ -15,7 +15,7 @@ impl Linear {
         })
     }
     fn forward(&self, x: &Array) -> Result<Array> {
-        Ok(linear(x, &self.w)?.add(&self.b)?)
+        Ok(ops::addmm(&self.b, x, self.w.transpose()?, None, None)?)
     }
     fn materialize(&self) -> Result<()> {
         Ok(mlx_rs::transforms::eval([&self.w, &self.b])?)
@@ -35,26 +35,34 @@ struct Layout {
 fn round32(n: i32) -> i32 {
     (32 - n % 32) % 32
 }
+// Canonical FP32 RoPE coefficients for the published checkpoint's position
+// ranges. Generated from the reference NumPy implementation; no Python or
+// runtime trigonometric library dependency, and no learned weights.
+const ROPE_TABLE: &[u8; 2818048] = include_bytes!("rope_tables.bin");
+const AXIS_WIDTHS: [usize; 3] = [16, 24, 24];
+const AXIS_LENGTHS: [usize; 3] = [20480, 512, 512];
 fn rotary(positions: &[[i32; 3]]) -> Result<(Array, Array)> {
     let mut c = Vec::with_capacity(positions.len() * 64);
     let mut s = Vec::with_capacity(positions.len() * 64);
-    let freqs = [32, 48, 48].map(|d| {
-        (0..d / 2)
-            .map(|j| 1.0f64 / 256.0f64.powf((2 * j) as f64 / d as f64))
-            .collect::<Vec<_>>()
-    });
     for p in positions {
+        let mut offset = 0;
         for axis in 0..3 {
-            for f in &freqs[axis] {
-                let a = (p[axis] as f64 * f) as f32;
-                c.push(a.cos());
-                s.push(a.sin());
+            let row = usize::try_from(p[axis])?;
+            let width = AXIS_WIDTHS[axis];
+            let len = AXIS_LENGTHS[axis];
+            ensure!(row < len, "RoPE position exceeds checkpoint axis {axis}");
+            let start = offset + row * width * 8;
+            for pair in ROPE_TABLE[start..start + width * 8].chunks_exact(8) {
+                c.push(f32::from_le_bytes(pair[..4].try_into()?));
+                s.push(f32::from_le_bytes(pair[4..].try_into()?));
             }
+            offset += len * width * 8;
         }
     }
     let shape = [i32::try_from(positions.len())?, D / 2];
     Ok((Array::from_slice(&c, &shape), Array::from_slice(&s, &shape)))
 }
+
 impl Layout {
     fn new(h: i32, w: i32, frames: i32, cap: i32) -> Result<Self> {
         ensure!(
@@ -108,7 +116,7 @@ pub struct Denoiser {
 }
 impl Denoiser {
     pub fn load(cp: &Checkpoint) -> Result<Self> {
-        let m = Self {
+        let mut m = Self {
             image: Linear::load(cp, "x_embedder", DIM, 64)?,
             image_pad: cp.take("x_pad_token", &[1, DIM])?,
             caption: Linear::load(cp, "cap_embedder.1", DIM, 2560)?,
@@ -138,15 +146,19 @@ impl Denoiser {
             layer.materialize()?;
         }
         mlx_rs::transforms::eval([&m.image_pad, &m.caption_norm, &m.cap_pad])?;
-        for b in m.noise.iter().chain(&m.context).chain(&m.joint) {
+        for b in m.noise.iter_mut().chain(&mut m.context).chain(&mut m.joint) {
+            b.fuse_ffn()?;
             b.materialize()?;
         }
         Ok(m)
     }
     fn time(&self, t: f32) -> Result<Array> {
         let a = Array::arange::<i32, f32>(Some(0), 128, None)?;
-        let freq = ops::exp(a.multiply(Array::from_f32(-10000f32.ln() / 128.))?)?;
-        let angle = freq.multiply(Array::from_f32(t * 1000.))?;
+        let freq = ops::exp(
+            a.multiply(Array::from_f32(-10000f32.ln()))?
+                .divide(Array::from_f32(128.))?,
+        )?;
+        let angle = freq.multiply(Array::from_f32(t).multiply(Array::from_f32(1000.))?)?;
         let x = ops::concatenate(&[ops::cos(&angle)?, ops::sin(&angle)?], 0)?
             .reshape(&[1, 256])?
             .as_dtype(Dtype::Bfloat16)?;
@@ -259,6 +271,7 @@ impl Denoiser {
         s: Schedule,
         batched: bool,
         mut on_step: impl FnMut(usize, &Array) -> Result<()>,
+        mut trace: impl FnMut(&str, &Array) -> Result<()>,
     ) -> Result<Array> {
         s.validate()?;
         ensure!(
@@ -289,6 +302,8 @@ impl Denoiser {
             "updates must be in 1..steps"
         );
         let layout = Layout::new(h, w, f + 1, cond.shape()[1] + cond2.shape()[1])?;
+        trace("joint_cos", &layout.joint_cos)?;
+        trace("joint_sin", &layout.joint_sin)?;
         let pos = self.context(cond, cond2, &layout, s)?;
         let neg = self.context(
             &Array::zeros::<f32>(cond.shape())?.as_dtype(cond.dtype())?,
@@ -296,10 +311,17 @@ impl Denoiser {
             &layout,
             s,
         )?;
+        trace("ctx_pos", &pos)?;
+        trace("ctx_neg", &neg)?;
         let mut z = noise.clone();
         for i in 0..updates {
-            let ad = self.time((1000. - sigmas[i] * 1000.) / 1000.)?;
+            let timestep = sigmas[i] * 1000.;
+            let ad = self.time(((1000.0f64 - f64::from(timestep)) / 1000.0) as f32)?;
             let img = self.image(&z, reference, &ad, &layout, s)?;
+            if i == 0 {
+                trace("adaln", &ad)?;
+                trace("image", &img)?;
+            }
             let mut branches = [
                 ops::concatenate(&[&img, &pos], 1)?,
                 ops::concatenate(&[&img, &neg], 1)?,
@@ -307,7 +329,7 @@ impl Denoiser {
             let (p, n) = if batched {
                 let ad2 = ops::concatenate(&[&ad, &ad], 0)?;
                 let mut u = ops::concatenate(&branches, 0)?;
-                for b in &self.joint {
+                for (j, b) in self.joint.iter().enumerate() {
                     u = b.forward(
                         &u,
                         Some(&ad2),
@@ -317,6 +339,9 @@ impl Denoiser {
                         Some(&self.kernels),
                     )?;
                     u.eval()?;
+                    if i == 0 && (j == 0 || j == 29) {
+                        trace(if j == 0 { "joint_first" } else { "joint_last" }, &u)?;
+                    }
                 }
                 let out = self.finish(&u, &ad2, &[2, 16, f, h, w])?;
                 (
@@ -342,6 +367,10 @@ impl Denoiser {
                     self.finish(&branches[1], &ad, noise.shape())?,
                 )
             };
+            if i == 0 {
+                trace("positive", &p)?;
+                trace("negative", &n)?;
+            }
             let v = p.add(p.subtract(&n)?.multiply(Array::from_f32(cfg))?)?;
             z = z.add(v.multiply(Array::from_f32(sigmas[i] - sigmas[i + 1]))?)?;
             z.eval()?;
@@ -370,9 +399,32 @@ mod tests {
     fn schedule() {
         let s = schedule_sigmas(12).unwrap();
         assert_eq!(s.len(), 13);
-        assert_eq!(s[0], 1.);
-        assert_eq!(s[1], 0.9836066);
-        assert_eq!(&s[11..], &[0., 0.]);
+        let expected = [
+            0x3f800000, 0x3f7bcda4, 0x3f76db6e, 0x3f70f0f1, 0x3f69bd38, 0x3f60c7ce, 0x3f555555,
+            0x3f46318c, 0x3f313b14, 0x3f124925, 0x3ec00000, 0, 0,
+        ];
+        assert_eq!(s.iter().map(|x| x.to_bits()).collect::<Vec<_>>(), expected);
+        let times = [
+            0x447a0000, 0x4475e6d2, 0x44711249, 0x446b4b4b, 0x446442c9, 0x445b831f, 0x44505555,
+            0x44418c63, 0x442d13b2, 0x440edb6e, 0x43bb8000, 0,
+        ];
+        assert_eq!(
+            s[..12]
+                .iter()
+                .map(|x| (x * 1000.).to_bits())
+                .collect::<Vec<_>>(),
+            times
+        );
         assert!(s.windows(2).all(|w| w[0] >= w[1]));
+    }
+    #[test]
+    fn rotary_range() -> Result<()> {
+        let (c, s) = rotary(&[[0, 0, 0], [20479, 511, 511]])?;
+        assert_eq!(c.shape(), [2, 64]);
+        assert_eq!(s.shape(), [2, 64]);
+        assert!(rotary(&[[20480, 0, 0]]).is_err());
+        assert!(rotary(&[[0, 512, 0]]).is_err());
+        assert!(rotary(&[[0, 0, -1]]).is_err());
+        Ok(())
     }
 }

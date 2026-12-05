@@ -8,8 +8,8 @@ use std::{path::Path, time::Instant};
 fn main() -> Result<()> {
     let a = std::env::args().skip(1).collect::<Vec<_>>();
     ensure!(
-        a.len() == 8,
-        "usage: ming-dit CHECKPOINT INPUT OUTPUT STEPS UPDATES CFG HEAD_CHUNK FFN_CHUNK"
+        (8..=9).contains(&a.len()),
+        "usage: ming-dit CHECKPOINT INPUT OUTPUT STEPS UPDATES CFG HEAD_CHUNK FFN_CHUNK [TRACE_DIRECTORY]"
     );
     let steps: usize = a[3].parse()?;
     let updates: usize = a[4].parse()?;
@@ -21,6 +21,10 @@ fn main() -> Result<()> {
     schedule.validate()?;
     let out = Path::new(&a[2]);
     ensure!(!out.exists(), "output exists");
+    let trace_dir = a.get(8).map(Path::new);
+    if let Some(p) = trace_dir {
+        std::fs::create_dir(p)?;
+    }
     unsafe {
         Device::set_default(&Device::gpu())?;
     }
@@ -63,13 +67,23 @@ fn main() -> Result<()> {
             eprintln!("update {i}: {dt:.3}s");
             Ok(())
         },
+        |name, value| {
+            if let Some(dir) = trace_dir {
+                Array::save_safetensors(
+                    [(name, value)],
+                    None,
+                    dir.join(format!("{name}.safetensors")),
+                )?;
+            }
+            Ok(())
+        },
     )?;
     let elapsed = start.elapsed().as_secs_f64();
     let peak = memory::peak_memory()?;
     Array::save_safetensors([("latent", &result)], None, out)?;
     println!(
         "{}",
-        json!({"schedule_steps":steps,"updates":updates,"cfg":cfg,"batch_cfg":true,"shape":result.shape(),"load_s":load_s,"load_peak_bytes":load_peak,"update_s":times,"elapsed_s":elapsed,"peak_bytes":peak})
+        json!({"schedule_steps":steps,"updates":updates,"cfg":cfg,"batch_cfg":true,"trace":trace_dir.is_some(),"shape":result.shape(),"load_s":load_s,"load_peak_bytes":load_peak,"update_s":times,"elapsed_s":elapsed,"peak_bytes":peak})
     );
     Ok(())
 }

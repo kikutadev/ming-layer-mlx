@@ -34,10 +34,13 @@ fn main() -> Result<()> {
     mlx_rs::transforms::eval([x, ad, cos, sin])?;
     let cp = Checkpoint::open(Path::new(&a[0]))?;
     let load = Instant::now();
-    let stack = (0..blocks)
+    let mut stack = (0..blocks)
         .map(|i| cp.block(i))
         .collect::<Result<Vec<_>>>()?;
-    for block in &stack {
+    for block in &mut stack {
+        if schedule.ffn_chunk == 0 {
+            block.fuse_ffn()?;
+        }
         block.materialize()?;
     }
     drop(cp);

@@ -1,0 +1,338 @@
+{
+  "scope": "Same 544x448 six-layer official poster, shared prepared conditions/reference/noise, 12-step schedule, seed 42, CFG 2; first effective update only. Native and Python both MLX core 0.32.2. Resident fused projections, full heads and FFN. Timing samples were separate, not an alternating repeated benchmark.",
+  "source": {
+    "source_sha256": "be43b60d6472189242a607883756cf3cf72eeb92364c1a5f8dbe33e2f7d1e9ef",
+    "run": "gallery-poster-6-bf16-512-s42",
+    "bucket": [
+      544,
+      448
+    ],
+    "layers": 6,
+    "steps": 12,
+    "seed": 42,
+    "cfg": 2.0,
+    "mlx_version": "0.32.2"
+  },
+  "before_canonical_rope": {
+    "joint_cos": {
+      "shape": [
+        8832,
+        64
+      ],
+      "exact": false,
+      "relative_rmse": 1.8481687291682647e-08,
+      "mae": 4.537569875395775e-09,
+      "max_abs": 5.960464477539063e-08,
+      "finite": true
+    },
+    "joint_sin": {
+      "shape": [
+        8832,
+        64
+      ],
+      "exact": false,
+      "relative_rmse": 2.8513790439887998e-08,
+      "mae": 5.22455190221649e-09,
+      "max_abs": 5.960464477539063e-08,
+      "finite": true
+    },
+    "ctx_pos": {
+      "shape": [
+        1,
+        1216,
+        3840
+      ],
+      "exact": false,
+      "relative_rmse": 0.0008802924421615899,
+      "mae": 0.0007423364440910518,
+      "max_abs": 8.0,
+      "finite": true
+    },
+    "ctx_neg": {
+      "shape": [
+        1,
+        1216,
+        3840
+      ],
+      "exact": false,
+      "relative_rmse": 0.0006057749851606786,
+      "mae": 0.00028823548927903175,
+      "max_abs": 4.0,
+      "finite": true
+    },
+    "adaln": {
+      "shape": [
+        1,
+        256
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "image": {
+      "shape": [
+        1,
+        7616,
+        3840
+      ],
+      "exact": false,
+      "relative_rmse": 5.6472199503332376e-05,
+      "mae": 6.107101171437535e-07,
+      "max_abs": 1.0,
+      "finite": true
+    },
+    "joint_first": {
+      "shape": [
+        2,
+        8832,
+        3840
+      ],
+      "exact": false,
+      "relative_rmse": 0.0007014084840193391,
+      "mae": 0.00010105804540216923,
+      "max_abs": 8.0,
+      "finite": true
+    },
+    "joint_last": {
+      "shape": [
+        2,
+        8832,
+        3840
+      ],
+      "exact": false,
+      "relative_rmse": 0.009717958979308605,
+      "mae": 0.23065902292728424,
+      "max_abs": 736.0,
+      "finite": true
+    },
+    "positive": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": false,
+      "relative_rmse": 0.00611595343798399,
+      "mae": 0.004688035696744919,
+      "max_abs": 0.1171875,
+      "finite": true
+    },
+    "negative": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": false,
+      "relative_rmse": 0.007862579077482224,
+      "mae": 0.006165446247905493,
+      "max_abs": 0.234375,
+      "finite": true
+    },
+    "latent": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": false,
+      "relative_rmse": 0.0004929698770865798,
+      "mae": 0.0003369023615960032,
+      "max_abs": 0.007428273558616638,
+      "finite": true
+    }
+  },
+  "diagnostic_identical_rope": {
+    "joint_cos": {
+      "shape": [
+        8832,
+        64
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "joint_sin": {
+      "shape": [
+        8832,
+        64
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "ctx_pos": {
+      "shape": [
+        1,
+        1216,
+        3840
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "ctx_neg": {
+      "shape": [
+        1,
+        1216,
+        3840
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "adaln": {
+      "shape": [
+        1,
+        256
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "image": {
+      "shape": [
+        1,
+        7616,
+        3840
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "joint_first": {
+      "shape": [
+        2,
+        8832,
+        3840
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "joint_last": {
+      "shape": [
+        2,
+        8832,
+        3840
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "positive": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "negative": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    },
+    "latent": {
+      "shape": [
+        1,
+        16,
+        7,
+        68,
+        56
+      ],
+      "exact": true,
+      "relative_rmse": 0.0,
+      "mae": 0.0,
+      "max_abs": 0.0,
+      "finite": true
+    }
+  },
+  "native_canonical_rope": {
+    "elapsed_s": 38.722756625,
+    "load_s": 2.7040595,
+    "peak_bytes": 15119738502,
+    "load_peak_bytes": 17667975296,
+    "exact": true,
+    "shape": [
+      1,
+      16,
+      7,
+      68,
+      56
+    ]
+  },
+  "python_reference": {
+    "elapsed_s": 38.19914662512019,
+    "peak_bytes": 15148066450,
+    "load_s": 2.0874776667915285,
+    "exact": true,
+    "shape": [
+      1,
+      16,
+      7,
+      68,
+      56
+    ]
+  },
+  "native_pre_fix_measurements_s": [
+    73.754474875,
+    40.253161875
+  ],
+  "note": "Second pre-fix measurement had tracing enabled. Timing variability is substantial; no definitive language speedup is claimed.",
+  "rope_table": {
+    "bytes": 2818048,
+    "sha256": "f90795eb95c73dde7edc90a13b67548f653a7ef40454df2c0884125bbbb870aa",
+    "numpy": "2.2.6",
+    "axes_dims": [
+      32,
+      48,
+      48
+    ],
+    "axes_lens": [
+      20480,
+      512,
+      512
+    ],
+    "theta": 256.0
+  }
+}

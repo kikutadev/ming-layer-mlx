@@ -50,4 +50,8 @@ rust/target/release/ming-dit \
 
 Arguments are schedule steps, executed nonzero updates, CFG, head chunk, and FFN chunk. A chunk of zero uses the full dimension. For the standard 12-step schedule, 11 nonzero updates constitute the full denoising pass. Output is a full latent tensor, not a decoded image. The executable never launches Python.
 
-See [the initial benchmark report](../docs/benchmarks/rust-native-initial.json) for measured errors and timings. The full graph is not yet bit-identical, nor faster than the Python reference; no production defaults have changed.
+See [the initial benchmark report](../docs/benchmarks/rust-native-initial.json) for measured errors and timings. The subsequent [DiT parity report](../docs/benchmarks/rust-dit-parity.json) establishes bit-identical first-update latents on the official six-layer poster with the native canonical rotary tables. Full generation and speed superiority remain unverified; no production defaults have changed.
+
+The canonical rotary coefficients are embedded in the binary (2,818,048 bytes; fixed model position ranges). They are deterministic reference constants, not model weights. The regeneration tool is `tools/generate_rust_rope_tables.py`; the checked-in SHA-256 in the parity report is authoritative because NumPy trigonometric rounding can vary across platforms. The normal native executable does not require NumPy or Python.
+
+For diagnostic stage comparisons, append a new trace directory to the `ming-dit` command, then run `python tools/compare_rust_dit_stages.py INPUT TRACE_DIRECTORY NATIVE_LATENT --out REPORT`. Trace mode is not a performance benchmark.
