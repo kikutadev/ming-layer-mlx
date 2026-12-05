@@ -1,90 +1,5 @@
 [
   {
-    "id": "witch",
-    "title": "星読みの魔女：手・杖・影・背景",
-    "source": "witch/mlx/original.png",
-    "columns": [
-      {
-        "label": "原画",
-        "path": "witch/mlx/original.png"
-      },
-      {
-        "label": "公式CUDA版（未取得）",
-        "kind": "missing"
-      },
-      {
-        "label": "MLX・元の7層（512）",
-        "base": "witch/mlx/",
-        "kind": "mlx"
-      },
-      {
-        "label": "MLX・修正8層（512）",
-        "base": "witch/revised/",
-        "kind": "mlx"
-      }
-    ],
-    "parts": [
-      {
-        "label": "杖",
-        "files": [
-          "layer-01.png",
-          "layer-02.png"
-        ]
-      },
-      {
-        "label": "本",
-        "files": [
-          "layer-02.png",
-          "layer-03.png"
-        ]
-      },
-      {
-        "label": "帽子",
-        "files": [
-          "layer-03.png",
-          "layer-04.png"
-        ]
-      },
-      {
-        "label": "髪",
-        "files": [
-          "layer-04.png",
-          "layer-05.png"
-        ]
-      },
-      {
-        "label": "マント",
-        "files": [
-          "layer-05.png",
-          "layer-06.png"
-        ]
-      },
-      {
-        "label": "手・人体（修正版は手と袖）",
-        "files": [
-          "layer-06.png",
-          "layer-01.png"
-        ]
-      },
-      {
-        "label": "背景",
-        "files": [
-          "layer-07.png",
-          "layer-08.png"
-        ]
-      },
-      {
-        "label": "再合成",
-        "files": [
-          "composite.png",
-          "composite.png"
-        ]
-      }
-    ],
-    "note": "同一原画、512バケット、seed 42、12ステップ、CFG 2。7層と8層は指示が異なる。公式Spaceへの7層の同条件リクエストは無料GPU枠不足（280秒要求 / 107秒残）で拒否され、出力なし。",
-    "reference": "https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer"
-  },
-  {
     "id": "rigging",
     "title": "公式キャラクター：11層",
     "source": "rigging/mlx/original.png",
@@ -340,5 +255,86 @@
     ],
     "reference": "https://github.com/inclusionAI/Ming-Image/blob/041945f5c36d20cbf0fc6debc0a810a747e19644/assets/layer_samples/bbox_decomposition.webp",
     "note": "公式と同じ入力画素・プロンプトでMLXを実行。公式側は公開モンタージュから切り出したRGB表示画像（生RGBA、実際のseed・実行時間は未取得）。MLX側は実際のRGBA PNG。"
+  },
+  {
+    "id": "witch",
+    "title": "星読みの魔女：手・杖・影・背景",
+    "source": "witch/mlx/original.png",
+    "columns": [
+      {
+        "label": "原画",
+        "path": "witch/mlx/original.png"
+      },
+      {
+        "label": "MLX・元の7層（512）",
+        "base": "witch/mlx/",
+        "kind": "mlx"
+      },
+      {
+        "label": "MLX・修正8層（512）",
+        "base": "witch/revised/",
+        "kind": "mlx"
+      }
+    ],
+    "parts": [
+      {
+        "label": "杖",
+        "files": [
+          "layer-01.png",
+          "layer-02.png"
+        ]
+      },
+      {
+        "label": "本",
+        "files": [
+          "layer-02.png",
+          "layer-03.png"
+        ]
+      },
+      {
+        "label": "帽子",
+        "files": [
+          "layer-03.png",
+          "layer-04.png"
+        ]
+      },
+      {
+        "label": "髪",
+        "files": [
+          "layer-04.png",
+          "layer-05.png"
+        ]
+      },
+      {
+        "label": "マント",
+        "files": [
+          "layer-05.png",
+          "layer-06.png"
+        ]
+      },
+      {
+        "label": "手・人体（修正版は手と袖）",
+        "files": [
+          "layer-06.png",
+          "layer-01.png"
+        ]
+      },
+      {
+        "label": "背景",
+        "files": [
+          "layer-07.png",
+          "layer-08.png"
+        ]
+      },
+      {
+        "label": "再合成",
+        "files": [
+          "composite.png",
+          "composite.png"
+        ]
+      }
+    ],
+    "note": "同一原画、512バケット、seed 42、12ステップ、CFG 2。7層と8層は指示が異なる。MLX内の比較。",
+    "reference": "https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer"
   }
 ]
