@@ -1,0 +1,273 @@
+{
+  "scope": "Actual cafe source and three-layer instruction; reference image resize only, native vision, tokenizer, positions, Q8 MoE, connector. Component runs are separate process samples with variable loading times; no complete generation or speed superiority claim.",
+  "source": {
+    "grid": [
+      1,
+      38,
+      58
+    ],
+    "n_text": 754,
+    "source_sha256": "d0cfbd280e508571e1e57cab64111d94a844399e857e1b2e1cfeddc3e56faa20",
+    "prompt": "Decompose this image into 3 layers with the following specifications:\n\nNumber of layers: 3\nLayer 1: Front Hair. The chestnut brown bangs and all hair strands overlapping the forehead, cheeks, neck and front of the shoulders. Preserve individual fine wisps and the original warm highlights. Transparent everywhere else.\nLayer 2: Character Base. The complete seated woman including face, both eyes, eyebrows, mouth, ears, neck, clothing, arms, hands and hair behind the face, excluding the front hair. Reconstruct the hidden forehead and facial skin under the bangs naturally and keep the original drawing style. Transparent outside the character.\nLayer 3: Background. The complete rainy cafe interior including the window, wooden furniture, table, porcelain coffee cup and lights. Reconstruct the area occluded by the woman. No character."
+  },
+  "initial_llm_comparison": {
+    "5": {
+      "shape": [
+        1,
+        1012,
+        2048
+      ],
+      "exact": false,
+      "max_abs": 0.25,
+      "relative_rmse": 0.0004392715054564178
+    },
+    "20": {
+      "shape": [
+        1,
+        1012,
+        2048
+      ],
+      "exact": false,
+      "max_abs": 9.625,
+      "relative_rmse": 0.10397744923830032
+    },
+    "12": {
+      "shape": [
+        1,
+        1012,
+        2048
+      ],
+      "exact": false,
+      "max_abs": 64.0,
+      "relative_rmse": 0.008047662675380707
+    }
+  },
+  "initial_stage_comparison": {
+    "input": {
+      "exact": true,
+      "max": 0.0,
+      "rmse": 0.0
+    },
+    "cos": {
+      "exact": true,
+      "max": 0.0,
+      "rmse": 0.0
+    },
+    "sin": {
+      "exact": true,
+      "max": 0.0,
+      "rmse": 0.0
+    },
+    "1": {
+      "exact": true,
+      "max": 0.0,
+      "rmse": 0.0
+    },
+    "2": {
+      "exact": false,
+      "max": 0.00390625,
+      "rmse": 2.3277526395304449e-07
+    },
+    "3": {
+      "exact": false,
+      "max": 0.125,
+      "rmse": 7.27070655557327e-05
+    },
+    "4": {
+      "exact": false,
+      "max": 0.158203125,
+      "rmse": 0.00023655418772250414
+    },
+    "5": {
+      "exact": false,
+      "max": 0.25,
+      "rmse": 0.0004392715054564178
+    },
+    "6": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.002696395618841052
+    },
+    "7": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.002875046106055379
+    },
+    "8": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.0032940413802862167
+    },
+    "9": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.003889594692736864
+    },
+    "10": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.004884371068328619
+    },
+    "11": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.006214648485183716
+    },
+    "12": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.008047662675380707
+    },
+    "13": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.01042747963219881
+    },
+    "14": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.013437331654131413
+    },
+    "15": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.017939774319529533
+    },
+    "16": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.021588847041130066
+    },
+    "17": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.027487320825457573
+    },
+    "18": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.032147470861673355
+    },
+    "19": {
+      "exact": false,
+      "max": 64.0,
+      "rmse": 0.037765614688396454
+    },
+    "20": {
+      "exact": false,
+      "max": 9.625,
+      "rmse": 0.10397744923830032
+    }
+  },
+  "corrected_llm_comparison": {
+    "5": {
+      "shape": [
+        1,
+        1012,
+        2048
+      ],
+      "exact": true,
+      "max_abs": 0.0,
+      "relative_rmse": 0.0
+    },
+    "20": {
+      "shape": [
+        1,
+        1012,
+        2048
+      ],
+      "exact": true,
+      "max_abs": 0.0,
+      "relative_rmse": 0.0
+    },
+    "12": {
+      "shape": [
+        1,
+        1012,
+        2048
+      ],
+      "exact": true,
+      "max_abs": 0.0,
+      "relative_rmse": 0.0
+    }
+  },
+  "python_llm": {
+    "tokens": 1012,
+    "seconds": 4.571851124987006,
+    "peak_bytes": 1173310590
+  },
+  "native_llm": {
+    "peak_bytes": 1178253500,
+    "seconds": 5.9870213329999995,
+    "tokens": 1012
+  },
+  "tokenizer_and_llm": {
+    "5": true,
+    "20": true,
+    "12": true
+  },
+  "native_conditioning": {
+    "cond2": true,
+    "cond": true
+  },
+  "reproduction": {
+    "source_sha256": "d0cfbd280e508571e1e57cab64111d94a844399e857e1b2e1cfeddc3e56faa20",
+    "run": "cafe-3-bf16-512-s42",
+    "scope": "Conditioning from reference-resized RGB, not raw-image resizing or generation.",
+    "vision_s": 3.4741497919894755,
+    "vision_peak_gib": 1.5475201718509197,
+    "llm_streaming": true,
+    "llm_s": 5.302314416971058,
+    "llm_peak_gib": 1.0927306395024061,
+    "connector_streaming": true,
+    "connector_s": 1.6462589581497014,
+    "connector_peak_gib": 0.3596635181456804,
+    "ming-vision": {
+      "grid": [
+        1,
+        38,
+        58
+      ],
+      "peak_bytes": 1650769168,
+      "seconds": 3.933831583,
+      "shape": [
+        551,
+        2048
+      ]
+    },
+    "ming-llm": {
+      "peak_bytes": 1178249452,
+      "seconds": 4.178211667,
+      "tokens": 1012
+    },
+    "ming-connector": {
+      "cond2_shape": [
+        1,
+        754,
+        3840
+      ],
+      "cond_shape": [
+        1,
+        256,
+        2560
+      ],
+      "peak_bytes": 2765678592,
+      "seconds": 5.28143025
+    },
+    "hidden_exact": {
+      "5": true,
+      "12": true,
+      "20": true
+    },
+    "condition_exact": {
+      "cond": true,
+      "cond2": true
+    }
+  },
+  "rope_table": {
+    "bytes": 8388608,
+    "sha256": "229b7ff13ea249811aa287e959cf71260f3b20a728c8317fce063d20c0126348",
+    "numpy": "2.2.6"
+  },
+  "root_cause": "FP32 sigmoid in the native MLX build differs from the Python wheel by up to one float32 ULP on matched router logits; explicit stable exp/div/select formula restores reference rounding. Routed expert outputs, routing indices and shared experts were exact on the first MoE layer before correction."
+}

@@ -1,6 +1,6 @@
 # Ming native runtime (development)
 
-Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. The VAE, vision encoder and connector run natively. Q8 MoE hidden-state generation, tokenization, source image resizing and seeded initial noise still use reference inputs during parity checks.
+Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. The VAE, vision encoder, Q8 MoE, tokenizer and connector run natively. Source image resizing and seeded initial noise still use reference inputs during parity checks.
 
 ## Build and test
 
@@ -83,3 +83,20 @@ rust/target/release/ming-connector weights/official HIDDEN.safetensors condition
 ```
 
 Vision input must already have the reference processor resize geometry (both dimensions divisible by 28). Connector input contains BF16 hidden states keyed by 5, 12, and 20, with the prompt length supplied separately; the 256 query rows follow the prompt start token. These are component commands, not yet a complete image-to-layers runtime. See [measured parity](../docs/benchmarks/rust-vision-connector-parity.json).
+
+## Native Q8 MLLM
+
+```sh
+rust/target/release/ming-llm weights vision.safetensors metadata.json hidden.safetensors
+rust/target/release/ming-connector weights/official hidden.safetensors conditions.safetensors N_TEXT
+```
+
+The metadata JSON contains the vision grid [1, H/14, W/14] and the original prompt. The vision file contains `image_embeds`. The tokenizer is loaded directly from `weights/official/tokenizer.json`; no precomputed token IDs are needed. An optional input `ids` tensor and metadata `n_text` are checked against the native tokenizer if present. The optional final argument `trace` exports diagnostic per-layer tensors and first-MoE intermediates, not suitable for latency measurements.
+
+Reproduce the complete native conditioning parity check on the actual cafe input:
+```sh
+python tools/check_rust_conditioning.py gallery/cases/cafe-hair/original.png \
+  outputs/cafe-3-bf16-512-s42 --out outputs/conditioning-parity.json
+```
+
+See [measured conditioning parity](../docs/benchmarks/rust-conditioning-parity.json). The input resize remains reference-prepared. The native LLM rotary table can be regenerated with `tools/generate_rust_rope_tables.py --llm` and NumPy 2.2.6.

@@ -5,11 +5,13 @@ use std::{collections::HashMap, path::Path};
 mod connector;
 mod dit;
 mod kernels;
+mod llm;
 mod vae;
 mod vision;
 pub use connector::Conditioner;
 pub use dit::{Denoiser, schedule_sigmas};
 pub use kernels::Kernels;
+pub use llm::{Llm, build_inputs};
 pub use vae::Vae;
 pub use vision::{Vision, pack_patches};
 

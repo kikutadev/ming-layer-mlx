@@ -14,12 +14,25 @@ import numpy as np
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
-    p.add_argument("--vision", action="store_true", help="generate the vision tower coefficients")
+    kind=p.add_mutually_exclusive_group()
+    kind.add_argument("--vision", action="store_true", help="generate the vision tower coefficients")
+    kind.add_argument("--llm", action="store_true", help="generate the Q8 MLLM coefficients")
     a = p.parse_args()
     if np.__version__ != "2.2.6":
         raise RuntimeError("Use the validated NumPy 2.2.6 for reproducible coefficients")
     if a.output.exists():
         raise FileExistsError(a.output)
+    if a.llm:
+        cfg = json.loads(Path("configs/mllm/config.json").read_text())["llm_config"]
+        rd = int(cfg["head_dim"] * cfg["partial_rotary_factor"])
+        assert rd == 64 and cfg["rope_theta"] == 600000
+        inv = 1.0 / (cfg["rope_theta"] ** (np.arange(0, rd, 2, dtype=np.int64).astype(np.float32) / rd))
+        angle = np.arange(32768, dtype=np.float32)[:, None] * inv[None]
+        pairs = np.stack([np.cos(angle), np.sin(angle)], axis=-1).astype("<f4")
+        with a.output.open("xb") as out:
+            out.write(pairs.tobytes())
+        print(a.output.stat().st_size, hashlib.sha256(a.output.read_bytes()).hexdigest())
+        return
     if a.vision:
         cfg = json.loads(Path("configs/mllm/config.json").read_text())["vision_config"]
         assert cfg["hidden_size"] // cfg["num_heads"] == 80
