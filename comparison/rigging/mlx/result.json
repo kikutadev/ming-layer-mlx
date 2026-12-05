@@ -1,0 +1,201 @@
+{
+  "model": "inclusionAI/Ming-Image-0.2-Design-Layer",
+  "source_revision": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec",
+  "llm": "Q8 shared MLLM",
+  "dit": "BF16 converted Layer",
+  "input_sha256": "0e4bf42e07a91509a5c658ba1e1d28819654e167f2ae292d211a35c802e094ad",
+  "prompt": "Decompose this image into 11 layers with the following specifications:\n\nNumber of layers: 11\nLayer 1: Front Hair. Brown front bangs and top hair covering the forehead and framing the upper face.\nLayer 2: Eyes. Large brown eyes with distinct irises, pupils, highlights, sclera, and simple upper eyelids.\nLayer 3: Eyebrows. Two short, gently curved dark brown eyebrows positioned above the respective eyes.\nLayer 4: Mouth. A small, simple curved dark line indicating a subtle smile centered on the lower face.\nLayer 5: Head (Source Base). Light peach skin base forming the face, ears, and neck, outlined in dark brown.\nLayer 6: Topwear. Light orange hoodie featuring a hood, dangling drawstrings, and a ribbed hem at the waist.\nLayer 7: Arms, Sleeves and Hands. Outstretched bare hands attached to outstretched light orange sleeves and cuffs.\nLayer 8: Bottomwear. Dark blue, short pleated skirt covering the waist and upper thigh area.\nLayer 9: Legs and Footwear (Both). Two unoccluded legs wearing white knee-high socks and reddish-brown flat shoes.\nLayer 10: Back Hair. Two rounded brown hair buns secured with dark hair ties positioned at the sides of the head.\nLayer 11: Background. Plain, solid light off-white backdrop with no visible gradients, shadows, or background symbols.",
+  "num_layers": 11,
+  "steps": 12,
+  "cfg": 2.0,
+  "seed": 42,
+  "resolution": 512,
+  "stage": "generated_pending_visual_qa",
+  "optimization": {
+    "dit_bits": null,
+    "fused_projections": false,
+    "cfg_batch": false,
+    "eval_interval": 1,
+    "trim_output": false,
+    "quant_execution": "packed",
+    "shared_image_refiner": true,
+    "trim_last_block": false,
+    "fp16_attention": false,
+    "fp16_projections": false,
+    "ffn_chunk": 2048,
+    "cfg_reuse": 1,
+    "skip_zero": true,
+    "block_cache_threshold": 0.0,
+    "block_cache_max_hits": 1,
+    "packed_qkv": false,
+    "fused_mod_norm": false,
+    "stream_dit": true,
+    "vae_tile_rows": 0,
+    "stream_refiners": true,
+    "vae_eval_resnets": true,
+    "block_cache_frame_guard": false,
+    "head_chunk": 10,
+    "solver": "euler"
+  },
+  "bucket": [
+    576,
+    416
+  ],
+  "vision_s": 1.3717921250499785,
+  "vision_peak_gib": 1.5506177060306072,
+  "llm_streaming": true,
+  "llm_s": 3.3836422921158373,
+  "llm_peak_gib": 1.1324661150574684,
+  "connector_streaming": true,
+  "connector_s": 1.2922012079507113,
+  "connector_peak_gib": 0.3613572437316179,
+  "dit_load_s": 0.008620500098913908,
+  "dit_load_peak_gib": 0.029858721420168877,
+  "fp16_attention_count": 0,
+  "dit_resident_gib": 0.029858721420168877,
+  "sampling_stats": {
+    "model_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cfg_refresh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "skipped_zero": [
+      12
+    ],
+    "start_step": 1,
+    "start_sigma": 1.0,
+    "solver": "euler",
+    "streamed_cfg_pair": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "step_s": [
+    116.69137812498957,
+    122.45744500029832,
+    126.14016704075038,
+    107.24714362528175,
+    110.0511050419882,
+    126.94279920915142,
+    78.22245929110795,
+    70.31181708397344,
+    76.3686569579877,
+    74.15620820783079,
+    68.76298770774156,
+    0.0013618748635053635
+  ],
+  "dit_peak_gib": 1.2716242261230946,
+  "checkpoint_step": 12,
+  "layers": [
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.029906183226495728
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.004615718482905983
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.0006134815705128205
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.0001252003205128205
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.043235844017094016
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.058410122863247864
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.045915130876068376
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.03429654113247863
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.060755542200854704
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 0.07199018429487179
+    },
+    {
+      "size": [
+        416,
+        576
+      ],
+      "alpha_coverage": 1.0
+    }
+  ],
+  "decode_s": 3.5768755842000246,
+  "decode_peak_gib": 1.010502340272069,
+  "total_s": 1087.7086112080142
+}
