@@ -4,17 +4,15 @@ Native Apple Silicon inference for **Ming-Image-0.2-Design-Layer**. Turn a flatt
 
 [Model weights on Hugging Face](https://huggingface.co/kikuta/Ming-Image-0.2-Design-Layer-MLX) · [Interactive gallery](https://kikutadev.github.io/ming-layer-mlx/) · [Official output comparison](https://kikutadev.github.io/ming-layer-mlx/comparison/) · [Performance](https://kikutadev.github.io/ming-layer-mlx/performance/)
 
-## Reproducing the original model's layer decomposition
+## Native layer decomposition
 
-**Character rigging — 11 native RGBA layers.** Front and back hair, eyes, eyebrows, mouth, face base, clothing, arms, legs and background are individually editable.
+![Actual MLX character decomposition into 11 editable RGBA layers](gallery/comparison/rigging/mlx-comparison.webp)
 
-| Official published result | Native MLX result |
-| --- | --- |
-| ![Official 11-layer character example](gallery/comparison/rigging/official/published.webp) | ![Actual MLX 11-layer output](gallery/comparison/rigging/mlx-comparison.webp) |
-| ![Official design poster](gallery/comparison/poster/official/published.webp) | ![Actual MLX design poster](gallery/comparison/poster/mlx-comparison.webp) |
-| ![Official bounding-box example](gallery/comparison/interior-bbox/official/published.webp) | ![Actual MLX bounding-box output](gallery/comparison/interior-bbox/mlx-comparison.webp) |
+Front and back hair, eyes, eyebrows, mouth, face base, clothing, arms, legs and background are individually editable.
 
-The three examples use matching source pixels and layer instructions. The left images are unchanged upstream previews; the right images are montages of actual MLX RGBA outputs. They show comparable qualitative separation, not a claim of pixel-exact CUDA parity. Official previews, individual layers and source links are available in the [comparison gallery](https://kikutadev.github.io/ming-layer-mlx/comparison/).
+![Actual MLX bounding-box-guided object decomposition](gallery/comparison/interior-bbox/mlx-comparison.webp)
+
+Compare these results and the poster example with the [original published images](https://kikutadev.github.io/ming-layer-mlx/comparison/). The three comparisons use matching source pixels and layer instructions and show comparable qualitative separation, not pixel-exact CUDA parity.
 
 <details><summary>More challenging high-resolution illustrations</summary>
 
@@ -36,19 +34,13 @@ These 832 × 1248 examples use BF16 DiT and 12 steps. Complex overlaps can leave
 
 ![Ming Layer MLX: memory and speed optimizations](docs/assets/benchmark-overview.png)
 
-![Resident vs streamed BF16 DiT peak memory](docs/assets/memory.svg)
-
 **92.6% lower DiT peak memory** in the matched 512 / 2-layer first-update test (11.99 → 0.89 GiB; 21.94 → 21.96 s). All four chart comparisons produced bit-identical first-update latents. A separate 3-layer greenhouse run also matched the final latent and every RGBA layer exactly. These are M1 Max measurements, not a comparison to CUDA or the minimum system RAM. See the [performance page](https://kikutadev.github.io/ming-layer-mlx/performance/) for timing scope, full-image comparisons and limitations.
 
-### Quality and speed in actual outputs
-
-![Identical full-generation outputs from resident and streamed BF16 DiT](docs/assets/exact-quality.webp)
+### Optional faster sampling
 
 ![12-step reference vs optional 6-step greenhouse candidate with isolated RGBA layers](docs/assets/speed-quality.webp)
 
 The 6-step example uses shift 3 and is an optional approximate profile, not the quality-preserving default. Timing is from separate runs with reused conditions. The same settings can damage hidden regions in other images; see the [full-layer comparisons](https://kikutadev.github.io/ming-layer-mlx/performance/#full-section).
-
-![Native staged inference pipeline](docs/assets/pipeline.svg)
 
 ## Quick start
 

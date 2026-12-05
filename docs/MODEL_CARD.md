@@ -22,21 +22,19 @@ An independently packaged, reproducible checkpoint set for the native [Ming Laye
 
 This is **not a newly trained model**. The runtime streams the original BF16 diffusion transformer and uses a compatible Q8 MLLM. The checkpoint set uses a repacked BF16 DiT, Q8 language weights, and official vision/connector/MLP/VAE weights. Some files retain their upstream layout and are converted at load time.
 
-## Quality comparison
+## Native layer decomposition
 
-| Official published result | Native MLX result |
-| --- | --- |
-| ![Official character](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/rigging/official/published.webp) | ![MLX character](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/rigging/mlx-comparison.webp) |
-| ![Official poster](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/poster/official/published.webp) | ![MLX poster](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/poster/mlx-comparison.webp) |
-| ![Official bounding-box example](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/interior-bbox/official/published.webp) | ![MLX bounding-box output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/interior-bbox/mlx-comparison.webp) |
+![Actual MLX character decomposition into 11 RGBA layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/rigging/mlx-comparison.webp)
 
-Matching input pixels and prompts; official images are published previews rather than raw RGBA. MLX results are actual generated RGBA layers arranged for display. See the [official comparison and source links](https://kikutadev.github.io/ming-layer-mlx/comparison/). Complex overlaps can still mix parts or produce inaccurate hidden regions. High-resolution, multi-layer generation can take tens of minutes on M1 Max.
+![Actual MLX bounding-box-guided object decomposition](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/gallery/comparison/interior-bbox/mlx-comparison.webp)
 
-![Identical BF16 full-generation output](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/exact-quality.webp)
+The [official comparison gallery](https://kikutadev.github.io/ming-layer-mlx/comparison/) includes the unmodified upstream previews and corresponding MLX output for three matching inputs and prompts. Complex overlaps can still mix parts or produce inaccurate hidden regions.
 
-![Optional fast profile with actual RGBA layers](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/speed-quality.webp)
+## Performance
 
-The six-step example is a case-specific approximate profile, with reused conditions and measurements from separate runs. It is not a universal speed or quality claim.
+![Measured DiT memory reductions](https://raw.githubusercontent.com/kikutadev/ming-layer-mlx/main/docs/assets/benchmark-overview.png)
+
+All four first-update comparisons produced bit-identical latents. A separate full 12-step greenhouse run produced identical final latents and RGBA layers with resident and streamed BF16 weights. High-resolution, multi-layer generation can take tens of minutes on M1 Max. Optional faster sampling is approximate; see the [performance comparisons](https://kikutadev.github.io/ming-layer-mlx/performance/).
 
 ## Installation
 
