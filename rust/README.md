@@ -1,6 +1,6 @@
 # Ming native runtime (development)
 
-Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. Conditioning and seeded initial noise are still provided by the Python reference for parity checks. The VAE encoder and decoder run natively.
+Native Rust/MLX DiT and RGBA VAE implementation for the existing Ming-Image-0.2-Design-Layer BF16 checkpoint. This is an experimental migration, not the default image-generation pipeline. The VAE, vision encoder and connector run natively. Q8 MoE hidden-state generation, tokenization, source image resizing and seeded initial noise still use reference inputs during parity checks.
 
 ## Build and test
 
@@ -74,3 +74,12 @@ rust/target/release/ming-vae encode-png weights/vae.safetensors \
 ```
 
 The tensor-input `encode` mode accepts BF16 NHWC RGBA in [-1,1], with key `rgba`. The encoder writes a BCHW tensor under `reference`. The decoder exports original-size RGBA layers and their composite without Python. See [native VAE parity](../docs/benchmarks/rust-vae-parity.json) for the pixel-exact seven-layer result. Input resizing and full-pipeline integration are not yet native.
+
+## Native vision and conditioning
+
+```sh
+rust/target/release/ming-vision weights/vision.safetensors RESIZED_RGB.png vision.safetensors
+rust/target/release/ming-connector weights/official HIDDEN.safetensors conditions.safetensors N_TEXT
+```
+
+Vision input must already have the reference processor resize geometry (both dimensions divisible by 28). Connector input contains BF16 hidden states keyed by 5, 12, and 20, with the prompt length supplied separately; the 256 query rows follow the prompt start token. These are component commands, not yet a complete image-to-layers runtime. See [measured parity](../docs/benchmarks/rust-vision-connector-parity.json).

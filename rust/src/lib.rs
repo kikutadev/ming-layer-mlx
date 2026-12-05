@@ -2,12 +2,16 @@
 use anyhow::{Context, Result, ensure};
 use mlx_rs::{Array, Dtype, fast, nn, ops, ops::indexing::TryIndexOp};
 use std::{collections::HashMap, path::Path};
+mod connector;
 mod dit;
 mod kernels;
 mod vae;
+mod vision;
+pub use connector::Conditioner;
 pub use dit::{Denoiser, schedule_sigmas};
 pub use kernels::Kernels;
 pub use vae::Vae;
+pub use vision::{Vision, pack_patches};
 
 const DIM: i32 = 3840;
 const HEADS: i32 = 30;

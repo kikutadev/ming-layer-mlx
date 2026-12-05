@@ -14,11 +14,22 @@ import numpy as np
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("output", type=Path)
+    p.add_argument("--vision", action="store_true", help="generate the vision tower coefficients")
     a = p.parse_args()
     if np.__version__ != "2.2.6":
         raise RuntimeError("Use the validated NumPy 2.2.6 for reproducible coefficients")
     if a.output.exists():
         raise FileExistsError(a.output)
+    if a.vision:
+        cfg = json.loads(Path("configs/mllm/config.json").read_text())["vision_config"]
+        assert cfg["hidden_size"] // cfg["num_heads"] == 80
+        inv = 10000. ** (-np.arange(0, 40, 2, dtype=np.float32) / 40)
+        angle = np.arange(2048, dtype=np.float32)[:, None] * inv[None]
+        pairs = np.stack([np.cos(angle), np.sin(angle)], axis=-1).astype("<f4")
+        with a.output.open("xb") as out:
+            out.write(pairs.tobytes())
+        print(a.output.stat().st_size, hashlib.sha256(a.output.read_bytes()).hexdigest())
+        return
     config = json.loads(Path("configs/transformer/config.json").read_text())
     assert config["axes_dims"] == [32, 48, 48]
     assert config["axes_lens"] == [20480, 512, 512]

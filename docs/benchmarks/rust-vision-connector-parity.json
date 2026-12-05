@@ -1,0 +1,84 @@
+{
+  "scope": "Component parity on actual images, not full conditioning or generation. Vision input is a Python-reference resized RGB PNG; native patch packing, positions, all 32 blocks and projection are tested. Connector input is cached actual cafe hidden states; Python resident connector recomputed independently. Timings include model loading; separate single samples, not repeated controlled comparisons.",
+  "vision": {
+    "source_sha256": "a2e2f9ba4ba3fa3a9c30de1f829f0c329710a1dacfcfe8bbecc974e784d8c5f5",
+    "resized_sha256": "35207b9cad97fbe14180a27ea8ab33f9401d48590935938119d4c972e4717c22",
+    "python": {
+      "grid": [
+        1,
+        58,
+        38
+      ],
+      "shape": [
+        551,
+        2048
+      ],
+      "seconds": 0.87592349993065,
+      "peak_bytes": 1667256844
+    },
+    "rust": {
+      "grid": [
+        1,
+        58,
+        38
+      ],
+      "peak_bytes": 1650769168,
+      "seconds": 2.077994458,
+      "shape": [
+        551,
+        2048
+      ]
+    },
+    "comparison": {
+      "exact": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0.0,
+      "mae": 0.0
+    },
+    "canonical_rotary_sha256": "6d4eef86dbc45662b9fa6ee0c25595fcf3ed16a9ba2cad7b9eb16de6e218e39d"
+  },
+  "connector": {
+    "hidden_sha256": "2cd7c6c1e66332e2041b77906248483a1fb7dbc52a353229fe48b26c71b80093",
+    "n_text": 754,
+    "python": {
+      "seconds": 0.5006401250138879,
+      "peak_bytes": 6157146324
+    },
+    "rust": {
+      "cond2_shape": [
+        1,
+        754,
+        3840
+      ],
+      "cond_shape": [
+        1,
+        256,
+        2560
+      ],
+      "peak_bytes": 2765678592,
+      "seconds": 1.639787833
+    },
+    "comparison": {
+      "cond": {
+        "shape": [
+          1,
+          256,
+          2560
+        ],
+        "exact": true,
+        "max_abs": 0.0,
+        "relative_rmse": 0.0
+      },
+      "cond2": {
+        "shape": [
+          1,
+          754,
+          3840
+        ],
+        "exact": true,
+        "max_abs": 0.0,
+        "relative_rmse": 0.0
+      }
+    }
+  }
+}
